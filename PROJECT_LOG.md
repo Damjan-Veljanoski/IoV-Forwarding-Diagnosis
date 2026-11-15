@@ -30,6 +30,8 @@ Use the [task board](TASKS.md) for current status and the [plan](PLAN.md) for th
 | 2026-11-15 | T26 | Codex assisting Damjan completed T26-20261115T165440366915Z: 66 settings in 489.25 seconds, no failures, all 62 checks and full replay/rescoring verification passed. Selected 200 trees/leaf size 2: validation F1 0.911633, accuracy 92.0%, FAR 12/501. Split-size-20 alternative: gap 5.59 points, FAR 11/501. [Findings](RF_REGULARIZATION.md), [verification](artifacts/random_forest/regularization/verification.json). | Freeze the chosen model under T13; retain all features and original model/results. T02 remains the agent pipeline dependency. |
 
 | 2026-11-15 | T01/T02/T05 | User reassigned all GPU setup/inference to friends and retained laptop/CPU development and analysis. Updated owners, plan, contributor instructions and GPU_HANDOFF.md; T05 implementation is Ready, real-inference acceptance still pending T02/GPU traces. No implementation/run or friend contribution is claimed by this allocation. | Damjan implements T05 on laptop; GPU team runs T02 and returns environment evidence. Name individual operators when assigned. |
+| 2026-11-16 | T02 | Claude assisting the GPU-PC operator (Osama, GitHub osamashannak) set up dependencies on the GPU PC (NVIDIA GeForce RTX 3090, 24,576 MiB, driver 621.14) at revision f254710. The PC's only Python was 3.15.2, which cannot install the lock (no contourpy 1.3.3 wheel), so Python 3.11.9 was installed with winget. Built .venv on 3.11.9 from requirements.txt: pip check clean, pip freeze identical to the lock, check_environment.py reports ready, and all 62 unit tests pass. Evidence: [GPU-PC dependency record](artifacts/setup/gpu-pc-development.json). Ollama is not installed and the dataset archive is not on this PC yet, so no model or data check ran. | GPU-PC operator installs Ollama, pulls qwen3.5:9b, places the course archive at the root and runs the `--inference` check. |
+| 2026-11-16 | T02 | Claude assisting Osama (GitHub osamashannak) installed Ollama 0.40.16 with winget (`Ollama.Ollama`, installer hash verified) and pulled qwen3.5:9b (digest 56671c2ab938, 9.0B, Q4_K_M, GGUF, llama.cpp runner, 6.55 GB). `scripts/check_environment.py --inference --output artifacts/local/gpu-environment.json` returned status ready / inference_verified at revision f254710 (uncommitted changes limited to docs/setup records): structured reply `{"status":"ok"}`, done_reason stop, 21 prompt / 6 generated tokens, 51.179 s including cold model load, 5.86 GB resident in VRAM. Evidence: [GPU-PC inference record](artifacts/setup/gpu-pc-inference.json). | Damjan reviews the record to close T02. Course archive still absent on the GPU PC; place it before T05/T12 runs. |
 
 Append a row after each material change or work session. Include contributor, task ID, what changed, exact check or command, outcome, evidence path or revision, and next action. For a blocker, record who is handling it and the next check date.
 
@@ -102,6 +104,36 @@ Use the setup and smoke commands in [README.md](README.md). The checker records 
 ### Successful laptop setup, 14 November 2026
 
 The user supplied successful installation output. Verified the saved environment record and requirements.txt, and independently reran pip check successfully. Recorded Pydantic 2.14.3, LangGraph 1.2.21, pandas 3.1.1, scikit-learn 1.9.1, SciPy 1.17.1, statsmodels 0.15.0 and matplotlib 3.11.2. Preserved the ready record in artifacts/setup/laptop-development.json. Ollama remains unavailable on the laptop. The earlier dependency conflict is no longer blocking setup; its cause was not established by the supplied excerpt. T03 can begin; T02 awaits the GPU-PC model check.
+
+### GPU-PC dependency setup, 16 November 2026
+
+**Operator:** Claude assisting the GPU-PC operator (Osama, GitHub osamashannak). Revision f254710.
+
+| Check | Actual evidence |
+|---|---|
+| Hardware | NVIDIA GeForce RTX 3090, 24,576 MiB, driver 621.14; Windows 11 Pro 22631 |
+| Interpreter | Only Python 3.15.2 was present. Installing the lock there failed: contourpy 1.3.3 has no 3.15 wheel. Installed Python 3.11.9 per user with `winget install --id Python.Python.3.11 --exact --scope user` (installer hash verified by winget), matching the laptop. |
+| Dependencies | .venv rebuilt on 3.11.9 from requirements.txt. pip check found no broken requirements; pip freeze is identical to requirements.txt, so the lock was not rewritten. |
+| Checks | `scripts/check_environment.py` status ready, development_ready true. `python -m unittest discover -s tests`: 62 tests OK. |
+| Not yet done | Ollama CLI absent, so no server/model identity or inference was recorded. The course archive is absent, so the real-data audit, evidence export and saved-model replay were not run on this PC. |
+| Record | [artifacts/setup/gpu-pc-development.json](artifacts/setup/gpu-pc-development.json), copied from artifacts/local/environment.json |
+
+The setup was run step by step rather than through setup.ps1 because that script rewrites the tracked requirements.txt from pip freeze; the steps are otherwise identical. T02 stays open for the real inference check.
+
+### GPU-PC model check, 16 November 2026
+
+**Operator:** Claude assisting Osama (GitHub osamashannak). Revision f254710 with uncommitted documentation/setup-record changes only.
+
+| Check | Actual evidence |
+|---|---|
+| Server | Ollama 0.40.16, installed with `winget install --id Ollama.Ollama --exact`; responding at 127.0.0.1:11434 |
+| Model | qwen3.5:9b, digest 56671c2ab938..., family qwen35, 9.0B parameters, Q4_K_M GGUF, llama.cpp runner, 6,550,825,550 bytes; capabilities completion, vision, tools, thinking |
+| Inference | `--inference` check status ready, Ollama inference_verified. Response `{"status":"ok"}` with done_reason stop; 21 prompt and 6 generated tokens; 51.179 s wall time, which includes the first (cold) model load and is not a throughput measurement |
+| Memory | 5,862,210,928 bytes resident in VRAM of the 24 GB RTX 3090 |
+| Settings | configs/local.json unchanged: thinking off, temperature 0, seed 42, context 8192, output limit 512, timeout 120 s |
+| Record | [GPU-PC inference record](artifacts/setup/gpu-pc-inference.json), copied from artifacts/local/gpu-environment.json |
+
+Per GPU_HANDOFF.md, T02 closes when Damjan reviews this record. Throughput belongs to the T12 timing pilot. The course archive is not yet on this PC.
 
 ## Experiment register
 

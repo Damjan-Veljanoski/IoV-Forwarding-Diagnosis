@@ -124,7 +124,13 @@ ollama pull qwen3.5:9b
 
 
 
-The model download and real-inference commands await execution on the GPU PC. A successful check saves the model digest, quantization, server version, GPU details, token counts and elapsed time. It validates a tiny JSON response. The training-case diagnosis belongs to T05. [configs/local.json](configs/local.json) contains initial setup settings awaiting pilot validation. The checker saves concise output and excludes hidden model reasoning.
+On 16 November the GPU PC's dependency environment was verified ready. That PC had only Python 3.15, which cannot install the lock, so Python 3.11.9 was added per user first:
+
+```powershell
+winget install --id Python.Python.3.11 --exact --scope user
+```
+
+Both commands above passed on the GPU PC on 16 November with Ollama 0.40.16 and qwen3.5:9b Q4_K_M; see the [inference record](artifacts/setup/gpu-pc-inference.json). A successful check saves the model digest, quantization, server version, GPU details, token counts and elapsed time. It validates a tiny JSON response. The training-case diagnosis belongs to T05. [configs/local.json](configs/local.json) contains initial setup settings awaiting pilot validation. The checker saves concise output and excludes hidden model reasoning.
 
 
 
