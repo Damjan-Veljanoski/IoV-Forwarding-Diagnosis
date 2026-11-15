@@ -1,0 +1,81 @@
+Fold 1/3: fit 4666, held out 2334
+  source_00: F1 loss +0.00485, entropy change +0.00024 bits
+  source_01: F1 loss +0.00526, entropy change +0.00200 bits
+  source_02: F1 loss +0.01428, entropy change +0.01063 bits
+  source_03: F1 loss +0.02159, entropy change +0.05728 bits
+  source_04: F1 loss +0.00802, entropy change +0.01194 bits
+  source_05: F1 loss +0.00534, entropy change +0.01804 bits
+  source_06: F1 loss +0.04193, entropy change +0.10015 bits
+  source_07: F1 loss +0.03037, entropy change +0.05864 bits
+  source_08: F1 loss +0.00617, entropy change +0.01439 bits
+  source_09: F1 loss +0.00010, entropy change +0.02019 bits
+  source_10: F1 loss -0.00064, entropy change +0.01333 bits
+  source_11: F1 loss +0.01034, entropy change +0.02441 bits
+  source_12: F1 loss +0.00766, entropy change +0.00252 bits
+  source_13: F1 loss +0.00819, entropy change +0.00144 bits
+  source_14: F1 loss +0.00933, entropy change +0.00390 bits
+  source_15: F1 loss +0.00423, entropy change +0.00567 bits
+  source_16: F1 loss +0.00364, entropy change -0.00510 bits
+  source_17: F1 loss -0.00136, entropy change -0.00368 bits
+  all_forwarding_counts: F1 loss +0.03759, entropy change +0.08898 bits
+  all_radio: F1 loss +0.00905, entropy change -0.02010 bits
+  all_queue: F1 loss +0.10257, entropy change +0.17841 bits
+  all_mobility: F1 loss +0.02639, entropy change +0.02138 bits
+  all_neighbor_reports: F1 loss +0.00358, entropy change -0.07126 bits
+Fold 2/3: fit 4667, held out 2333
+  source_00: F1 loss -0.00437, entropy change -0.00216 bits
+  source_01: F1 loss -0.00069, entropy change -0.00068 bits
+  source_02: F1 loss -0.00113, entropy change +0.01165 bits
+  source_03: F1 loss +0.03282, entropy change +0.05428 bits
+  source_04: F1 loss +0.00960, entropy change +0.01133 bits
+  source_05: F1 loss +0.01073, entropy change +0.01781 bits
+  source_06: F1 loss +0.03250, entropy change +0.09439 bits
+  source_07: F1 loss +0.02899, entropy change +0.05183 bits
+  source_08: F1 loss +0.00213, entropy change +0.01935 bits
+  source_09: F1 loss +0.00165, entropy change +0.02148 bits
+  source_10: F1 loss -0.00748, entropy change +0.00798 bits
+  source_11: F1 loss +0.00676, entropy change +0.01730 bits
+  source_12: F1 loss -0.00142, entropy change -0.00165 bits
+  source_13: F1 loss +0.00121, entropy change +0.00869 bits
+  source_14: F1 loss -0.00472, entropy change +0.00059 bits
+  source_15: F1 loss -0.01087, entropy change +0.00888 bits
+  source_16: F1 loss -0.00562, entropy change -0.01176 bits
+  source_17: F1 loss -0.00085, entropy change -0.00850 bits
+  all_forwarding_counts: F1 loss +0.02233, entropy change +0.09587 bits
+  all_radio: F1 loss +0.01026, entropy change -0.01483 bits
+  all_queue: F1 loss +0.09317, entropy change +0.17670 bits
+  all_mobility: F1 loss +0.02407, entropy change +0.01296 bits
+  all_neighbor_reports: F1 loss -0.00720, entropy change -0.07679 bits
+Fold 3/3: fit 4667, held out 2333
+C:\Users\damja\IoV-Forwarding-Diagnosis\.venv\Lib\site-packages\sklearn\metrics\cluster\_supervised.py:68: UserWarning: Clustering metrics expects discrete values but received continuous values for label, and multiclass values for target
+  warnings.warn(msg, UserWarning)
+C:\Users\damja\IoV-Forwarding-Diagnosis\.venv\Lib\site-packages\sklearn\metrics\cluster\_supervised.py:68: UserWarning: Clustering metrics expects discrete values but received continuous values for label, and multiclass values for target
+  warnings.warn(msg, UserWarning)
+C:\Users\damja\IoV-Forwarding-Diagnosis\.venv\Lib\site-packages\sklearn\metrics\cluster\_supervised.py:68: UserWarning: Clustering metrics expects discrete values but received continuous values for label, and multiclass values for target
+  warnings.warn(msg, UserWarning)
+C:\Users\damja\IoV-Forwarding-Diagnosis\.venv\Lib\site-packages\sklearn\metrics\cluster\_supervised.py:68: UserWarning: Clustering metrics expects discrete values but received continuous values for label, and multiclass values for target
+  warnings.warn(msg, UserWarning)
+  source_00: F1 loss -0.00142, entropy change +0.01031 bits
+  source_01: F1 loss -0.00049, entropy change +0.01750 bits
+  source_02: F1 loss +0.00522, entropy change +0.02964 bits
+  source_03: F1 loss +0.02661, entropy change +0.04922 bits
+  source_04: F1 loss +0.01235, entropy change +0.02754 bits
+  source_05: F1 loss +0.00397, entropy change +0.00710 bits
+  source_06: F1 loss +0.03476, entropy change +0.08431 bits
+  source_07: F1 loss +0.03427, entropy change +0.06096 bits
+  source_08: F1 loss -0.00405, entropy change +0.00331 bits
+  source_09: F1 loss -0.00304, entropy change +0.01181 bits
+  source_10: F1 loss +0.00120, entropy change +0.00253 bits
+  source_11: F1 loss +0.00664, entropy change +0.00942 bits
+  source_12: F1 loss +0.00025, entropy change +0.01163 bits
+  source_13: F1 loss -0.00225, entropy change +0.01953 bits
+  source_14: F1 loss -0.00902, entropy change -0.00196 bits
+  source_15: F1 loss -0.00712, entropy change +0.01272 bits
+  source_16: F1 loss -0.00331, entropy change -0.00757 bits
+  source_17: F1 loss -0.00461, entropy change -0.00691 bits
+  all_forwarding_counts: F1 loss +0.02280, entropy change +0.09504 bits
+  all_radio: F1 loss +0.00396, entropy change -0.02324 bits
+  all_queue: F1 loss +0.09714, entropy change +0.17244 bits
+  all_mobility: F1 loss +0.01577, entropy change +0.01177 bits
+  all_neighbor_reports: F1 loss -0.01183, entropy change -0.08127 bits
+Completed T25-20261115T154833023580Z: baseline OOF macro-F1 0.901847

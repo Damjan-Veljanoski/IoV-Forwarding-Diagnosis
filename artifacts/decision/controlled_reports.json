@@ -1,0 +1,73 @@
+{
+  "origin": "controlled_fixture_no_LLM_inference",
+  "reports": {
+    "link": {
+      "agent": "link",
+      "cause": "link",
+      "score": 0.1,
+      "confidence": 0.9,
+      "coverage": 1.0,
+      "evidence_cited": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean",
+          "value": -67.99157894736842,
+          "supports": "link",
+          "stance": "opposes"
+        }
+      ],
+      "abstain": false,
+      "rationale": "Controlled test report generated from observed telemetry for deterministic integration checks."
+    },
+    "congestion": {
+      "agent": "congestion",
+      "cause": "congestion",
+      "score": 0.85,
+      "confidence": 0.9,
+      "coverage": 1.0,
+      "evidence_cited": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms",
+          "value": 151.17,
+          "supports": "congestion",
+          "stance": "supports"
+        }
+      ],
+      "abstain": false,
+      "rationale": "Controlled test report generated from observed telemetry for deterministic integration checks."
+    },
+    "mobility": {
+      "agent": "mobility",
+      "cause": "mobility",
+      "score": 0.85,
+      "confidence": 0.9,
+      "coverage": 1.0,
+      "evidence_cited": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.observed_route_change_count",
+          "value": 4,
+          "supports": "mobility",
+          "stance": "supports"
+        }
+      ],
+      "abstain": false,
+      "rationale": "Controlled test report generated from observed telemetry for deterministic integration checks."
+    },
+    "witness": {
+      "agent": "witness",
+      "cause": "malicious",
+      "score": 0.85,
+      "confidence": 0.9,
+      "coverage": 1.0,
+      "evidence_cited": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.observed_shortfall_fraction",
+          "value": 0.7375,
+          "supports": "malicious",
+          "stance": "supports"
+        }
+      ],
+      "abstain": false,
+      "rationale": "Controlled test report generated from observed telemetry for deterministic integration checks."
+    }
+  }
+}

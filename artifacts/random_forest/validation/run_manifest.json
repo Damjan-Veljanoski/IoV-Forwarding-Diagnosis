@@ -1,0 +1,49 @@
+{
+  "run_id": "T11-medium_validation-20261115T152752671487Z",
+  "task": "T11",
+  "experiment": "E1/B2",
+  "operator": "Codex assisting Damjan",
+  "purpose": "development",
+  "split": "medium_validation",
+  "expected_cases": 1000,
+  "predicted_cases": 1000,
+  "failed_cases": 0,
+  "method": "random_forest",
+  "seed": 42,
+  "repetition": 1,
+  "command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "-m",
+    "iov_diagnosis.rf_baseline",
+    "tune",
+    "--max-far",
+    "0.05",
+    "--output-dir",
+    "artifacts/random_forest/validation"
+  ],
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "sklearn": "1.9.1",
+  "numpy": "2.4.6",
+  "joblib": "1.6.0",
+  "archive_sha256": "2ae21b0ca0aec96f83cadf807491d3d6685639fe570bb1f273c9e460d7bd3d9c",
+  "contract_sha256": "2b47526cb84102823e76fbdc61bbdc21e69afb6a9046951b13036ba366d887e3",
+  "model_directory": "artifacts\\random_forest\\validation",
+  "model_sha256": "53101eccc99860d9d8996de2ddf6c31a2e71a08ab4a3a63bcf21e454ba895d0a",
+  "config_sha256": "2e7d7d2b90b859c54446f8b6c3c320871f8ce84b5df3d644a25ae401b77cb164",
+  "label_mapping_sha256": "3a144a593c1acd174d568d5a70481425baea1c723b8662b19e03874b06414532",
+  "source_sha256": {
+    "rf_baseline.py": "f35975b0d87892f5ada3dc872923d619df64022ec752dd6b97418ea36e1ead9e",
+    "random_forest.py": "8c75aa2f9fcbba9490e270398f5dd625599d7711e11ce072aabd72304e94232c",
+    "data.py": "22794247467a3364b3d3b81d4dd3c980e714a1ff2777be9996830a4f82a4b670",
+    "evidence.py": "db78632131102f7248db503153b020d489f49837b289607df3b7574ebbafe59c",
+    "scoring.py": "8b21a0e02234682ebf08758334c875453cd355253138a784c7f3a3c5fcfa4c86"
+  },
+  "runtime_definition": "Per case: feature projection, imputation and forest probabilities; batch includes loading, writes and scoring; selection time is separate in config.",
+  "artifacts_sha256": {
+    "predictions.jsonl": "9a82dfbb7352530eebfd78bd5534a2601520ecf035a8382055db344c47fc257e",
+    "metrics.json": "274c338e7234de1e8f108240788a423b9d6cf3d08648b252b557736a695d0406",
+    "scored_cases.jsonl": "e5e0a77c33e659f41a34cefa1bd8b055c0ec2f8095943237358629ebf347de98"
+  }
+}

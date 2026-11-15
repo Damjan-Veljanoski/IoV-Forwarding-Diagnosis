@@ -1,0 +1,12 @@
+# Direct project dependencies. requirements.txt records the resolved environment.
+pydantic
+langgraph
+pandas
+scikit-learn
+scipy
+statsmodels
+matplotlib
+
+# B2 feature matrices and fitted-pipeline persistence (already pinned in requirements.txt).
+numpy
+joblib

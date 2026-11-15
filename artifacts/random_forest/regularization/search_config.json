@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "task": "T26",
+  "seed": 42,
+  "max_far": 0.05,
+  "random_candidates": 48,
+  "base_parameters": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "max_features": "sqrt",
+    "max_samples": null,
+    "ccp_alpha": 0.0,
+    "bootstrap": true,
+    "class_weight": null,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "controls": {
+    "n_estimators": [
+      25,
+      50,
+      100
+    ],
+    "max_depth": [
+      6,
+      10,
+      14
+    ],
+    "min_samples_leaf": [
+      2,
+      4,
+      8
+    ],
+    "min_samples_split": [
+      10,
+      20
+    ],
+    "max_features": [
+      0.5,
+      1.0
+    ],
+    "max_samples": [
+      0.5,
+      0.75
+    ],
+    "ccp_alpha": [
+      0.0001,
+      0.0005
+    ]
+  },
+  "random_space": {
+    "n_estimators": [
+      25,
+      50,
+      100,
+      200
+    ],
+    "max_depth": [
+      6,
+      10,
+      14,
+      null
+    ],
+    "min_samples_leaf": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "min_samples_split": [
+      2,
+      10,
+      20
+    ],
+    "max_features": [
+      "sqrt",
+      0.5,
+      1.0
+    ],
+    "max_samples": [
+      0.5,
+      0.75,
+      1.0
+    ],
+    "ccp_alpha": [
+      0.0,
+      0.0001,
+      0.0005
+    ]
+  },
+  "selection": "maximum validation three-class macro-F1 with FAR <= 0.05, then lower FAR, then smaller train-validation accuracy gap, then fewer trees, then earlier candidate",
+  "features": "all existing 37 numeric features; training-fitted median imputation and missing indicators; no pruning",
+  "status": "development selection; repeated validation exposure disclosed; final freeze remains T13"
+}

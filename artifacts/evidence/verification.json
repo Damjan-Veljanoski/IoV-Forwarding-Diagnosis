@@ -1,0 +1,52 @@
+{
+  "run_id": "T04-EVIDENCE-002-final-source",
+  "date_dubai": "2026-11-14",
+  "operator": "Codex assisting Damjan",
+  "task": "T04",
+  "purpose": "development evidence projection, no model calls or scoring",
+  "status": "passed",
+  "revision": "9f4b9c9a2af1a534c43cebc45aed2804cb78d1b5",
+  "working_tree": "final source reconciliation",
+  "python_command": ".venv/Scripts/python.exe",
+  "contract_sha256": "2b47526cb84102823e76fbdc61bbdc21e69afb6a9046951b13036ba366d887e3",
+  "source_archive_sha256": "2ae21b0ca0aec96f83cadf807491d3d6685639fe570bb1f273c9e460d7bd3d9c",
+  "archive_unchanged": true,
+  "training_input_status_counts": {
+    "partial": 701,
+    "ready": 6299
+  },
+  "training_tool_status_counts": {
+    "link": {
+      "available": 7000
+    },
+    "congestion": {
+      "available": 6999,
+      "partial": 1
+    },
+    "mobility": {
+      "available": 7000
+    },
+    "witness": {
+      "partial": 700,
+      "available": 6300
+    }
+  },
+  "invalid_projected_observations": 0,
+  "elapsed_s": 9.623,
+  "sample_command": ".venv/Scripts/python.exe -m iov_diagnosis --split medium_train --case-id MEDIUM_01210 --output artifacts/evidence/MEDIUM_01210.json",
+  "sample_queue_mean_percent": 97.61368421052632,
+  "sample_distinct_monitors": 2,
+  "test_command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+  "test_output": "test_abstaining_everywhere_has_zero_coverage_and_misses_attacks (test_baseline_scoring.ScoringTests.test_abstaining_everywhere_has_zero_coverage_and_misses_attacks) ... ok\ntest_duplicates_extra_ids_and_split_mismatch_fail (test_baseline_scoring.ScoringTests.test_duplicates_extra_ids_and_split_mismatch_fail) ... ok\ntest_eight_hand_counted_cases (test_baseline_scoring.ScoringTests.test_eight_hand_counted_cases) ... ok\ntest_invalid_completed_output_is_a_failure (test_baseline_scoring.ScoringTests.test_invalid_completed_output_is_a_failure) ... ok\ntest_missing_predictions_stay_in_the_denominator (test_baseline_scoring.ScoringTests.test_missing_predictions_stay_in_the_denominator) ... ok\ntest_order_does_not_affect_quality (test_baseline_scoring.ScoringTests.test_order_does_not_affect_quality) ... ok\ntest_undefined_rates_and_absent_class_metrics (test_baseline_scoring.ScoringTests.test_undefined_rates_and_absent_class_metrics) ... ok\ntest_bad_thresholds_fail (test_baseline_scoring.ThresholdTests.test_bad_thresholds_fail) ... ok\ntest_candidate_selection_respects_cap_and_tie_break (test_baseline_scoring.ThresholdTests.test_candidate_selection_respects_cap_and_tie_break) ... ok\ntest_strict_cutoff_equality_uses_exact_arithmetic (test_baseline_scoring.ThresholdTests.test_strict_cutoff_equality_uses_exact_arithmetic) ... ok\ntest_undefined_counts_abstain_and_malformed_input_fails (test_baseline_scoring.ThresholdTests.test_undefined_counts_abstain_and_malformed_input_fails) ... ok\ntest_bad_timestamps_and_nonfinite_numbers_fail (test_dataset_audit.DatasetAuditTests.test_bad_timestamps_and_nonfinite_numbers_fail) ... ok\ntest_malformed_and_unknown_labels_are_accounted_for (test_dataset_audit.DatasetAuditTests.test_malformed_and_unknown_labels_are_accounted_for) ... ok\ntest_missing_null_and_zero_remain_distinct (test_dataset_audit.DatasetAuditTests.test_missing_null_and_zero_remain_distinct) ... ok\ntest_common_loss_alone_does_not_supply_causal_coverage (test_evidence.EvidenceTests.test_common_loss_alone_does_not_supply_causal_coverage) ... ok\ntest_duplicate_and_unidentified_monitors_cannot_inflate_distinct_count (test_evidence.EvidenceTests.test_duplicate_and_unidentified_monitors_cannot_inflate_distinct_count) ... ok\ntest_hidden_answers_identifiers_and_unknown_fields_do_not_pass_through (test_evidence.EvidenceTests.test_hidden_answers_identifiers_and_unknown_fields_do_not_pass_through) ... ok\ntest_invalid_numeric_and_sample_timestamps_are_marked (test_evidence.EvidenceTests.test_invalid_numeric_and_sample_timestamps_are_marked) ... ok\ntest_missing_null_zero_and_empty_are_distinct (test_evidence.EvidenceTests.test_missing_null_zero_and_empty_are_distinct) ... ok\ntest_missing_sources_and_malformed_windows_are_explicit (test_evidence.EvidenceTests.test_missing_sources_and_malformed_windows_are_explicit) ... ok\ntest_partial_series_preserves_null_values (test_evidence.EvidenceTests.test_partial_series_preserves_null_values) ... ok\ntest_role_scopes_and_return_values_are_isolated (test_evidence.EvidenceTests.test_role_scopes_and_return_values_are_isolated) ... ok\ntest_shared_loss_context_and_one_cause_per_role (test_evidence.EvidenceTests.test_shared_loss_context_and_one_cause_per_role) ... ok\ntest_shared_loss_keeps_undefined_counts_unavailable (test_evidence.EvidenceTests.test_shared_loss_keeps_undefined_counts_unavailable) ... ok\ntest_stream_keeps_malformed_and_duplicate_rows (test_evidence.EvidenceTests.test_stream_keeps_malformed_and_duplicate_rows) ... ok\ntest_times_are_relative_and_headings_wrap_correctly (test_evidence.EvidenceTests.test_times_are_relative_and_headings_wrap_correctly) ... ok\ntest_zero_and_inconsistent_counts_have_undefined_ratios (test_evidence.EvidenceTests.test_zero_and_inconsistent_counts_have_undefined_ratios) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 0.041s\n\nOK\n",
+  "model_calls": 0,
+  "seed": "not applicable; deterministic projection",
+  "additional_checks": [
+    "Huge integer rejection without overflow crash",
+    "Missing-case CLI exits 1 without writing output",
+    "Markdown links and anchors validated",
+    "Shared six-split audit output identical to T03"
+  ],
+  "source_revision_check": "T23",
+  "shared_loss_summary_verified": true,
+  "own_cause_mapping_verified": true
+}

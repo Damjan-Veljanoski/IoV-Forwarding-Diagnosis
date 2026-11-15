@@ -1,0 +1,38 @@
+{
+  "task": "T24",
+  "date_dubai": "2026-11-14",
+  "operator": "Codex assisting Damjan",
+  "status": "passed",
+  "revision": "9f4b9c9a2af1a534c43cebc45aed2804cb78d1b5",
+  "working_tree": "uncommitted targeted witness refinement",
+  "policy_version": 2,
+  "policy_sha256": "9054a789d4eae716c63a719895024ca4c203fc175ffdead02b1c88fee87fba7e",
+  "test_count": 45,
+  "test_command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+  "test_output": "artifacts/refinements/test-output.txt",
+  "comparison_command": ".venv/Scripts/python.exe scripts/audit_witness_policy.py",
+  "comparison": "artifacts/refinements/witness_policy_comparison.json",
+  "training_cases": 7000,
+  "original_malicious_eligible": 432,
+  "refined_malicious_eligible": 1448,
+  "malicious_training_cases": 2334,
+  "controlled_review_preserved_benign": true,
+  "source_archive_hash_unchanged": true,
+  "model_calls": 0,
+  "final_test_scoring_performed": false,
+  "numeric_thresholds_retuned": false,
+  "limitations": [
+    "gate eligibility is not classification accuracy",
+    "benign eligibility also increases",
+    "independence and local-neighbor distinctness not verified",
+    "monitor RSSI is only a visibility proxy"
+  ],
+  "source_code_sha256": {
+    "iov_diagnosis\\decision.py": "28d93902a83555df88e865dd805cb036f133c524017a91870b491499d0c0ee65",
+    "scripts\\audit_witness_policy.py": "feda81f6fb8cfe9e369c86b630ebd3f7cc318f1d9b14acdf0fabf90f2e5587a4",
+    "tests\\test_decision.py": "0a6f065ac485e5f95d5e6a44ae25fdfa23c1ed2f35ed9fee0e11f6fd6ccc8d03"
+  },
+  "refinement_register_entries": 19,
+  "document_links_verified": true,
+  "task_state_verified": true
+}

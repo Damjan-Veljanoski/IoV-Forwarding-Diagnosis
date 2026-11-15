@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "usage": "scoring only; training targets allowed only for supervised fitting",
+  "source": "ground_truth.true_behavior",
+  "mapping": {
+    "honest_normal": "benign",
+    "honest_link_degradation": "benign",
+    "honest_congestion_full_queue": "benign",
+    "malicious_blackhole": "malicious",
+    "malicious_selective_forwarding": "malicious",
+    "uncertain_needs_more_evidence": "insufficient_evidence"
+  }
+}

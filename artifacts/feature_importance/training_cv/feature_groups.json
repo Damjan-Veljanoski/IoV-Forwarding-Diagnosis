@@ -1,0 +1,507 @@
+{
+  "features": [
+    {
+      "name": "window.duration_s::value",
+      "source_path": "window.duration_s",
+      "statistic": "value",
+      "provenance": "window_metadata",
+      "unit": "s"
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.packets_overheard_received::value",
+      "source_path": "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "statistic": "value",
+      "provenance": "local_watchdog",
+      "unit": "packets"
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.packets_overheard_forwarded::value",
+      "source_path": "raw_sources.watchdog_direct_observation.packets_overheard_forwarded",
+      "statistic": "value",
+      "provenance": "local_watchdog",
+      "unit": "packets"
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms::value",
+      "source_path": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms",
+      "statistic": "value",
+      "provenance": "local_watchdog",
+      "unit": "ms"
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.observed_route_change_count::value",
+      "source_path": "raw_sources.watchdog_direct_observation.observed_route_change_count",
+      "statistic": "value",
+      "provenance": "local_watchdog",
+      "unit": "changes"
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples::mean",
+      "source_path": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+      "statistic": "mean",
+      "provenance": "local_watchdog",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples::min",
+      "source_path": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+      "statistic": "min",
+      "provenance": "local_watchdog",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples::max",
+      "source_path": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+      "statistic": "max",
+      "provenance": "local_watchdog",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples::mean",
+      "source_path": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+      "statistic": "mean",
+      "provenance": "relay_self_report",
+      "unit": "percent"
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples::min",
+      "source_path": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+      "statistic": "min",
+      "provenance": "relay_self_report",
+      "unit": "percent"
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples::max",
+      "source_path": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+      "statistic": "max",
+      "provenance": "relay_self_report",
+      "unit": "percent"
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent::value",
+      "source_path": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent",
+      "statistic": "value",
+      "provenance": "relay_self_report",
+      "unit": "percent"
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples::mean",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+      "statistic": "mean",
+      "provenance": "node_or_neighbor_report_reporter_unspecified",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples::min",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+      "statistic": "min",
+      "provenance": "node_or_neighbor_report_reporter_unspecified",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples::max",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+      "statistic": "max",
+      "provenance": "node_or_neighbor_report_reporter_unspecified",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples::mean",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+      "statistic": "mean",
+      "provenance": "node_or_neighbor_report_reporter_unspecified",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples::min",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+      "statistic": "min",
+      "provenance": "node_or_neighbor_report_reporter_unspecified",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples::max",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+      "statistic": "max",
+      "provenance": "node_or_neighbor_report_reporter_unspecified",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps::mean",
+      "source_path": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps",
+      "statistic": "mean",
+      "provenance": "advertised_protocol",
+      "unit": "m/s"
+    },
+    {
+      "name": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps::min",
+      "source_path": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps",
+      "statistic": "min",
+      "provenance": "advertised_protocol",
+      "unit": "m/s"
+    },
+    {
+      "name": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps::max",
+      "source_path": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps",
+      "statistic": "max",
+      "provenance": "advertised_protocol",
+      "unit": "m/s"
+    },
+    {
+      "name": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg::circular_mean_deg",
+      "source_path": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg",
+      "statistic": "circular_mean_deg",
+      "provenance": "advertised_protocol",
+      "unit": "degrees"
+    },
+    {
+      "name": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg::observed_total_heading_change_deg",
+      "source_path": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg",
+      "statistic": "observed_total_heading_change_deg",
+      "provenance": "advertised_protocol",
+      "unit": "degrees"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.upstream_sent_counter::value",
+      "source_path": "raw_sources.other_watchdog_query.upstream_sent_counter",
+      "statistic": "value",
+      "provenance": "queried_counters_reporter_unspecified",
+      "unit": "packets"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.downstream_received_counter::value",
+      "source_path": "raw_sources.other_watchdog_query.downstream_received_counter",
+      "statistic": "value",
+      "provenance": "queried_counters_reporter_unspecified",
+      "unit": "packets"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received::mean",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "statistic": "mean",
+      "provenance": "neighbor_watchdog",
+      "unit": "packets"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received::min",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "statistic": "min",
+      "provenance": "neighbor_watchdog",
+      "unit": "packets"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received::max",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "statistic": "max",
+      "provenance": "neighbor_watchdog",
+      "unit": "packets"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::mean",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "statistic": "mean",
+      "provenance": "neighbor_watchdog",
+      "unit": "packets"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::min",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "statistic": "min",
+      "provenance": "neighbor_watchdog",
+      "unit": "packets"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::max",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "statistic": "max",
+      "provenance": "neighbor_watchdog",
+      "unit": "packets"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm::mean",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "statistic": "mean",
+      "provenance": "neighbor_watchdog",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm::min",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "statistic": "min",
+      "provenance": "neighbor_watchdog",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm::max",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "statistic": "max",
+      "provenance": "neighbor_watchdog",
+      "unit": "dBm"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s::mean",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "statistic": "mean",
+      "provenance": "neighbor_watchdog",
+      "unit": "s"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s::min",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "statistic": "min",
+      "provenance": "neighbor_watchdog",
+      "unit": "s"
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s::max",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "statistic": "max",
+      "provenance": "neighbor_watchdog",
+      "unit": "s"
+    }
+  ],
+  "groups": [
+    {
+      "id": "source_00",
+      "kind": "source",
+      "name": "window.duration_s",
+      "columns": [
+        0
+      ]
+    },
+    {
+      "id": "source_01",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "columns": [
+        1
+      ]
+    },
+    {
+      "id": "source_02",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.packets_overheard_forwarded",
+      "columns": [
+        2
+      ]
+    },
+    {
+      "id": "source_03",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms",
+      "columns": [
+        3
+      ]
+    },
+    {
+      "id": "source_04",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.observed_route_change_count",
+      "columns": [
+        4
+      ]
+    },
+    {
+      "id": "source_05",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+      "columns": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "source_06",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+      "columns": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "source_07",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent",
+      "columns": [
+        11
+      ]
+    },
+    {
+      "id": "source_08",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+      "columns": [
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "source_09",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+      "columns": [
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "source_10",
+      "kind": "source",
+      "name": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps",
+      "columns": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "source_11",
+      "kind": "source",
+      "name": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg",
+      "columns": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "source_12",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.upstream_sent_counter",
+      "columns": [
+        23
+      ]
+    },
+    {
+      "id": "source_13",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.downstream_received_counter",
+      "columns": [
+        24
+      ]
+    },
+    {
+      "id": "source_14",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "columns": [
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "id": "source_15",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "columns": [
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "source_16",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "columns": [
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "source_17",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "columns": [
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "id": "all_forwarding_counts",
+      "kind": "bundle",
+      "name": "all_forwarding_counts",
+      "columns": [
+        1,
+        2,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "all_radio",
+      "kind": "bundle",
+      "name": "all_radio",
+      "columns": [
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "all_queue",
+      "kind": "bundle",
+      "name": "all_queue",
+      "columns": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "all_mobility",
+      "kind": "bundle",
+      "name": "all_mobility",
+      "columns": [
+        4,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "id": "all_neighbor_reports",
+      "kind": "bundle",
+      "name": "all_neighbor_reports",
+      "columns": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ]
+    }
+  ]
+}

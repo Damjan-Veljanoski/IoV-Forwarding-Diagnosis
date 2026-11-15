@@ -1,0 +1,4 @@
+# Preserve exact bytes across Windows/Linux: experiment manifests hash source and artifacts.
+* -text whitespace=cr-at-eol
+# Generated artifacts retain the bytes used in their recorded hashes.
+artifacts/** -whitespace

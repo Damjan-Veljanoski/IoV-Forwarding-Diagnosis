@@ -1,0 +1,2415 @@
+{
+  "run_id": "T25-20261115T154833023580Z",
+  "baseline": {
+    "cases": 7000,
+    "accuracy": 0.9114285714285715,
+    "macro_f1": 0.9018470818927332,
+    "benign_cases": 3500,
+    "false_accusations": 152,
+    "false_accusation_rate": 0.04342857142857143,
+    "malicious_cases": 2334,
+    "malicious_detected": 2101,
+    "malicious_recall": 0.9001713796058269,
+    "coverage": 0.8592857142857143,
+    "insufficient_evidence_rate": 0.1407142857142857,
+    "mean_probability_insufficient": 0.16514285714285715,
+    "mean_entropy_bits": 0.6820600821544085,
+    "log_loss_nats": 0.313499424605262,
+    "multiclass_brier_sum": 0.16267883571428574
+  },
+  "target_entropy_bits_mean": 1.4590512650896343,
+  "mutual_information": [
+    {
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent::value",
+      "source_path": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.414296933363916,
+      "fold_sd_bits": 0.014408313402318405,
+      "shuffled_label_mi_bits_mean": 0.0,
+      "above_shuffled_reference_bits": 0.414296933363916,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.packets_overheard_forwarded::value",
+      "source_path": "raw_sources.watchdog_direct_observation.packets_overheard_forwarded",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.3940658104414387,
+      "fold_sd_bits": 0.003992697298442236,
+      "shuffled_label_mi_bits_mean": 0.073068673567154,
+      "above_shuffled_reference_bits": 0.32099713687428466,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples::max",
+      "source_path": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.35014570507792725,
+      "fold_sd_bits": 0.01774803363693317,
+      "shuffled_label_mi_bits_mean": 0.005772339941966038,
+      "above_shuffled_reference_bits": 0.34437336513596123,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.downstream_received_counter::value",
+      "source_path": "raw_sources.other_watchdog_query.downstream_received_counter",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.3327362795335251,
+      "fold_sd_bits": 0.00639997914649832,
+      "shuffled_label_mi_bits_mean": 0.08116080766722016,
+      "above_shuffled_reference_bits": 0.25157547186630486,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms::value",
+      "source_path": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.307136244275688,
+      "fold_sd_bits": 0.010697129735659288,
+      "shuffled_label_mi_bits_mean": 0.0015794475763953382,
+      "above_shuffled_reference_bits": 0.30555679669929264,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::min",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.3029744654515935,
+      "fold_sd_bits": 0.006160108877141043,
+      "shuffled_label_mi_bits_mean": 0.07793316515077867,
+      "above_shuffled_reference_bits": 0.22504130030081484,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::max",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.2974524304148149,
+      "fold_sd_bits": 0.006231057672253326,
+      "shuffled_label_mi_bits_mean": 0.07895986185216365,
+      "above_shuffled_reference_bits": 0.21849256856265123,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::mean",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.24679045444020212,
+      "fold_sd_bits": 0.011689842021906552,
+      "shuffled_label_mi_bits_mean": 0.0038912800082000517,
+      "above_shuffled_reference_bits": 0.24289917443200207,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples::min",
+      "source_path": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.17024101847517295,
+      "fold_sd_bits": 0.014297551740034756,
+      "shuffled_label_mi_bits_mean": 0.004388515800591297,
+      "above_shuffled_reference_bits": 0.16585250267458168,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg::observed_total_heading_change_deg",
+      "source_path": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.14313802331385164,
+      "fold_sd_bits": 0.01763098824891024,
+      "shuffled_label_mi_bits_mean": 0.003958425383047969,
+      "above_shuffled_reference_bits": 0.1391795979308037,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples::mean",
+      "source_path": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.13673432842574704,
+      "fold_sd_bits": 0.00893899904967893,
+      "shuffled_label_mi_bits_mean": 0.013251545355527408,
+      "above_shuffled_reference_bits": 0.12348278307021963,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.observed_route_change_count::value",
+      "source_path": "raw_sources.watchdog_direct_observation.observed_route_change_count",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.1281378837858002,
+      "fold_sd_bits": 0.0037884205521096417,
+      "shuffled_label_mi_bits_mean": 0.002182286333570389,
+      "above_shuffled_reference_bits": 0.1259555974522298,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples::mean",
+      "source_path": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.10648799477559313,
+      "fold_sd_bits": 0.015299516115697112,
+      "shuffled_label_mi_bits_mean": 0.003501229195358162,
+      "above_shuffled_reference_bits": 0.10298676558023497,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples::mean",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.09112115955189896,
+      "fold_sd_bits": 0.010751170919784057,
+      "shuffled_label_mi_bits_mean": 0.00998535997818077,
+      "above_shuffled_reference_bits": 0.08113579957371818,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples::max",
+      "source_path": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.08226214733790271,
+      "fold_sd_bits": 0.006436536107989785,
+      "shuffled_label_mi_bits_mean": 0.011273833878750188,
+      "above_shuffled_reference_bits": 0.07098831345915252,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples::mean",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.07664287246243869,
+      "fold_sd_bits": 0.00933271746734815,
+      "shuffled_label_mi_bits_mean": 0.011296943477096194,
+      "above_shuffled_reference_bits": 0.0653459289853425,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples::min",
+      "source_path": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.07565956351034178,
+      "fold_sd_bits": 0.01025106016180495,
+      "shuffled_label_mi_bits_mean": 0.0,
+      "above_shuffled_reference_bits": 0.07565956351034178,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.upstream_sent_counter::value",
+      "source_path": "raw_sources.other_watchdog_query.upstream_sent_counter",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.0745387098210477,
+      "fold_sd_bits": 0.007861917022399634,
+      "shuffled_label_mi_bits_mean": 0.07552418009183366,
+      "above_shuffled_reference_bits": -0.0009854702707859653,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples::min",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.07375586321662547,
+      "fold_sd_bits": 0.007784135654685069,
+      "shuffled_label_mi_bits_mean": 0.00873150903204162,
+      "above_shuffled_reference_bits": 0.06502435418458385,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received::min",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.07326010653840372,
+      "fold_sd_bits": 0.0036716842394067355,
+      "shuffled_label_mi_bits_mean": 0.0713071587924398,
+      "above_shuffled_reference_bits": 0.0019529477459639122,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received::max",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.07221711729882867,
+      "fold_sd_bits": 0.0036563964023129257,
+      "shuffled_label_mi_bits_mean": 0.07176918245846421,
+      "above_shuffled_reference_bits": 0.00044793484036444636,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples::max",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.07004661225496132,
+      "fold_sd_bits": 0.003120984355184238,
+      "shuffled_label_mi_bits_mean": 0.0,
+      "above_shuffled_reference_bits": 0.07004661225496132,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.packets_overheard_received::value",
+      "source_path": "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.06437920856391909,
+      "fold_sd_bits": 0.004045560080589198,
+      "shuffled_label_mi_bits_mean": 0.05828039244829946,
+      "above_shuffled_reference_bits": 0.006098816115619621,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples::min",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.0629790535454255,
+      "fold_sd_bits": 0.003300619165232409,
+      "shuffled_label_mi_bits_mean": 0.0020848463362251627,
+      "above_shuffled_reference_bits": 0.06089420720920035,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples::max",
+      "source_path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.058272860344159315,
+      "fold_sd_bits": 0.01023309724852566,
+      "shuffled_label_mi_bits_mean": 0.006243053161166356,
+      "above_shuffled_reference_bits": 0.05202980718299296,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps::max",
+      "source_path": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.014285955238802389,
+      "fold_sd_bits": 0.012679889281893612,
+      "shuffled_label_mi_bits_mean": 0.005725837667831409,
+      "above_shuffled_reference_bits": 0.00856011757097098,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm::min",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.010642938636198073,
+      "fold_sd_bits": 0.0037790713820751807,
+      "shuffled_label_mi_bits_mean": 0.007798812624553397,
+      "above_shuffled_reference_bits": 0.002844126011644676,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm::max",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.006281975157329561,
+      "fold_sd_bits": 0.0060737998551289064,
+      "shuffled_label_mi_bits_mean": 0.0035677833650558676,
+      "above_shuffled_reference_bits": 0.0027141917922736936,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm::mean",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.006159043831895456,
+      "fold_sd_bits": 0.008123907258837694,
+      "shuffled_label_mi_bits_mean": 0.006296035937368085,
+      "above_shuffled_reference_bits": -0.00013699210547262974,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s::mean",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.004603493753964679,
+      "fold_sd_bits": 0.0029953469993834318,
+      "shuffled_label_mi_bits_mean": 0.0,
+      "above_shuffled_reference_bits": 0.004603493753964679,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps::min",
+      "source_path": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.004476451286849877,
+      "fold_sd_bits": 0.003143961715573905,
+      "shuffled_label_mi_bits_mean": 0.007838389795208841,
+      "above_shuffled_reference_bits": -0.003361938508358963,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s::min",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.0038697133460857598,
+      "fold_sd_bits": 0.0011686252178293992,
+      "shuffled_label_mi_bits_mean": 0.003392814332218394,
+      "above_shuffled_reference_bits": 0.00047689901386736627,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s::max",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.0035733799648365178,
+      "fold_sd_bits": 0.0006316340836688024,
+      "shuffled_label_mi_bits_mean": 0.0034371787396600233,
+      "above_shuffled_reference_bits": 0.0001362012251764948,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received::mean",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.0020360556209067,
+      "fold_sd_bits": 0.0016557139615841921,
+      "shuffled_label_mi_bits_mean": 0.00950952177456825,
+      "above_shuffled_reference_bits": -0.007473466153661549,
+      "folds_present": 3
+    },
+    {
+      "name": "window.duration_s::value",
+      "source_path": "window.duration_s",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.0017578543634983901,
+      "fold_sd_bits": 0.00024354940435287884,
+      "shuffled_label_mi_bits_mean": 0.001449369063817025,
+      "above_shuffled_reference_bits": 0.00030848529968136506,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg::circular_mean_deg",
+      "source_path": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.0013443317815526967,
+      "fold_sd_bits": 0.0023284509478788563,
+      "shuffled_label_mi_bits_mean": 0.0013837003010330777,
+      "above_shuffled_reference_bits": -3.936851948038086e-05,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps::mean",
+      "source_path": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps",
+      "encoding": "numeric",
+      "mi_bits_mean": 0.0008458532912822905,
+      "fold_sd_bits": 0.0014650608762502842,
+      "shuffled_label_mi_bits_mean": 0.0,
+      "above_shuffled_reference_bits": 0.0008458532912822905,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received::mean::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received::min::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received::max::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::mean::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::min::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::max::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm::mean::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm::min::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm::max::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s::mean::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s::min::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s::max::missing",
+      "source_path": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.0004023781348478571,
+      "fold_sd_bits": 0.00030886584759851906,
+      "shuffled_label_mi_bits_mean": 0.00020400508634284365,
+      "above_shuffled_reference_bits": 0.0001983730485050134,
+      "folds_present": 3
+    },
+    {
+      "name": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms::value::missing",
+      "source_path": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms",
+      "encoding": "missing_indicator",
+      "mi_bits_mean": 0.00033961382789686657,
+      "fold_sd_bits": 4.6095999146220835e-09,
+      "shuffled_label_mi_bits_mean": 0.00027698001949559136,
+      "above_shuffled_reference_bits": 6.26338084012752e-05,
+      "folds_present": 2
+    }
+  ],
+  "permutation": [
+    {
+      "id": "all_queue",
+      "kind": "bundle",
+      "name": "all_queue",
+      "columns": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.31088025066406016,
+        "accuracy_loss": 0.3000571265352756,
+        "false_accusation_rate_increase": 0.05228591879899055,
+        "malicious_recall_loss": 0.22673521850899742,
+        "coverage_change": -0.159941357762824,
+        "entropy_increase_bits": 0.3677910899225463,
+        "insufficient_probability_increase": 0.10443721162026696,
+        "log_loss_increase_nats": 0.5407673374681441,
+        "brier_increase": 0.31915484015405315
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.010782604149335647,
+        "accuracy_loss": 0.010904098799977474,
+        "false_accusation_rate_increase": 0.008801220683840401,
+        "malicious_recall_loss": 0.013479082652737069,
+        "coverage_change": 0.009976135822511155,
+        "entropy_increase_bits": 0.00905814642592348,
+        "insufficient_probability_increase": 0.003699946892264345,
+        "log_loss_increase_nats": 0.022781820327371173,
+        "brier_increase": 0.009566490865955575
+      }
+    },
+    {
+      "id": "source_06",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+      "columns": [
+        8,
+        9,
+        10
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.18669125921334315,
+        "accuracy_loss": 0.16748659038449976,
+        "false_accusation_rate_increase": 0.0354294264368475,
+        "malicious_recall_loss": 0.18706083976006854,
+        "coverage_change": -0.13754318924003467,
+        "entropy_increase_bits": 0.2771767603548473,
+        "insufficient_probability_increase": 0.1178115279781063,
+        "log_loss_increase_nats": 0.3214465133682315,
+        "brier_increase": 0.208022499164099
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.007908160137973404,
+        "accuracy_loss": 0.007303415460864796,
+        "false_accusation_rate_increase": 0.006695850344489042,
+        "malicious_recall_loss": 0.013267893668035104,
+        "coverage_change": 0.005462645139611845,
+        "entropy_increase_bits": 0.0077150779015677465,
+        "insufficient_probability_increase": 0.0037214326693245665,
+        "log_loss_increase_nats": 0.014975906659553437,
+        "brier_increase": 0.010230632253068543
+      }
+    },
+    {
+      "id": "all_forwarding_counts",
+      "kind": "bundle",
+      "name": "all_forwarding_counts",
+      "columns": [
+        1,
+        2,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.1716622559340429,
+        "accuracy_loss": 0.2033711267113322,
+        "false_accusation_rate_increase": 0.2415418677241445,
+        "malicious_recall_loss": 0.2148243359040274,
+        "coverage_change": -0.004314608293289046,
+        "entropy_increase_bits": 0.2544164052895335,
+        "insufficient_probability_increase": 0.0319129867738481,
+        "log_loss_increase_nats": 1.1394999783385222,
+        "brier_increase": 0.2697729192443087
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.008163760408639595,
+        "accuracy_loss": 0.007623908193938198,
+        "false_accusation_rate_increase": 0.008224139027924494,
+        "malicious_recall_loss": 0.014154388870329538,
+        "coverage_change": 0.002931405791278491,
+        "entropy_increase_bits": 0.016120230271747988,
+        "insufficient_probability_increase": 0.0037828127578577258,
+        "log_loss_increase_nats": 0.08825242992739804,
+        "brier_increase": 0.005227091773144193
+      }
+    },
+    {
+      "id": "source_07",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent",
+      "columns": [
+        11
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.15555386699386037,
+        "accuracy_loss": 0.13868616069892717,
+        "false_accusation_rate_increase": -0.005713241450739631,
+        "malicious_recall_loss": 0.11328191945158526,
+        "coverage_change": -0.10831385754336553,
+        "entropy_increase_bits": 0.33479371280261466,
+        "insufficient_probability_increase": 0.09817851491331912,
+        "log_loss_increase_nats": 0.2460991654808571,
+        "brier_increase": 0.16095939641701784
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.025958774479290053,
+        "accuracy_loss": 0.028061779935473794,
+        "false_accusation_rate_increase": 0.005635917147148002,
+        "malicious_recall_loss": 0.010235231003273613,
+        "coverage_change": 0.028992763318554483,
+        "entropy_increase_bits": 0.011624361162087666,
+        "insufficient_probability_increase": 0.0031568039588423156,
+        "log_loss_increase_nats": 0.009787894630536484,
+        "brier_increase": 0.006768133887874224
+      }
+    },
+    {
+      "id": "source_03",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms",
+      "columns": [
+        3
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.11841526983274218,
+        "accuracy_loss": 0.09602837129505468,
+        "false_accusation_rate_increase": 0.002286580212563625,
+        "malicious_recall_loss": 0.12193658954584405,
+        "coverage_change": -0.07977003202685459,
+        "entropy_increase_bits": 0.26441612593382263,
+        "insufficient_probability_increase": 0.07798731168964888,
+        "log_loss_increase_nats": 0.1799329459986071,
+        "brier_increase": 0.1105072355531755
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.011788825332556607,
+        "accuracy_loss": 0.010332674269758643,
+        "false_accusation_rate_increase": 0.0035597640433302686,
+        "malicious_recall_loss": 0.0217473224339629,
+        "coverage_change": 0.010403413460159728,
+        "entropy_increase_bits": 0.010465798374555479,
+        "insufficient_probability_increase": 0.001768972761495739,
+        "log_loss_increase_nats": 0.006734300954374572,
+        "brier_increase": 0.004379665247091539
+      }
+    },
+    {
+      "id": "source_02",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.packets_overheard_forwarded",
+      "columns": [
+        2
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.0633684535321056,
+        "accuracy_loss": 0.06734106831028501,
+        "false_accusation_rate_increase": 0.09799621083513017,
+        "malicious_recall_loss": -0.0052270779777206546,
+        "coverage_change": -0.026114343914720086,
+        "entropy_increase_bits": 0.2601930737919967,
+        "insufficient_probability_increase": 0.04935138414313808,
+        "log_loss_increase_nats": 0.14630064641060342,
+        "brier_increase": 0.08353663791975183
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.010804189719944152,
+        "accuracy_loss": 0.01039011800805754,
+        "false_accusation_rate_increase": 0.014758801784961414,
+        "malicious_recall_loss": 0.00512913216649379,
+        "coverage_change": 0.005478529320383912,
+        "entropy_increase_bits": 0.011946233096212507,
+        "insufficient_probability_increase": 0.005222233356527923,
+        "log_loss_increase_nats": 0.012620699040540561,
+        "brier_increase": 0.003818580258204548
+      }
+    },
+    {
+      "id": "source_15",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "columns": [
+        28,
+        29,
+        30
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.05989933505392502,
+        "accuracy_loss": 0.07459906440300627,
+        "false_accusation_rate_increase": 0.15034376358041296,
+        "malicious_recall_loss": -0.008826049700085692,
+        "coverage_change": -0.0041430817696688806,
+        "entropy_increase_bits": 0.24566072350625107,
+        "insufficient_probability_increase": 0.035808721909470966,
+        "log_loss_increase_nats": 0.14732064925641666,
+        "brier_increase": 0.0921103454288304
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.00667670468123809,
+        "accuracy_loss": 0.007404224750129699,
+        "false_accusation_rate_increase": 0.011366955457613539,
+        "malicious_recall_loss": 0.0061425732319696676,
+        "coverage_change": 0.0019146320392980161,
+        "entropy_increase_bits": 0.012083082027563398,
+        "insufficient_probability_increase": 0.002312683055869767,
+        "log_loss_increase_nats": 0.01365418015568254,
+        "brier_increase": 0.007584190192464641
+      }
+    },
+    {
+      "id": "all_neighbor_reports",
+      "kind": "bundle",
+      "name": "all_neighbor_reports",
+      "columns": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.0531608275668187,
+        "accuracy_loss": 0.06748414175461229,
+        "false_accusation_rate_increase": 0.14285822771538442,
+        "malicious_recall_loss": -0.01619537275064269,
+        "coverage_change": -0.0061716736862763725,
+        "entropy_increase_bits": 0.2601227622348433,
+        "insufficient_probability_increase": 0.03836383916027666,
+        "log_loss_increase_nats": 0.14986498263681935,
+        "brier_increase": 0.09122003390556592
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.009612414611127582,
+        "accuracy_loss": 0.010133559518591274,
+        "false_accusation_rate_increase": 0.014262213000329073,
+        "malicious_recall_loss": 0.006330532255477082,
+        "coverage_change": 0.0024021562434665225,
+        "entropy_increase_bits": 0.014662566473334892,
+        "insufficient_probability_increase": 0.0024768973815988567,
+        "log_loss_increase_nats": 0.010713779424626174,
+        "brier_increase": 0.00638914051777458
+      }
+    },
+    {
+      "id": "all_mobility",
+      "kind": "bundle",
+      "name": "all_mobility",
+      "columns": [
+        4,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.04667936549482784,
+        "accuracy_loss": 0.03494227905981919,
+        "false_accusation_rate_increase": 0.01748449230139098,
+        "malicious_recall_loss": 0.02784918594687231,
+        "coverage_change": -0.0064283390710853094,
+        "entropy_increase_bits": 0.1358267544839957,
+        "insufficient_probability_increase": 0.017290119729431293,
+        "log_loss_increase_nats": 0.08512074196800391,
+        "brier_increase": 0.048737959054745615
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.004517417253601392,
+        "accuracy_loss": 0.004107873356099462,
+        "false_accusation_rate_increase": 0.004917287196781503,
+        "malicious_recall_loss": 0.007281832819177587,
+        "coverage_change": 0.0031067293886033387,
+        "entropy_increase_bits": 0.00542678234574385,
+        "insufficient_probability_increase": 0.0008647313547883413,
+        "log_loss_increase_nats": 0.008607656153016851,
+        "brier_increase": 0.0020508511448237418
+      }
+    },
+    {
+      "id": "all_radio",
+      "kind": "bundle",
+      "name": "all_radio",
+      "columns": [
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        31,
+        32,
+        33
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.028199246019662068,
+        "accuracy_loss": 0.023256046003878903,
+        "false_accusation_rate_increase": 0.014342336886838995,
+        "malicious_recall_loss": 0.020051413881748047,
+        "coverage_change": -0.0073141921486396646,
+        "entropy_increase_bits": 0.18678338794156332,
+        "insufficient_probability_increase": 0.032251601373338566,
+        "log_loss_increase_nats": 0.09842695949068454,
+        "brier_increase": 0.05534771037128208
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.007024244957977419,
+        "accuracy_loss": 0.006350755053120036,
+        "false_accusation_rate_increase": 0.004421347329609688,
+        "malicious_recall_loss": 0.008849313356328268,
+        "coverage_change": 0.003663481958033581,
+        "entropy_increase_bits": 0.011967422132590944,
+        "insufficient_probability_increase": 0.0023467412010102673,
+        "log_loss_increase_nats": 0.007456617399921046,
+        "brier_increase": 0.004705865046808329
+      }
+    },
+    {
+      "id": "source_13",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.downstream_received_counter",
+      "columns": [
+        24
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.026551659204008083,
+        "accuracy_loss": 0.03042974801272261,
+        "false_accusation_rate_increase": 0.05875228983828683,
+        "malicious_recall_loss": -0.010282776349614393,
+        "coverage_change": -0.00811473496091312,
+        "entropy_increase_bits": 0.21693521749312558,
+        "insufficient_probability_increase": 0.04135293865582217,
+        "log_loss_increase_nats": 0.10364395219504469,
+        "brier_increase": 0.05928655001149021
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.008396005152667599,
+        "accuracy_loss": 0.010952037212650114,
+        "false_accusation_rate_increase": 0.02515813347784965,
+        "malicious_recall_loss": 0.006371410786961973,
+        "coverage_change": 0.0027284207643563053,
+        "entropy_increase_bits": 0.01206353576954577,
+        "insufficient_probability_increase": 0.006391497827060315,
+        "log_loss_increase_nats": 0.012187219114093168,
+        "brier_increase": 0.008145626773103135
+      }
+    },
+    {
+      "id": "source_04",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.observed_route_change_count",
+      "columns": [
+        4
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.020914007004979036,
+        "accuracy_loss": 0.01434269040515399,
+        "false_accusation_rate_increase": 0.002856914686957856,
+        "malicious_recall_loss": 0.009254498714652958,
+        "coverage_change": -0.003942967492112026,
+        "entropy_increase_bits": 0.06117461602824276,
+        "insufficient_probability_increase": 0.00922829874215107,
+        "log_loss_increase_nats": 0.039415947457751684,
+        "brier_increase": 0.02132432737116443
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.004250285669987676,
+        "accuracy_loss": 0.0030119317815846596,
+        "false_accusation_rate_increase": 0.0019344775069375735,
+        "malicious_recall_loss": 0.005348385379287814,
+        "coverage_change": 0.002643273927954229,
+        "entropy_increase_bits": 0.004382326195137559,
+        "insufficient_probability_increase": 0.0010684113050189927,
+        "log_loss_increase_nats": 0.007835257548723667,
+        "brier_increase": 0.0018814927678983935
+      }
+    },
+    {
+      "id": "source_11",
+      "kind": "source",
+      "name": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg",
+      "columns": [
+        21,
+        22
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.019965754578861294,
+        "accuracy_loss": 0.015456474195787322,
+        "false_accusation_rate_increase": 0.01245578940199884,
+        "malicious_recall_loss": 0.013967437874892881,
+        "coverage_change": -0.00028547351543547854,
+        "entropy_increase_bits": 0.1006564030947719,
+        "insufficient_probability_increase": 0.01047237896514289,
+        "log_loss_increase_nats": 0.05072272786269593,
+        "brier_increase": 0.02677576947949354
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.0035989389698204838,
+        "accuracy_loss": 0.00375543983737845,
+        "false_accusation_rate_increase": 0.005338430701310246,
+        "malicious_recall_loss": 0.008468625226996044,
+        "coverage_change": 0.0025899965384991197,
+        "entropy_increase_bits": 0.003930944960708883,
+        "insufficient_probability_increase": 0.0010743385823458378,
+        "log_loss_increase_nats": 0.004665274576203739,
+        "brier_increase": 0.0013848633228558977
+      }
+    },
+    {
+      "id": "source_05",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+      "columns": [
+        5,
+        6,
+        7
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.013927233175986039,
+        "accuracy_loss": 0.00982850653288334,
+        "false_accusation_rate_increase": 0.003772213084916196,
+        "malicious_recall_loss": 0.0038560411311053884,
+        "coverage_change": -0.003428510352745932,
+        "entropy_increase_bits": 0.09764933825929246,
+        "insufficient_probability_increase": 0.01686186421784088,
+        "log_loss_increase_nats": 0.04742030057658278,
+        "brier_increase": 0.027365769698033757
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.0037660144896339825,
+        "accuracy_loss": 0.0027696427051071308,
+        "false_accusation_rate_increase": 0.00310553006677814,
+        "malicious_recall_loss": 0.0058902001220511955,
+        "coverage_change": 0.0024513060368689292,
+        "entropy_increase_bits": 0.007446146649003202,
+        "insufficient_probability_increase": 0.0012746891236541684,
+        "log_loss_increase_nats": 0.005761711400606122,
+        "brier_increase": 0.0016734993639964146
+      }
+    },
+    {
+      "id": "source_14",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "columns": [
+        25,
+        26,
+        27
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.007755450910759124,
+        "accuracy_loss": 0.008771041229662768,
+        "false_accusation_rate_increase": 0.012857438918456527,
+        "malicious_recall_loss": 0.0029134532990574115,
+        "coverage_change": -0.0009999592303123602,
+        "entropy_increase_bits": 0.04258609292921683,
+        "insufficient_probability_increase": 0.005283593090113368,
+        "log_loss_increase_nats": 0.021521279770162178,
+        "brier_increase": 0.012070129874717091
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.0031753640972063653,
+        "accuracy_loss": 0.003265987605784002,
+        "false_accusation_rate_increase": 0.003723558019281829,
+        "malicious_recall_loss": 0.007229788081979732,
+        "coverage_change": 0.0011184191882855775,
+        "entropy_increase_bits": 0.0024950538570152245,
+        "insufficient_probability_increase": 0.0002761112452792651,
+        "log_loss_increase_nats": 0.004854474051239986,
+        "brier_increase": 0.0013125999246888492
+      }
+    },
+    {
+      "id": "source_08",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+      "columns": [
+        12,
+        13,
+        14
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.005663391453619382,
+        "accuracy_loss": 0.004685306371959393,
+        "false_accusation_rate_increase": 0.003028490267176789,
+        "malicious_recall_loss": 0.0053127677806341055,
+        "coverage_change": -0.0016001061725919123,
+        "entropy_increase_bits": 0.07506179342058693,
+        "insufficient_probability_increase": 0.01073296521855919,
+        "log_loss_increase_nats": 0.03066521419390704,
+        "brier_increase": 0.015293855554465928
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.003710104354381432,
+        "accuracy_loss": 0.003112857335873825,
+        "false_accusation_rate_increase": 0.002355035510763327,
+        "malicious_recall_loss": 0.004951188718690376,
+        "coverage_change": 0.0018856046345242044,
+        "entropy_increase_bits": 0.007655315591538564,
+        "insufficient_probability_increase": 0.001102998066697733,
+        "log_loss_increase_nats": 0.005101024009755142,
+        "brier_increase": 0.002713054291130071
+      }
+    },
+    {
+      "id": "source_09",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+      "columns": [
+        15,
+        16,
+        17
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.005071031814757802,
+        "accuracy_loss": 0.004714090016287087,
+        "false_accusation_rate_increase": 0.004000425264430699,
+        "malicious_recall_loss": 0.005141388174807182,
+        "coverage_change": -0.0012857388244837953,
+        "entropy_increase_bits": 0.0800929087012753,
+        "insufficient_probability_increase": 0.012579855697343474,
+        "log_loss_increase_nats": 0.034886822914923836,
+        "brier_increase": 0.017491143294065894
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.002807342947845766,
+        "accuracy_loss": 0.002357951060613633,
+        "false_accusation_rate_increase": 0.0019356562804210718,
+        "malicious_recall_loss": 0.0036355104431184987,
+        "coverage_change": 0.0013744210561501243,
+        "entropy_increase_bits": 0.003985244497202529,
+        "insufficient_probability_increase": 0.0010467905671897868,
+        "log_loss_increase_nats": 0.0028054636131475278,
+        "brier_increase": 0.0016930974955696352
+      }
+    },
+    {
+      "id": "source_12",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.upstream_sent_counter",
+      "columns": [
+        23
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.001714738548268609,
+        "accuracy_loss": 0.0020855348046415756,
+        "false_accusation_rate_increase": 0.00445802546981186,
+        "malicious_recall_loss": -0.0014567266495287168,
+        "coverage_change": -0.0011716694011740581,
+        "entropy_increase_bits": 0.019259324222605026,
+        "insufficient_probability_increase": 0.002452347825916625,
+        "log_loss_increase_nats": 0.006492500604402674,
+        "brier_increase": 0.0029529239193553675
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.0020442100072189696,
+        "accuracy_loss": 0.0021842466984475692,
+        "false_accusation_rate_increase": 0.00329274234752534,
+        "malicious_recall_loss": 0.004475483448176293,
+        "coverage_change": 0.0016237635582459593,
+        "entropy_increase_bits": 0.0017350283423930833,
+        "insufficient_probability_increase": 0.00045907140194088576,
+        "log_loss_increase_nats": 0.0006980784024582422,
+        "brier_increase": 0.0004861538825474392
+      }
+    },
+    {
+      "id": "source_10",
+      "kind": "source",
+      "name": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps",
+      "columns": [
+        18,
+        19,
+        20
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.001538626570862626,
+        "accuracy_loss": 0.0015427959900747412,
+        "false_accusation_rate_increase": 0.0024572249144204335,
+        "malicious_recall_loss": -0.0012853470437018159,
+        "coverage_change": 0.0003142081871654471,
+        "entropy_increase_bits": 0.0017307947402071275,
+        "insufficient_probability_increase": 1.8173057651891626e-05,
+        "log_loss_increase_nats": -0.0001734216944892471,
+        "brier_increase": 0.0010699253339288505
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.0014589796196725381,
+        "accuracy_loss": 0.001400643379387623,
+        "false_accusation_rate_increase": 0.001443839784167161,
+        "malicious_recall_loss": 0.0029947679820602397,
+        "coverage_change": 0.0009509636251379938,
+        "entropy_increase_bits": 0.0009309437802286039,
+        "insufficient_probability_increase": 0.0002489036963086865,
+        "log_loss_increase_nats": 0.004981794105591138,
+        "brier_increase": 0.0005412121244989925
+      }
+    },
+    {
+      "id": "source_01",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "columns": [
+        1
+      ],
+      "mean_changes": {
+        "macro_f1_loss": 0.001202877234026752,
+        "accuracy_loss": 0.0015995552308672408,
+        "false_accusation_rate_increase": 0.004114384373393929,
+        "malicious_recall_loss": -0.0021422450728363425,
+        "coverage_change": -0.0015430408530634635,
+        "entropy_increase_bits": 0.0202697849335917,
+        "insufficient_probability_increase": 0.002366779230182603,
+        "log_loss_increase_nats": 0.0051319292131864185,
+        "brier_increase": 0.0031012787051351446
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.002696196700315189,
+        "accuracy_loss": 0.002821242193831449,
+        "false_accusation_rate_increase": 0.0024072199596881123,
+        "malicious_recall_loss": 0.006493713898824741,
+        "coverage_change": 0.0015606950378629864,
+        "entropy_increase_bits": 0.0019031873724052264,
+        "insufficient_probability_increase": 0.0003581594642484624,
+        "log_loss_increase_nats": 0.0047829474084286425,
+        "brier_increase": 0.0005704969657086547
+      }
+    },
+    {
+      "id": "source_00",
+      "kind": "source",
+      "name": "window.duration_s",
+      "columns": [
+        0
+      ],
+      "mean_changes": {
+        "macro_f1_loss": -0.0004378605968755315,
+        "accuracy_loss": -0.00048571022448671284,
+        "false_accusation_rate_increase": -0.00022870211549456745,
+        "malicious_recall_loss": -0.0013710368466152516,
+        "coverage_change": -0.000200016332361345,
+        "entropy_increase_bits": 0.00023235977066082085,
+        "insufficient_probability_increase": 4.152753857718702e-06,
+        "log_loss_increase_nats": -0.0001122698224740093,
+        "brier_increase": -9.154603001798415e-05
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.0008877123583091948,
+        "accuracy_loss": 0.0007220774210552573,
+        "false_accusation_rate_increase": 0.0013920809479837659,
+        "malicious_recall_loss": 0.001327500718494393,
+        "coverage_change": 0.00045436164139456877,
+        "entropy_increase_bits": 0.00016564162057755368,
+        "insufficient_probability_increase": 8.835091041157515e-05,
+        "log_loss_increase_nats": 0.0003879410273988736,
+        "brier_increase": 0.0002895908790244038
+      }
+    },
+    {
+      "id": "source_16",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "columns": [
+        31,
+        32,
+        33
+      ],
+      "mean_changes": {
+        "macro_f1_loss": -0.0005273265129043617,
+        "accuracy_loss": -0.0004288407953492316,
+        "false_accusation_rate_increase": -0.00017157558021893167,
+        "malicious_recall_loss": -0.0018851756640959763,
+        "coverage_change": -5.7175507873378587e-05,
+        "entropy_increase_bits": 0.0032592509512213708,
+        "insufficient_probability_increase": 0.0005187260194962369,
+        "log_loss_increase_nats": 0.0008211494745249922,
+        "brier_increase": 0.00032415797066371135
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.00203746715886685,
+        "accuracy_loss": 0.0017818473228431214,
+        "false_accusation_rate_increase": 0.0013820061519549862,
+        "malicious_recall_loss": 0.002165378824836706,
+        "coverage_change": 0.000645201601412321,
+        "entropy_increase_bits": 0.000795467173084291,
+        "insufficient_probability_increase": 0.0002120118849663048,
+        "log_loss_increase_nats": 0.0008928427820201531,
+        "brier_increase": 0.0006790579240925571
+      }
+    },
+    {
+      "id": "source_17",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "columns": [
+        34,
+        35,
+        36
+      ],
+      "mean_changes": {
+        "macro_f1_loss": -0.00110638991040141,
+        "accuracy_loss": -0.0012570776116504663,
+        "false_accusation_rate_increase": -0.0001714775930229187,
+        "malicious_recall_loss": -0.0038560411311054105,
+        "coverage_change": 0.00011416736850521729,
+        "entropy_increase_bits": 0.0025652039108430874,
+        "insufficient_probability_increase": 0.00020740354265323205,
+        "log_loss_increase_nats": -0.0002652005101979641,
+        "brier_increase": 0.00012257750556359803
+      },
+      "fold_repeat_sd": {
+        "macro_f1_loss": 0.0013432420011511455,
+        "accuracy_loss": 0.0014886690363508845,
+        "false_accusation_rate_increase": 0.0028273598137494834,
+        "malicious_recall_loss": 0.0028741233643956024,
+        "coverage_change": 0.0010304345954622789,
+        "entropy_increase_bits": 0.0006530211606249583,
+        "insufficient_probability_increase": 0.00020983258615560563,
+        "log_loss_increase_nats": 0.0033442381695862793,
+        "brier_increase": 0.0003179219623587369
+      }
+    }
+  ],
+  "removal": [
+    {
+      "id": "all_queue",
+      "kind": "bundle",
+      "name": "all_queue",
+      "columns": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.8407142857142857,
+        "macro_f1": 0.804397701063016,
+        "benign_cases": 3500,
+        "false_accusations": 193,
+        "false_accusation_rate": 0.055142857142857146,
+        "malicious_cases": 2334,
+        "malicious_detected": 1962,
+        "malicious_recall": 0.8406169665809768,
+        "coverage": 0.8845714285714286,
+        "insufficient_evidence_rate": 0.11542857142857142,
+        "mean_probability_insufficient": 0.16634928571428573,
+        "mean_entropy_bits": 0.8579116835389299,
+        "log_loss_nats": 0.4455887493143312,
+        "multiclass_brier_sum": 0.24528383571428572
+      },
+      "changes": {
+        "macro_f1_loss": 0.09744938082971721,
+        "accuracy_loss": 0.07071428571428573,
+        "false_accusation_rate_increase": 0.011714285714285719,
+        "malicious_recall_loss": 0.059554413024850095,
+        "coverage_change": 0.025285714285714245,
+        "entropy_increase_bits": 0.17585160138452138,
+        "insufficient_probability_increase": 0.0012064285714285805,
+        "log_loss_increase_nats": 0.1320893247090692,
+        "brier_increase": 0.08260499999999998
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.004718397079425648,
+        "accuracy_loss": 0.002978226201640346,
+        "false_accusation_rate_increase": 0.001790366248502969,
+        "malicious_recall_loss": 0.01967602828312773,
+        "coverage_change": 0.0039215710102134295,
+        "entropy_increase_bits": 0.0030730041408515564,
+        "insufficient_probability_increase": 0.0012306322799671746,
+        "log_loss_increase_nats": 0.0026982151323839284,
+        "brier_increase": 0.0028208148489241923
+      }
+    },
+    {
+      "id": "source_06",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+      "columns": [
+        8,
+        9,
+        10
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.8841428571428571,
+        "macro_f1": 0.8654878480718132,
+        "benign_cases": 3500,
+        "false_accusations": 190,
+        "false_accusation_rate": 0.054285714285714284,
+        "malicious_cases": 2334,
+        "malicious_detected": 2067,
+        "malicious_recall": 0.8856041131105399,
+        "coverage": 0.8624285714285714,
+        "insufficient_evidence_rate": 0.13757142857142857,
+        "mean_probability_insufficient": 0.16636928571428572,
+        "mean_entropy_bits": 0.775013716589297,
+        "log_loss_nats": 0.3780918908486724,
+        "multiclass_brier_sum": 0.20322125000000002
+      },
+      "changes": {
+        "macro_f1_loss": 0.03635923382091999,
+        "accuracy_loss": 0.027285714285714358,
+        "false_accusation_rate_increase": 0.010857142857142857,
+        "malicious_recall_loss": 0.014567266495287057,
+        "coverage_change": 0.003142857142857114,
+        "entropy_increase_bits": 0.09295363443488847,
+        "insufficient_probability_increase": 0.0012264285714285728,
+        "log_loss_increase_nats": 0.06459246624341042,
+        "brier_increase": 0.040542414285714284
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.004923569890327515,
+        "accuracy_loss": 0.0038586878468456548,
+        "false_accusation_rate_increase": 0.003242387071461297,
+        "malicious_recall_loss": 0.0039268000813674625,
+        "coverage_change": 0.0006548878744783816,
+        "entropy_increase_bits": 0.008019492366917803,
+        "insufficient_probability_increase": 0.0011669129652668584,
+        "log_loss_increase_nats": 0.001572811280094364,
+        "brier_increase": 0.0007168624596999204
+      }
+    },
+    {
+      "id": "source_07",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent",
+      "columns": [
+        11
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.889,
+        "macro_f1": 0.8706469938629087,
+        "benign_cases": 3500,
+        "false_accusations": 166,
+        "false_accusation_rate": 0.04742857142857143,
+        "malicious_cases": 2334,
+        "malicious_detected": 2073,
+        "malicious_recall": 0.8881748071979434,
+        "coverage": 0.8697142857142857,
+        "insufficient_evidence_rate": 0.13028571428571428,
+        "mean_probability_insufficient": 0.16491357142857144,
+        "mean_entropy_bits": 0.7392043225456649,
+        "log_loss_nats": 0.35732447990398986,
+        "multiclass_brier_sum": 0.19051344285714286
+      },
+      "changes": {
+        "macro_f1_loss": 0.031200088029824546,
+        "accuracy_loss": 0.022428571428571464,
+        "false_accusation_rate_increase": 0.0040000000000000036,
+        "malicious_recall_loss": 0.011996572407883543,
+        "coverage_change": 0.010428571428571343,
+        "entropy_increase_bits": 0.05714424039125643,
+        "insufficient_probability_increase": -0.00022928571428570965,
+        "log_loss_increase_nats": 0.04382505529872788,
+        "brier_increase": 0.027834607142857126
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.0027400120828741333,
+        "accuracy_loss": 0.0036486254606287283,
+        "false_accusation_rate_increase": 0.005833666711684283,
+        "malicious_recall_loss": 0.0019634000406837313,
+        "coverage_change": 0.00024482046306997893,
+        "entropy_increase_bits": 0.004749118784687302,
+        "insufficient_probability_increase": 0.0015907479156667267,
+        "log_loss_increase_nats": 0.006523725524249723,
+        "brier_increase": 0.004542874400696733
+      }
+    },
+    {
+      "id": "all_forwarding_counts",
+      "kind": "bundle",
+      "name": "all_forwarding_counts",
+      "columns": [
+        1,
+        2,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.8767142857142857,
+        "macro_f1": 0.8743069964887988,
+        "benign_cases": 3500,
+        "false_accusations": 455,
+        "false_accusation_rate": 0.13,
+        "malicious_cases": 2334,
+        "malicious_detected": 2175,
+        "malicious_recall": 0.9318766066838047,
+        "coverage": 0.8585714285714285,
+        "insufficient_evidence_rate": 0.14142857142857143,
+        "mean_probability_insufficient": 0.16684785714285713,
+        "mean_entropy_bits": 0.7753569675983475,
+        "log_loss_nats": 0.3919620292168882,
+        "multiclass_brier_sum": 0.20665332142857143
+      },
+      "changes": {
+        "macro_f1_loss": 0.027540085403934378,
+        "accuracy_loss": 0.03471428571428581,
+        "false_accusation_rate_increase": 0.08657142857142858,
+        "malicious_recall_loss": -0.03170522707797774,
+        "coverage_change": -0.0007142857142857784,
+        "entropy_increase_bits": 0.09329688544393899,
+        "insufficient_probability_increase": 0.0017049999999999843,
+        "log_loss_increase_nats": 0.07846260461162624,
+        "brier_increase": 0.043974485714285694
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.008676654244651758,
+        "accuracy_loss": 0.007413426573144181,
+        "false_accusation_rate_increase": 0.003121536542294133,
+        "malicious_recall_loss": 0.011873527386933135,
+        "coverage_change": 0.0021574159183776,
+        "entropy_increase_bits": 0.0037600134517462905,
+        "insufficient_probability_increase": 0.0012733867598232807,
+        "log_loss_increase_nats": 0.008843473881182338,
+        "brier_increase": 0.004052913886183915
+      }
+    },
+    {
+      "id": "source_03",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms",
+      "columns": [
+        3
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.8918571428571429,
+        "macro_f1": 0.8748308605508118,
+        "benign_cases": 3500,
+        "false_accusations": 171,
+        "false_accusation_rate": 0.048857142857142856,
+        "malicious_cases": 2334,
+        "malicious_detected": 2096,
+        "malicious_recall": 0.8980291345329906,
+        "coverage": 0.8705714285714286,
+        "insufficient_evidence_rate": 0.12942857142857142,
+        "mean_probability_insufficient": 0.1655992857142857,
+        "mean_entropy_bits": 0.735654086425448,
+        "log_loss_nats": 0.3545757293698533,
+        "multiclass_brier_sum": 0.19114704285714287
+      },
+      "changes": {
+        "macro_f1_loss": 0.027016221341921387,
+        "accuracy_loss": 0.019571428571428573,
+        "false_accusation_rate_increase": 0.0054285714285714284,
+        "malicious_recall_loss": 0.002142245072836335,
+        "coverage_change": 0.011285714285714232,
+        "entropy_increase_bits": 0.05359400427103955,
+        "insufficient_probability_increase": 0.0004564285714285521,
+        "log_loss_increase_nats": 0.04107630476459134,
+        "brier_increase": 0.028468207142857138
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.005624480462850033,
+        "accuracy_loss": 0.004724561834268002,
+        "false_accusation_rate_increase": 0.0026207545587190037,
+        "malicious_recall_loss": 0.007853600162734961,
+        "coverage_change": 0.005239280108803658,
+        "entropy_increase_bits": 0.0040727594595144955,
+        "insufficient_probability_increase": 0.0019029424266508027,
+        "log_loss_increase_nats": 0.008006336963549075,
+        "brier_increase": 0.0012901848428268712
+      }
+    },
+    {
+      "id": "all_mobility",
+      "kind": "bundle",
+      "name": "all_mobility",
+      "columns": [
+        4,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.8958571428571429,
+        "macro_f1": 0.8798192821468676,
+        "benign_cases": 3500,
+        "false_accusations": 165,
+        "false_accusation_rate": 0.047142857142857146,
+        "malicious_cases": 2334,
+        "malicious_detected": 2075,
+        "malicious_recall": 0.889031705227078,
+        "coverage": 0.8641428571428571,
+        "insufficient_evidence_rate": 0.13585714285714287,
+        "mean_probability_insufficient": 0.16643642857142857,
+        "mean_entropy_bits": 0.6974317213990002,
+        "log_loss_nats": 0.34075633044406045,
+        "multiclass_brier_sum": 0.18044397857142855
+      },
+      "changes": {
+        "macro_f1_loss": 0.02202779974586566,
+        "accuracy_loss": 0.01557142857142857,
+        "false_accusation_rate_increase": 0.0037142857142857186,
+        "malicious_recall_loss": 0.011139674378748965,
+        "coverage_change": 0.004857142857142782,
+        "entropy_increase_bits": 0.015371639244591728,
+        "insufficient_probability_increase": 0.0012935714285714217,
+        "log_loss_increase_nats": 0.027256905838798473,
+        "brier_increase": 0.017765142857142813
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.005582961160502452,
+        "accuracy_loss": 0.0038848155009004624,
+        "false_accusation_rate_increase": 0.001307971410739315,
+        "malicious_recall_loss": 0.001963400040683719,
+        "coverage_change": 0.0012382041436688237,
+        "entropy_increase_bits": 0.005239690585332121,
+        "insufficient_probability_increase": 0.0019281566469128888,
+        "log_loss_increase_nats": 0.001382305897236186,
+        "brier_increase": 0.0002527501473878426
+      }
+    },
+    {
+      "id": "source_04",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.observed_route_change_count",
+      "columns": [
+        4
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9047142857142857,
+        "macro_f1": 0.8918759722399549,
+        "benign_cases": 3500,
+        "false_accusations": 165,
+        "false_accusation_rate": 0.047142857142857146,
+        "malicious_cases": 2334,
+        "malicious_detected": 2100,
+        "malicious_recall": 0.8997429305912596,
+        "coverage": 0.8602857142857143,
+        "insufficient_evidence_rate": 0.1397142857142857,
+        "mean_probability_insufficient": 0.1663607142857143,
+        "mean_entropy_bits": 0.6989953098999859,
+        "log_loss_nats": 0.32452798690233364,
+        "multiclass_brier_sum": 0.17251016428571428
+      },
+      "changes": {
+        "macro_f1_loss": 0.009971109652778365,
+        "accuracy_loss": 0.006714285714285784,
+        "false_accusation_rate_increase": 0.0037142857142857186,
+        "malicious_recall_loss": 0.00042844901456728923,
+        "coverage_change": 0.0010000000000000009,
+        "entropy_increase_bits": 0.01693522774557743,
+        "insufficient_probability_increase": 0.0012178571428571594,
+        "log_loss_increase_nats": 0.011028562297071665,
+        "brier_increase": 0.009831328571428544
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.002192152364996519,
+        "accuracy_loss": 0.002756455781010689,
+        "false_accusation_rate_increase": 0.005575252376852172,
+        "malicious_recall_loss": 0.005795950839103952,
+        "coverage_change": 0.0013093942247222263,
+        "entropy_increase_bits": 0.00918730029068613,
+        "insufficient_probability_increase": 0.0018339316687225424,
+        "log_loss_increase_nats": 0.0025904929297004375,
+        "brier_increase": 0.003807343962754007
+      }
+    },
+    {
+      "id": "source_11",
+      "kind": "source",
+      "name": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg",
+      "columns": [
+        21,
+        22
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9055714285714286,
+        "macro_f1": 0.8939586910342844,
+        "benign_cases": 3500,
+        "false_accusations": 161,
+        "false_accusation_rate": 0.046,
+        "malicious_cases": 2334,
+        "malicious_detected": 2095,
+        "malicious_recall": 0.8976006855184233,
+        "coverage": 0.8621428571428571,
+        "insufficient_evidence_rate": 0.13785714285714284,
+        "mean_probability_insufficient": 0.16533928571428572,
+        "mean_entropy_bits": 0.6991048169485334,
+        "log_loss_nats": 0.3306920351250049,
+        "multiclass_brier_sum": 0.17315554285714285
+      },
+      "changes": {
+        "macro_f1_loss": 0.007888390858448835,
+        "accuracy_loss": 0.005857142857142894,
+        "false_accusation_rate_increase": 0.0025714285714285717,
+        "malicious_recall_loss": 0.0025706940874036244,
+        "coverage_change": 0.0028571428571427804,
+        "entropy_increase_bits": 0.01704473479412494,
+        "insufficient_probability_increase": 0.00019642857142856962,
+        "log_loss_increase_nats": 0.017192610519742912,
+        "brier_increase": 0.010476707142857117
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.0021077072636951,
+        "accuracy_loss": 0.0010773401696588846,
+        "false_accusation_rate_increase": 0.001483766808359246,
+        "malicious_recall_loss": 0.0012853470437018122,
+        "coverage_change": 0.0008926377087614082,
+        "entropy_increase_bits": 0.00749921489706254,
+        "insufficient_probability_increase": 0.00027496015724205806,
+        "log_loss_increase_nats": 0.0017582315827983962,
+        "brier_increase": 0.001078868595827705
+      }
+    },
+    {
+      "id": "all_radio",
+      "kind": "bundle",
+      "name": "all_radio",
+      "columns": [
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        31,
+        32,
+        33
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9065714285714286,
+        "macro_f1": 0.8941582277350566,
+        "benign_cases": 3500,
+        "false_accusations": 145,
+        "false_accusation_rate": 0.041428571428571426,
+        "malicious_cases": 2334,
+        "malicious_detected": 2091,
+        "malicious_recall": 0.8958868894601543,
+        "coverage": 0.8612857142857143,
+        "insufficient_evidence_rate": 0.1387142857142857,
+        "mean_probability_insufficient": 0.1637642857142857,
+        "mean_entropy_bits": 0.6626665212718676,
+        "log_loss_nats": 0.31516639195574236,
+        "multiclass_brier_sum": 0.1644336714285714
+      },
+      "changes": {
+        "macro_f1_loss": 0.007688854157676617,
+        "accuracy_loss": 0.004857142857142893,
+        "false_accusation_rate_increase": -0.0020000000000000018,
+        "malicious_recall_loss": 0.00428449014567267,
+        "coverage_change": 0.0020000000000000018,
+        "entropy_increase_bits": -0.01939356088254085,
+        "insufficient_probability_increase": -0.0013785714285714512,
+        "log_loss_increase_nats": 0.0016669673504803861,
+        "brier_increase": 0.0017548357142856685
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.003341388282148441,
+        "accuracy_loss": 0.002199810810323356,
+        "false_accusation_rate_increase": 0.004719381944960632,
+        "malicious_recall_loss": 0.007079139520933336,
+        "coverage_change": 0.0030994299548241897,
+        "entropy_increase_bits": 0.004249750280785896,
+        "insufficient_probability_increase": 0.0027625158800548073,
+        "log_loss_increase_nats": 0.0003351116878729489,
+        "brier_increase": 0.0008401335187567088
+      }
+    },
+    {
+      "id": "source_05",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+      "columns": [
+        5,
+        6,
+        7
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9068571428571428,
+        "macro_f1": 0.8951988742325887,
+        "benign_cases": 3500,
+        "false_accusations": 157,
+        "false_accusation_rate": 0.04485714285714286,
+        "malicious_cases": 2334,
+        "malicious_detected": 2095,
+        "malicious_recall": 0.8976006855184233,
+        "coverage": 0.8604285714285714,
+        "insufficient_evidence_rate": 0.13957142857142857,
+        "mean_probability_insufficient": 0.1658242857142857,
+        "mean_entropy_bits": 0.696379268533597,
+        "log_loss_nats": 0.3197536276969208,
+        "multiclass_brier_sum": 0.16897020000000001
+      },
+      "changes": {
+        "macro_f1_loss": 0.006648207660144512,
+        "accuracy_loss": 0.004571428571428671,
+        "false_accusation_rate_increase": 0.0014285714285714318,
+        "malicious_recall_loss": 0.0025706940874036244,
+        "coverage_change": 0.0011428571428571122,
+        "entropy_increase_bits": 0.014319186379188498,
+        "insufficient_probability_increase": 0.0006814285714285551,
+        "log_loss_increase_nats": 0.006254203091658805,
+        "brier_increase": 0.006291364285714279
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.003574304341602512,
+        "accuracy_loss": 0.003159853534847594,
+        "false_accusation_rate_increase": 0.004397545757516524,
+        "malicious_recall_loss": 0.005890200122051242,
+        "coverage_change": 0.002156625390325179,
+        "entropy_increase_bits": 0.006249739100538944,
+        "insufficient_probability_increase": 0.0011036734168139582,
+        "log_loss_increase_nats": 0.009024673810124569,
+        "brier_increase": 0.0002993252132253757
+      }
+    },
+    {
+      "id": "source_02",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.packets_overheard_forwarded",
+      "columns": [
+        2
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9052857142857142,
+        "macro_f1": 0.8957993074184559,
+        "benign_cases": 3500,
+        "false_accusations": 180,
+        "false_accusation_rate": 0.05142857142857143,
+        "malicious_cases": 2334,
+        "malicious_detected": 2106,
+        "malicious_recall": 0.9023136246786633,
+        "coverage": 0.8598571428571429,
+        "insufficient_evidence_rate": 0.14014285714285715,
+        "mean_probability_insufficient": 0.16559000000000001,
+        "mean_entropy_bits": 0.699368027005957,
+        "log_loss_nats": 0.323244136028283,
+        "multiclass_brier_sum": 0.1704802
+      },
+      "changes": {
+        "macro_f1_loss": 0.00604777447427729,
+        "accuracy_loss": 0.006142857142857228,
+        "false_accusation_rate_increase": 0.008,
+        "malicious_recall_loss": -0.002142245072836335,
+        "coverage_change": 0.0005714285714285561,
+        "entropy_increase_bits": 0.017307944851548518,
+        "insufficient_probability_increase": 0.00044714285714286817,
+        "log_loss_increase_nats": 0.009744711423021024,
+        "brier_increase": 0.007801364285714263
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.007742876214000796,
+        "accuracy_loss": 0.005526189185446805,
+        "false_accusation_rate_increase": 0.004395707940779677,
+        "malicious_recall_loss": 0.0032347191239377703,
+        "coverage_change": 0.00422852885881469,
+        "entropy_increase_bits": 0.010693875528804625,
+        "insufficient_probability_increase": 0.0009362455229475304,
+        "log_loss_increase_nats": 0.0011525033699092248,
+        "brier_increase": 0.004544694150171038
+      }
+    },
+    {
+      "id": "source_13",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.downstream_received_counter",
+      "columns": [
+        24
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9085714285714286,
+        "macro_f1": 0.8995024849574099,
+        "benign_cases": 3500,
+        "false_accusations": 165,
+        "false_accusation_rate": 0.047142857142857146,
+        "malicious_cases": 2334,
+        "malicious_detected": 2097,
+        "malicious_recall": 0.8984575835475579,
+        "coverage": 0.859,
+        "insufficient_evidence_rate": 0.141,
+        "mean_probability_insufficient": 0.16498214285714285,
+        "mean_entropy_bits": 0.6919442640872138,
+        "log_loss_nats": 0.31678300274106574,
+        "multiclass_brier_sum": 0.16703327857142858
+      },
+      "changes": {
+        "macro_f1_loss": 0.0023445969353232954,
+        "accuracy_loss": 0.0028571428571428914,
+        "false_accusation_rate_increase": 0.0037142857142857186,
+        "malicious_recall_loss": 0.001713796058269046,
+        "coverage_change": -0.00028571428571433355,
+        "entropy_increase_bits": 0.00988418193280527,
+        "insufficient_probability_increase": -0.0001607142857142918,
+        "log_loss_increase_nats": 0.0032835781358037663,
+        "brier_increase": 0.004354442857142843
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.0053207781312647985,
+        "accuracy_loss": 0.004397318841004757,
+        "false_accusation_rate_increase": 0.0030123965036131972,
+        "malicious_recall_loss": 0.005795950839103952,
+        "coverage_change": 0.0004949423653575696,
+        "entropy_increase_bits": 0.009106176294072843,
+        "insufficient_probability_increase": 0.0003758061841994044,
+        "log_loss_increase_nats": 0.004620592979935748,
+        "brier_increase": 0.0028632684981131466
+      }
+    },
+    {
+      "id": "source_12",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.upstream_sent_counter",
+      "columns": [
+        23
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9105714285714286,
+        "macro_f1": 0.8997093378322871,
+        "benign_cases": 3500,
+        "false_accusations": 155,
+        "false_accusation_rate": 0.04428571428571428,
+        "malicious_cases": 2334,
+        "malicious_detected": 2115,
+        "malicious_recall": 0.9061696658097687,
+        "coverage": 0.8585714285714285,
+        "insufficient_evidence_rate": 0.14142857142857143,
+        "mean_probability_insufficient": 0.1646228571428571,
+        "mean_entropy_bits": 0.6862272335560553,
+        "log_loss_nats": 0.31227468721659873,
+        "multiclass_brier_sum": 0.164757
+      },
+      "changes": {
+        "macro_f1_loss": 0.0021377440604460896,
+        "accuracy_loss": 0.0008571428571428896,
+        "false_accusation_rate_increase": 0.0008571428571428549,
+        "malicious_recall_loss": -0.005998286203941716,
+        "coverage_change": -0.0007142857142857784,
+        "entropy_increase_bits": 0.004167151401646807,
+        "insufficient_probability_increase": -0.0005200000000000482,
+        "log_loss_increase_nats": -0.001224737388663244,
+        "brier_increase": 0.0020781642857142513
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.004832781772353009,
+        "accuracy_loss": 0.0035073989785091137,
+        "false_accusation_rate_increase": 0.003089793717384606,
+        "malicious_recall_loss": 0.006340466404005414,
+        "coverage_change": 0.001932798160303903,
+        "entropy_increase_bits": 0.006791642260082323,
+        "insufficient_probability_increase": 0.000559410791886133,
+        "log_loss_increase_nats": 0.004064167796091849,
+        "brier_increase": 0.003454060412868286
+      }
+    },
+    {
+      "id": "source_08",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+      "columns": [
+        12,
+        13,
+        14
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9102857142857143,
+        "macro_f1": 0.9004573701248116,
+        "benign_cases": 3500,
+        "false_accusations": 154,
+        "false_accusation_rate": 0.044,
+        "malicious_cases": 2334,
+        "malicious_detected": 2102,
+        "malicious_recall": 0.9005998286203942,
+        "coverage": 0.8607142857142858,
+        "insufficient_evidence_rate": 0.1392857142857143,
+        "mean_probability_insufficient": 0.16497357142857144,
+        "mean_entropy_bits": 0.6944066676686652,
+        "log_loss_nats": 0.32086256434118865,
+        "multiclass_brier_sum": 0.16693412857142859
+      },
+      "changes": {
+        "macro_f1_loss": 0.0013897117679215754,
+        "accuracy_loss": 0.0011428571428572232,
+        "false_accusation_rate_increase": 0.00057142857142857,
+        "malicious_recall_loss": -0.00042844901456728923,
+        "coverage_change": 0.0014285714285714457,
+        "entropy_increase_bits": 0.012346585514256714,
+        "insufficient_probability_increase": -0.00016928571428570516,
+        "log_loss_increase_nats": 0.0073631397359266715,
+        "brier_increase": 0.0042552928571428505
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.005147827980419989,
+        "accuracy_loss": 0.003328710492410633,
+        "false_accusation_rate_increase": 0.0027553421176666868,
+        "malicious_recall_loss": 0.0039268000813674625,
+        "coverage_change": 0.0016225750254958897,
+        "entropy_increase_bits": 0.008211311325867809,
+        "insufficient_probability_increase": 0.001986737600367298,
+        "log_loss_increase_nats": 0.0018621794559309914,
+        "brier_increase": 0.0007924369544783375
+      }
+    },
+    {
+      "id": "source_01",
+      "kind": "source",
+      "name": "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "columns": [
+        1
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9102857142857143,
+        "macro_f1": 0.9005140703649436,
+        "benign_cases": 3500,
+        "false_accusations": 154,
+        "false_accusation_rate": 0.044,
+        "malicious_cases": 2334,
+        "malicious_detected": 2100,
+        "malicious_recall": 0.8997429305912596,
+        "coverage": 0.8567142857142858,
+        "insufficient_evidence_rate": 0.1432857142857143,
+        "mean_probability_insufficient": 0.16478714285714283,
+        "mean_entropy_bits": 0.6883348096229148,
+        "log_loss_nats": 0.31806415885265055,
+        "multiclass_brier_sum": 0.16524670714285714
+      },
+      "changes": {
+        "macro_f1_loss": 0.0013330115277896404,
+        "accuracy_loss": 0.0011428571428572232,
+        "false_accusation_rate_increase": 0.00057142857142857,
+        "malicious_recall_loss": 0.00042844901456728923,
+        "coverage_change": -0.002571428571428558,
+        "entropy_increase_bits": 0.006274727468506325,
+        "insufficient_probability_increase": -0.0003557142857143203,
+        "log_loss_increase_nats": 0.004564734247388569,
+        "brier_increase": 0.0025678714285714
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.003378787777249968,
+        "accuracy_loss": 0.0027880542111726045,
+        "false_accusation_rate_increase": 0.0004947303077888827,
+        "malicious_recall_loss": 0.0073087926774772554,
+        "coverage_change": 0.00042799005735003396,
+        "entropy_increase_bits": 0.009817061186404607,
+        "insufficient_probability_increase": 0.0010300294890646033,
+        "log_loss_increase_nats": 0.006624859163253155,
+        "brier_increase": 0.0040044780935734135
+      }
+    },
+    {
+      "id": "source_00",
+      "kind": "source",
+      "name": "window.duration_s",
+      "columns": [
+        0
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9122857142857143,
+        "macro_f1": 0.9022082294107471,
+        "benign_cases": 3500,
+        "false_accusations": 148,
+        "false_accusation_rate": 0.04228571428571429,
+        "malicious_cases": 2334,
+        "malicious_detected": 2106,
+        "malicious_recall": 0.9023136246786633,
+        "coverage": 0.8585714285714285,
+        "insufficient_evidence_rate": 0.14142857142857143,
+        "mean_probability_insufficient": 0.1649342857142857,
+        "mean_entropy_bits": 0.6848546935870533,
+        "log_loss_nats": 0.30946935326061903,
+        "multiclass_brier_sum": 0.16289382142857142
+      },
+      "changes": {
+        "macro_f1_loss": -0.00036114751801386014,
+        "accuracy_loss": -0.0008571428571427786,
+        "false_accusation_rate_increase": -0.00114285714285714,
+        "malicious_recall_loss": -0.002142245072836335,
+        "coverage_change": -0.0007142857142857784,
+        "entropy_increase_bits": 0.0027946114326448113,
+        "insufficient_probability_increase": -0.00020857142857144684,
+        "log_loss_increase_nats": -0.004030071344642949,
+        "brier_increase": 0.00021498571428568702
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.0047066607573193345,
+        "accuracy_loss": 0.0036617232239738264,
+        "false_accusation_rate_increase": 0.002754541776918868,
+        "malicious_recall_loss": 0.008263625330756558,
+        "coverage_change": 0.0030403814461285924,
+        "entropy_increase_bits": 0.006619972527716804,
+        "insufficient_probability_increase": 0.0006189707498879997,
+        "log_loss_increase_nats": 0.004398943720016542,
+        "brier_increase": 0.00247072676860813
+      }
+    },
+    {
+      "id": "source_09",
+      "kind": "source",
+      "name": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+      "columns": [
+        15,
+        16,
+        17
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9124285714285715,
+        "macro_f1": 0.9023107584644464,
+        "benign_cases": 3500,
+        "false_accusations": 149,
+        "false_accusation_rate": 0.04257142857142857,
+        "malicious_cases": 2334,
+        "malicious_detected": 2107,
+        "malicious_recall": 0.9027420736932305,
+        "coverage": 0.8575714285714285,
+        "insufficient_evidence_rate": 0.14242857142857143,
+        "mean_probability_insufficient": 0.16481357142857142,
+        "mean_entropy_bits": 0.6998859386808884,
+        "log_loss_nats": 0.3193791146211684,
+        "multiclass_brier_sum": 0.16860765
+      },
+      "changes": {
+        "macro_f1_loss": -0.00046367657171320076,
+        "accuracy_loss": -0.0010000000000000009,
+        "false_accusation_rate_increase": -0.0008571428571428549,
+        "malicious_recall_loss": -0.0025706940874035134,
+        "coverage_change": -0.0017142857142857792,
+        "entropy_increase_bits": 0.017825856526479944,
+        "insufficient_probability_increase": -0.0003292857142857264,
+        "log_loss_increase_nats": 0.005879690015906436,
+        "brier_increase": 0.005928814285714262
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.002391388135440999,
+        "accuracy_loss": 0.0016226154219429858,
+        "false_accusation_rate_increase": 0.005213032233719302,
+        "malicious_recall_loss": 0.0012853470437017567,
+        "coverage_change": 0.00042890816215856607,
+        "entropy_increase_bits": 0.005249830053395358,
+        "insufficient_probability_increase": 0.0005921354989976235,
+        "log_loss_increase_nats": 0.008435279427236613,
+        "brier_increase": 0.0001861380496045532
+      }
+    },
+    {
+      "id": "source_14",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "columns": [
+        25,
+        26,
+        27
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9122857142857143,
+        "macro_f1": 0.9033487478338434,
+        "benign_cases": 3500,
+        "false_accusations": 161,
+        "false_accusation_rate": 0.046,
+        "malicious_cases": 2334,
+        "malicious_detected": 2110,
+        "malicious_recall": 0.9040274207369323,
+        "coverage": 0.8582857142857143,
+        "insufficient_evidence_rate": 0.1417142857142857,
+        "mean_probability_insufficient": 0.16510785714285717,
+        "mean_entropy_bits": 0.6829059872570631,
+        "log_loss_nats": 0.3192799154704819,
+        "multiclass_brier_sum": 0.16347742142857144
+      },
+      "changes": {
+        "macro_f1_loss": -0.0015016659411102307,
+        "accuracy_loss": -0.0008571428571427786,
+        "false_accusation_rate_increase": 0.0025714285714285717,
+        "malicious_recall_loss": -0.003856041131105381,
+        "coverage_change": -0.0010000000000000009,
+        "entropy_increase_bits": 0.0008459051026545872,
+        "insufficient_probability_increase": -3.499999999997949e-05,
+        "log_loss_increase_nats": 0.005780490865219923,
+        "brier_increase": 0.0007985857142857045
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.00959875234356103,
+        "accuracy_loss": 0.007936409751965209,
+        "false_accusation_rate_increase": 0.0037366498598489085,
+        "malicious_recall_loss": 0.01003888133149954,
+        "coverage_change": 0.0013093942247221658,
+        "entropy_increase_bits": 0.0029400303072241157,
+        "insufficient_probability_increase": 0.00017382298392821114,
+        "log_loss_increase_nats": 0.007948461864683103,
+        "brier_increase": 0.00161437820493834
+      }
+    },
+    {
+      "id": "source_16",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "columns": [
+        31,
+        32,
+        33
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9134285714285715,
+        "macro_f1": 0.9036127011620536,
+        "benign_cases": 3500,
+        "false_accusations": 149,
+        "false_accusation_rate": 0.04257142857142857,
+        "malicious_cases": 2334,
+        "malicious_detected": 2115,
+        "malicious_recall": 0.9061696658097687,
+        "coverage": 0.8578571428571429,
+        "insufficient_evidence_rate": 0.14214285714285715,
+        "mean_probability_insufficient": 0.16467,
+        "mean_entropy_bits": 0.6739181156297176,
+        "log_loss_nats": 0.31096323414239124,
+        "multiclass_brier_sum": 0.1614853714285714
+      },
+      "changes": {
+        "macro_f1_loss": -0.0017656192693203954,
+        "accuracy_loss": -0.0020000000000000018,
+        "false_accusation_rate_increase": -0.0008571428571428549,
+        "malicious_recall_loss": -0.005998286203941716,
+        "coverage_change": -0.0014285714285714457,
+        "entropy_increase_bits": -0.008141966524690902,
+        "insufficient_probability_increase": -0.000472857142857136,
+        "log_loss_increase_nats": -0.0025361904628707355,
+        "brier_increase": -0.0011934642857143463
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.004821100933936649,
+        "accuracy_loss": 0.004582529134113653,
+        "false_accusation_rate_increase": 0.0029690184968855903,
+        "malicious_recall_loss": 0.006074313144283544,
+        "coverage_change": 0.002114438147935008,
+        "entropy_increase_bits": 0.0033641104177581445,
+        "insufficient_probability_increase": 0.0005882355718470566,
+        "log_loss_increase_nats": 0.0029600543701973573,
+        "brier_increase": 0.001928396860057779
+      }
+    },
+    {
+      "id": "source_17",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "columns": [
+        34,
+        35,
+        36
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9135714285714286,
+        "macro_f1": 0.904146463994986,
+        "benign_cases": 3500,
+        "false_accusations": 144,
+        "false_accusation_rate": 0.04114285714285714,
+        "malicious_cases": 2334,
+        "malicious_detected": 2107,
+        "malicious_recall": 0.9027420736932305,
+        "coverage": 0.8598571428571429,
+        "insufficient_evidence_rate": 0.14014285714285715,
+        "mean_probability_insufficient": 0.16436571428571428,
+        "mean_entropy_bits": 0.6756947331200195,
+        "log_loss_nats": 0.31232401245543534,
+        "multiclass_brier_sum": 0.16212444285714286
+      },
+      "changes": {
+        "macro_f1_loss": -0.0022993821022527783,
+        "accuracy_loss": -0.002142857142857113,
+        "false_accusation_rate_increase": -0.0022857142857142868,
+        "malicious_recall_loss": -0.0025706940874035134,
+        "coverage_change": 0.0005714285714285561,
+        "entropy_increase_bits": -0.006365349034389012,
+        "insufficient_probability_increase": -0.0007771428571428651,
+        "log_loss_increase_nats": -0.0011754121498266379,
+        "brier_increase": -0.0005543928571428713
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.0020376054977954937,
+        "accuracy_loss": 0.0011342636888308187,
+        "false_accusation_rate_increase": 0.003568022072379433,
+        "malicious_recall_loss": 0.005141388174807138,
+        "coverage_change": 0.0017839225342718952,
+        "entropy_increase_bits": 0.002456665386196532,
+        "insufficient_probability_increase": 0.0009028778227030921,
+        "log_loss_increase_nats": 0.0016949687154534556,
+        "brier_increase": 0.0014725154757762977
+      }
+    },
+    {
+      "id": "source_10",
+      "kind": "source",
+      "name": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps",
+      "columns": [
+        18,
+        19,
+        20
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9138571428571428,
+        "macro_f1": 0.9041524466932849,
+        "benign_cases": 3500,
+        "false_accusations": 150,
+        "false_accusation_rate": 0.04285714285714286,
+        "malicious_cases": 2334,
+        "malicious_detected": 2115,
+        "malicious_recall": 0.9061696658097687,
+        "coverage": 0.8591428571428571,
+        "insufficient_evidence_rate": 0.14085714285714285,
+        "mean_probability_insufficient": 0.1654407142857143,
+        "mean_entropy_bits": 0.6900073940497632,
+        "log_loss_nats": 0.3133885813411568,
+        "multiclass_brier_sum": 0.16533670714285711
+      },
+      "changes": {
+        "macro_f1_loss": -0.002305364800551657,
+        "accuracy_loss": -0.0024285714285713356,
+        "false_accusation_rate_increase": -0.00057142857142857,
+        "malicious_recall_loss": -0.005998286203941716,
+        "coverage_change": -0.00014285714285722229,
+        "entropy_increase_bits": 0.007947311895354692,
+        "insufficient_probability_increase": 0.00029785714285715525,
+        "log_loss_increase_nats": -0.00011084326410515377,
+        "brier_increase": 0.002657871428571379
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.00457500602233017,
+        "accuracy_loss": 0.004293531782538455,
+        "false_accusation_rate_increase": 0.0021575016236492998,
+        "malicious_recall_loss": 0.004866245369151846,
+        "coverage_change": 0.0013094743786287574,
+        "entropy_increase_bits": 0.005403759281743739,
+        "insufficient_probability_increase": 5.611176541900214e-05,
+        "log_loss_increase_nats": 0.008501102116590746,
+        "brier_increase": 0.0018224452371195187
+      }
+    },
+    {
+      "id": "source_15",
+      "kind": "source",
+      "name": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "columns": [
+        28,
+        29,
+        30
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9158571428571428,
+        "macro_f1": 0.9065037209558694,
+        "benign_cases": 3500,
+        "false_accusations": 150,
+        "false_accusation_rate": 0.04285714285714286,
+        "malicious_cases": 2334,
+        "malicious_detected": 2127,
+        "malicious_recall": 0.9113110539845758,
+        "coverage": 0.8581428571428571,
+        "insufficient_evidence_rate": 0.14185714285714285,
+        "mean_probability_insufficient": 0.16618642857142854,
+        "mean_entropy_bits": 0.6911503809603772,
+        "log_loss_nats": 0.3043560212079964,
+        "multiclass_brier_sum": 0.15848664999999998
+      },
+      "changes": {
+        "macro_f1_loss": -0.004656639063136181,
+        "accuracy_loss": -0.004428571428571337,
+        "false_accusation_rate_increase": -0.00057142857142857,
+        "malicious_recall_loss": -0.011139674378748854,
+        "coverage_change": -0.0011428571428572232,
+        "entropy_increase_bits": 0.009090298805968677,
+        "insufficient_probability_increase": 0.0010435714285713937,
+        "log_loss_increase_nats": -0.009143403397265604,
+        "brier_increase": -0.004192185714285757
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.007859702570257355,
+        "accuracy_loss": 0.0055774349329428975,
+        "false_accusation_rate_increase": 0.001783775492258901,
+        "malicious_recall_loss": 0.008163050078516544,
+        "coverage_change": 0.002360441199863526,
+        "entropy_increase_bits": 0.003531370323464851,
+        "insufficient_probability_increase": 0.00101336673742536,
+        "log_loss_increase_nats": 0.005103741511628759,
+        "brier_increase": 0.002614620568757358
+      }
+    },
+    {
+      "id": "all_neighbor_reports",
+      "kind": "bundle",
+      "name": "all_neighbor_reports",
+      "columns": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "metrics": {
+        "cases": 7000,
+        "accuracy": 0.9164285714285715,
+        "macro_f1": 0.9070206728700224,
+        "benign_cases": 3500,
+        "false_accusations": 146,
+        "false_accusation_rate": 0.04171428571428572,
+        "malicious_cases": 2334,
+        "malicious_detected": 2127,
+        "malicious_recall": 0.9113110539845758,
+        "coverage": 0.858,
+        "insufficient_evidence_rate": 0.142,
+        "mean_probability_insufficient": 0.1647985714285714,
+        "mean_entropy_bits": 0.6056213051150151,
+        "log_loss_nats": 0.2751337893429413,
+        "multiclass_brier_sum": 0.14399522857142857
+      },
+      "changes": {
+        "macro_f1_loss": -0.0051735909772892,
+        "accuracy_loss": -0.0050000000000000044,
+        "false_accusation_rate_increase": -0.0017142857142857099,
+        "malicious_recall_loss": -0.011139674378748854,
+        "coverage_change": -0.0012857142857143344,
+        "entropy_increase_bits": -0.07643877703939339,
+        "insufficient_probability_increase": -0.0003442857142857414,
+        "log_loss_increase_nats": -0.038365635262320674,
+        "brier_increase": -0.01868360714285716
+      },
+      "fold_change_sd": {
+        "macro_f1_loss": 0.007908840411400391,
+        "accuracy_loss": 0.0060055471973841515,
+        "false_accusation_rate_increase": 0.0022671390840313544,
+        "malicious_recall_loss": 0.012483977964296,
+        "coverage_change": 0.0011339166734972144,
+        "entropy_increase_bits": 0.00501820096343386,
+        "insufficient_probability_increase": 0.000422580640734808,
+        "log_loss_increase_nats": 0.009975184197626032,
+        "brier_increase": 0.0016211867564020844
+      }
+    }
+  ],
+  "interpretation": "Exploratory training CV with fixed reference parameters. Positive F1 loss means harm. Positive entropy change means increased predictive uncertainty. No feature selection or fitted-model replacement was applied."
+}

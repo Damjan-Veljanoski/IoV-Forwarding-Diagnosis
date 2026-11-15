@@ -1,0 +1,45 @@
+{
+  "task": "T26",
+  "run_id": "T26-20261115T165440366915Z",
+  "date_dubai": "2026-11-15",
+  "status": "passed",
+  "command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "scripts/verify_rf_regularization.py"
+  ],
+  "tests_command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "failure_command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "-m",
+    "iov_diagnosis.rf_regularization",
+    "--config",
+    "C:\\Users\\damja\\AppData\\Local\\Temp\\tmpxsi7cvnu\\bad.json",
+    "--archive",
+    "C:\\Users\\damja\\AppData\\Local\\Temp\\tmpxsi7cvnu\\absent.zip",
+    "--output-dir",
+    "C:\\Users\\damja\\AppData\\Local\\Temp\\tmpxsi7cvnu\\output"
+  ],
+  "failure_exit_code": 1,
+  "checks": {
+    "all_hashes_and_original_archive_match": true,
+    "all_66_candidates_rescored": true,
+    "selection_reproduced": true,
+    "original_reference_predictions_and_probabilities_match_exactly": true,
+    "saved_model_replay_and_training_accuracy_match": true,
+    "train_only_medians_match": true,
+    "original_model_preserved": true,
+    "invalid_budget_rejected_before_data_access": true
+  },
+  "source_sha256": {
+    "scripts\\verify_rf_regularization.py": "eb4e48f80861d970a59428cb854d5e1fa42c1a882afdded1212e0b4880bbbc7c",
+    "tests\\test_rf_regularization.py": "3c9425717e75fab46798356b761760374de8b52b720bf1ba6f7370b676ad546f"
+  }
+}

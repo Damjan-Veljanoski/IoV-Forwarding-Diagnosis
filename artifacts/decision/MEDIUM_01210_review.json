@@ -1,0 +1,260 @@
+{
+  "case_id": "MEDIUM_01210",
+  "split": "medium_train",
+  "verified_reports": {
+    "link": {
+      "agent": "link",
+      "cause": "link",
+      "score": 0.1,
+      "confidence": 0.9,
+      "coverage": 1.0,
+      "verification": 1.0,
+      "assessed": true,
+      "abstain": false,
+      "passed_citations": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean",
+          "value": -67.99157894736842,
+          "supports": "link",
+          "stance": "opposes"
+        }
+      ],
+      "checks": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean",
+          "exists_in_own_view": true,
+          "value_match": true,
+          "direction": true,
+          "stale_or_unknown_age": false,
+          "passed": true
+        }
+      ],
+      "requery": false,
+      "coverage_matches": true,
+      "rationale": "Controlled test report generated from observed telemetry for deterministic integration checks."
+    },
+    "congestion": {
+      "agent": "congestion",
+      "cause": "congestion",
+      "score": 0.85,
+      "confidence": 0.9,
+      "coverage": 1.0,
+      "verification": 1.0,
+      "assessed": true,
+      "abstain": false,
+      "passed_citations": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms",
+          "value": 151.17,
+          "supports": "congestion",
+          "stance": "supports"
+        }
+      ],
+      "checks": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms",
+          "exists_in_own_view": true,
+          "value_match": true,
+          "direction": true,
+          "stale_or_unknown_age": false,
+          "passed": true
+        }
+      ],
+      "requery": false,
+      "coverage_matches": true,
+      "rationale": "Controlled test report generated from observed telemetry for deterministic integration checks."
+    },
+    "mobility": {
+      "agent": "mobility",
+      "cause": "mobility",
+      "score": 0.85,
+      "confidence": 0.9,
+      "coverage": 1.0,
+      "verification": 1.0,
+      "assessed": true,
+      "abstain": false,
+      "passed_citations": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.observed_route_change_count",
+          "value": 4,
+          "supports": "mobility",
+          "stance": "supports"
+        }
+      ],
+      "checks": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.observed_route_change_count",
+          "exists_in_own_view": true,
+          "value_match": true,
+          "direction": true,
+          "stale_or_unknown_age": false,
+          "passed": true
+        }
+      ],
+      "requery": false,
+      "coverage_matches": true,
+      "rationale": "Controlled test report generated from observed telemetry for deterministic integration checks."
+    },
+    "witness": {
+      "agent": "witness",
+      "cause": "malicious",
+      "score": 0.85,
+      "confidence": 0.9,
+      "coverage": 1.0,
+      "verification": 1.0,
+      "assessed": true,
+      "abstain": false,
+      "passed_citations": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.observed_shortfall_fraction",
+          "value": 0.7375,
+          "supports": "malicious",
+          "stance": "supports"
+        }
+      ],
+      "checks": [
+        {
+          "field": "raw_sources.watchdog_direct_observation.observed_shortfall_fraction",
+          "exists_in_own_view": true,
+          "value_match": true,
+          "direction": true,
+          "stale_or_unknown_age": false,
+          "passed": true
+        }
+      ],
+      "requery": false,
+      "coverage_matches": true,
+      "rationale": "Controlled test report generated from observed telemetry for deterministic integration checks."
+    }
+  },
+  "decision": {
+    "diagnosis": "benign",
+    "execution_status": "completed",
+    "justification": "A verified benign explanation reaches its support threshold",
+    "cause_support": {
+      "link": 0.09000000000000001,
+      "congestion": 0.765,
+      "mobility": 0.765,
+      "malicious": 0.765
+    },
+    "agent_weights": {
+      "link": 0.9,
+      "congestion": 0.9,
+      "mobility": 0.9,
+      "witness": 0.9
+    },
+    "K": 1.0,
+    "benign_causes_assessed": true,
+    "witness_gate": {
+      "passed": true,
+      "mode": "window_count_proxy",
+      "qualifying_monitors": [
+        {
+          "monitor": "local_watchdog",
+          "source": "local_watchdog",
+          "reference": "raw_sources.watchdog_direct_observation",
+          "shortfall": 0.7375,
+          "rssi": -67.99157894736842,
+          "age": 0,
+          "age_basis": "direct observations in the current validated window"
+        },
+        {
+          "monitor": "monitor_1",
+          "source": "neighbor_watchdog",
+          "reference": "raw_sources.other_watchdog_query.watchdog_reports[0]",
+          "shortfall": 0.6849315068493151,
+          "rssi": -57.53,
+          "age": 8,
+          "age_basis": "reported_age_s"
+        },
+        {
+          "monitor": "monitor_2",
+          "source": "neighbor_watchdog",
+          "reference": "raw_sources.other_watchdog_query.watchdog_reports[1]",
+          "shortfall": 0.6190476190476191,
+          "rssi": -73.54,
+          "age": 5,
+          "age_basis": "reported_age_s"
+        }
+      ],
+      "monitor_policy": "local_and_neighbors",
+      "limitations": [
+        "packet_matching_unavailable",
+        "monitor_channel_conditions_unavailable",
+        "RSSI_is_a_visibility_proxy",
+        "independence_not_established",
+        "local_neighbor_distinctness_assumed_from_source_types"
+      ],
+      "monitor_checks": [
+        {
+          "monitor": "local_watchdog",
+          "source": "local_watchdog",
+          "reference": "raw_sources.watchdog_direct_observation",
+          "shortfall": 0.7375,
+          "rssi": -67.99157894736842,
+          "age": 0,
+          "age_basis": "direct observations in the current validated window"
+        },
+        {
+          "monitor": "monitor_1",
+          "source": "neighbor_watchdog",
+          "reference": "raw_sources.other_watchdog_query.watchdog_reports[0]",
+          "shortfall": 0.6849315068493151,
+          "rssi": -57.53,
+          "age": 8,
+          "age_basis": "reported_age_s"
+        },
+        {
+          "monitor": "monitor_2",
+          "source": "neighbor_watchdog",
+          "reference": "raw_sources.other_watchdog_query.watchdog_reports[1]",
+          "shortfall": 0.6190476190476191,
+          "rssi": -73.54,
+          "age": 5,
+          "age_basis": "reported_age_s"
+        }
+      ],
+      "contradictory_reliable_reports": [],
+      "shortfall_spread": 0.11845238095238098
+    },
+    "dominant_benign_causes": [
+      "congestion",
+      "mobility"
+    ],
+    "debate_requested": true
+  },
+  "report_origin": "controlled_fixture_no_LLM_inference",
+  "policy": {
+    "version": 2,
+    "allow_local_monitor": true,
+    "status": "development defaults, validation tuning and T13 freeze pending",
+    "theta_high": 0.5,
+    "theta_benign": 0.5,
+    "kappa_min": 0.5,
+    "K_min": 0.5,
+    "verification_min": 0.5,
+    "citation_tolerance": 1e-06,
+    "debate_margin": 0.15,
+    "weak_rssi_dbm": -75.0,
+    "queue_percent": 80.0,
+    "queue_drop_percent": 10.0,
+    "delay_ms": 100.0,
+    "route_changes": 3,
+    "speed_mps": 20.0,
+    "heading_change_deg": 30.0,
+    "witness_shortfall": 0.3,
+    "witness_fraction_spread": 0.2,
+    "ledger_reputation_penalty": 0.1
+  },
+  "simulated_ledger_event": {
+    "event_id": "medium_train:MEDIUM_01210",
+    "relay_id": "case-local-relay",
+    "diagnosis": "benign",
+    "execution_status": "completed",
+    "signature": "5d51887d65202def11e4be66bb9c1a76243bd9c3efe30cf0ecffc5f71d4bcf7a",
+    "reputation_loss": "0",
+    "payment_withheld": "0",
+    "payment_earned": "1",
+    "rediagnose": false
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "task": "T25",
+  "date_dubai": "2026-11-15",
+  "status": "passed",
+  "run_id": "T25-20261115T154833023580Z",
+  "operator": "Codex assisting Damjan",
+  "verification_command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "scripts/verify_feature_study.py"
+  ],
+  "tests_command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "tests_exit_code": 0,
+  "failure_command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "-m",
+    "iov_diagnosis.feature_study",
+    "--config",
+    "C:\\Users\\damja\\AppData\\Local\\Temp\\tmpc487a81l\\invalid.json",
+    "--archive",
+    "C:\\Users\\damja\\AppData\\Local\\Temp\\tmpc487a81l\\absent.zip",
+    "--output-dir",
+    "C:\\Users\\damja\\AppData\\Local\\Temp\\tmpc487a81l\\output"
+  ],
+  "failure_exit_code": 1,
+  "checks": {
+    "all_artifact_source_config_and_original_archive_hashes_match": true,
+    "every_training_case_held_out_exactly_once": true,
+    "all_24_conditions_rescored_and_probability_entropy_checks_passed": true,
+    "72_fits_345_permutations_and_all_conditions_reconciled": true,
+    "37_numeric_mi_features_in_all_folds_and_indicator_rankings_reconciled": true,
+    "nontraining_configuration_cli_rejected_before_archive_or_output_access": true
+  },
+  "source_sha256": {
+    "tests\\test_feature_study.py": "20d0816a06c4a192c6da4bfb6043ef88731c1b15bf2dd0d6a465079356a590ff",
+    "scripts\\verify_feature_study.py": "ac293d6b1b08c1734b9a103124feaa584a8139123a66ed74a0955ef524bc7b19"
+  }
+}

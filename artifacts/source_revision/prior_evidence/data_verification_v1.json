@@ -1,0 +1,19 @@
+{
+  "run_id": "T03-AUDIT-001",
+  "task": "T03",
+  "operator": "Codex assisting Damjan",
+  "date_dubai": "2026-11-14",
+  "revision": "9f4b9c9a2af1a534c43cebc45aed2804cb78d1b5",
+  "working_tree": "uncommitted T03 scripts and configs",
+  "status": "passed",
+  "total_rows": 11000,
+  "source_archive_sha256": "2ae21b0ca0aec96f83cadf807491d3d6685639fe570bb1f273c9e460d7bd3d9c",
+  "feature_selection_source": "medium_train schema only",
+  "allowlisted_fields": 18,
+  "structural_checks": "all six partitions passed",
+  "regression_command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+  "regression_output": "test_bad_timestamps_and_nonfinite_numbers_fail (test_dataset_audit.DatasetAuditTests.test_bad_timestamps_and_nonfinite_numbers_fail) ... ok\ntest_malformed_and_unknown_labels_are_accounted_for (test_dataset_audit.DatasetAuditTests.test_malformed_and_unknown_labels_are_accounted_for) ... ok\ntest_missing_null_and_zero_remain_distinct (test_dataset_audit.DatasetAuditTests.test_missing_null_and_zero_remain_distinct) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.002s\n\nOK\n",
+  "archive_unchanged_after_audit": true,
+  "seed": "not applicable; deterministic audit",
+  "model": "not applicable; no inference"
+}

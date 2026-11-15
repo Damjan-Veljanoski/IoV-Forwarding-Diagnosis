@@ -1,0 +1,67 @@
+{
+  "task": "T06",
+  "date_dubai": "2026-11-14",
+  "status": "passed",
+  "operator": "Codex assisting Damjan",
+  "run_id": "T06-medium_validation-20261114T121235818543Z",
+  "revision": "9f4b9c9a2af1a534c43cebc45aed2804cb78d1b5",
+  "working_tree": "uncommitted T06 implementation",
+  "tuning_command": ".venv/Scripts/python.exe -m iov_diagnosis.baseline tune --max-far 0.05 --output-dir artifacts/baseline/validation",
+  "rescore_command": ".venv/Scripts/python.exe -m iov_diagnosis.scoring --split medium_validation --predictions artifacts/baseline/final_source_recheck/predictions.jsonl --output-dir artifacts/local/validation-rescore",
+  "validation_case_count": 1000,
+  "candidate_threshold_count": 101,
+  "selected_threshold": 0.75,
+  "preselected_max_far": 0.05,
+  "rescored_results_identical": true,
+  "independent_check": "scikit-learn per-class precision/recall/F1/support and accuracy match within 1e-12",
+  "all_run_artifact_hashes_match": true,
+  "hand_counted_fixture": {
+    "cases": 8,
+    "confusion": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "macro_f1_exact": "37/90",
+    "false_accusations": "1/4",
+    "coverage": "4/8",
+    "quality_on_decided": "2/4",
+    "failures": "1/8"
+  },
+  "source_code_sha256": {
+    "iov_diagnosis\\artifacts.py": "f65ef227ed8f4c31bcc120f4131fa5be29fb6b53a2495c37b39dd5438838f855",
+    "iov_diagnosis\\baseline.py": "3f71d2c7a86b49f6ab62395669aab811395d239a203807fa367042cdc760fad3",
+    "iov_diagnosis\\data.py": "22794247467a3364b3d3b81d4dd3c980e714a1ff2777be9996830a4f82a4b670",
+    "iov_diagnosis\\evidence.py": "db78632131102f7248db503153b020d489f49837b289607df3b7574ebbafe59c",
+    "iov_diagnosis\\scoring.py": "8b21a0e02234682ebf08758334c875453cd355253138a784c7f3a3c5fcfa4c86",
+    "iov_diagnosis\\threshold.py": "b8be1a91a0c7b8de374aeb6534e28985fe501b3b65ed82c3312a682b607c7c28",
+    "iov_diagnosis\\validation.py": "2863e588e9f17edef00f6de1d224e7dd1e4dd75145cc5549e71916cf267097a0",
+    "iov_diagnosis\\__init__.py": "ecb0382fa88adb5012f00c343ae09eaf13833fad9f4534d433d1225f894eb17c",
+    "iov_diagnosis\\__main__.py": "0d97943790bfee12e591d1221d0510ff95cc1fc94c87a0003832816454b318d8"
+  },
+  "final_test_scoring_performed": false,
+  "model_calls": 0,
+  "regression_checks_passed": 27,
+  "regression_command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+  "training_run_cli_checked_cases": 7000,
+  "scoring_overwrite_protection_checked": true,
+  "documentation_links_checked": true,
+  "source_revision_check": "T23",
+  "original_validation_run_id": "T06-medium_validation-20261113T213937512660Z",
+  "prediction_equivalence_verified": true
+}
