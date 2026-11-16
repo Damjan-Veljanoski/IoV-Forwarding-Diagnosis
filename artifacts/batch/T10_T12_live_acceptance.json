@@ -335,11 +335,12 @@
       "scope": "all 1,000 medium_validation cases in file order x threshold, random_forest, single_agent, collaborative, verifier_off x1; default configs (port 11434, concurrency 1); fresh Ollama restart and warm-up before launch",
       "label": "provisional validation pass at the v2 development configuration, pending Damjan's validation plan; no tuning done by Osama",
       "invalidated_by": [
-        "a B3 prompt change: rerun single_agent only (about 1 h)",
-        "any specialist/correction/debate prompt, verification_min, model option or concurrency change: rerun collaborative and verifier_off (about 12 h)",
-        "threshold changes (theta_high, theta_benign, kappa_min, K_min, witness settings): re-arbitrate saved collaborative reports offline; verifier_off needs a neutral-weight helper or rerun"
+        "CORRECTED 16 Nov: batch.protocol_for hashes every prompts/*.txt and iov_diagnosis/*.py into every protocol (CPU jobs included), so ANY prompt or inference-source change (including a B3 prompt change) invalidates both prepared validation runs and requires rerunning both (about 12.7 h GPU).",
+        "configs/diagnosis.json, orchestration.json, decision_policy.json, threshold config, RF files, archive, environment record or dependency lock changes likewise produce new protocols.",
+        "threshold changes made only for offline re-arbitration of saved collaborative reports do not need inference reruns; verifier_off needs a neutral-weight helper or rerun."
       ],
       "status": "superseded: stopped after 8 of 5,000 terminals when Damjan's prepared protocols arrived (ebec520); the prepared medium_validation_cpu and medium_validation_gpu jobs replace it; outputs kept locally"
-    }
+    },
+    "concurrency_path": "Concurrency is not in the protocol hash, but shards are: two disjoint case halves give two protocols per split/method set. Recommended: per-shard protocols and freeze markers in scripts/prepare_protocol.py plus experiment_plan.json (outside inference fingerprints, so the validated candidate survives), one fresh OLLAMA_NUM_PARALLEL=2 server per test job, and a T17 join over both shard run IDs. Adding worker threads to iov_diagnosis/batch.py would change the source fingerprint and force a full validation rerun."
   }
 }
