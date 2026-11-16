@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "methods": ["threshold", "random_forest", "single_agent", "collaborative", "verifier_off"],
+  "cpu_repetitions": 1,
+  "repetition_seed_rule": "Use the same configured seed for every method and repetition; record repeats separately.",
+  "resume_rule": "Skip every committed terminal, including failures; recover committed outcomes; terminalize uncommitted in-flight work as interrupted. No automatic re-execution.",
+  "verifier_off_rule": "Neutral citation weights 1, no citation correction/retries, empty passed-citation peer lists. Structural/coverage/abstention checks, witness/benign gates, budgets and own-view changed-score debate safeguard remain.",
+  "test_rule": "A matching frozen protocol signature is required before loading a test partition."
+}

@@ -1,46 +1,24 @@
 # IoV Forwarding Diagnosis
 
-
-
 COSC 630/788 Advanced Computer Networks · Track 1, Collaborative Diagnosis Agents
-
-
 
 Given one relay observation window, can four specialists distinguish malicious forwarding from benign loss more reliably than one agent with the same model and evidence? The system will return **benign**, **malicious**, or **insufficient evidence**, with references to the observations that support its decision. False accusations against honest relays are a primary outcome.
 
-
-
 ## Start here
 
-
-
 | File | Use it for |
-
 |---|---|
-
 | [Implementation plan](PLAN.md) | Day-by-day milestones, system design, experiments, scoring and submission criteria |
-
 | [Task board](TASKS.md) | Owners, due dates, dependencies, acceptance checks and current status |
-
 | [Refinements](refinements.md) | Changes from the final Assignment 2 proposal, reasons and validation status |
-
 | [Project log](PROJECT_LOG.md) | Decisions, risks, dated work, experiment records and actual contributions |
-
 | [Contributor instructions](AGENTS.md) · [Claude instructions](CLAUDE.md) | How to pick up work and leave a verifiable handoff |
 
-
-
-**Current state, 15 November 2026 (Dubai).** Damjan owns laptop development, CPU baselines and analysis; friends own GPU setup and real-model inference. T01 awaits the portal cutoff. The Python 3.11.9 laptop development environment is verified ready and requirements.txt records resolved package versions. T02 awaits real GPU-PC inference. T03, T04 and T06 are complete and have been reconciled with the final Assignment 2 sources under completed T23. T08 deterministic verification/arbitration/ledger is complete with development defaults. T11 random forest is complete with development validation results (macro-F1 0.909656, FAR 12/501); final freeze remains T13. The internal target is a submission-ready package on **Saturday 21 November**. The course brief pairs Monday with 22 November, which falls on Sunday. Development uses the laptop; the GPU team runs local-model inference and long experiments on its GPU PC. See [GPU handoff](GPU_HANDOFF.md).
-
-
+**Current state, 15 November 2026 (Dubai).** Damjan owns laptop development, CPU baselines and analysis; Osama owns GPU setup and real-model inference. T01 awaits the portal cutoff. The Python 3.11.9 laptop development environment is verified ready and requirements.txt records resolved package versions. T02 awaits real GPU-PC inference. T03, T04 and T06 are complete and have been reconciled with the final Assignment 2 sources under completed T23. T08 deterministic verification/arbitration/ledger is complete with development defaults. T11 random forest is complete with development validation results (macro-F1 0.909656, FAR 12/501); final freeze remains T13. The internal target is a submission-ready package on **Saturday 21 November**. The course brief pairs Monday with 22 November, which falls on Sunday. Development uses the laptop; Osama runs local-model inference and long experiments on his GPU PC. See [GPU handoff](GPU_HANDOFF.md).
 
 ## Source materials
 
-
-
 The Assignment 2 report and deck are the final supplied revision, dated 29 October 2026. [The revision comparison](ASSIGNMENT2_CHANGES.md) lists the changes and implementation impacts.
-
-
 
 - [Final project specifications](Final_Project_Specifications.pdf)
 
@@ -48,23 +26,13 @@ The Assignment 2 report and deck are the final supplied revision, dated 29 Octob
 
 - The supplied archive is `Monitoring-Dataset 2.zip` at the repository root. Its six JSONL files are under `Monitoring-Dataset/` inside the archive. Obtain it through the course if it is absent from a checkout. Preserve the supplied partitions.
 
-
-
 ## Running the project
 
-
-
-The evidence loader and four role-scoped tools are implemented. Keep the supplied archive at the repository root. T05 will add the first model diagnosis command. T18 will record evaluation and trace-replay commands, measured runtime and known limitations here. The demo starts from training case MEDIUM_01210.
-
-
+The evidence loader and four role-scoped tools are implemented. Keep the supplied archive at the repository root. T05 provides a one-specialist smoke CLI with validated mock traces; Osama's real-model acceptance remains pending. T18 will record evaluation and trace-replay commands, measured runtime and known limitations here. The demo starts from training case MEDIUM_01210.
 
 ## Python setup on Windows
 
-
-
 Use Python 3.11 or newer. Run these commands from the project root. The script creates .venv, installs dependencies, checks compatibility, writes resolved versions to requirements.txt, and records the environment. Subsequent installations use requirements.txt when present.
-
-
 
 ```powershell
 
@@ -72,11 +40,7 @@ Use Python 3.11 or newer. Run these commands from the project root. The script c
 
 ```
 
-
-
 The laptop's default Python is 3.9.11. Its verified Python 3.11 interpreter can be selected explicitly.
-
-
 
 ```powershell
 
@@ -84,15 +48,9 @@ The laptop's default Python is 3.9.11. Its verified Python 3.11 interpreter can 
 
 ```
 
-
-
 Dependency installation succeeded on 14 November. All seven direct dependency imports passed, pip check found no broken requirements, and requirements.txt records the resolved versions. Copy or commit requirements.txt when transferring code to the GPU PC. Setup retains full installation logs at artifacts/local/pip-install.log for future troubleshooting.
 
-
-
 To inventory the environment again, use this tested command.
-
-
 
 ```powershell
 
@@ -100,19 +58,11 @@ To inventory the environment again, use this tested command.
 
 ```
 
-
-
 It returns exit 1 when Python or dependency checks fail. Without --inference, the laptop check permits an unavailable Ollama server once development dependencies work. See the [setup record](PROJECT_LOG.md#t02-environment-setup) for verified laptop readiness and pending GPU-PC inference.
-
-
 
 ## GPU PC setup and real model check
 
-
-
 Clone or copy the project, run the Python setup using that machine's interpreter, and place the original data archive in its root. Install and start Ollama, then run these commands on that PC.
-
-
 
 ```powershell
 
@@ -132,23 +82,13 @@ winget install --id Python.Python.3.11 --exact --scope user
 
 Both commands above passed on the GPU PC on 16 November with Ollama 0.40.16 and qwen3.5:9b Q4_K_M; see the [inference record](artifacts/setup/gpu-pc-inference.json). A successful check saves the model digest, quantization, server version, GPU details, token counts and elapsed time. It validates a tiny JSON response. The training-case diagnosis belongs to T05. [configs/local.json](configs/local.json) contains initial setup settings awaiting pilot validation. The checker saves concise output and excludes hidden model reasoning.
 
-
-
 Ollama's official model listing provides the qwen3.5:9b tag. The checker uses the documented model and chat APIs. [Model listing](https://ollama.com/library/qwen3.5:9b) · [Chat API](https://docs.ollama.com/api/chat) · [Model metadata](https://docs.ollama.com/api/tags) · [Running models](https://docs.ollama.com/api/ps)
-
-
 
 ## Dataset audit and selected evidence
 
-
-
 The six original partitions contain 11,000 windows. The [data contract](DATA_CONTRACT.md) defines permitted fields, source trust, missingness and scoring-only labels. The [audit summary](artifacts/data/DATA_AUDIT.md) reports counts and overlap. The [manifest](artifacts/data/dataset_manifest.json) records hashes and structural checks.
 
-
-
 To regenerate these audit outputs without changing the source archive, run the following from the project root.
-
-
 
 ```powershell
 
@@ -158,15 +98,9 @@ To regenerate these audit outputs without changing the source archive, run the f
 
 ```
 
-
-
 ## Inspect a case on the laptop
 
-
-
 The following verified command exports the four specialists' permitted observations, summaries, missingness and source references.
-
-
 
 ```powershell
 
@@ -174,19 +108,11 @@ The following verified command exports the four specialists' permitted observati
 
 ```
 
-
-
-Add --role witness to export only that specialist's view. The [sample output](artifacts/evidence/MEDIUM_01210.json) contains prepared evidence. The diagnosis model comes in T05. The [data contract](DATA_CONTRACT.md#runtime-evidence-api) documents the four callable tool interfaces and error statuses. The evidence tools include the common loss summary and assigned cause from the final report. T23 rechecked all 7,000 training windows and passed 27 suite checks. See [verification](artifacts/evidence/verification.json).
-
-
+Add --role witness to export only that specialist's view. The [sample output](artifacts/evidence/MEDIUM_01210.json) contains prepared evidence. The T05 adapter is implemented; its real-model check remains pending with Osama. The [data contract](DATA_CONTRACT.md#runtime-evidence-api) documents the four callable tool interfaces and error statuses. The evidence tools include the common loss summary and assigned cause from the final report. T23 rechecked all 7,000 training windows and passed 27 suite checks. See [verification](artifacts/evidence/verification.json).
 
 ## Threshold baseline and evaluation
 
-
-
 The [baseline protocol](BASELINE_EVALUATION.md) documents threshold selection, failure accounting and the initial validation results. The selected cutoff is 0.75 under a provisional 5% false-accusation cap. Validation macro-F1 is 0.480979, with 12/501 false accusations and 142/334 missed malicious cases. These are development results.
-
-
 
 ```powershell
 
@@ -194,31 +120,17 @@ The [baseline protocol](BASELINE_EVALUATION.md) documents threshold selection, f
 
 ```
 
-
-
 [Selected config](artifacts/baseline/validation/threshold_config.json) · [Validation metrics](artifacts/baseline/final_source_recheck/metrics.json) · [Verification](artifacts/baseline/verification.json)
-
-
 
 ## Deterministic report review
 
-
-
 [Decision rules](DECISION_RULES.md) document the implemented verifier, arbiter and simulated ledger, with provisional settings and witness-gate limitations. The [controlled review](artifacts/decision/MEDIUM_01210_review.json) uses synthetic specialist reports over a real training case. All 37 suite checks passed. Live model reports remain T05/T07. The exact review command is in the decision rules.
 
-
-
-The witness gate now permits a qualified local watchdog plus a neighbor under policy v2. [The refinement register](refinements.md) records all adaptations from the final proposal and the training-only eligibility comparison. The latest suite passes 62 checks, including T25 feature-study and T26 regularization checks.
-
-
+The witness gate now permits a qualified local watchdog plus a neighbor under policy v2. [The refinement register](refinements.md) records all adaptations from the final proposal and the training-only eligibility comparison. The latest suite passes 114 checks, including T09 graph branches and T10 comparator, matching, resume, integrity and failure handling.
 
 ## Random forest baseline (B2)
 
-
-
 T11 is implemented and verified on medium train/validation. The selected 200-tree forest scores 0.909656 macro-F1 and 91.9% accuracy on validation, with 12/501 false accusations and 298/334 malicious detections. These are development selections; final test scoring awaits T13. The saved model includes training-fitted median imputation and missing indicators.
-
-
 
 ```powershell
 
@@ -228,10 +140,7 @@ T11 is implemented and verified on medium train/validation. The selected 200-tre
 
 ```
 
-
-
-[Protocol, feature representation and results](RANDOM_FOREST.md) · [Verification](artifacts/random_forest/verification.json). B2 is ready for E1; the common experiment runner remains T10.
-
+[Protocol, feature representation and results](RANDOM_FOREST.md) · [Verification](artifacts/random_forest/verification.json). B2 is integrated into the [T10 batch runner](BATCH_RUNNER.md); final evaluation awaits T13 freeze.
 
 ## Feature importance and removal uncertainty
 
@@ -259,3 +168,50 @@ Use a new/empty directory for a new search. The selected fitted pipeline and con
 ## Repository snapshot contents
 
 The Git snapshot includes implementation, locked dependencies, project-authored Assignment 2 report/deck, plans, fitted RF models and generated evaluation artifacts. The supplied dataset archive, course brief, virtual environment, local logs/caches and raw observation exports (including threshold records carrying source counts) stay local. Some links to those local evidence outputs become available after regeneration with the course archive; use the documented evidence/audit/baseline commands. Obtain course inputs through authorized course access. The current snapshot passed all 62 unit tests; GPU inference remains pending.
+
+## Single-specialist adapter smoke (T05)
+
+Damjan's implementation is verified with synthetic responses; Osama owns the real-model run. All 73 tests pass. Use a fresh/empty output directory. Mock usage is synthetic, not inference performance. The existing evidence-export entry point is unchanged.
+
+```powershell
+.\.venv\Scripts\python.exe -m iov_diagnosis.diagnose --split medium_train --case-id MEDIUM_01210 --role congestion --mock-response tests/fixtures/ollama_abstain.json --output-dir artifacts/local/T05-mock-smoke
+.\.venv\Scripts\python.exe scripts/verify_model_adapter.py
+```
+
+[Implementation, replay and Osama's pending live command](MODEL_ADAPTER.md) · [Verification](artifacts/model_adapter/verification.json). T05 remains open for real inference; a specialist report is not a final relay verdict.
+
+## Four-specialist first round (T07)
+
+Damjan's laptop workflow is implemented and mock-verified: separate link, congestion, mobility and witness reports with the shared loss context, own evidence/citations, exact coverage checks and retained failure statuses. It makes no final relay verdict; T09 adds correction/debate and integrated arbitration. Osama's live-model acceptance is pending.
+
+```powershell
+.\.venv\Scripts\python.exe -m iov_diagnosis.specialists --split medium_train --case-id MEDIUM_01210 --mock-reports artifacts/decision/controlled_reports.json --output-dir artifacts/local/T07-mock
+.\.venv\Scripts\python.exe scripts/verify_specialists.py
+```
+
+Use a fresh output folder per attempt. Mocks are integration evidence, not measured model accuracy/throughput. All 82 suite tests pass. [Behavior, artifacts and Osama's pending command](SPECIALISTS.md) · [Verification](artifacts/specialists/verification.json).
+
+## Bounded collaborative workflow (T09)
+
+Damjan's LangGraph implementation is mock-verified: one correction per role at most, one strict-margin debate, filtered/frozen peer context, own-view re-verification and score rollback, final deterministic arbitration and simulated ledger. It bounds calls/turns, conservative token reservations and local response waiting; unresolved execution/budget failures yield no verdict or punitive loss. Osama's real-model integration remains pending.
+
+```powershell
+.\.venv\Scripts\python.exe -m iov_diagnosis.collaborate --split medium_train --case-id MEDIUM_01210 --mock-reports artifacts/decision/controlled_reports.json --output-dir artifacts/local/T09-mock
+.\.venv\Scripts\python.exe scripts/verify_orchestration.py
+```
+
+Use a fresh/empty output directory. Mock results are not inference accuracy or throughput. T09's original checkpoint passed 100 tests; the current T10 suite passes 114. [Rules, limits and Osama's pending command](ORCHESTRATION.md) · [Verification](artifacts/orchestration/verification.json).
+
+## Matched batch runner (T10)
+
+The laptop implementation supports threshold, saved random forest, single-agent, collaborative and verifier-off methods. CPU baselines run once; LLM methods share configured model/settings/cases and run the requested repetitions. Atomic outcomes and trace checks permit resume without repeated calls, including retention of failed/interrupted results. Scoring is a separate command with no inference access to hidden labels.
+
+```powershell
+New-Item -ItemType Directory -Force artifacts/local | Out-Null
+Set-Content -LiteralPath artifacts/local/T10-cases.json -Value '["MEDIUM_01210"]' -Encoding utf8
+.\.venv\Scripts\python.exe -m iov_diagnosis.batch --cases artifacts/local/T10-cases.json --methods threshold random_forest --output-dir artifacts/local/T10-cpu
+.\.venv\Scripts\python.exe -m iov_diagnosis.batch_score --run-dir artifacts/local/T10-cpu
+.\.venv\Scripts\python.exe scripts/verify_batch.py
+```
+
+All 114 tests and mock/CPU integration checks pass. These are development checks on training data; Osama's live acceptance is pending. Test execution requires the reviewed T13 protocol freeze. [Method definitions, resume/failure semantics and live command](BATCH_RUNNER.md) · [Verification](artifacts/batch/verification.json).

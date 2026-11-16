@@ -251,7 +251,7 @@ def arbitrate(verified, gate, policy):
             "cause_support": supports, "agent_weights": weights, "K": evidence_support,
             "benign_causes_assessed": assessed, "witness_gate": gate,
             "dominant_benign_causes": [role for role in benign if supports[role] == leading] if diagnosis == "benign" else [],
-            "debate_requested": gap < policy["debate_margin"] and not math.isclose(gap, policy["debate_margin"], abs_tol=1e-12, rel_tol=0)}
+            "debate_requested": gap < policy["debate_margin"]}
 
 
 def diagnose_reports(case, reports, policy):

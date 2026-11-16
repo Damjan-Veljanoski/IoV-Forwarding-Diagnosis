@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "role_order": ["link", "congestion", "mobility", "witness"],
+  "max_model_calls": 4,
+  "rounds": 1,
+  "retries": 0,
+  "status": "first-round development workflow; real acceptance pending Osama; correction/debate/case-wide limits remain T09"
+}

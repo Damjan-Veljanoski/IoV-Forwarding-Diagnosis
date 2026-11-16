@@ -1,0 +1,148 @@
+{
+  "task": "T07",
+  "date_dubai": "2026-11-15",
+  "operator": "Codex assisting Damjan",
+  "status": "laptop_checks_passed; real-model acceptance pending Osama",
+  "purpose": "mock first-round integration, not diagnosis performance",
+  "gpu_inference": false,
+  "real_model_calls": 0,
+  "test_cases_loaded": 0,
+  "validation_cases_loaded": 0,
+  "tests_command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "-m",
+        "iov_diagnosis.specialists",
+        "--archive",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\Monitoring-Dataset 2.zip",
+        "--split",
+        "medium_train",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-reports",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\decision\\controlled_reports.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T07-gxgbb9q5\\supported"
+      ],
+      "exit_code": 0,
+      "run_id": "T07-20261115T174818559926Z",
+      "case_id": "MEDIUM_01210",
+      "case_kind": "real training evidence, synthetic reports",
+      "status": "completed",
+      "local_trace_directory": "artifacts\\local\\T07-20261115T174818559926Z",
+      "runtime_s": 0.09218969999346882,
+      "trace_sha256": "2d640ace99379227b9c76df9bfce1a68b57338f7434654569fb92acefd336382"
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "-m",
+        "iov_diagnosis.specialists",
+        "--archive",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T07-gxgbb9q5\\synthetic.zip",
+        "--split",
+        "medium_train",
+        "--case-id",
+        "SYNTHETIC_MISSING_CAUSAL",
+        "--mock-reports",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T07-gxgbb9q5\\missing.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T07-gxgbb9q5\\missing"
+      ],
+      "exit_code": 0,
+      "run_id": "T07-20261115T174824119201Z",
+      "case_id": "SYNTHETIC_MISSING_CAUSAL",
+      "case_kind": "synthetic",
+      "status": "completed",
+      "local_trace_directory": "artifacts\\local\\T07-20261115T174824119201Z",
+      "runtime_s": 0.0742214999627322,
+      "trace_sha256": "88459b787656d5dd571b0f0891c254e2ee202e2fca55e7ba10e027a4d282d0ae"
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "-m",
+        "iov_diagnosis.specialists",
+        "--archive",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\Monitoring-Dataset 2.zip",
+        "--split",
+        "medium_train",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-reports",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T07-gxgbb9q5\\failure.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T07-gxgbb9q5\\failure"
+      ],
+      "exit_code": 1,
+      "run_id": "T07-20261115T174830040710Z",
+      "case_id": "MEDIUM_01210",
+      "case_kind": "real training evidence, synthetic reports",
+      "status": "partial_failure",
+      "local_trace_directory": "artifacts\\local\\T07-20261115T174830040710Z",
+      "runtime_s": 0.09063089999835938,
+      "trace_sha256": "b0fb7ff204b29abf26cb7bb3f15bcf3ac16be202d97b15cb89c86058d22f4d11"
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "-m",
+        "iov_diagnosis.review",
+        "--case-id",
+        "MEDIUM_01210",
+        "--reports",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T07-20261115T174830040710Z\\reports.json",
+        "--output",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T07-gxgbb9q5\\review.json"
+      ],
+      "exit_code": 0,
+      "purpose": "controlled deterministic review; not real diagnosis performance"
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "-m",
+        "iov_diagnosis.review",
+        "--case-id",
+        "MEDIUM_01210",
+        "--reports",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T07-20261115T174830040710Z\\reports.json",
+        "--output",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T07-gxgbb9q5\\review.json"
+      ],
+      "exit_code": 1,
+      "purpose": "partial failure cannot become completed replay verdict"
+    }
+  ],
+  "config_sha256": "199b207daa09534124c540d232c7b7eda9fabe74cb0d409f213dbe2de3c54b98",
+  "workflow_sha256": "2ee0ad1ab5c3f73109a8846472a64da190e2929a458196b670aea9ec344fa1e1",
+  "prompt_sha256": "deb93f59b3e02e0d32c081342fe7e3828024c65c2753b756a8a8196fd80de67f",
+  "archive_sha256": "2ae21b0ca0aec96f83cadf807491d3d6685639fe570bb1f273c9e460d7bd3d9c",
+  "git_revision": "f254710dd4e4a8d28f4521df902ad6d30293b709",
+  "checks": {
+    "four_distinct_own_views_common_loss_and_supported_citations": true,
+    "missing_causal_data_abstention": true,
+    "partial_failure_status_retained": true,
+    "artifact_hashes": true,
+    "mock_deterministic_review": true,
+    "failed_replay_rejected": true,
+    "no_peer_context_or_final_workflow_verdict": true
+  },
+  "source_sha256": {
+    "iov_diagnosis\\specialists.py": "104e9f79a4e84e86b0e81f46e9c7bc8a0add855acb57a599f3ec9ea01d5a9d65",
+    "iov_diagnosis\\diagnose.py": "689c882716e1475624b7d163902afd899687330e38600b9ac40a0aedaf64a1e9",
+    "iov_diagnosis\\ollama.py": "3023f5f3250d6fdf3536f6d5881152159ca634184d6e8bf3fcbb83ec07c0f19f",
+    "tests\\test_specialists.py": "865146c4b31406b99b392f5f086f3510b52f6fdd2a1762f14c1486fdcd857f5c",
+    "scripts\\verify_specialists.py": "e6a1b7f3da0c39b1fe7961af7e446b57364d806555cc40f962956f2414a290f1"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "task": "T09",
+  "date_dubai": "2026-11-15",
+  "operator": "Codex assisting Damjan",
+  "status": "laptop_checks_passed; Osama real-model acceptance pending",
+  "purpose": "mock integration only, not model performance",
+  "case_ids": [
+    "MEDIUM_01210"
+  ],
+  "split": "medium_train",
+  "real_model_calls": 0,
+  "gpu_inference": false,
+  "validation_cases_loaded": 0,
+  "test_cases_loaded": 0,
+  "tests_command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "-m",
+        "iov_diagnosis.collaborate",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-script",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\debate.json",
+        "--workflow",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\debate_config.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\debate"
+      ],
+      "exit_code": 0,
+      "scenario": "debate",
+      "run_id": "T09-20261115T182002065712Z",
+      "local_directory": "artifacts\\local\\T09-20261115T182002065712Z",
+      "status": "completed",
+      "agent_calls": 8,
+      "runtime_s": 0.3279999999795109,
+      "trace_sha256": "543836d1379d0025d46372dafba63efba52876c6a902799f7a88a097bc21f8c3"
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "-m",
+        "iov_diagnosis.collaborate",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-script",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\direct.json",
+        "--workflow",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\direct_config.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\direct"
+      ],
+      "exit_code": 0,
+      "scenario": "direct",
+      "run_id": "T09-20261115T182009478053Z",
+      "local_directory": "artifacts\\local\\T09-20261115T182009478053Z",
+      "status": "completed",
+      "agent_calls": 4,
+      "runtime_s": 0.125,
+      "trace_sha256": "bc24170fa91123bcefde91ec12120994a559ef22e32fcf7dee7a8c6dd1b6b5bb"
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "-m",
+        "iov_diagnosis.collaborate",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-script",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\correction_rollback.json",
+        "--workflow",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\correction_rollback_config.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\correction_rollback"
+      ],
+      "exit_code": 0,
+      "scenario": "correction_rollback",
+      "run_id": "T09-20261115T182016671824Z",
+      "local_directory": "artifacts\\local\\T09-20261115T182016671824Z",
+      "status": "completed",
+      "agent_calls": 9,
+      "runtime_s": 0.40600000001722947,
+      "trace_sha256": "b60200b8748c61ebb40186a5651245a476b3299490b2f4f145f0614b9a86bdd5"
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "-m",
+        "iov_diagnosis.collaborate",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-script",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\service_failure.json",
+        "--workflow",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\service_failure_config.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\service_failure"
+      ],
+      "exit_code": 1,
+      "scenario": "service_failure",
+      "run_id": "T09-20261115T182024263031Z",
+      "local_directory": "artifacts\\local\\T09-20261115T182024263031Z",
+      "status": "failed",
+      "agent_calls": 8,
+      "runtime_s": 0.2970000000204891,
+      "trace_sha256": "60648b65d385c4fcc140e7401b42b55f7a5675bb46bf7348256a0c4d0330c0d0"
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "-m",
+        "iov_diagnosis.collaborate",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-script",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\call_budget.json",
+        "--workflow",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\call_budget_config.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T09-f75xohxc\\call_budget"
+      ],
+      "exit_code": 1,
+      "scenario": "call_budget",
+      "run_id": "T09-20261115T182031723549Z",
+      "local_directory": "artifacts\\local\\T09-20261115T182031723549Z",
+      "status": "call_limit",
+      "agent_calls": 4,
+      "runtime_s": 0.15600000001722947,
+      "trace_sha256": "ffaaa39cc47de97e92628c94ea1c16ba84227bc1166755cfe64ad476294d0d0f"
+    }
+  ],
+  "git_revision": "f254710dd4e4a8d28f4521df902ad6d30293b709",
+  "archive_sha256": "2ae21b0ca0aec96f83cadf807491d3d6685639fe570bb1f273c9e460d7bd3d9c",
+  "model_config_sha256": "199b207daa09534124c540d232c7b7eda9fabe74cb0d409f213dbe2de3c54b98",
+  "workflow_config_sha256": "69facd77afae62f0cdda3b16b2eac5bbb920df9b977f1debf12bb8982f67a089",
+  "checks": {
+    "langgraph_conditional_correction_and_debate": true,
+    "strict_margin_boundary": true,
+    "correction_cap_and_single_debate": true,
+    "frozen_filtered_peer_context": true,
+    "changed_score_without_own_citation_rollback": true,
+    "own_view_reverification": true,
+    "call_turn_token_deadline_limits": true,
+    "late_responses_do_not_mutate_result": true,
+    "malformed_json_truncation_timeout_service_loss": true,
+    "failures_no_verdict_or_penalty": true,
+    "independent_final_arbitration": true,
+    "artifact_hashes": true
+  },
+  "source_sha256": {
+    "iov_diagnosis\\workflow.py": "e36a0c26f451226be5406fef8cc77a9ae2e7b5c6bf14ffa681c0578663bd939f",
+    "iov_diagnosis\\collaborate.py": "5820424f481d48f93f32f4719536ea850739fd9b6b3ab71aff07386fe728a4a3",
+    "iov_diagnosis\\diagnose.py": "79ad1fe6aecb098a036c86a8bd55a0986fb0e84b746904995ab7bc56462f7903",
+    "iov_diagnosis\\decision.py": "44391eca4a25ed30096ff5c91b78491598c434bf190d1145e6334e8654595b30",
+    "tests\\test_workflow.py": "6a0e1b6bacdc06f91aefc45c6a1e680f88e07c2bca1550552a241e4273848194",
+    "scripts\\verify_orchestration.py": "ff2bf8fef0d00153eb110e57d36416bf2591002bd10168ba7dc11adc25712b7e"
+  }
+}

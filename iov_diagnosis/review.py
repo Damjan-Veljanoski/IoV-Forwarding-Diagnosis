@@ -29,6 +29,10 @@ def main():
         raw = json.loads(args.reports.read_text(encoding="utf-8"))
         if not isinstance(raw, dict) or not isinstance(raw.get("reports"), dict) or not isinstance(raw.get("origin"), str):
             raise ValueError("Reports file requires origin and a reports object")
+        if raw.get("execution_status", "completed") != "completed":
+            raise ValueError("Cannot replay a failed specialist execution as a substantive verdict")
+        if raw.get("case_id", args.case_id) != args.case_id or raw.get("split", args.split) != args.split:
+            raise ValueError("Reports belong to a different case or split")
         case = load_case(args.archive, args.split, args.case_id)
         result = diagnose_reports(case, raw["reports"], policy)
         result.update(report_origin=raw["origin"], policy=policy)

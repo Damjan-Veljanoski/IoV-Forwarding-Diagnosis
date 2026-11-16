@@ -1,0 +1,11 @@
+{
+  "model": "qwen3.5:9b",
+  "done": true,
+  "done_reason": "stop",
+  "message": {
+    "role": "assistant",
+    "content": "{\"agent\":\"congestion\",\"cause\":\"congestion\",\"score\":0.0,\"confidence\":0.0,\"coverage\":1.0,\"evidence_cited\":[],\"abstain\":true,\"rationale\":\"Synthetic adapter fixture; no model inference.\"}"
+  },
+  "prompt_eval_count": 100,
+  "eval_count": 60
+}

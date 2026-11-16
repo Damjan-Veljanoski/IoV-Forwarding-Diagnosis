@@ -8,7 +8,7 @@ The governing design is the Assignment 2 report revised 29 October 2026 and its 
 
 ## Calendar
 
-All dates are November 2026, Dubai time. Damjan owns laptop development, CPU baselines, analysis and integration; friends own GPU setup and real-model runs under [TASKS.md](TASKS.md). Treat the calendar as a target and use the timing pilot to budget the shared workload. The critical path runs from the evidence contract through a real-model trace, validation freeze, matched evaluation and clean reproduction.
+All dates are November 2026, Dubai time. Damjan owns laptop development, CPU baselines, analysis and integration; Osama owns GPU setup and real-model runs under [TASKS.md](TASKS.md). Treat the calendar as a target and use the timing pilot to budget the shared workload. The critical path runs from the evidence contract through a real-model trace, validation freeze, matched evaluation and clean reproduction.
 
 | Date | Engineering and evaluation | Evidence due by end of day |
 |---|---|---|
@@ -25,11 +25,17 @@ All dates are November 2026, Dubai time. Damjan owns laptop development, CPU bas
 
 ## Laptop and GPU responsibilities (15 November update)
 
-Damjan handles adapter/CLI implementation, role prompts, evidence boundaries, deterministic verification/arbitration/ledger, orchestration, batch/checkpoint tools, CPU baselines, analysis, configuration review/freeze, paper and release integration. Friends form the GPU team and handle Ollama/model installation, real-model smoke checks, timing pilots, model-side validation runs, frozen LLM comparisons/ablations and live inference for demo/reproduction. Individual names are pending; do not assign prior team members or claim their contribution without evidence.
+Damjan handles adapter/CLI implementation, role prompts, evidence boundaries, deterministic verification/arbitration/ledger, orchestration, batch/checkpoint tools, CPU baselines, analysis, configuration review/freeze, paper and release integration. Osama handles Ollama/model installation, real-model smoke checks, timing pilots, model-side validation runs, frozen LLM comparisons/ablations and live inference for demo/reproduction. Osama is the named GPU owner; record his actual contributions when completed.
 
-T05 implementation is Ready on the laptop and does not need a running GPU service: use mocked normal/failure paths. GPU-dependent acceptance remains open until the GPU team returns real traces. Apply the same separation to T07/T09/T10. Mixed tasks remain incomplete until their original real-run acceptance evidence is available; mocks never substitute for measured performance.
+T05 laptop implementation is mock-verified and can support T07 development before GPU setup. GPU-dependent acceptance remains open until Osama returns real traces. Apply the same separation to T07/T09/T10. Mixed tasks remain incomplete until their original real-run acceptance evidence is available; mocks never substitute for measured performance.
 
-Use [GPU_HANDOFF.md](GPU_HANDOFF.md). Damjan supplies an identified code revision, dependency lock, config/prompts, split/case lists and exact command. The GPU team obtains the course archive locally, checks hashes, runs the approved split/method/config, and returns durable raw predictions, traces, failure logs, timings/tokens, environment and model identity. Share fixes/config changes through versioned code. Develop/smoke on medium train; only then run agreed validation. Both sides honor T13 freeze before any test evaluation. This allocation changes owners, not experiment membership, acceptance standards or completed results.
+Use [GPU_HANDOFF.md](GPU_HANDOFF.md). Damjan supplies an identified code revision, dependency lock, config/prompts, split/case lists and exact command. Osama obtains the course archive locally, checks hashes, runs the approved split/method/config, and returns durable raw predictions, traces, failure logs, timings/tokens, environment and model identity. Share fixes/config changes through versioned code. Develop/smoke on medium train; only then run agreed validation. Both sides honor T13 freeze before any test evaluation. This allocation changes owners, not experiment membership, acceptance standards or completed results.
+
+**T07 laptop checkpoint, 15 November:** four role-scoped reports/traces, own-view verification, unavailable-data abstention and partial-failure accounting are implemented and mock-verified (82 tests). [Specialists](SPECIALISTS.md) records normal/failure commands and Osama's pending live acceptance. T09 laptop work can proceed on this interface; correction/debate, case-wide budgets and final integrated arbitration are not part of this first round.
+
+**T09 laptop checkpoint, 15 November:** the bounded LangGraph correction/debate/arbiter workflow is implemented and passes 100 tests plus five mock CLI scenarios. [Orchestration](ORCHESTRATION.md) records strict-margin/rollback rules, conservative token admission, local-deadline limits and Osama's pending live acceptance. T10 laptop development can proceed; no GPU/model performance or final test score has been measured.
+
+**T10 laptop checkpoint, 15 November:** the single-agent comparator, explicitly defined neutral verifier-off variant, five-method batch runner and separate scorer are implemented. All 114 tests, eight matched mock terminals/resume/failure checks and a two-prediction CPU-only smoke pass. [Batch protocol](BATCH_RUNNER.md) defines evidence access, same-seed repeats, CPU-once accounting, conservative interrupted-result retention and the test-freeze guard. Osama owns live acceptance and T12 timing. Damjan can prepare manifests and reproduction tooling now; no real-model quality or throughput is claimed.
 
 ## Data contract
 

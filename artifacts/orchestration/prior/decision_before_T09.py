@@ -1,0 +1,264 @@
+"""Deterministic checking and arbitration of single-cause specialist reports."""
+
+import json
+import math
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from .data import ROOT
+from .evidence import CAUSE_BY_ROLE, EVIDENCE_TOOLS
+from .validation import validate_numeric
+
+
+class Citation(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    field: str
+    value: float | int
+    supports: Literal["link", "congestion", "mobility", "malicious"]
+    stance: Literal["supports", "opposes"] = "supports"
+
+    @model_validator(mode="after")
+    def finite_value(self):
+        validate_numeric(self.value, {"path": "citation.value", "kind": "number"})
+        return self
+
+
+class AgentReport(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    agent: Literal["link", "congestion", "mobility", "witness"]
+    cause: Literal["link", "congestion", "mobility", "malicious"]
+    score: float = Field(ge=0, le=1)
+    confidence: float = Field(ge=0, le=1)
+    coverage: float = Field(ge=0, le=1)
+    evidence_cited: list[Citation] = Field(max_length=32)
+    abstain: bool
+    rationale: str = Field(max_length=2000)
+
+    @model_validator(mode="after")
+    def own_cause(self):
+        if self.cause != CAUSE_BY_ROLE[self.agent]:
+            raise ValueError("Report must score the agent's assigned cause")
+        return self
+
+
+def load_policy(path=ROOT / "configs/decision_policy.json"):
+    policy = json.loads(Path(path).read_text(encoding="utf-8"))
+    # Version-one policies retain their original neighbor-only interpretation.
+    policy.setdefault("allow_local_monitor", False)
+    if not isinstance(policy["allow_local_monitor"], bool):
+        raise ValueError("allow_local_monitor must be boolean")
+    for key in ("theta_high", "theta_benign", "kappa_min", "K_min", "verification_min",
+                "witness_shortfall", "witness_fraction_spread", "ledger_reputation_penalty"):
+        if type(policy[key]) not in (int, float) or not math.isfinite(policy[key]) or not 0 <= policy[key] <= 1:
+            raise ValueError(f"Invalid policy parameter {key}")
+    for key in ("citation_tolerance", "debate_margin", "queue_percent", "queue_drop_percent", "delay_ms",
+                "route_changes", "speed_mps", "heading_change_deg"):
+        if type(policy[key]) not in (int, float) or not math.isfinite(policy[key]) or policy[key] < 0:
+            raise ValueError(f"Invalid policy parameter {key}")
+    if type(policy["weak_rssi_dbm"]) not in (int, float) or not math.isfinite(policy["weak_rssi_dbm"]):
+        raise ValueError("Invalid RSSI policy")
+    return policy
+
+
+def citation_index(view):
+    index = {}
+    for item in view["observations"]:
+        if item["status"] not in ("available", "partial"):
+            continue
+        if isinstance(item["value"], (int, float)):
+            index[item["reference"]] = item["value"]
+        for key, value in item.get("summary", {}).items():
+            if type(value) in (int, float):
+                index[item["reference"] + "#" + key] = value
+    loss = view["loss_summary"]["observed_shortfall_fraction"]
+    if loss["status"] == "available":
+        index[loss["reference"]] = loss["value"]
+    if view["role"] == "witness":
+        for ratio in [view["local_observed_forwarding_ratio"], *view["neighbor_observed_forwarding_ratios"]]:
+            if ratio["status"] == "available":
+                index[ratio["references"][0].rsplit(".", 1)[0] + ".observed_shortfall_fraction"] = 1 - ratio["value"]
+    return index
+
+
+def supports_cause(reference, value, role, policy):
+    """Return None for facts with no configured causal interpretation."""
+    if role == "link" and reference.endswith("#mean") and "rssi" in reference:
+        return value <= policy["weak_rssi_dbm"]
+    if role == "congestion":
+        for suffix, threshold in (("queue_occupancy_percent_samples#mean", "queue_percent"),
+                                  ("queue_drop_percent", "queue_drop_percent"),
+                                  ("avg_forwarding_delay_ms", "delay_ms")):
+            if reference.endswith(suffix):
+                return value >= policy[threshold]
+    if role == "mobility":
+        for suffix, threshold in (("observed_route_change_count", "route_changes"),
+                                  ("speed_samples_mps#mean", "speed_mps"),
+                                  ("heading_samples_deg#observed_total_heading_change_deg", "heading_change_deg")):
+            if reference.endswith(suffix):
+                return value >= policy[threshold]
+    if role == "witness" and reference.endswith(".observed_shortfall_fraction") and reference.startswith("raw_sources."):
+        return value >= policy["witness_shortfall"]
+    return None
+
+
+def verify_report(case, role, raw_report, policy):
+    view = EVIDENCE_TOOLS[role](case)
+    empty = {"agent": role, "cause": CAUSE_BY_ROLE[role], "score": 0.0, "confidence": 0.0,
+             "coverage": view.get("coverage", {}).get("fraction", 0.0), "verification": 0.0,
+             "assessed": False, "abstain": True, "passed_citations": [], "checks": [], "requery": True}
+    try:
+        report = AgentReport.model_validate(raw_report)
+        if report.agent != role:
+            raise ValueError("Report agent disagrees with the dispatched role")
+    except ValueError:
+        return {**empty, "error": "Invalid single-cause report schema or dispatched role"}
+    if case.status == "invalid_input":
+        return {**empty, "error": "Invalid case evidence"}
+    coverage = view["coverage"]["fraction"]
+    coverage_matches = math.isclose(report.coverage, coverage, abs_tol=policy["citation_tolerance"], rel_tol=0)
+    index = citation_index(view)
+    checks, passed = [], []
+    for citation in report.evidence_cited:
+        exists = citation.field in index
+        matches = exists and math.isclose(index[citation.field], citation.value, rel_tol=0,
+                                         abs_tol=policy["citation_tolerance"])
+        support = supports_cause(citation.field, index[citation.field], role, policy) if exists else None
+        direction = support is not None and support == (citation.stance == "supports") and citation.supports == report.cause
+        stale = False
+        if role == "witness" and "watchdog_reports[" in citation.field:
+            prefix = citation.field.rsplit(".", 1)[0]
+            age = index.get(prefix + ".report_age_s")
+            duration = index.get("window.duration_s")
+            stale = age is None or duration is None or age > duration
+        accepted = exists and matches and direction and not stale
+        checks.append({"field": citation.field, "exists_in_own_view": exists, "value_match": matches,
+                       "direction": direction, "stale_or_unknown_age": stale, "passed": accepted})
+        if accepted:
+            passed.append(citation.model_dump())
+    verification = len(passed) / len(checks) if checks else 0.0
+    conclusion_supported = any(item["stance"] == ("supports" if report.score >= 0.5 else "opposes") for item in passed)
+    assessed = conclusion_supported and coverage_matches and not report.abstain and coverage > 0
+    return {**empty, "score": report.score, "confidence": report.confidence, "coverage": coverage,
+            "coverage_matches": coverage_matches, "verification": verification if coverage_matches else 0.0,
+            "assessed": assessed, "abstain": not assessed, "passed_citations": passed, "checks": checks,
+            "rationale": report.rationale,
+            "requery": not report.abstain and (not coverage_matches or not conclusion_supported or verification < policy["verification_min"])}
+
+
+def witness_gate(case, policy):
+    """A documented observable proxy; packet matching and clean channels remain unknown."""
+    view = EVIDENCE_TOOLS["witness"](case)
+    include_local = policy.get("allow_local_monitor", False)
+    result = {"passed": False, "mode": "window_count_proxy", "qualifying_monitors": [],
+              "monitor_policy": "local_and_neighbors" if include_local else "neighbors_only",
+              "limitations": ["packet_matching_unavailable", "monitor_channel_conditions_unavailable",
+                              "RSSI_is_a_visibility_proxy", "independence_not_established"]}
+    if include_local:
+        result["limitations"].append("local_neighbor_distinctness_assumed_from_source_types")
+    if case.status == "invalid_input":
+        return result
+    index = citation_index(view)
+    duration = index["window.duration_s"]
+    selected = {}
+    contradictory = []
+    duplicates = set()
+    monitor_items = [item for item in view["observations"] if item.get("monitor")]
+    prefixes = {}
+    for item in monitor_items:
+        prefix = item["reference"].rsplit(".", 1)[0]
+        prefixes[prefix] = item["monitor"]
+    seen = set()
+    candidates = []
+    if include_local:
+        local = "raw_sources.watchdog_direct_observation"
+        candidates.append({
+            "monitor": "local_watchdog", "source": "local_watchdog",
+            "reference": local,
+            "shortfall": index.get(local + ".observed_shortfall_fraction"),
+            "rssi": index.get(local + ".watchdog_measured_rssi_from_node_dbm_samples#mean"),
+            "age": 0,
+            "age_basis": "direct observations in the current validated window",
+        })
+    for prefix, monitor in prefixes.items():
+        if monitor in seen:
+            duplicates.add(monitor)
+        seen.add(monitor)
+        candidates.append({
+            "monitor": monitor, "source": "neighbor_watchdog", "reference": prefix,
+            "shortfall": index.get(prefix + ".observed_shortfall_fraction"),
+            "rssi": index.get(prefix + ".avg_rssi_from_monitored_node_dbm"),
+            "age": index.get(prefix + ".report_age_s"),
+            "age_basis": "reported_age_s",
+        })
+    for candidate in candidates:
+        monitor, prefix = candidate["monitor"], candidate["reference"]
+        shortfall, rssi, age = candidate["shortfall"], candidate["rssi"], candidate["age"]
+        if shortfall is not None and rssi is not None and age is not None and (
+            rssi >= policy["weak_rssi_dbm"] and age <= duration and shortfall < policy["witness_shortfall"]
+        ):
+            contradictory.append(prefix)
+        if shortfall is not None and rssi is not None and age is not None and (
+            shortfall >= policy["witness_shortfall"] and rssi >= policy["weak_rssi_dbm"] and age <= duration
+        ):
+            selected[monitor] = candidate
+    for monitor in duplicates:
+        selected.pop(monitor, None)
+    result["qualifying_monitors"] = list(selected.values())
+    result["monitor_checks"] = candidates
+    result["contradictory_reliable_reports"] = contradictory
+    fractions = [item["shortfall"] for item in selected.values()]
+    spread = max(fractions) - min(fractions) if fractions else None
+    result["shortfall_spread"] = spread
+    consistent = spread is not None and (
+        spread <= policy["witness_fraction_spread"]
+        or math.isclose(spread, policy["witness_fraction_spread"], abs_tol=1e-12, rel_tol=0)
+    )
+    result["passed"] = not contradictory and len(fractions) >= 2 and consistent
+    return result
+
+
+def arbitrate(verified, gate, policy):
+    """Accept verifier outputs keyed by dispatched role, never raw LLM reports."""
+    supports = {cause: 0.0 for cause in CAUSE_BY_ROLE.values()}
+    weights, terms = {}, []
+    for role, cause in CAUSE_BY_ROLE.items():
+        report = verified.get(role)
+        active = report is not None and report["assessed"] and not report["abstain"]
+        verification, coverage, confidence, score = (
+            (report["verification"], report["coverage"], report["confidence"], report["score"])
+            if active else (0, 0, 0, 0)
+        )
+        weights[role] = confidence * verification * coverage
+        supports[cause] = weights[role] * score
+        terms.append(verification * coverage)
+    evidence_support = sum(terms) / len(CAUSE_BY_ROLE)
+    benign = ("link", "congestion", "mobility")
+    assessed = all(verified.get(role, {}).get("assessed", False)
+                   and not verified[role]["abstain"] and verified[role]["coverage"] >= policy["kappa_min"]
+                   for role in benign)
+    leading = max(supports[role] for role in benign)
+    diagnosis, reason = "insufficient_evidence", "Unresolved cause or accusation gate"
+    if evidence_support < policy["K_min"]:
+        reason = "Insufficient verified evidence support"
+    elif supports["malicious"] >= policy["theta_high"] and assessed and leading < policy["theta_benign"] and gate["passed"]:
+        diagnosis, reason = "malicious", "All accusation conditions passed under the window-count proxy"
+    elif leading >= policy["theta_benign"]:
+        diagnosis, reason = "benign", "A verified benign explanation reaches its support threshold"
+    gap = abs(supports["malicious"] - leading)
+    return {"diagnosis": diagnosis, "execution_status": "completed", "justification": reason,
+            "cause_support": supports, "agent_weights": weights, "K": evidence_support,
+            "benign_causes_assessed": assessed, "witness_gate": gate,
+            "dominant_benign_causes": [role for role in benign if supports[role] == leading] if diagnosis == "benign" else [],
+            "debate_requested": gap < policy["debate_margin"] and not math.isclose(gap, policy["debate_margin"], abs_tol=1e-12, rel_tol=0)}
+
+
+def diagnose_reports(case, reports, policy):
+    if set(reports) - set(CAUSE_BY_ROLE):
+        raise ValueError("Unknown dispatched specialist role")
+    verified = {role: verify_report(case, role, report, policy) for role, report in reports.items()}
+    decision = arbitrate(verified, witness_gate(case, policy), policy)
+    if case.status == "invalid_input":
+        decision.update(diagnosis=None, execution_status="invalid_input", debate_requested=False)
+    return {"case_id": case.case_id, "split": case.split, "verified_reports": verified, "decision": decision}
