@@ -55,7 +55,7 @@ Osama runs this after his passed T02 environment check:
 .\.venv\Scripts\python.exe -m iov_diagnosis.diagnose --split medium_train --case-id MEDIUM_01210 --role congestion --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T05-live-smoke
 ```
 
-This awaits real-model execution; only mock transport has been verified so far. Return trace.json, reports.json, run_manifest.json and the original T02 environment record, with actual operator/hardware/model identity and failures. Use a fresh output folder per attempt. Raw traces contain course observations and stay in ignored local artifacts unless sharing is authorized. [Adapter documentation](MODEL_ADAPTER.md) explains interpretation and replay. T05 stays open until live inference/replay is accepted; one specialist report is not a complete four-agent diagnosis.
+Executed and accepted 16 November (run T05-20261116T125515356135Z); see [live acceptance](artifacts/model_adapter/T05_live_acceptance.json). Return trace.json, reports.json, run_manifest.json and the original T02 environment record, with actual operator/hardware/model identity and failures. Use a fresh output folder per attempt. Raw traces contain course observations and stay in ignored local artifacts unless sharing is authorized. [Adapter documentation](MODEL_ADAPTER.md) explains interpretation and replay. T05 stays open until live inference/replay is accepted; one specialist report is not a complete four-agent diagnosis.
 
 ## T07 after the T05 smoke: four-role first round
 

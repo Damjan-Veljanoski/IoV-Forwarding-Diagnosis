@@ -29,7 +29,7 @@ After a passed T02 check, with the original course archive locally available:
 .\.venv\Scripts\python.exe -m iov_diagnosis.diagnose --split medium_train --case-id MEDIUM_01210 --role congestion --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T05-live-smoke
 ```
 
-**This command has not been executed against a real model.** Return trace.json, reports.json, run_manifest.json, the original T02 environment record and failures. Confirm the actual model digest/quantization/server/hardware and that its tag/config match the request. The environment argument links the record by hash; the adapter does not authenticate its contents or send it to inference. The smoke CLI accepts medium_train only. Validation/test runs are not part of T05.
+**Executed 16 November on the GPU PC (run T05-20261116T125515356135Z) and accepted; see [live acceptance](artifacts/model_adapter/T05_live_acceptance.json).** Return trace.json, reports.json, run_manifest.json, the original T02 environment record and failures. Confirm the actual model digest/quantization/server/hardware and that its tag/config match the request. The environment argument links the record by hash; the adapter does not authenticate its contents or send it to inference. The smoke CLI accepts medium_train only. Validation/test runs are not part of T05.
 
 ## Durable traces and replay
 
