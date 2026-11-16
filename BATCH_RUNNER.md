@@ -48,7 +48,7 @@ After the passed T02 environment and T05/T07/T09 live checks, use the same recor
 .\.venv\Scripts\python.exe -m iov_diagnosis.batch_score --run-dir artifacts/local/T10-live
 ```
 
-This command has not run against a real model. Live LLM batches require a ready T02 record reporting verified inference, the configured tag and a nonempty model digest. That is a linked provenance check, not server/hardware attestation. Record actual machine/model identity. Use `--repeats` under the versioned pilot/evaluation plan; five is the proposed main-run target, not a measured compute guarantee. Default repeats is one. Osama records and validates run/score manifests, predictions, raw case traces and failures, then continues without an approval wait. Real-model correctness, throughput, context fit and cancellation remain pending.
+Executed 16 November on 13 fixed training cases with all five methods and two repetitions, including a resume test; see [T10/T12 live record](artifacts/batch/T10_T12_live_acceptance.json). Live LLM batches require a ready T02 record reporting verified inference, the configured tag and a nonempty model digest. That is a linked provenance check, not server/hardware attestation. Record actual machine/model identity. Use `--repeats` under the versioned pilot/evaluation plan; five is the proposed main-run target, not a measured compute guarantee. Default repeats is one. Osama records and validates run/score manifests, predictions, raw case traces and failures, then continues without an approval wait. Real-model correctness, throughput, context fit and cancellation remain pending.
 
 ## Resume and durable accounting
 

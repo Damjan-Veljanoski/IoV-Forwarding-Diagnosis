@@ -173,6 +173,20 @@ T26 compared 66 full-feature configurations. The selected development model keep
 
 Use a new/empty directory for a new search. The selected fitted pipeline and configuration are in artifacts/random_forest/regularization; original artifacts remain in artifacts/random_forest/validation. [Verification](artifacts/random_forest/regularization/verification.json).
 
+## Live model runs on the GPU PC (verified 16 November)
+
+Osama's GPU PC (RTX 3090, Ollama 0.40.16, qwen3.5:9b Q4_K_M) has run the live T05, T07, T09 and T10 commands on medium_train. Each needs the T02 record from `scripts/check_environment.py --inference` and a fresh output folder.
+
+```powershell
+.\.venv\Scripts\python.exe -m iov_diagnosis.diagnose --split medium_train --case-id MEDIUM_01210 --role congestion --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T05-live-smoke
+.\.venv\Scripts\python.exe -m iov_diagnosis.specialists --split medium_train --case-id MEDIUM_01210 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T07-live
+.\.venv\Scripts\python.exe -m iov_diagnosis.collaborate --split medium_train --case-id MEDIUM_01210 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T09-live
+.\.venv\Scripts\python.exe -m iov_diagnosis.batch --cases artifacts/local/T10-T12-cases.json --methods threshold random_forest single_agent collaborative verifier_off --repeats 2 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T10-T12-live
+.\.venv\Scripts\python.exe -m iov_diagnosis.batch_score --run-dir artifacts/local/T10-T12-live
+```
+
+Records: [T05](artifacts/model_adapter/T05_live_acceptance.json) · [T07](artifacts/specialists/T07_live_acceptance.json) · [T09 v2](artifacts/orchestration/T09_v2_live_acceptance.json) · [T10/T12 timing and forecast](artifacts/batch/T10_T12_live_acceptance.json). These are development checks on training data, not test performance.
+
 ## Repository snapshot contents
 
 The Git snapshot includes implementation, locked dependencies, project-authored Assignment 2 report/deck, plans, fitted RF models and generated evaluation artifacts. The supplied dataset archive, course brief, virtual environment, local logs/caches and raw observation exports (including threshold records carrying source counts) stay local. Some links to those local evidence outputs become available after regeneration with the course archive; use the documented evidence/audit/baseline commands. Obtain course inputs through authorized course access. The current snapshot passed all 62 unit tests; GPU inference remains pending.

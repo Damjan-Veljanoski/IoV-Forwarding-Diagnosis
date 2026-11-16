@@ -1,0 +1,306 @@
+{
+  "tasks": [
+    "T10",
+    "T12"
+  ],
+  "recorded": "2026-11-16",
+  "operator": "Claude assisting Osama (GitHub osamashannak)",
+  "purpose": "live matched comparator/resume acceptance (T10) and timing pilot/forecast (T12); medium_train development only, not performance",
+  "hardware": "NVIDIA GeForce RTX 3090 24 GB, driver 621.14; Windows 11; concurrency 1 (one batch process, Ollama default)",
+  "server": {
+    "version": "0.40.16"
+  },
+  "model": {
+    "tag": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "quantization": "Q4_K_M"
+  },
+  "git_revision": "86c4892",
+  "run_id": "T10-20261116T132838750173Z",
+  "protocol_sha256": "c2c8071f19833930227df53211f5b994b1262c1b8f47e1a24558ab72f4485ccb",
+  "case_selection": {
+    "rule": "first two medium_train cases in file order for each of the six detailed labels, plus MEDIUM_08149 (the only congestion-partial case); fixed before running",
+    "cases": [
+      "MEDIUM_00486",
+      "MEDIUM_01210",
+      "MEDIUM_06968",
+      "MEDIUM_00009",
+      "MEDIUM_01688",
+      "MEDIUM_00948",
+      "MEDIUM_00261",
+      "MEDIUM_00433",
+      "MEDIUM_07769",
+      "MEDIUM_05679",
+      "MEDIUM_06584",
+      "MEDIUM_06069",
+      "MEDIUM_08149"
+    ],
+    "partial_evidence_cases": [
+      "MEDIUM_00486",
+      "MEDIUM_07769",
+      "MEDIUM_06584",
+      "MEDIUM_08149"
+    ]
+  },
+  "commands": [
+    "python -m iov_diagnosis.batch --cases artifacts/local/T10-T12-cases.json --methods threshold random_forest single_agent collaborative verifier_off --repeats 2 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T10-T12-live --max-new 6",
+    "same command with --resume instead of --max-new 6",
+    "python -m iov_diagnosis.batch_score --run-dir artifacts/local/T10-T12-live"
+  ],
+  "warm_start": "model warmed with a 4-token request before timing; T02's 51 s cold load excluded",
+  "t10": {
+    "accounting": {
+      "verifier_off": {
+        "records": 26,
+        "completed": 26,
+        "failed": 0,
+        "repetitions": [
+          0,
+          1
+        ]
+      },
+      "collaborative": {
+        "records": 26,
+        "completed": 26,
+        "failed": 0,
+        "repetitions": [
+          0,
+          1
+        ]
+      },
+      "single_agent": {
+        "records": 26,
+        "completed": 26,
+        "failed": 0,
+        "repetitions": [
+          0,
+          1
+        ]
+      },
+      "threshold": {
+        "records": 13,
+        "completed": 13,
+        "failed": 0,
+        "repetitions": [
+          0
+        ]
+      },
+      "random_forest": {
+        "records": 13,
+        "completed": 13,
+        "failed": 0,
+        "repetitions": [
+          0
+        ]
+      }
+    },
+    "terminals": "104/104 unique keys 104",
+    "resume": {
+      "first_slice": "--max-new 6 exit 2 with 6/104 terminals",
+      "resume_exit": 0,
+      "resume_elapsed_s": 1144,
+      "pre_resume_files_unchanged": "25/27",
+      "changed_files": "predictions.jsonl and run_manifest.json only (documented rebuildable cache/manifest)",
+      "attempt_dirs_per_key": 1
+    },
+    "matched_identity": "all three LLM methods: qwen3.5:9b, think false, temperature 0, seed 42, num_ctx 8192, num_predict 1024, same 13 case IDs",
+    "verifier_off_definition": {
+      "corrections_empty": true,
+      "verifier_disabled": true,
+      "peer_passed_citations_empty": true
+    },
+    "context_fit": {
+      "max_prompt_tokens_per_call": {
+        "verifier_off": 3379,
+        "collaborative": 5291,
+        "single_agent": 7244
+      },
+      "ollama_server_log": "every slot release reported truncated = 0; context 8192",
+      "b3_estimate": "chars-to-tokens upper ratio 0.3407 from the 13 measured B3 prompts gives an estimated max of about 7,340 prompt tokens over all 7,000 train and 1,000 validation cases (none above 8,192); about 8% leave under 1,024 tokens for output. Observed B3 completions were 228-283 tokens and an overrun would surface as output_limit, not silently. Carry to T13."
+    },
+    "scores_development_only": [
+      {
+        "method": "threshold",
+        "repetition": 0,
+        "macro_f1": 0.5,
+        "accuracy": "9/13",
+        "false_accusation_rate": "0/6",
+        "failure_rate": "0/13"
+      },
+      {
+        "method": "random_forest",
+        "repetition": 0,
+        "macro_f1": 1.0,
+        "accuracy": "13/13",
+        "false_accusation_rate": "0/6",
+        "failure_rate": "0/13"
+      },
+      {
+        "method": "single_agent",
+        "repetition": 0,
+        "macro_f1": 0.1851851851851852,
+        "accuracy": "5/13",
+        "false_accusation_rate": "6/6",
+        "failure_rate": "0/13"
+      },
+      {
+        "method": "collaborative",
+        "repetition": 0,
+        "macro_f1": 0.3333333333333333,
+        "accuracy": "5/13",
+        "false_accusation_rate": "0/6",
+        "failure_rate": "0/13"
+      },
+      {
+        "method": "verifier_off",
+        "repetition": 0,
+        "macro_f1": 0.2222222222222222,
+        "accuracy": "6/13",
+        "false_accusation_rate": "0/6",
+        "failure_rate": "0/13"
+      },
+      {
+        "method": "single_agent",
+        "repetition": 1,
+        "macro_f1": 0.1851851851851852,
+        "accuracy": "5/13",
+        "false_accusation_rate": "6/6",
+        "failure_rate": "0/13"
+      },
+      {
+        "method": "collaborative",
+        "repetition": 1,
+        "macro_f1": 0.3333333333333333,
+        "accuracy": "5/13",
+        "false_accusation_rate": "0/6",
+        "failure_rate": "0/13"
+      },
+      {
+        "method": "verifier_off",
+        "repetition": 1,
+        "macro_f1": 0.2222222222222222,
+        "accuracy": "6/13",
+        "false_accusation_rate": "0/6",
+        "failure_rate": "0/13"
+      }
+    ],
+    "status": "accepted"
+  },
+  "t12": {
+    "timing_s": {
+      "verifier_off": {
+        "n": 26,
+        "mean_s": 18.56,
+        "median_s": 16.05,
+        "p90_s": 31.58,
+        "max_s": 36.22,
+        "mean_tokens": 14949,
+        "max_prompt_tokens_per_call": 3379
+      },
+      "collaborative": {
+        "n": 26,
+        "mean_s": 23.9,
+        "median_s": 23.85,
+        "p90_s": 31.01,
+        "max_s": 34.55,
+        "mean_tokens": 22081,
+        "max_prompt_tokens_per_call": 5291
+      },
+      "single_agent": {
+        "n": 26,
+        "mean_s": 3.13,
+        "median_s": 3.02,
+        "p90_s": 3.92,
+        "max_s": 7.03,
+        "mean_tokens": 6545,
+        "max_prompt_tokens_per_call": 7244
+      }
+    },
+    "mean_agent_calls": {
+      "verifier_off": 5.23,
+      "collaborative": 6.69,
+      "single_agent": 1,
+      "threshold": 0,
+      "random_forest": 0
+    },
+    "repeatability": {
+      "verifier_off": {
+        "pairs": 13,
+        "same_diagnosis": 13,
+        "same_tokens": 12,
+        "same_reports": 13
+      },
+      "collaborative": {
+        "pairs": 13,
+        "same_diagnosis": 13,
+        "same_tokens": 10,
+        "same_reports": 11
+      },
+      "single_agent": {
+        "pairs": 13,
+        "same_diagnosis": 13,
+        "same_tokens": 13,
+        "same_reports": 13
+      }
+    },
+    "repeatability_note": "39/39 repeated LLM pairs gave the same diagnosis; 3 collaborative and 1 verifier_off pair differed slightly in completion tokens/report text (one witness score 0.94 vs 1.0). Outputs are near-deterministic at temperature 0 with a fixed seed, so extra repetitions add little variance information; Ollama context-checkpoint reuse is a likely source of the small drift (not proven).",
+    "per_case_all_three_llm_methods_s": {
+      "mean": 45.59,
+      "p90": 66.51
+    },
+    "split_sizes": {
+      "medium_validation": 1000,
+      "medium_test": 1000,
+      "easy_test": 500,
+      "hard_stress_test": 1000,
+      "case_heldout_test": 500
+    },
+    "forecast_gpu_hours_concurrency_1": {
+      "medium_test_x1": {
+        "hours_mean": 12.7,
+        "hours_p90": 18.5
+      },
+      "medium_test_x3": {
+        "hours_mean": 38.0,
+        "hours_p90": 55.4
+      },
+      "medium_test_x5": {
+        "hours_mean": 63.3,
+        "hours_p90": 92.4
+      },
+      "all_four_test_splits_x1": {
+        "hours_mean": 38.0,
+        "hours_p90": 55.4
+      },
+      "all_four_test_splits_x3": {
+        "hours_mean": 114.0,
+        "hours_p90": 166.3
+      },
+      "all_four_test_splits_x5": {
+        "hours_mean": 190.0,
+        "hours_p90": 277.1
+      },
+      "medium_validation_x1": {
+        "hours_mean": 12.7,
+        "hours_p90": 18.5
+      },
+      "medium_validation_x3": {
+        "hours_mean": 38.0,
+        "hours_p90": 55.4
+      },
+      "medium_validation_x5": {
+        "hours_mean": 63.3,
+        "hours_p90": 92.4
+      }
+    },
+    "available_window": "about 4.5 days (roughly 105 wall-clock hours) from the evening of 16 Nov to the internal 21 Nov target, minus a reproduction/demo reserve of about 10 h and any T13 validation runs",
+    "five_repeat_budget": "all four test splits x 5 repetitions x 3 LLM methods = 190 h mean / 277 h p90: does not fit. medium_test alone x 5 = 63 h mean / 92 h p90: fits only if nothing else runs.",
+    "fallback_decision": [
+      "Run E1 (single_agent, collaborative) and E4 (verifier_off) on medium_test first, with 3 repetitions (brief minimum): about 38 h mean / 55 h p90.",
+      "Run easy, hard and held-out test splits with 1 repetition each: about 25 h mean / 37 h p90; justified by the measured near-determinism.",
+      "Defer E7 (second model) and optional E6 orchestration variants unless time remains; CPU baselines need no GPU time.",
+      "Reassess after the first frozen medium_test repetition using its measured timing; concurrency above 1 is untested and could shorten this."
+    ],
+    "status": "accepted; fallback recorded as Osama's T12 decision, final repetition counts belong in the T13 frozen protocol"
+  }
+}
