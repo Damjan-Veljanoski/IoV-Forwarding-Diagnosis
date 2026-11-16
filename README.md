@@ -14,7 +14,7 @@ Given one relay observation window, can four specialists distinguish malicious f
 | [Project log](PROJECT_LOG.md) | Decisions, risks, dated work, experiment records and actual contributions |
 | [Contributor instructions](AGENTS.md) · [Claude instructions](CLAUDE.md) | How to pick up work and leave a verifiable handoff |
 
-**Current state, 15 November 2026 (Dubai).** Damjan owns laptop development, CPU baselines and analysis; Osama owns GPU setup and real-model inference. T01 awaits the portal cutoff. The Python 3.11.9 laptop development environment is verified ready and requirements.txt records resolved package versions. T02 awaits real GPU-PC inference. T03, T04 and T06 are complete and have been reconciled with the final Assignment 2 sources under completed T23. T08 deterministic verification/arbitration/ledger is complete with development defaults. T11 random forest is complete with development validation results (macro-F1 0.909656, FAR 12/501); final freeze remains T13. The internal target is a submission-ready package on **Saturday 21 November**. The course brief pairs Monday with 22 November, which falls on Sunday. Development uses the laptop; Osama runs local-model inference and long experiments on his GPU PC. See [GPU handoff](GPU_HANDOFF.md).
+**Current state, 16 November 2026 (Dubai).** Damjan owns laptop development, CPU baselines and analysis; Osama owns GPU setup and real-model inference. T01 awaits the portal cutoff. T02 is approved: laptop readiness and Osama's real GPU-PC setup/inference records passed [review](artifacts/setup/T02_review.json). T05/T07/T09/T10 laptop implementations are complete with 114 passing tests; real diagnosis acceptance remains Osama's next work. T03/T04/T06/T08/T11/T23/T24/T25/T26 are complete; the selected full-feature T26 forest has validation macro-F1 0.911633 and FAR 12/501. Final configuration freeze remains T13. The internal target is a submission-ready package on **Saturday 21 November**. The course brief pairs Monday with 22 November, which falls on Sunday. See [GPU handoff](GPU_HANDOFF.md).
 
 ## Source materials
 
@@ -58,7 +58,7 @@ To inventory the environment again, use this tested command.
 
 ```
 
-It returns exit 1 when Python or dependency checks fail. Without --inference, the laptop check permits an unavailable Ollama server once development dependencies work. See the [setup record](PROJECT_LOG.md#t02-environment-setup) for verified laptop readiness and pending GPU-PC inference.
+It returns exit 1 when Python or dependency checks fail. Without --inference, the laptop check permits an unavailable Ollama server once development dependencies work. See the [setup record](PROJECT_LOG.md#t02-environment-setup) and [approved T02 review](artifacts/setup/T02_review.json) for laptop readiness and Osama's completed GPU-PC setup check.
 
 ## GPU PC setup and real model check
 
@@ -80,7 +80,13 @@ On 16 November the GPU PC's dependency environment was verified ready. That PC h
 winget install --id Python.Python.3.11 --exact --scope user
 ```
 
-Both commands above passed on the GPU PC on 16 November with Ollama 0.40.16 and qwen3.5:9b Q4_K_M; see the [inference record](artifacts/setup/gpu-pc-inference.json). A successful check saves the model digest, quantization, server version, GPU details, token counts and elapsed time. It validates a tiny JSON response. The training-case diagnosis belongs to T05. [configs/local.json](configs/local.json) contains initial setup settings awaiting pilot validation. The checker saves concise output and excludes hidden model reasoning.
+The model pull and --inference check passed on the GPU PC on 16 November with Ollama 0.40.16 and qwen3.5:9b Q4_K_M; see the [inference record](artifacts/setup/gpu-pc-inference.json). The saved records were approved for T02 after 18 checks passed; the review also rejected four synthetic failure variants. Reproduce the saved-evidence review locally with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/review_gpu_setup.py
+```
+
+The review makes no GPU requests and retains the original records unchanged. It validates setup's tiny JSON response, recorded identity, imports, config and usage; it does not measure diagnosis or throughput. The CLI was absent from the checker's PATH, while the HTTP server/inference worked. T05 owns training-case diagnosis. [configs/local.json](configs/local.json) uses setup output limit 512; the later diagnosis config uses 1024 and still needs live acceptance. The checker excludes hidden model reasoning.
 
 Ollama's official model listing provides the qwen3.5:9b tag. The checker uses the documented model and chat APIs. [Model listing](https://ollama.com/library/qwen3.5:9b) · [Chat API](https://docs.ollama.com/api/chat) · [Model metadata](https://docs.ollama.com/api/tags) · [Running models](https://docs.ollama.com/api/ps)
 

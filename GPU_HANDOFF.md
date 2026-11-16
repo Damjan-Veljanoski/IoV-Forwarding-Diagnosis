@@ -22,7 +22,7 @@ ollama pull qwen3.5:9b
 .\.venv\Scripts\python.exe scripts/check_environment.py --inference --output artifacts/local/gpu-environment.json
 ```
 
-Update, 16 November: Osama returned the [dependency record](artifacts/setup/gpu-pc-development.json) and [real inference record](artifacts/setup/gpu-pc-inference.json): Python 3.11.9, RTX 3090 24 GB, Ollama 0.40.16 and qwen3.5:9b Q4_K_M. The course archive was subsequently placed and audited, with saved CPU results reproduced; see PROJECT_LOG.md. T02 is Waiting for Damjan's review. Retain the original gpu-environment.json for subsequent commands. T05/T07/T09/T10 live acceptance and T12 throughput remain pending; setup's tiny cold-load response is not a timing pilot.
+Update, 16 November: Osama returned the [dependency record](artifacts/setup/gpu-pc-development.json) and [real inference record](artifacts/setup/gpu-pc-inference.json): Python 3.11.9, RTX 3090 24 GB, Ollama 0.40.16 and qwen3.5:9b Q4_K_M. The course archive was subsequently placed and audited, with saved CPU results reproduced; see PROJECT_LOG.md. **T02 is approved and Done** following the user's requested review: [18 checks passed and four synthetic failures rejected](artifacts/setup/T02_review.json). The CLI PATH flag is nonblocking because HTTP discovery/inference succeeded and subsequent inference uses HTTP. Retain the original gpu-environment.json for subsequent commands. T05/T07/T09/T10 live acceptance and T12 throughput remain pending; setup's tiny cold-load response is not a timing pilot.
 
 ## Every subsequent run
 
