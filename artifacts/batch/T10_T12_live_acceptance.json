@@ -325,6 +325,20 @@
       "Concurrency 2 with the current runner means two batch processes on disjoint case halves, which gives two protocol_sha256 values per split/method set; the T13 freeze must publish a marker per half (or add runner support for concurrency), and T17 must join both run IDs per split.",
       "Server-state rule for frozen runs (fresh Ollama restart before each batch is recommended), because warm versus fresh state flipped 1/39 diagnoses in the control."
     ],
-    "re_arbitration": "iov_diagnosis.review accepts --policy, so saved validation reports can be re-arbitrated offline under tuned theta/kappa/K_min/witness settings; debate and correction triggers do not use those thresholds (verification_min does), so one validation pass at the v2 prompts is largely threshold-independent"
+    "re_arbitration": "iov_diagnosis.review accepts --policy, so saved validation reports can be re-arbitrated offline under tuned theta/kappa/K_min/witness settings; debate and correction triggers do not use those thresholds (verification_min does), so one validation pass at the v2 prompts is largely threshold-independent",
+    "re_arbitration_check": "Re-running decision.diagnose_reports on the final reports saved in the 26 collaborative T10/T12 traces reproduced 26/26 live diagnoses with the unchanged policy, and a modified policy copy (theta_benign 0.6, K_min 0.4) changed 4/26, so saved collaborative reports can be re-arbitrated offline under tuned thresholds. verifier_off cannot be re-arbitrated this way: review applies verification weights, while E4 uses neutral weights, so its threshold re-scoring needs a neutral-weight re-arbitration helper (Damjan) or a rerun.",
+    "provisional_validation_pass": {
+      "run_id": "T10-20261116T142049786378Z",
+      "protocol_sha256": "8143c4157a6d3d9a755919ca26d7284e87ef1042a70ed714027805eeb763452f",
+      "started_utc": "2026-11-16T14:20:46Z",
+      "git_revision": "2a25dea",
+      "scope": "all 1,000 medium_validation cases in file order x threshold, random_forest, single_agent, collaborative, verifier_off x1; default configs (port 11434, concurrency 1); fresh Ollama restart and warm-up before launch",
+      "label": "provisional validation pass at the v2 development configuration, pending Damjan's validation plan; no tuning done by Osama",
+      "invalidated_by": [
+        "a B3 prompt change: rerun single_agent only (about 1 h)",
+        "any specialist/correction/debate prompt, verification_min, model option or concurrency change: rerun collaborative and verifier_off (about 12 h)",
+        "threshold changes (theta_high, theta_benign, kappa_min, K_min, witness settings): re-arbitrate saved collaborative reports offline; verifier_off needs a neutral-weight helper or rerun"
+      ]
+    }
   }
 }
