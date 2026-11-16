@@ -12,9 +12,10 @@ Given one relay observation window, can four specialists distinguish malicious f
 | [Task board](TASKS.md) | Owners, due dates, dependencies, acceptance checks and current status |
 | [Refinements](refinements.md) | Changes from the final Assignment 2 proposal, reasons and validation status |
 | [Project log](PROJECT_LOG.md) | Decisions, risks, dated work, experiment records and actual contributions |
+| [Validation and freeze protocol](EXPERIMENT_PROTOCOL.md) | T13 candidate definitions, ID-only manifests, readiness evidence and frozen run configuration tooling |
 | [Contributor instructions](AGENTS.md) · [Claude instructions](CLAUDE.md) | How to pick up work and leave a verifiable handoff |
 
-**Current state, 16 November 2026 (Dubai).** Damjan owns laptop development, CPU baselines and analysis; Osama owns GPU setup and real-model inference. T01 awaits the portal cutoff. T02 is approved: laptop readiness and Osama's real GPU-PC setup/inference records passed [review](artifacts/setup/T02_review.json). T05/T07/T09/T10 laptop implementations are complete with 114 passing tests; real diagnosis acceptance remains Osama's next work. T03/T04/T06/T08/T11/T23/T24/T25/T26 are complete; the selected full-feature T26 forest has validation macro-F1 0.911633 and FAR 12/501. Final configuration freeze remains T13. The internal target is a submission-ready package on **Saturday 21 November**. The course brief pairs Monday with 22 November, which falls on Sunday. See [GPU handoff](GPU_HANDOFF.md).
+**Current state, 16 November 2026 (Dubai).** Damjan owns laptop development, CPU baselines and analysis; Osama owns GPU setup and real-model inference. T01 awaits the portal cutoff. T02 is approved: laptop readiness and Osama's real GPU-PC setup/inference records passed [review](artifacts/setup/T02_review.json). T05/T07/T09 live acceptance is complete; T10 is Ready for Osama. T13 laptop preparation is verified with 125 passing tests; final validation/freeze remains pending GPU evidence and configuration decisions. T03/T04/T06/T08/T11/T23/T24/T25/T26 are complete; the selected full-feature T26 forest has validation macro-F1 0.911633 and FAR 12/501. Final configuration freeze remains T13. The internal target is a submission-ready package on **Saturday 21 November**. The course brief pairs Monday with 22 November, which falls on Sunday. See [GPU handoff](GPU_HANDOFF.md).
 
 **Independent GPU workflow, 16 November:** Osama checks the documented acceptance evidence, closes his GPU milestones and continues without waiting for Damjan's approval. He waits only for a missing prerequisite from Damjan's work, such as code, an extension or the T13 frozen configuration/case manifests. He can prepare training acceptance/pilot cases and finish T12's timing/forecast himself. Full details and the dependency map are in [GPU_HANDOFF.md](GPU_HANDOFF.md). The freeze remains required before test runs.
 
@@ -134,7 +135,7 @@ The [baseline protocol](BASELINE_EVALUATION.md) documents threshold selection, f
 
 [Decision rules](DECISION_RULES.md) document the implemented verifier, arbiter and simulated ledger, with provisional settings and witness-gate limitations. The [controlled review](artifacts/decision/MEDIUM_01210_review.json) uses synthetic specialist reports over a real training case. All 37 suite checks passed. Live model reports remain T05/T07. The exact review command is in the decision rules.
 
-The witness gate now permits a qualified local watchdog plus a neighbor under policy v2. [The refinement register](refinements.md) records all adaptations from the final proposal and the training-only eligibility comparison. The latest suite passes 114 checks, including T09 graph branches and T10 comparator, matching, resume, integrity and failure handling.
+The witness gate now permits a qualified local watchdog plus a neighbor under policy v2. [The refinement register](refinements.md) records all adaptations from the final proposal and the training-only eligibility comparison. The latest suite passes 125 checks, including T09/T10 workflows and T13 manifest, validation-evidence and freeze gates.
 
 ## Random forest baseline (B2)
 
@@ -238,3 +239,14 @@ Set-Content -LiteralPath artifacts/local/T10-cases.json -Value '["MEDIUM_01210"]
 ```
 
 All 114 tests and mock/CPU integration checks pass. These are development checks on training data; Osama's live acceptance is pending. Test execution requires the reviewed T13 protocol freeze. [Method definitions, resume/failure semantics and live command](BATCH_RUNNER.md) · [Verification](artifacts/batch/verification.json).
+
+## Validation preparation (T13)
+
+The laptop tooling prepares the core E1/E4 validation and evaluation definitions, all original ordered case-ID manifests and ten exact CPU/GPU runner protocols. It does not run inference or create an official freeze. The current suite passes 125 tests, including synthetic success/refusal/drift checks for the freeze tooling.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_protocol.py prepare --output-dir artifacts/local/T13-preparation
+.\.venv\Scripts\python.exe scripts/prepare_protocol.py check --prepared artifacts/local/T13-preparation --readiness artifacts/local/T13-preparation/readiness.template.json
+```
+
+Use a new destination if it exists. The initial check intentionally exits 2 with missing evidence/decisions. T10/T12, full validation outputs and resolved candidate choices are required before producing final markers. Osama can continue T10/T12 on his fixed revision; no inference code, prompt or current model/policy config changed for this preparation. [Protocol and complete workflow](EXPERIMENT_PROTOCOL.md) · [Verification](artifacts/protocol/verification.json).

@@ -265,7 +265,7 @@
       "Deadlines implied for Damjan: validation plan by the morning of 17 Nov and the T13 freeze by about 00:00 on 18 Nov (Dubai) for concurrency 2; earlier for concurrency 1, which leaves only about 12 h of margin.",
       "Reassess after the first frozen medium_test repetition with its measured timing."
     ],
-    "status": "accepted; forecast and fallback are Osama's T12 decision (refinements R37); final repetitions and concurrency belong in the T13 frozen protocol",
+    "status": "accepted; forecast and fallback are Osama's T12 decision (refinements R39); final repetitions and concurrency belong in the T13 frozen protocol",
     "forecast_note": "Superseded the first forecast: it used the Nov 21 package target and labelled cases x per-case p90 as p90. Totals below use measured means; the p90-based figures are conservative upper bounds, not percentiles of a 1,000-case sum.",
     "concurrency_measurement": {
       "server_default": "the tray Ollama server runs OLLAMA_NUM_PARALLEL=1 (server.log), so concurrent clients only queue",
@@ -338,7 +338,8 @@
         "a B3 prompt change: rerun single_agent only (about 1 h)",
         "any specialist/correction/debate prompt, verification_min, model option or concurrency change: rerun collaborative and verifier_off (about 12 h)",
         "threshold changes (theta_high, theta_benign, kappa_min, K_min, witness settings): re-arbitrate saved collaborative reports offline; verifier_off needs a neutral-weight helper or rerun"
-      ]
+      ],
+      "status": "superseded: stopped after 8 of 5,000 terminals when Damjan's prepared protocols arrived (ebec520); the prepared medium_validation_cpu and medium_validation_gpu jobs replace it; outputs kept locally"
     }
   }
 }
