@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "operator": "Osama (GitHub osamashannak), assisted by Claude",
+  "preparation_sha256": "8dd84fe6f5d75e1729c37da0a57cf9e4f17e456c73de2f6c80c883113c8a8bb8",
+  "configuration_sha256": "ecfc663a2e8853a4942dc85ff993108927ff3029734cde8cb0f64d2edb0c5988",
+  "T10": {
+    "status": "passed",
+    "artifact": "artifacts/batch/T10_T12_live_acceptance.json",
+    "sha256": "156901cc708191d2d3c0eff7ed2c5f81f74f3c6c90b2e88ff9c003ecea68348a",
+    "conclusion": "Live matched acceptance on 13 fixed medium_train cases with all five methods and two LLM repetitions at revision 86c4892: 104/104 terminals, 0 failures; --max-new/--resume preserved all earlier terminal/trace files with one attempt per key; identical model/options/seed/cases across single_agent, collaborative and verifier_off; verifier_off matched its definition; no input truncation (server log), B3 prompt up to 7,244 tokens of 8,192."
+  },
+  "T12": {
+    "status": "pending",
+    "artifact": "artifacts/batch/T10_T12_live_acceptance.json",
+    "sha256": "156901cc708191d2d3c0eff7ed2c5f81f74f3c6c90b2e88ff9c003ecea68348a",
+    "conclusion": "Measured on the same 13 windows x2 per LLM method at concurrency 1: mean 3.1 s (single_agent), 23.9 s (collaborative), 18.6 s (verifier_off), 45.6 s per case for all three; concurrency 2 about 1.58x throughput with 1/39 diagnosis change from concurrency and 1/39 from server state. The plan's five repetitions on all four test splits (3,000 cases) need about 190 GPU-hours at concurrency 1 (121 h at concurrency 2), and even the minimum of three needs about 114 h (72 h), against about 65 h left before the end of 19 Nov after the running validation job. Osama's fallback (medium_test x3, other test splits x1) cannot be expressed in this plan, which requires at least three repetitions per split. Not marked passed: the repetitions/concurrency/schedule decision (limits_and_repetitions) must be made and the plan versioned first.",
+    "llm_repetitions": 5,
+    "estimated_gpu_hours": 190.0,
+    "available_gpu_hours": 65.0,
+    "concurrency": 1,
+    "pilot_cases_per_method": {
+      "single_agent": 13,
+      "collaborative": 13,
+      "verifier_off": 13
+    }
+  },
+  "validation_runs": [
+    {
+      "job_id": "medium_validation_cpu",
+      "run_dir": "artifacts/local/T13-runs/medium_validation_cpu",
+      "score_directory": "scores/score_20261116T142446464051Z"
+    }
+  ],
+  "decisions": {
+    "b3_guidance_fairness": {
+      "status": "pending",
+      "rationale": null
+    },
+    "policy_and_witness_validation": {
+      "status": "pending",
+      "rationale": null
+    },
+    "retained_features_and_rf": {
+      "status": "pending",
+      "rationale": null
+    },
+    "limits_and_repetitions": {
+      "status": "pending",
+      "rationale": null
+    }
+  }
+}
