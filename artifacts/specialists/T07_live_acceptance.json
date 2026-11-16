@@ -1,0 +1,306 @@
+{
+  "task": "T07",
+  "recorded": "2026-11-16",
+  "operator": "Claude assisting Osama (GitHub osamashannak)",
+  "purpose": "live four-role first-round training acceptance; raw traces with course observations stay in artifacts/local",
+  "hardware": "NVIDIA GeForce RTX 3090 24 GB",
+  "server": {
+    "version": "0.40.16"
+  },
+  "model": {
+    "tag": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "quantization": "Q4_K_M"
+  },
+  "config_sha256": "199b207daa09534124c540d232c7b7eda9fabe74cb0d409f213dbe2de3c54b98",
+  "workflow_sha256": "2ee0ad1ab5c3f73109a8846472a64da190e2929a458196b670aea9ec344fa1e1",
+  "prompt_sha256": "deb93f59b3e02e0d32c081342fe7e3828024c65c2753b756a8a8196fd80de67f",
+  "case_selection_scan": {
+    "split": "medium_train",
+    "cases": 7000,
+    "input_status": {
+      "ready": 6299,
+      "partial": 701
+    },
+    "zero_causal_coverage_cases_per_role": {
+      "link": 0,
+      "congestion": 0,
+      "mobility": 0,
+      "witness": 0
+    },
+    "partial_patterns": {
+      "witness coverage 0.556": 700,
+      "congestion coverage 0.667": 1
+    }
+  },
+  "runs": [
+    {
+      "case_id": "MEDIUM_01210",
+      "selection_reason": "plan integration case, full coverage",
+      "run_id": "T07-20261116T125822647426Z",
+      "git_revision": "b01dbad4e24992943f467d0af57316fd82d29d92",
+      "execution_status": "completed",
+      "agent_calls": 4,
+      "tool_calls": 4,
+      "prompt_tokens": 9559,
+      "completion_tokens": 1269,
+      "runtime_s": 14.127,
+      "correction_requested": [
+        "link",
+        "witness"
+      ],
+      "roles": {
+        "link": {
+          "cause": "link",
+          "score": 0.85,
+          "confidence": 0.92,
+          "reported_coverage": 1.0,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.0,
+          "assessed_after_verification": false,
+          "citations_passed": 0,
+          "citations": 3,
+          "loss_summary_citations": 1,
+          "direction_failures": 3
+        },
+        "congestion": {
+          "cause": "congestion",
+          "score": 1.0,
+          "confidence": 0.95,
+          "reported_coverage": 1.0,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 1.0,
+          "assessed_after_verification": true,
+          "citations_passed": 3,
+          "citations": 3,
+          "loss_summary_citations": 0,
+          "direction_failures": 0
+        },
+        "mobility": {
+          "cause": "mobility",
+          "score": 0.65,
+          "confidence": 0.82,
+          "reported_coverage": 1.0,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.6667,
+          "assessed_after_verification": true,
+          "citations_passed": 2,
+          "citations": 3,
+          "loss_summary_citations": 1,
+          "direction_failures": 1
+        },
+        "witness": {
+          "cause": "malicious",
+          "score": 0.85,
+          "confidence": 0.92,
+          "reported_coverage": 1.0,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.0,
+          "assessed_after_verification": false,
+          "citations_passed": 0,
+          "citations": 3,
+          "loss_summary_citations": 1,
+          "direction_failures": 3
+        }
+      },
+      "artifacts_sha256": {
+        "trace.json": "7faab6a5c1f2af50ff47ca4204dda56ae707afe1409f5427a83f2240b89a9049",
+        "reports.json": "c05ed42ef26115a641625d50ca8a62cd5b2c2c6fa56c0fd63c941fa257a776fc",
+        "roles/link.json": "f934a97fd7ab27e655907049a374321d8937bd39c53d91bf04f39c47515cd3c1",
+        "roles/congestion.json": "a78fb6e48bb676344abd78200e3fba4ae1fcfdc90d09046fe014a592e2748e7f",
+        "roles/mobility.json": "0a7a339e2fa442a7c3547badfa93001ca670d7605b7a8f6aa02c09a3cf3099b4",
+        "roles/witness.json": "91fe4fa20113848c1756c28fc74d9e85de09d835ef09c41e3f3e2f770dada044"
+      },
+      "command": "python -m iov_diagnosis.specialists --split medium_train --case-id MEDIUM_01210 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T07-live"
+    },
+    {
+      "case_id": "MEDIUM_06584",
+      "selection_reason": "witness partial: all neighbor-report fields empty (700 training cases share this pattern)",
+      "run_id": "T07-20261116T125954001901Z",
+      "git_revision": "b01dbad4e24992943f467d0af57316fd82d29d92",
+      "execution_status": "completed",
+      "agent_calls": 4,
+      "tool_calls": 4,
+      "prompt_tokens": 8332,
+      "completion_tokens": 1332,
+      "runtime_s": 14.744,
+      "correction_requested": [
+        "link",
+        "congestion",
+        "witness"
+      ],
+      "roles": {
+        "link": {
+          "cause": "link",
+          "score": 0.85,
+          "confidence": 0.9,
+          "reported_coverage": 1.0,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.0,
+          "assessed_after_verification": false,
+          "citations_passed": 0,
+          "citations": 3,
+          "loss_summary_citations": 1,
+          "direction_failures": 3
+        },
+        "congestion": {
+          "cause": "congestion",
+          "score": 0.85,
+          "confidence": 0.75,
+          "reported_coverage": 1.0,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.3333,
+          "assessed_after_verification": true,
+          "citations_passed": 1,
+          "citations": 3,
+          "loss_summary_citations": 1,
+          "direction_failures": 2
+        },
+        "mobility": {
+          "cause": "mobility",
+          "score": 0.65,
+          "confidence": 0.75,
+          "reported_coverage": 1.0,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.6667,
+          "assessed_after_verification": true,
+          "citations_passed": 2,
+          "citations": 3,
+          "loss_summary_citations": 1,
+          "direction_failures": 1
+        },
+        "witness": {
+          "cause": "malicious",
+          "score": 0.85,
+          "confidence": 0.75,
+          "reported_coverage": 0.5555555555555556,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.0,
+          "assessed_after_verification": false,
+          "citations_passed": 0,
+          "citations": 3,
+          "loss_summary_citations": 1,
+          "direction_failures": 3
+        }
+      },
+      "artifacts_sha256": {
+        "trace.json": "c5c965adffde95c3719c66de5ee751b5a9564f093672c4040d6a6d684e9427f3",
+        "reports.json": "50daf4316bdc3d34817196a2b43d9f52cbebd3fbc37d1b99bc40ac51594c25fa",
+        "roles/link.json": "f610dde9c3d7d80c130a5f09937c3bd0d861413d855bef58346e89c752192b21",
+        "roles/congestion.json": "46c5c2caf8c707425f97999c26652e71c4a99ee375aef1c92ef85ead2e8d6377",
+        "roles/mobility.json": "2357650b7d0bb151b52b9c9dfbae03005efa0d23ddfcb7938e652ad83b1d2863",
+        "roles/witness.json": "e617d9630f6d55b01463a26cfa706a6d4fd688ac3f6edc20c84635ce4b4fa437"
+      },
+      "command": "python -m iov_diagnosis.specialists --split medium_train --case-id MEDIUM_06584 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T07-live-MEDIUM_06584"
+    },
+    {
+      "case_id": "MEDIUM_08149",
+      "selection_reason": "congestion partial: avg_forwarding_delay_ms null (only such training case)",
+      "run_id": "T07-20261116T130012352408Z",
+      "git_revision": "b01dbad4e24992943f467d0af57316fd82d29d92",
+      "execution_status": "completed",
+      "agent_calls": 4,
+      "tool_calls": 4,
+      "prompt_tokens": 8190,
+      "completion_tokens": 1631,
+      "runtime_s": 17.573,
+      "correction_requested": [
+        "link",
+        "congestion",
+        "mobility",
+        "witness"
+      ],
+      "roles": {
+        "link": {
+          "cause": "link",
+          "score": 0.85,
+          "confidence": 0.9,
+          "reported_coverage": 1.0,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.0,
+          "assessed_after_verification": false,
+          "citations_passed": 0,
+          "citations": 3,
+          "loss_summary_citations": 1,
+          "direction_failures": 3
+        },
+        "congestion": {
+          "cause": "congestion",
+          "score": 0.5,
+          "confidence": 0.4,
+          "reported_coverage": 0.6666666666666666,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.3333,
+          "assessed_after_verification": true,
+          "citations_passed": 1,
+          "citations": 3,
+          "loss_summary_citations": 1,
+          "direction_failures": 2
+        },
+        "mobility": {
+          "cause": "mobility",
+          "score": 0.5,
+          "confidence": 0.6,
+          "reported_coverage": 1.0,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.3333,
+          "assessed_after_verification": true,
+          "citations_passed": 1,
+          "citations": 3,
+          "loss_summary_citations": 0,
+          "direction_failures": 2
+        },
+        "witness": {
+          "cause": "malicious",
+          "score": 1.0,
+          "confidence": 0.95,
+          "reported_coverage": 1.0,
+          "coverage_matches_tool": true,
+          "abstain": false,
+          "verification": 0.0,
+          "assessed_after_verification": false,
+          "citations_passed": 0,
+          "citations": 3,
+          "loss_summary_citations": 1,
+          "direction_failures": 3
+        }
+      },
+      "artifacts_sha256": {
+        "trace.json": "aa07d18d73d51564ea7527e56df02ad0688f825078f585ffe96de0b35fe40556",
+        "reports.json": "7996662d1ba10247a2c6f315d4a313482259cc43e15019759986f5bab536cfaa",
+        "roles/link.json": "83c58a40fbfff89558f86643699f7ddacbc57323c61b029955b4aefe1acf76d1",
+        "roles/congestion.json": "57acf60a986cdbb70d4c3db3c8e5f060d0391cf0ca36bb2f33f23bf92d5e183e",
+        "roles/mobility.json": "97f4d142982986d27a0a785d4a89b4b17d8cf25c2006391e162262764028ace4",
+        "roles/witness.json": "95898e158c3d19ad1d2a14658d805e1df89c72110858a038231cc5d90cbef2ae"
+      },
+      "command": "python -m iov_diagnosis.specialists --split medium_train --case-id MEDIUM_08149 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T07-live-MEDIUM_08149"
+    }
+  ],
+  "isolation_checks": {
+    "citations_total": 36,
+    "in_own_view": 36,
+    "exact_value_match": 36,
+    "cross_role_markers_in_requests": 0,
+    "reported_coverage_matches_tool": "12/12 reports",
+    "missing_fields_cited": 0
+  },
+  "findings": [
+    "Execution, role/cause mapping, scope isolation and coverage reporting behaved as specified on all 12 live reports.",
+    "Only 10/36 citations passed. Link (0/9) and witness (0/9) never verified in any case, so both roles are unassessed after the first round on all three cases; under the arbiter this blocks any malicious verdict before T09 correction.",
+    "10/36 citations used loss_summary.observed_shortfall_fraction, which by design cannot establish a cause. Link cited mean RSSI between -49 and -68 dBm as weak although the policy cutoff is -75 dBm. Witness cited raw overheard counts (no direction rule) instead of the per-monitor raw_sources.*.observed_shortfall_fraction fields present in its view.",
+    "On MEDIUM_06584 the witness noted that no neighbor reports were available yet scored malicious 0.85 at a 0.19 local shortfall; the verifier rejected all its citations. On MEDIUM_08149 congestion named the missing delay field and lowered confidence to 0.4.",
+    "No medium_train case has an entirely unavailable causal view, so live full abstention cannot be exercised on training data; the code path remains covered by Damjan's mock verification. Masked-field behavior belongs to E2 (T16)."
+  ],
+  "status": "accepted with recorded limitations; citation-quality findings forwarded to T09 correction and T13 prompt review"
+}

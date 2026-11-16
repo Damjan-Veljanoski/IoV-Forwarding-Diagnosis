@@ -65,7 +65,7 @@ The laptop dispatcher passed 82 tests and mock supported/missing-data/partial-fa
 .\.venv\Scripts\python.exe -m iov_diagnosis.specialists --split medium_train --case-id MEDIUM_01210 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T07-live
 ```
 
-This is a pending real-model command, not a claimed GPU result. Return trace.json, roles/*.json, reports.json, run_manifest.json, environment/model identity and failures. Include a suitable additional training case demonstrating abstention on unavailable causal evidence. [SPECIALISTS.md](SPECIALISTS.md) explains scope and interpretation. T07 stays open for those results. T09 correction/debate and final arbitration remain separate.
+Executed and accepted 16 November on MEDIUM_01210, MEDIUM_06584 and MEDIUM_08149, with recorded limitations; see [live acceptance](artifacts/specialists/T07_live_acceptance.json). Return trace.json, roles/*.json, reports.json, run_manifest.json, environment/model identity and failures. Include a suitable additional training case demonstrating abstention on unavailable causal evidence. [SPECIALISTS.md](SPECIALISTS.md) explains scope and interpretation. T07 stays open for those results. T09 correction/debate and final arbitration remain separate.
 
 ## T09 after specialist acceptance: integrated workflow
 
