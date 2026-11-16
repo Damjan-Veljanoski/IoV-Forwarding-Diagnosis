@@ -181,6 +181,7 @@ Osama's GPU PC (RTX 3090, Ollama 0.40.16, qwen3.5:9b Q4_K_M) has run the live T0
 .\.venv\Scripts\python.exe -m iov_diagnosis.diagnose --split medium_train --case-id MEDIUM_01210 --role congestion --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T05-live-smoke
 .\.venv\Scripts\python.exe -m iov_diagnosis.specialists --split medium_train --case-id MEDIUM_01210 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T07-live
 .\.venv\Scripts\python.exe -m iov_diagnosis.collaborate --split medium_train --case-id MEDIUM_01210 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T09-live
+Set-Content -LiteralPath artifacts/local/T10-T12-cases.json -Encoding utf8 -Value '["MEDIUM_00486","MEDIUM_01210","MEDIUM_06968","MEDIUM_00009","MEDIUM_01688","MEDIUM_00948","MEDIUM_00261","MEDIUM_00433","MEDIUM_07769","MEDIUM_05679","MEDIUM_06584","MEDIUM_06069","MEDIUM_08149"]'
 .\.venv\Scripts\python.exe -m iov_diagnosis.batch --cases artifacts/local/T10-T12-cases.json --methods threshold random_forest single_agent collaborative verifier_off --repeats 2 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T10-T12-live
 .\.venv\Scripts\python.exe -m iov_diagnosis.batch_score --run-dir artifacts/local/T10-T12-live
 ```

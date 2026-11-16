@@ -271,8 +271,13 @@
       "server_default": "the tray Ollama server runs OLLAMA_NUM_PARALLEL=1 (server.log), so concurrent clients only queue",
       "method": "temporary second server: OLLAMA_HOST=127.0.0.1:11435 OLLAMA_NUM_PARALLEL=2 ollama serve; two batch processes on disjoint halves of the same 13 cases (artifacts/local/T12-p2-A, -B), single_agent/collaborative/verifier_off x1, scratch model config differing only in base_url; server stopped afterwards and GPU memory confirmed free",
       "result": "39/39 completed; same work took 625.9 s summed at concurrency 1 vs about 397.2 s wall (first to last trace/outcome write; preflight excluded) at concurrency 2: about 1.58x throughput. Per-call latency rose (collaborative 32.0 s vs 23.9 s per case).",
-      "agreement": "37/39 diagnoses matched the concurrency-1 run; collaborative MEDIUM_00261 (benign -> insufficient_evidence) and MEDIUM_00009 (insufficient_evidence -> benign) changed. Concurrency therefore changes outputs and must be fixed and reported for all frozen runs.",
-      "speedup_used": 1.576
+      "agreement": "Against the warm tray-server concurrency-1 run, concurrency 2 changed 2/39 diagnoses (collaborative MEDIUM_00261 benign -> insufficient_evidence, MEDIUM_00009 insufficient_evidence -> benign).",
+      "speedup_used": 1.576,
+      "control": {
+        "method": "fresh temporary server on 127.0.0.1:11435 with OLLAMA_NUM_PARALLEL=1, same 13 cases x three LLM methods x1, one batch process (artifacts/local/T12-p1-fresh-control); stopped afterwards, GPU memory confirmed free",
+        "result": "39/39 completed in 607.0 s summed runtime. Versus the warm concurrency-1 run: 1/39 diagnosis changed (collaborative MEDIUM_00261, the same change seen at concurrency 2) and 29/39 token counts identical. Versus the concurrency-2 run: 1/39 changed (collaborative MEDIUM_00009).",
+        "interpretation": "The MEDIUM_00261 flip comes from server/cache state (fresh versus warm), not concurrency; only MEDIUM_00009 is attributable to concurrency 2. Both effects are about 1 in 39 on borderline collaborative cases. Frozen runs need a fixed concurrency and a defined server state (for example a fresh Ollama restart before each batch), both recorded in the T13 protocol."
+      }
     },
     "forecast_gpu_hours": {
       "blocks": {
@@ -316,7 +321,9 @@
     "needed_from_damjan": [
       "validation plan: medium_validation manifest (recommended: all 1,000 once at the current v2 prompts), tuned parameters and repetitions",
       "B3 prompt parity decision: single_agent accused 6/6 honest relays in the 13-case pilot and lacks the v2 citation rules; if its prompt changes, its validation run must wait",
-      "T13 freeze timing, repetitions and concurrency"
+      "T13 freeze timing, repetitions and concurrency",
+      "Concurrency 2 with the current runner means two batch processes on disjoint case halves, which gives two protocol_sha256 values per split/method set; the T13 freeze must publish a marker per half (or add runner support for concurrency), and T17 must join both run IDs per split.",
+      "Server-state rule for frozen runs (fresh Ollama restart before each batch is recommended), because warm versus fresh state flipped 1/39 diagnoses in the control."
     ],
     "re_arbitration": "iov_diagnosis.review accepts --policy, so saved validation reports can be re-arbitrated offline under tuned theta/kappa/K_min/witness settings; debate and correction triggers do not use those thresholds (verification_min does), so one validation pass at the v2 prompts is largely threshold-independent"
   }
