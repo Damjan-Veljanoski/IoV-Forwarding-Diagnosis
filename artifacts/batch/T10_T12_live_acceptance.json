@@ -255,52 +255,69 @@
       "hard_stress_test": 1000,
       "case_heldout_test": 500
     },
-    "forecast_gpu_hours_concurrency_1": {
-      "medium_test_x1": {
-        "hours_mean": 12.7,
-        "hours_p90": 18.5
-      },
-      "medium_test_x3": {
-        "hours_mean": 38.0,
-        "hours_p90": 55.4
-      },
-      "medium_test_x5": {
-        "hours_mean": 63.3,
-        "hours_p90": 92.4
-      },
-      "all_four_test_splits_x1": {
-        "hours_mean": 38.0,
-        "hours_p90": 55.4
-      },
-      "all_four_test_splits_x3": {
-        "hours_mean": 114.0,
-        "hours_p90": 166.3
-      },
-      "all_four_test_splits_x5": {
-        "hours_mean": 190.0,
-        "hours_p90": 277.1
-      },
-      "medium_validation_x1": {
-        "hours_mean": 12.7,
-        "hours_p90": 18.5
-      },
-      "medium_validation_x3": {
-        "hours_mean": 38.0,
-        "hours_p90": 55.4
-      },
-      "medium_validation_x5": {
-        "hours_mean": 63.3,
-        "hours_p90": 92.4
-      }
-    },
-    "available_window": "about 4.5 days (roughly 105 wall-clock hours) from the evening of 16 Nov to the internal 21 Nov target, minus a reproduction/demo reserve of about 10 h and any T13 validation runs",
-    "five_repeat_budget": "all four test splits x 5 repetitions x 3 LLM methods = 190 h mean / 277 h p90: does not fit. medium_test alone x 5 = 63 h mean / 92 h p90: fits only if nothing else runs.",
+    "available_window": "Task board due dates: T14 18-19 Nov, T15 19 Nov, T17 analysis 20 Nov. From about 18:00 Dubai on 16 Nov to the end of 19 Nov is about 78 h of GPU wall time, before reserving time for T18/T19 reproduction/demo. Frozen runs cannot start until Damjan publishes the T13 freeze.",
+    "five_repeat_budget": "Five repetitions of three LLM methods: medium_test alone 63 h mean at concurrency 1 (40 h at concurrency 2); all four test splits 190 h (121 h). Neither fits beside validation and the secondary splits by 19 Nov.",
     "fallback_decision": [
-      "Run E1 (single_agent, collaborative) and E4 (verifier_off) on medium_test first, with 3 repetitions (brief minimum): about 38 h mean / 55 h p90.",
-      "Run easy, hard and held-out test splits with 1 repetition each: about 25 h mean / 37 h p90; justified by the measured near-determinism.",
-      "Defer E7 (second model) and optional E6 orchestration variants unless time remains; CPU baselines need no GPU time.",
-      "Reassess after the first frozen medium_test repetition using its measured timing; concurrency above 1 is untested and could shorten this."
+      "Repetitions: medium_test x3 for E1 (single_agent, collaborative) and E4 (verifier_off); easy, hard and held-out x1. Measured near-determinism (39/39 repeated diagnoses identical at concurrency 1) means extra repetitions mostly duplicate outputs; whether three near-identical runs satisfy the brief's 'at least three stochastic main runs' needs Damjan's reading at T13.",
+      "Scope: T15 secondary splits run E1 only; verifier_off on them is optional (+10.3 h at concurrency 1) because T14, not T15, names E4.",
+      "Concurrency: preferred concurrency 2 (core total about 41.6 h vs 65.7 h at concurrency 1), fixed for every frozen run and recorded, if the T13 freeze adopts it; otherwise concurrency 1 (65.7 h core, 93.3 h upper bound).",
+      "Defer E7 (second model) and optional E6 variants; CPU baselines need no GPU time.",
+      "Deadlines implied for Damjan: validation plan by the morning of 17 Nov and the T13 freeze by about 00:00 on 18 Nov (Dubai) for concurrency 2; earlier for concurrency 1, which leaves only about 12 h of margin.",
+      "Reassess after the first frozen medium_test repetition with its measured timing."
     ],
-    "status": "accepted; fallback recorded as Osama's T12 decision, final repetition counts belong in the T13 frozen protocol"
+    "status": "accepted; forecast and fallback are Osama's T12 decision (refinements R37); final repetitions and concurrency belong in the T13 frozen protocol",
+    "forecast_note": "Superseded the first forecast: it used the Nov 21 package target and labelled cases x per-case p90 as p90. Totals below use measured means; the p90-based figures are conservative upper bounds, not percentiles of a 1,000-case sum.",
+    "concurrency_measurement": {
+      "server_default": "the tray Ollama server runs OLLAMA_NUM_PARALLEL=1 (server.log), so concurrent clients only queue",
+      "method": "temporary second server: OLLAMA_HOST=127.0.0.1:11435 OLLAMA_NUM_PARALLEL=2 ollama serve; two batch processes on disjoint halves of the same 13 cases (artifacts/local/T12-p2-A, -B), single_agent/collaborative/verifier_off x1, scratch model config differing only in base_url; server stopped afterwards and GPU memory confirmed free",
+      "result": "39/39 completed; same work took 625.9 s summed at concurrency 1 vs about 397.2 s wall (first to last trace/outcome write; preflight excluded) at concurrency 2: about 1.58x throughput. Per-call latency rose (collaborative 32.0 s vs 23.9 s per case).",
+      "agreement": "37/39 diagnoses matched the concurrency-1 run; collaborative MEDIUM_00261 (benign -> insufficient_evidence) and MEDIUM_00009 (insufficient_evidence -> benign) changed. Concurrency therefore changes outputs and must be fixed and reported for all frozen runs.",
+      "speedup_used": 1.576
+    },
+    "forecast_gpu_hours": {
+      "blocks": {
+        "validation_x1_three_methods": {
+          "concurrency_1_mean_h": 12.7,
+          "concurrency_1_upper_bound_h": 18.5,
+          "concurrency_2_mean_h": 8.0
+        },
+        "medium_test_x3_E1_E4": {
+          "concurrency_1_mean_h": 38.0,
+          "concurrency_1_upper_bound_h": 55.4,
+          "concurrency_2_mean_h": 24.1
+        },
+        "secondary_tests_x1_E1_only": {
+          "concurrency_1_mean_h": 15.0,
+          "concurrency_1_upper_bound_h": 19.4,
+          "concurrency_2_mean_h": 9.5
+        },
+        "secondary_tests_x1_verifier_off_extra": {
+          "concurrency_1_mean_h": 10.3,
+          "concurrency_1_upper_bound_h": 17.5,
+          "concurrency_2_mean_h": 6.5
+        }
+      },
+      "core_total": {
+        "concurrency_1_mean_h": 65.7,
+        "concurrency_1_upper_bound_h": 93.3,
+        "concurrency_2_mean_h": 41.6
+      },
+      "core_total_plus_verifier_off_on_secondary": {
+        "concurrency_1_mean_h": 76.0,
+        "concurrency_1_upper_bound_h": 110.8,
+        "concurrency_2_mean_h": 48.1
+      },
+      "scope_definitions": {
+        "core": "T13 validation x1 (three LLM methods), T14 E1+E4 on medium_test x3, T15 E1 on easy/hard/held-out x1"
+      }
+    }
+  },
+  "t13_handoff": {
+    "needed_from_damjan": [
+      "validation plan: medium_validation manifest (recommended: all 1,000 once at the current v2 prompts), tuned parameters and repetitions",
+      "B3 prompt parity decision: single_agent accused 6/6 honest relays in the 13-case pilot and lacks the v2 citation rules; if its prompt changes, its validation run must wait",
+      "T13 freeze timing, repetitions and concurrency"
+    ],
+    "re_arbitration": "iov_diagnosis.review accepts --policy, so saved validation reports can be re-arbitrated offline under tuned theta/kappa/K_min/witness settings; debate and correction triggers do not use those thresholds (verification_min does), so one validation pass at the v2 prompts is largely threshold-independent"
   }
 }
