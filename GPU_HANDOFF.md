@@ -79,6 +79,8 @@ Executed 16 November; the v1 blocker ([record](artifacts/orchestration/T09_live_
 
 ## T10 matched acceptance, then T12 timing
 
+Damjan's T13 laptop preparation is now available: [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md), configs/experiment_plan.json and scripts/prepare_protocol.py. Generate a fresh local candidate bundle from the matching revision/environment. After completing T10/T12, its commands.json supplies exact CPU/GPU medium_validation jobs without waiting for another approval. Supply completed evidence references, budget and validation run/score directories in a copy of readiness.template.json; pending records cannot create a freeze. The final configuration decisions/frozen manifest remain Damjan's actual deliverable before test runs. In particular, report the B3 guidance disparity, witness/benign coverage and retained failure rates. No inference code/prompt/current model setting changed for this tooling; preserve the fixed revision for any in-progress run.
+
 The comparator and batch implementation pass 114 tests and mock/CPU checks. After live T02/T05/T07/T09, use the identical recorded training case list for CPU and GPU batches; Osama can prepare it directly:
 
 ```powershell

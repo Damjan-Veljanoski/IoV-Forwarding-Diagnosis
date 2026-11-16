@@ -41,6 +41,8 @@ Use [GPU_HANDOFF.md](GPU_HANDOFF.md). Damjan publishes implementation/configurat
 
 **T10 laptop checkpoint, 15 November:** the single-agent comparator, explicitly defined neutral verifier-off variant, five-method batch runner and separate scorer are implemented. All 114 tests, eight matched mock terminals/resume/failure checks and a two-prediction CPU-only smoke pass. [Batch protocol](BATCH_RUNNER.md) defines evidence access, same-seed repeats, CPU-once accounting, conservative interrupted-result retention and the test-freeze guard. Osama owns live acceptance and T12 timing. Damjan can prepare manifests and reproduction tooling now; no real-model quality or throughput is claimed.
 
+**T13 laptop checkpoint, 16 November:** [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) and configs/experiment_plan.json define the current E1/E4 validation candidate, separate supplied test jobs, CPU-once/five-LLM-repeat counts and pending configuration decisions. Scripts/prepare_protocol.py generates audited ID-only manifests and exact runner signatures, checks readiness/validation artifacts and creates freeze markers only when evidence is complete. All 125 tests pass; official preparation/refusal checks made no inference calls or test projections. T13 stays Waiting for Osama's T10/T12/validation evidence and actual candidate selection; no official freeze exists. B3 v1 versus specialist v2 domain guidance is an explicit unresolved comparison decision, and witness/benign coverage must be assessed on validation. Scripts are outside the inference fingerprint, so this preparation alone does not invalidate ongoing fixed-revision GPU work.
+
 ## Data contract
 
 | Supplied file inside the archive | Windows | Purpose |

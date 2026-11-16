@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "status": "development_candidate_not_frozen",
+  "core_experiments": ["E1", "E4"],
+  "methods": {
+    "cpu": ["threshold", "random_forest"],
+    "gpu": ["single_agent", "collaborative", "verifier_off"]
+  },
+  "validation": {
+    "split": "medium_validation",
+    "repetitions": 1,
+    "selection": "Evaluate the current candidate on all validation cases. Preserve every candidate/run if settings change; do not select from test scores. No automated parameter search is declared here."
+  },
+  "evaluation": {
+    "splits": ["medium_test", "easy_test", "hard_stress_test", "case_heldout_test"],
+    "llm_repetitions": 5,
+    "minimum_stochastic_repetitions": 3,
+    "seed_rule": "Same configured seed per method/repetition, as in configs/batch.json; repetitions remain separately scored.",
+    "priority": "medium_test E1/E4 first; report remaining supplied splits separately"
+  },
+  "feature_decision": "Retain all 37 numeric RF features and 13 training-fitted missing indicators; do not refit or prune in preparation.",
+  "required_decisions": ["b3_guidance_fairness", "policy_and_witness_validation", "retained_features_and_rf", "limits_and_repetitions"],
+  "extensions": "E2/E3/E5/E6/E7 need their own implemented, versioned definitions before execution; E8 is evaluation-side subgroup analysis. This core plan neither implements nor silently defers them."
+}
