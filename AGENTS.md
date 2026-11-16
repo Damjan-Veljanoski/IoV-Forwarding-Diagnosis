@@ -21,3 +21,11 @@ Update the task row and add a dated log entry with the check, outcome, artifact 
 ## Current execution ownership
 
 Updated 15 November 2026: Damjan owns laptop code, mocks, CPU baselines, analysis and integration; Osama owns all real-model/GPU execution. Use TASKS.md and GPU_HANDOFF.md for mixed-task acceptance. Laptop implementation can proceed with mocks before GPU setup; keep live-run acceptance open and label mocks explicitly. Return raw runs with versioned revision/config/case lists and real environment/model/cost records. Do not evaluate test splits before the shared T13 freeze. Record actual operator contributions, not just assigned ownership.
+
+## Independent completion policy (16 November 2026)
+
+The user authorizes Osama and the assistant working with him to execute, validate and close his GPU work without waiting for Damjan's approval or a separate review chat. After the documented acceptance checks pass, save the evidence, update TASKS.md/PROJECT_LOG.md and continue to the next task whose actual prerequisites are satisfied. A review means checking evidence; it does not require Damjan as approver. Later cross-checks by Damjan are nonblocking.
+
+Wait for Damjan only when a concrete deliverable from his work is required and absent, such as a code fix/extension, validation configuration or T13 frozen protocol/case manifest. Record the exact missing artifact, owner and next check; continue other unblocked work. Do not introduce approval dependencies. Osama owns his timing measurements and compute forecast under T12, including documented runtime/fallback choices within PLAN.md. For mixed tasks, close the whole task only when both implementation and execution acceptance evidence exist; otherwise record the completed GPU portion without waiting to start unrelated GPU work.
+
+This authorization preserves the supplied partitions, observable-only inference, saved failures, acceptance checks and configuration freeze before tests. Damjan produces the T13 configuration/manifest deliverable; Osama checks that it matches the intended run, then starts frozen GPU runs without another approval. Version any configuration/protocol changes and identify affected runs. Never mark an unpassed check complete or fabricate missing prerequisite evidence.

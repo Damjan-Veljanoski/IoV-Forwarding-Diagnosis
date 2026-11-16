@@ -2,6 +2,8 @@
 
 15 November 2026. Damjan's laptop implementation is verified. **T10 stays open for Osama's live matched-model, timing and token acceptance.** Mock comparisons below are integration checks, not measured LLM performance. All **114 tests pass**.
 
+**16 November execution policy:** Osama validates and records his own live acceptance evidence, marks T10 Done when all checks pass and continues to T12 without waiting for Damjan approval. He can prepare fixed training acceptance/pilot case lists and compute the timing forecast himself. Damjan supplies genuine missing implementation/configuration deliverables, including the T13 frozen protocol/case manifests before tests. A later cross-check by Damjan is nonblocking. See GPU_HANDOFF.md for the dependency map.
+
 ## Methods and matching
 
 The registered methods are threshold (B1), random_forest (B2), single_agent (B3), collaborative, and verifier_off (E4). Configs/batch.json versions their definitions and repeat/resume policy. RF uses the saved full-feature T26 model (200 trees, minimum leaf size 2), without retraining. Threshold uses the saved 0.75 validation-selected configuration. The runner does no feature selection or threshold search.
@@ -16,7 +18,7 @@ CPU baselines run **once per case at repetition 0**. LLM methods run once per re
 
 The E4 variant disables report citation filtering/discounting and the entire correction/retry loop. Schema, dispatched role/cause, computed coverage, unavailable-data abstention, deterministic witness gate and benign-assessment requirements remain. Active reports use **verification weight 1**, retaining confidence x coverage x own score. No citation is falsely marked passed: peer passed-citation lists are empty in this condition.
 
-The mandatory own-view safeguard for **changed debate scores** remains: that narrow guard runs the own-view checker to decide rollback, without using its verification fraction as the ablated fusion weight or adding corrections. Debate trigger, frozen score snapshot, budgets and final deterministic arbitration otherwise remain. This operational definition is explicit because the project's instructions preserve own-view debate checks. The ablation is not a claim that every evidence check in the program is removed. Live E4 results and this interpretation must be reviewed before T13 freeze.
+The mandatory own-view safeguard for **changed debate scores** remains: that narrow guard runs the own-view checker to decide rollback, without using its verification fraction as the ablated fusion weight or adding corrections. Debate trigger, frozen score snapshot, budgets and final deterministic arbitration otherwise remain. This operational definition is explicit because the project's instructions preserve own-view debate checks. The ablation is not a claim that every evidence check in the program is removed. Osama checks live E4 results against this definition and records discrepancies for T13; no separate approval is needed.
 
 ## CPU-only command: usable before GPU setup
 
@@ -39,14 +41,14 @@ The verifier generates explicit mock inputs under artifacts/local and records ex
 
 ## Pending command for Osama
 
-After the passed T02 environment and T05/T07/T09 live checks, provide the same agreed training case-list file:
+After the passed T02 environment and T05/T07/T09 live checks, use the same recorded training case-list file across methods. Osama can prepare it directly:
 
 ```powershell
 .\.venv\Scripts\python.exe -m iov_diagnosis.batch --cases artifacts/local/T10-cases.json --methods single_agent collaborative verifier_off --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T10-live
 .\.venv\Scripts\python.exe -m iov_diagnosis.batch_score --run-dir artifacts/local/T10-live
 ```
 
-This command has not run against a real model. Live LLM batches require a ready T02 record reporting verified inference, the configured tag and a nonempty model digest. That is a linked provenance check, not server/hardware attestation. Record actual machine/model identity. Use `--repeats` only under the agreed pilot/evaluation plan; five is the proposed main-run target, not a measured compute guarantee. Default repeats is one. Osama returns run/score manifests, predictions, raw case traces and failures. Real-model correctness, throughput, context fit and cancellation remain pending.
+This command has not run against a real model. Live LLM batches require a ready T02 record reporting verified inference, the configured tag and a nonempty model digest. That is a linked provenance check, not server/hardware attestation. Record actual machine/model identity. Use `--repeats` under the versioned pilot/evaluation plan; five is the proposed main-run target, not a measured compute guarantee. Default repeats is one. Osama records and validates run/score manifests, predictions, raw case traces and failures, then continues without an approval wait. Real-model correctness, throughput, context fit and cancellation remain pending.
 
 ## Resume and durable accounting
 
@@ -66,7 +68,7 @@ Predictions.jsonl is a rebuildable cache of authoritative records. A complete ba
 
 Inference imports no scorer and reads no ground truth. `python -m iov_diagnosis.batch_score` is a separate evaluation command: it checks terminal/trace integrity and archive identity, loads scoring-only labels, then scores every expected group using the existing three-class accounting. Partial runs keep missing predictions as failures. Wrongful simulated ledger loss is computed on the evaluation side; missing ledger events are counted as unmeasured. Each score invocation creates a new timestamped result set with contributing terminal hashes; scores/latest.json is only a pointer. Scoring never launches inference or edits raw results.
 
-Training/validation runs are development. Before any test partition is projected, the runner requires a reviewed freeze JSON with version 1, status frozen, and protocol_sha256 equal to the exact planned protocol. That binds its case list, model/configs/source/runtime and methods. T13 can use batch.protocol_for(...) and batch.hashed(...) to prepare/review this identity without inference; T10 does not manufacture an official freeze. The marker is a versioned process gate, not a cryptographic approval authority. All actual supplied test partitions remain unmeasured; tests use only a separately generated synthetic test-named archive to exercise the gate.
+Training/validation runs are development. Before any test partition is projected, the runner requires the published T13 freeze JSON with version 1, status frozen, and protocol_sha256 equal to the exact planned protocol. That binds its case list, model/configs/source/runtime and methods. Damjan produces this configuration/manifest deliverable; Osama checks the published identity and starts when it matches, without another approval. T13 can use batch.protocol_for(...) and batch.hashed(...) to prepare/check this identity without inference; T10 does not manufacture an official freeze. The marker is a versioned process gate, not a cryptographic approval authority. All actual supplied test partitions remain unmeasured; tests use only a separately generated synthetic test-named archive to exercise the gate.
 
 ## Acceptance evidence
 

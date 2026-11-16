@@ -47,7 +47,7 @@ Replay of the synthetic abstention yields insufficient evidence from a partial r
 
 All **73 tests passed**. Tests cover four role scopes/shared loss context, own-view citations, schemas/coverage/unavailable data, payload/output/usage limits, model identity, timeout/HTTP/offline failures, no retries, no saved thinking, durable CLI success/failure, output preservation and failed-replay rejection. HTTP behavior is simulated; no real LLM/GPU is used. The verification command exercises the real CLI on MEDIUM_01210 with synthetic success/failure responses and deterministic replay. It retains raw traces locally and saves concise commands, run IDs, statuses and hashes in [verification](artifacts/model_adapter/verification.json).
 
-T05 closes after Osama's real inference and replay evidence. Damjan can start T07 laptop work using this adapter without waiting. Existing baselines, RF settings, feature-study results and six data partitions are unchanged.
+T05 closes when Osama runs and validates the real inference/replay evidence against these checks. Under the 16 November independent completion policy, he marks it Done, records evidence and proceeds to T07 without Damjan approval. Existing baselines, RF settings, feature-study results and six data partitions are unchanged.
 
 T07 laptop dispatch is now implemented and mock-verified; see [SPECIALISTS.md](SPECIALISTS.md). T05 acceptance remains unchanged and its original source was reused without modification. The expanded suite has 82 passing tests.
 

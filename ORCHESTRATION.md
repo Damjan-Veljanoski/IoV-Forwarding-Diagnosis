@@ -57,7 +57,7 @@ After real T02/T05/T07 checks:
 .\.venv\Scripts\python.exe -m iov_diagnosis.collaborate --split medium_train --case-id MEDIUM_01210 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T09-live
 ```
 
-This command has not run on a real model. Return all artifacts, the actual environment/model identity and failures. Additional training traces must exercise correction/debate and unavailable evidence as encountered; naturally occurring model mistakes are not guaranteed on the first case. T09 stays open until live integration is reviewed. The CLI permits medium_train only. Matched single-agent/batch/verifier-off execution remains T10; validation selection/freeze and final tests remain later tasks.
+This command has not run on a real model. Return all artifacts, the actual environment/model identity and failures. Additional training traces must exercise correction/debate and unavailable evidence as encountered; naturally occurring model mistakes are not guaranteed on the first case. Osama validates the live integration against these requirements, records evidence and closes T09 when acceptance passes; no Damjan approval is required under the 16 November policy. He then proceeds to T10. The CLI permits medium_train only; validation selection/freeze and final tests remain later tasks. Missing laptop fixes can block the dependent check, while unrelated ready work continues.
 
 ## Evidence and next step
 

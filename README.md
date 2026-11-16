@@ -16,6 +16,8 @@ Given one relay observation window, can four specialists distinguish malicious f
 
 **Current state, 16 November 2026 (Dubai).** Damjan owns laptop development, CPU baselines and analysis; Osama owns GPU setup and real-model inference. T01 awaits the portal cutoff. T02 is approved: laptop readiness and Osama's real GPU-PC setup/inference records passed [review](artifacts/setup/T02_review.json). T05/T07/T09/T10 laptop implementations are complete with 114 passing tests; real diagnosis acceptance remains Osama's next work. T03/T04/T06/T08/T11/T23/T24/T25/T26 are complete; the selected full-feature T26 forest has validation macro-F1 0.911633 and FAR 12/501. Final configuration freeze remains T13. The internal target is a submission-ready package on **Saturday 21 November**. The course brief pairs Monday with 22 November, which falls on Sunday. See [GPU handoff](GPU_HANDOFF.md).
 
+**Independent GPU workflow, 16 November:** Osama checks the documented acceptance evidence, closes his GPU milestones and continues without waiting for Damjan's approval. He waits only for a missing prerequisite from Damjan's work, such as code, an extension or the T13 frozen configuration/case manifests. He can prepare training acceptance/pilot cases and finish T12's timing/forecast himself. Full details and the dependency map are in [GPU_HANDOFF.md](GPU_HANDOFF.md). The freeze remains required before test runs.
+
 ## Source materials
 
 The Assignment 2 report and deck are the final supplied revision, dated 29 October 2026. [The revision comparison](ASSIGNMENT2_CHANGES.md) lists the changes and implementation impacts.

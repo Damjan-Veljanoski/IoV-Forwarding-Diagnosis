@@ -13,6 +13,23 @@ Ownership updated 15 November 2026 by the user. Damjan handles laptop work; Osam
 
 T05 laptop implementation passed 73 tests and mock CLI/replay checks. Its real training-case acceptance requires T02 and returned GPU evidence. Similar mixed tasks can be built with mocks, but stay open until required real runs pass. Mock results are not model performance. Mock evidence will be kept separate from Osama's pending real-inference acceptance.
 
+## Continue without approval (16 November update)
+
+Osama and his assistant may run, validate and close GPU milestones independently. **Do not wait for Damjan to approve a successful run or task.** Check the documented acceptance evidence, save it, update the task/log and proceed. Later review by Damjan is a nonblocking cross-check. The existing live acceptance requirements still apply; a process exiting successfully alone does not establish all checks passed.
+
+T02 is Done and T05 is Ready. Follow T05 → T07 → T09 → T10, then finish T12 timing/forecast. The required laptop implementations already exist. Osama can select and record suitable training cases for missing-evidence/correction/debate checks and the timing pilot; he does not need Damjan to send a bespoke case list for these development checks. Use the versioned settings, retain failures, and record a fixed case list shared across compared methods. Routine execution, evidence validation and documented compute/fallback decisions within PLAN.md do not need permission.
+
+| GPU work | Actual prerequisite from Damjan |
+|---|---|
+| T05/T07/T09/T10 live acceptance | Existing laptop code is available. Wait only if a discovered defect requires a missing code fix; other ready work can continue. |
+| T12 timing and compute forecast | None beyond the implemented methods and their acceptance. Osama measures and computes the forecast; Damjan can cross-check it later. |
+| T13 model-side validation | Use the published validation settings/scope; Osama can prepare matched case lists from that scope. Wait only for a missing required configuration/implementation decision from Damjan's work. Return evidence as it completes; no separate approval is needed. |
+| T14/T15 frozen GPU evaluations | Damjan's published T13 frozen configuration/protocol and case manifests. Once available and checked, start without requesting approval. CPU baseline/reconciliation work can proceed separately. |
+| T16 extensions | The particular extension's implementation/configuration and frozen experiment definition; do not wait for unrelated extensions. |
+| T18/T19 reproduction/demo | The particular reproduction/demo/replay implementation or published artifact needed by that step. Existing model-side setup and trace work can proceed independently. |
+
+When a prerequisite is missing, log its exact artifact/task and owner and continue any other unblocked GPU work. For mixed tasks, record the GPU portion complete if Damjan's remaining implementation/analysis is still absent; close the full task once all acceptance evidence exists. Do not create a blanket approval dependency. Preserve the T13 freeze before any test projection; creating that configuration/manifest is Damjan's actual work, not a request to approve every subsequent run.
+
 ## First GPU assignment: T02
 
 Transfer/clone the agreed project revision with requirements.txt, scripts, package and configs. Obtain the original course dataset archive through authorized course access and keep it at the project root; do not distribute restricted data in a public handoff/release. Follow README's Python setup instructions using Python 3.11 or newer. Install/start Ollama, then run the versioned project's pending GPU-PC check:
@@ -26,7 +43,7 @@ Update, 16 November: Osama returned the [dependency record](artifacts/setup/gpu-
 
 ## Every subsequent run
 
-Damjan hands over a concrete code revision and dependency lock, config/prompt hashes, split/case manifest, method/repetition/seeds, exact command and expected counts. The GPU operator records their name, machine/model identity, exact command and run ID. Keep raw predictions separate from scored output, retain failed attempts, and return traces/predictions, run/environment manifests, timing/token data and failure logs. Record the fields required by PROJECT_LOG.md. Damjan reconciles counts and computes comparative metrics; both parties retain original artifacts.
+Use a concrete published code revision and dependency lock, config/prompt hashes, split/case manifest, method/repetition/seeds, exact command and expected counts. Damjan supplies configuration/implementation artifacts where required; Osama can prepare training acceptance/pilot manifests himself. The GPU operator records their name, machine/model identity, exact command and run ID. Keep raw predictions separate from scored output, retain failed attempts, and return traces/predictions, run/environment manifests, timing/token data and failure logs. Record the fields required by PROJECT_LOG.md. Osama checks his own run counts/acceptance before continuing; Damjan reconciles combined CPU/GPU outputs and comparative metrics later. Both parties retain original artifacts.
 
 Use medium_train for smoke/debug and timing. Run medium_validation only under the agreed selection plan. Do not execute any test evaluation until the shared T13 configuration freeze. No party changes prompts, thresholds, features or limits silently. The selected RF remains the full-feature 200-tree, leaf-size-2 development model; RF scoring/training runs on CPU and does not need GPU time. Record individual contributions when work is actually completed.
 
@@ -62,7 +79,7 @@ This command awaits real-model execution. Return trace.json, prediction.json, re
 
 ## T10 matched acceptance, then T12 timing
 
-The comparator and batch implementation pass 114 tests and mock/CPU checks. After live T02/T05/T07/T09, use the identical agreed training case list for CPU and GPU batches:
+The comparator and batch implementation pass 114 tests and mock/CPU checks. After live T02/T05/T07/T09, use the identical recorded training case list for CPU and GPU batches; Osama can prepare it directly:
 
 ```powershell
 New-Item -ItemType Directory -Force artifacts/local | Out-Null
@@ -73,4 +90,4 @@ Set-Content -LiteralPath artifacts/local/T10-cases.json -Value '["MEDIUM_01210"]
 
 This live command has not been executed. Return run/score manifests, terminal records, traces, exact environment/model identity, timing/tokens and failures. Check B3's four-view request fits actual context, all methods use matched model/options/cases, and partial-run resume preserves existing terminals. Completed accounting can contain failures; inspect counters/statuses. Source/config hashes are checked at startup/resume, so transfer a fixed revision and keep it unchanged while running. Check remote service state before resuming after a local timeout.
 
-[BATCH_RUNNER.md](BATCH_RUNNER.md) defines E4: neutral citation weights and no corrections, while structural/coverage/witness gates and own-view checks for changed debate scores remain. Review that precise interpretation before T13. T12 then measures at least ten fixed training windows per LLM method, including missing/slow cases, to forecast the proposed five repetitions. Mock timings are not a GPU estimate. Damjan prepares manifests, budget analysis and reproduction tools in parallel. No actual test split is projected before the reviewed protocol freeze.
+[BATCH_RUNNER.md](BATCH_RUNNER.md) defines E4: neutral citation weights and no corrections, while structural/coverage/witness gates and own-view checks for changed debate scores remain. Osama checks that interpretation against live behavior and records discrepancies for T13. T12 then measures at least ten fixed training windows per LLM method, including missing/slow cases, and Osama computes the forecast for the proposed five repetitions. Mock timings are not a GPU estimate. Damjan prepares frozen manifests and reproduction tools in parallel; any budget cross-check is nonblocking. No actual test split is projected before the published T13 protocol freeze.
