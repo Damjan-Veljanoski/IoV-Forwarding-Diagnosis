@@ -5,7 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from iov_diagnosis.decision import AgentReport, arbitrate, diagnose_reports, load_policy, verify_report, witness_gate
+from iov_diagnosis.decision import (AgentReport, DIRECTION_RULES, arbitrate, citation_rules, diagnose_reports, load_policy,
+                                    repair_guidance, supports_cause, verify_report, witness_gate)
 from iov_diagnosis.evidence import EVIDENCE_TOOLS
 from iov_diagnosis.data import parse_case
 from iov_diagnosis.ledger import MockLedger, wrongful_loss
@@ -31,6 +32,45 @@ class DecisionTests(unittest.TestCase):
         with self.assertRaises(ValueError): AgentReport.model_validate(raw)
         raw.pop("scores");raw["cause"] = "malicious"
         with self.assertRaises(ValueError): AgentReport.model_validate(raw)
+
+    def test_citation_rules_text_matches_verifier_thresholds(self):
+        # One concrete reference per rule; supports_cause must flip exactly at the stated threshold.
+        samples = {"link": ["raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean"],
+                   "congestion": [self.queue, "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent",
+                                  "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms"],
+                   "mobility": ["raw_sources.watchdog_direct_observation.observed_route_change_count",
+                                "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps#mean",
+                                "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg#observed_total_heading_change_deg"],
+                   "witness": ["raw_sources.watchdog_direct_observation.observed_shortfall_fraction"]}
+        for role, rules in DIRECTION_RULES.items():
+            text = citation_rules(role, self.policy)
+            self.assertIn("loss_summary", text)
+            for (description, op, key, unit), reference in zip(rules, samples[role], strict=True):
+                threshold = self.policy[key]
+                self.assertIn(f"{op} {threshold:g}{unit}", text)
+                at, past = (threshold, threshold + 1) if op == ">=" else (threshold, threshold - 1)
+                below = threshold - 0.5 if op == ">=" else threshold + 0.5
+                self.assertTrue(supports_cause(reference, at, role, self.policy))
+                self.assertTrue(supports_cause(reference, past, role, self.policy))
+                self.assertFalse(supports_cause(reference, below, role, self.policy))
+            self.assertIsNone(supports_cause("loss_summary.observed_shortfall_fraction", 0.9, role, self.policy))
+
+    def test_repair_guidance_explains_each_failed_citation(self):
+        raw = report(self.case, "congestion", self.queue, 97.0)
+        loss = EVIDENCE_TOOLS["congestion"](self.case)["loss_summary"]["observed_shortfall_fraction"]
+        raw["evidence_cited"] += [
+            {"field": loss["reference"], "value": loss["value"], "supports": "congestion", "stance": "supports"},
+            {"field": self.queue, "value": 97.0, "supports": "congestion", "stance": "opposes"},
+            {"field": "unknown", "value": 1, "supports": "congestion", "stance": "supports"}]
+        checked = verify_report(self.case, "congestion", raw, self.policy)
+        guidance = repair_guidance(self.case, "congestion", raw, checked, self.policy)
+        reasons = {(note["field"], note["reason"]) for note in guidance["failed_citations"]}
+        self.assertEqual(len(guidance["failed_citations"]), 3)
+        self.assertIn((loss["reference"], "this reference has no causal direction rule for your role and can never verify"), reasons)
+        self.assertIn((self.queue, "under the citation rules this value favours congestion, so it verifies only with stance supports"), reasons)
+        self.assertIn(("unknown", "reference is not in your citation_values"), reasons)
+        self.assertIn("verified supports citation", guidance["requirement"])
+        self.assertEqual(guidance["rules"], citation_rules("congestion", self.policy))
 
     def test_verifier_existence_value_direction_coverage(self):
         raw = report(self.case, "congestion", self.queue, 97.0)

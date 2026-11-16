@@ -11,13 +11,13 @@ from typing import Any, TypedDict
 from langgraph.graph import StateGraph, START, END
 
 from .data import ROOT
-from .decision import arbitrate, verify_report, witness_gate
+from .decision import arbitrate, repair_guidance, verify_report, witness_gate
 from .diagnose import build_request, run_case
 from .ledger import MockLedger
 from .ollama import ModelError, http_chat, validate_config
 from .specialists import ROLES
 
-CORRECTION_PROMPT = ROOT / "prompts/correction_v1.txt"
+CORRECTION_PROMPT = ROOT / "prompts/correction_v2.txt"
 DEBATE_PROMPT = ROOT / "prompts/debate_v1.txt"
 
 
@@ -171,8 +171,8 @@ class Context:
         entry = {"index": len(self.result["attempts"]), "role": role, "phase": phase}
         self.result["attempts"].append(entry)
 
-        def builder(view, role, config):
-            request = build_request(view, role, config)
+        def builder(view, role, config, policy=None):
+            request = build_request(view, role, config, policy)
             if phase != "first":
                 path = CORRECTION_PROMPT if phase == "correction" else DEBATE_PROMPT
                 request["messages"][0]["content"] += "\n" + path.read_text(encoding="utf-8")
@@ -228,6 +228,8 @@ def correct(state):
             break
         feedback = {"previous_report": deepcopy(ctx.reports.get(role)),
                     "validation_feedback": deepcopy(ctx.verified.get(role, {"error": "No valid report from the first attempt"}))}
+        if role in ctx.verified:
+            feedback["repair_guidance"] = repair_guidance(ctx.case, role, ctx.reports.get(role), ctx.verified[role], ctx.policy)
         trace = ctx.attempt(role, "correction", feedback)
         accepted = ctx.accept(role, trace)
         ctx.result["corrections"].append({"role": role, "accepted": accepted,

@@ -128,6 +128,9 @@ class AdapterTests(unittest.TestCase):
 
     def test_http_payload_and_connection_failure_classification(self):
         request = build_request(EVIDENCE_TOOLS["congestion"](self.case), "congestion", self.config)
+        self.assertIn("Citation rules for congestion", request["messages"][0]["content"])
+        self.assertIn(">= 80%", request["messages"][0]["content"])
+        self.assertNotIn("$RULES", request["messages"][0]["content"])
         with patch("iov_diagnosis.ollama.urlopen", return_value=io.BytesIO(json.dumps(response(self.report())).encode())) as opened:
             self.assertTrue(http_chat(self.config, request)["done"])
             sent = opened.call_args.args[0]

@@ -101,6 +101,10 @@ class WorkflowTests(unittest.TestCase):
         correction = next(a for a in result["attempts"] if a["phase"] == "correction")
         context = json.loads(correction["trace"]["request"]["messages"][1]["content"])["orchestration_context"]
         self.assertNotIn("peers", context)
+        self.assertEqual(context["repair_guidance"]["failed_citations"],
+                         [{"field": "not_in_own_view", "reason": "reference is not in your citation_values"}])
+        self.assertIn("Citation rules for link", context["repair_guidance"]["rules"])
+        self.assertIn("repair_guidance", correction["trace"]["request"]["messages"][0]["content"])
 
     def test_bad_json_truncation_and_coverage_have_one_repair(self):
         for item in ({"response": {"done": True, "message": {"role": "assistant", "content": "bad JSON"}}},

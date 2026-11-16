@@ -103,6 +103,71 @@ def supports_cause(reference, value, role, policy):
     return None
 
 
+# Plain-language statement of supports_cause for prompts; tests keep the two consistent.
+# Each entry: (reference description, comparison, policy key, unit).
+DIRECTION_RULES = {
+    "link": [("any RSSI summary mean (a raw_sources reference containing 'rssi' and ending in '#mean')", "<=", "weak_rssi_dbm", " dBm")],
+    "congestion": [("...queue_occupancy_percent_samples#mean", ">=", "queue_percent", "%"),
+                   ("...queue_drop_percent", ">=", "queue_drop_percent", "%"),
+                   ("...avg_forwarding_delay_ms", ">=", "delay_ms", " ms")],
+    "mobility": [("...observed_route_change_count", ">=", "route_changes", " changes"),
+                 ("...speed_samples_mps#mean", ">=", "speed_mps", " m/s"),
+                 ("...heading_samples_deg#observed_total_heading_change_deg", ">=", "heading_change_deg", " degrees")],
+    "witness": [("each per-monitor raw_sources...observed_shortfall_fraction (local watchdog and every neighbor watchdog report)",
+                 ">=", "witness_shortfall", "")],
+}
+
+
+def citation_rules(role, policy):
+    """Describe, for one role, which citations can verify and in which direction."""
+    cause = CAUSE_BY_ROLE[role]
+    lines = [f"Citation rules for {role} (these are the verifier's exact rules):"]
+    for reference, op, key, unit in DIRECTION_RULES[role]:
+        lines.append(f"- {reference}: the value favours {cause} when it is {op} {policy[key]:g}{unit}; "
+                     f"cite it with stance supports in that case and stance opposes otherwise.")
+    lines.append("- Every other reference, including loss_summary.* and raw packet counts, has no causal direction "
+                 "rule for your role and can never verify. Use such values in the rationale only, not as citations.")
+    if role == "witness":
+        lines.append("- A neighbor watchdog_reports[i] citation also fails when that report's report_age_s is unknown "
+                     "or exceeds window.duration_s.")
+    lines.append(f"Set the score from the verifiable evidence: if it mainly favours {cause}, score >= 0.5 with at least "
+                 f"one supports citation; if it mainly goes against {cause}, score < 0.5 with at least one opposes citation.")
+    return "\n".join(lines)
+
+
+def repair_guidance(case, role, report, verification, policy):
+    """Explain each failed citation and the score/stance requirement, using only the role's own view."""
+    index = citation_index(EVIDENCE_TOOLS[role](case))
+    cause = CAUSE_BY_ROLE[role]
+    notes = []
+    citations = (report or {}).get("evidence_cited", [])
+    for citation, check in zip(citations, verification.get("checks", [])):
+        if check["passed"]:
+            continue
+        field = check["field"]
+        if not check["exists_in_own_view"]:
+            reason = "reference is not in your citation_values"
+        elif not check["value_match"]:
+            reason = f"value differs from citation_values ({index[field]!r})"
+        elif check["stale_or_unknown_age"]:
+            reason = "neighbor report age is unknown or exceeds the window duration"
+        elif citation.get("supports") != cause:
+            reason = f"supports must be {cause}"
+        else:
+            favours = supports_cause(field, index[field], role, policy)
+            if favours is None:
+                reason = "this reference has no causal direction rule for your role and can never verify"
+            else:
+                reason = (f"under the citation rules this value {'favours' if favours else 'goes against'} {cause}, "
+                          f"so it verifies only with stance {'supports' if favours else 'opposes'}")
+        notes.append({"field": field, "reason": reason})
+    score = (report or {}).get("score")
+    needed = "supports" if score is not None and score >= 0.5 else "opposes"
+    summary = (f"Your score {score} needs at least one verified {needed} citation; "
+               f"otherwise your cause stays unassessed.") if score is not None else "No valid prior report."
+    return {"failed_citations": notes, "requirement": summary, "rules": citation_rules(role, policy)}
+
+
 def verify_report(case, role, raw_report, policy):
     view = EVIDENCE_TOOLS[role](case)
     empty = {"agent": role, "cause": CAUSE_BY_ROLE[role], "score": 0.0, "confidence": 0.0,

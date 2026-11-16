@@ -1,0 +1,529 @@
+{
+  "task": "T09 (and T07 rerun)",
+  "recorded": "2026-11-16",
+  "operator": "Claude assisting Osama (GitHub osamashannak); prompt fix requested by Damjan via Osama",
+  "purpose": "live acceptance after the R25 citation-guidance fix; development smoke on medium_train only, not a performance measurement",
+  "hardware": "NVIDIA GeForce RTX 3090 24 GB",
+  "server": {
+    "version": "0.40.16"
+  },
+  "model": {
+    "tag": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "quantization": "Q4_K_M"
+  },
+  "code": {
+    "base_revision": "6595b4f556a92b4cbc4f925dcbad4c2f0a1703ae",
+    "note": "runs used base revision plus the uncommitted R25 changes; recorded prompt/source hashes match the committed files",
+    "prompt_sha256": {
+      "specialist_v2.txt": "c710fdb1997461fac80015ad8c46d809dab735d15854e2ab79e65394772adf05",
+      "correction_v2.txt": "50948568e5e47b66619cf9eb0559aeab3d29c97f4d06793a441d2540fc0ef6c5",
+      "debate_v1.txt": "d62bb5a94b7e161b80a38254da69f686f8d31cb492e719a66a7ef9b3e35fefe1"
+    },
+    "source_sha256": {
+      "workflow.py": "84351ef2ef4430fc6f51ad91efae87c85a58f0d8d0528e2decfa9b4ceba0aae0",
+      "collaborate.py": "5820424f481d48f93f32f4719536ea850739fd9b6b3ab71aff07386fe728a4a3",
+      "diagnose.py": "0381f1f0c4a61d214de0d0415245148784f8e76fa63931f41a3eb7019898459a",
+      "ollama.py": "a67d479c6eea290d4622993c26d79008cb8ad6801a7bd1dfa714065f7b61e5cb",
+      "decision.py": "24063e3e426c3e910a25bfba6e6900821333b4bd9dfcefe815b94f9ea227ac53",
+      "ledger.py": "920016090b87ed755090266586bcc23f3bcfd897f735b0b27ec0dbb8fc8fe0b0",
+      "data.py": "22794247467a3364b3d3b81d4dd3c980e714a1ff2777be9996830a4f82a4b670",
+      "evidence.py": "db78632131102f7248db503153b020d489f49837b289607df3b7574ebbafe59c"
+    },
+    "config_sha256": "199b207daa09534124c540d232c7b7eda9fabe74cb0d409f213dbe2de3c54b98",
+    "workflow_sha256": "69facd77afae62f0cdda3b16b2eac5bbb920df9b977f1debf12bb8982f67a089"
+  },
+  "change": "prompts/specialist_v2.txt renders policy-derived citation rules; prompts/correction_v2.txt plus repair_guidance explain each failed citation. See refinements.md R25.",
+  "case_selection": "MEDIUM_01210/06584/08149 repeat the T07/T09 v1 cases; the other six are the first case in file order of each training detailed label not already run.",
+  "command": "python -m iov_diagnosis.collaborate --split medium_train --case-id <case> --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T09-v2-<case>",
+  "t07_rerun": [
+    {
+      "case_id": "MEDIUM_01210",
+      "run_id": "T07-20261116T131321843416Z",
+      "execution_status": "completed",
+      "first_round_citations_passed": {
+        "link": "0/2",
+        "congestion": "3/3",
+        "mobility": "2/2",
+        "witness": "2/3"
+      },
+      "tokens": [
+        10467,
+        1306
+      ],
+      "runtime_s": 17.88
+    },
+    {
+      "case_id": "MEDIUM_06584",
+      "run_id": "T07-20261116T131405251784Z",
+      "execution_status": "completed",
+      "first_round_citations_passed": {
+        "link": "0/2",
+        "congestion": "1/2",
+        "mobility": "2/2",
+        "witness": "0/1"
+      },
+      "tokens": [
+        9240,
+        1493
+      ],
+      "runtime_s": 16.56
+    },
+    {
+      "case_id": "MEDIUM_08149",
+      "run_id": "T07-20261116T131452273513Z",
+      "execution_status": "completed",
+      "first_round_citations_passed": {
+        "link": "0/3",
+        "congestion": "2/2",
+        "mobility": "3/3",
+        "witness": "0/3"
+      },
+      "tokens": [
+        9098,
+        1252
+      ],
+      "runtime_s": 14.14
+    }
+  ],
+  "runs": [
+    {
+      "case_id": "MEDIUM_01210",
+      "run_id": "T09-20261116T131344060434Z",
+      "execution_status": "completed",
+      "diagnosis": "benign",
+      "training_label": "benign",
+      "detailed_label": "honest_congestion_full_queue",
+      "agent_calls": 5,
+      "runtime_s": 17.77,
+      "measured_tokens": 16263,
+      "corrections": [
+        [
+          "link",
+          true
+        ]
+      ],
+      "debate_rounds": 0,
+      "debate_revisions": [],
+      "arbitrations": [
+        "benign"
+      ],
+      "cause_support": {
+        "link": 0.0,
+        "congestion": 0.95,
+        "mobility": 0.72,
+        "malicious": 0.5213
+      },
+      "K": 0.9167,
+      "benign_causes_assessed": true,
+      "witness_gate": true,
+      "final_citations_passed": [
+        9,
+        10
+      ],
+      "ledger_reputation_loss": "0"
+    },
+    {
+      "case_id": "MEDIUM_06584",
+      "run_id": "T09-20261116T131426136956Z",
+      "execution_status": "completed",
+      "diagnosis": "benign",
+      "training_label": "insufficient_evidence",
+      "detailed_label": "uncertain_needs_more_evidence",
+      "agent_calls": 6,
+      "runtime_s": 22.69,
+      "measured_tokens": 19207,
+      "corrections": [
+        [
+          "link",
+          true
+        ],
+        [
+          "witness",
+          true
+        ]
+      ],
+      "debate_rounds": 0,
+      "debate_revisions": [],
+      "arbitrations": [
+        "benign"
+      ],
+      "cause_support": {
+        "link": 0.72,
+        "congestion": 0.36,
+        "mobility": 0.72,
+        "malicious": 0
+      },
+      "K": 0.625,
+      "benign_causes_assessed": true,
+      "witness_gate": false,
+      "final_citations_passed": [
+        4,
+        7
+      ],
+      "ledger_reputation_loss": "0"
+    },
+    {
+      "case_id": "MEDIUM_08149",
+      "run_id": "T09-20261116T131510778470Z",
+      "execution_status": "completed",
+      "diagnosis": "malicious",
+      "training_label": "malicious",
+      "detailed_label": "malicious_blackhole",
+      "agent_calls": 6,
+      "runtime_s": 19.88,
+      "measured_tokens": 18195,
+      "corrections": [
+        [
+          "link",
+          true
+        ],
+        [
+          "witness",
+          true
+        ]
+      ],
+      "debate_rounds": 0,
+      "debate_revisions": [],
+      "arbitrations": [
+        "malicious"
+      ],
+      "cause_support": {
+        "link": 0.0,
+        "congestion": 0.2667,
+        "mobility": 0.2125,
+        "malicious": 0.95
+      },
+      "K": 0.9167,
+      "benign_causes_assessed": true,
+      "witness_gate": true,
+      "final_citations_passed": [
+        8,
+        8
+      ],
+      "ledger_reputation_loss": "0.1"
+    },
+    {
+      "case_id": "MEDIUM_00486",
+      "run_id": "T09-20261116T131607733874Z",
+      "execution_status": "completed",
+      "diagnosis": "benign",
+      "training_label": "benign",
+      "detailed_label": "honest_congestion_full_queue",
+      "agent_calls": 6,
+      "runtime_s": 25.95,
+      "measured_tokens": 20351,
+      "corrections": [
+        [
+          "link",
+          true
+        ],
+        [
+          "witness",
+          true
+        ]
+      ],
+      "debate_rounds": 0,
+      "debate_revisions": [],
+      "arbitrations": [
+        "benign"
+      ],
+      "cause_support": {
+        "link": 0.0,
+        "congestion": 0.95,
+        "mobility": 0.4,
+        "malicious": 0
+      },
+      "K": 0.75,
+      "benign_causes_assessed": true,
+      "witness_gate": false,
+      "final_citations_passed": [
+        9,
+        9
+      ],
+      "ledger_reputation_loss": "0"
+    },
+    {
+      "case_id": "MEDIUM_06968",
+      "run_id": "T09-20261116T131638053010Z",
+      "execution_status": "completed",
+      "diagnosis": "benign",
+      "training_label": "benign",
+      "detailed_label": "honest_link_degradation",
+      "agent_calls": 6,
+      "runtime_s": 25.0,
+      "measured_tokens": 22416,
+      "corrections": [
+        [
+          "link",
+          true
+        ],
+        [
+          "witness",
+          true
+        ]
+      ],
+      "debate_rounds": 0,
+      "debate_revisions": [],
+      "arbitrations": [
+        "benign"
+      ],
+      "cause_support": {
+        "link": 0.36,
+        "congestion": 0.27,
+        "mobility": 0.51,
+        "malicious": 0
+      },
+      "K": 0.625,
+      "benign_causes_assessed": true,
+      "witness_gate": false,
+      "final_citations_passed": [
+        6,
+        7
+      ],
+      "ledger_reputation_loss": "0"
+    },
+    {
+      "case_id": "MEDIUM_01688",
+      "run_id": "T09-20261116T131707433943Z",
+      "execution_status": "completed",
+      "diagnosis": "insufficient_evidence",
+      "training_label": "benign",
+      "detailed_label": "honest_normal",
+      "agent_calls": 10,
+      "runtime_s": 32.02,
+      "measured_tokens": 30726,
+      "corrections": [
+        [
+          "link",
+          true
+        ],
+        [
+          "witness",
+          true
+        ]
+      ],
+      "debate_rounds": 1,
+      "debate_revisions": [
+        {
+          "role": "link",
+          "accepted": false,
+          "reason": "changed_score_without_verified_own_view_citation"
+        },
+        {
+          "role": "congestion",
+          "accepted": true,
+          "reason": "accepted_and_reverified"
+        },
+        {
+          "role": "mobility",
+          "accepted": true,
+          "reason": "accepted_and_reverified"
+        },
+        {
+          "role": "witness",
+          "accepted": false,
+          "reason": "changed_score_without_verified_own_view_citation"
+        }
+      ],
+      "arbitrations": [
+        "insufficient_evidence",
+        "insufficient_evidence"
+      ],
+      "cause_support": {
+        "link": 0.0,
+        "congestion": 0.2,
+        "mobility": 0,
+        "malicious": 0
+      },
+      "K": 0.5,
+      "benign_causes_assessed": false,
+      "witness_gate": false,
+      "final_citations_passed": [
+        4,
+        4
+      ],
+      "ledger_reputation_loss": "0"
+    },
+    {
+      "case_id": "MEDIUM_06069",
+      "run_id": "T09-20261116T131743839163Z",
+      "execution_status": "completed",
+      "diagnosis": "malicious",
+      "training_label": "insufficient_evidence",
+      "detailed_label": "uncertain_needs_more_evidence",
+      "agent_calls": 8,
+      "runtime_s": 37.3,
+      "measured_tokens": 26943,
+      "corrections": [],
+      "debate_rounds": 1,
+      "debate_revisions": [
+        {
+          "role": "link",
+          "accepted": false,
+          "reason": "changed_score_without_verified_own_view_citation"
+        },
+        {
+          "role": "congestion",
+          "accepted": true,
+          "reason": "accepted_and_reverified"
+        },
+        {
+          "role": "mobility",
+          "accepted": true,
+          "reason": "accepted_and_reverified"
+        },
+        {
+          "role": "witness",
+          "accepted": true,
+          "reason": "accepted_and_reverified"
+        }
+      ],
+      "arbitrations": [
+        "insufficient_evidence",
+        "malicious"
+      ],
+      "cause_support": {
+        "link": 0.4275,
+        "congestion": 0.4675,
+        "mobility": 0.12,
+        "malicious": 0.5383
+      },
+      "K": 0.7083,
+      "benign_causes_assessed": true,
+      "witness_gate": true,
+      "final_citations_passed": [
+        8,
+        11
+      ],
+      "ledger_reputation_loss": "0.1"
+    },
+    {
+      "case_id": "MEDIUM_00261",
+      "run_id": "T09-20261116T131825518794Z",
+      "execution_status": "completed",
+      "diagnosis": "insufficient_evidence",
+      "training_label": "malicious",
+      "detailed_label": "malicious_blackhole",
+      "agent_calls": 9,
+      "runtime_s": 30.58,
+      "measured_tokens": 28732,
+      "corrections": [
+        [
+          "link",
+          true
+        ]
+      ],
+      "debate_rounds": 1,
+      "debate_revisions": [
+        {
+          "role": "link",
+          "accepted": true,
+          "reason": "accepted_and_reverified"
+        },
+        {
+          "role": "congestion",
+          "accepted": true,
+          "reason": "accepted_and_reverified"
+        },
+        {
+          "role": "mobility",
+          "accepted": true,
+          "reason": "accepted_and_reverified"
+        },
+        {
+          "role": "witness",
+          "accepted": true,
+          "reason": "accepted_and_reverified"
+        }
+      ],
+      "arbitrations": [
+        "insufficient_evidence",
+        "insufficient_evidence"
+      ],
+      "cause_support": {
+        "link": 0.3825,
+        "congestion": 0.255,
+        "mobility": 0.0,
+        "malicious": 0.475
+      },
+      "K": 0.5417,
+      "benign_causes_assessed": true,
+      "witness_gate": true,
+      "final_citations_passed": [
+        5,
+        9
+      ],
+      "ledger_reputation_loss": "0"
+    },
+    {
+      "case_id": "MEDIUM_07769",
+      "run_id": "T09-20261116T131900489412Z",
+      "execution_status": "completed",
+      "diagnosis": "benign",
+      "training_label": "malicious",
+      "detailed_label": "malicious_selective_forwarding",
+      "agent_calls": 6,
+      "runtime_s": 30.53,
+      "measured_tokens": 21108,
+      "corrections": [
+        [
+          "link",
+          true
+        ],
+        [
+          "witness",
+          true
+        ]
+      ],
+      "debate_rounds": 0,
+      "debate_revisions": [],
+      "arbitrations": [
+        "benign"
+      ],
+      "cause_support": {
+        "link": 0.0,
+        "congestion": 0.765,
+        "mobility": 0.4,
+        "malicious": 0
+      },
+      "K": 0.75,
+      "benign_causes_assessed": true,
+      "witness_gate": false,
+      "final_citations_passed": [
+        7,
+        8
+      ],
+      "ledger_reputation_loss": "0"
+    }
+  ],
+  "summary": {
+    "cases": 9,
+    "completed": 9,
+    "verdicts": {
+      "benign": 5,
+      "malicious": 2,
+      "insufficient_evidence": 2
+    },
+    "agreeing_with_training_label": 4,
+    "debates": 3,
+    "debate_revisions_discarded": 3,
+    "final_citations_passed": [
+      60,
+      73
+    ],
+    "v1_comparison": "v1 prompts: 3/3 insufficient_evidence, link and witness 0/3 after correction, debate unreachable"
+  },
+  "verified_live": [
+    "Corrections repair citations (for example link re-cites strong RSSI as opposes with score 0).",
+    "Malicious, benign and insufficient_evidence verdicts all reachable; simulated ledger applies 0.1 loss only to malicious.",
+    "Debate triggered on three cases, at most one round; changed scores without a verified own-view citation were discarded (3 revisions) and the earlier report kept; no second debate even when the small gap persisted (MEDIUM_00261).",
+    "All runs within limits: 5-10 calls, 17.8-37.3 s, 16-31k measured tokens."
+  ],
+  "findings": [
+    "MEDIUM_06069 (labelled insufficient_evidence) moved from insufficient_evidence to malicious after debate; flag for E6 debate-off comparison and T13 threshold review.",
+    "First-round link/witness citations still often fail (T07 rerun); correction is what repairs them, so verifier-off (E4) runs lack this repair by design.",
+    "prompts/single_agent_v1.txt was not given the citation rules; whether B3 should receive equivalent domain thresholds is a T13 fairness decision."
+  ],
+  "status": "T09 accepted"
+}

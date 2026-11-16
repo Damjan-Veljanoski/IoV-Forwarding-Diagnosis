@@ -14,11 +14,11 @@ import zipfile
 
 from .artifacts import write_json
 from .data import ROOT, load_case
-from .decision import AgentReport, citation_index, load_policy, verify_report
+from .decision import AgentReport, citation_index, citation_rules, load_policy, verify_report
 from .evidence import CAUSE_BY_ROLE, EVIDENCE_TOOLS
 from .ollama import ModelError, http_chat, response_content, strict_json, validate_config
 
-PROMPT = ROOT / "prompts/specialist_v1.txt"
+PROMPT = ROOT / "prompts/specialist_v2.txt"
 SCOPES = {
     "link": "Assess weak radio links or limited overhearing using measured versus reported RSSI.",
     "congestion": "Assess whether claimed queue occupancy/drops are consistent with observed forwarding delay.",
@@ -32,11 +32,13 @@ def digest(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
-def build_request(view, role, config):
+def build_request(view, role, config, policy=None):
     if role not in CAUSE_BY_ROLE or view["role"] != role:
         raise ValueError("Dispatched role/view mismatch")
     prompt = PROMPT.read_text(encoding="utf-8")
-    for key, value in (("ROLE", role), ("CAUSE", CAUSE_BY_ROLE[role]), ("SCOPE", SCOPES[role])):
+    # Citation rules are rendered from the same policy the verifier applies.
+    rules = citation_rules(role, policy if policy is not None else load_policy())
+    for key, value in (("ROLE", role), ("CAUSE", CAUSE_BY_ROLE[role]), ("SCOPE", SCOPES[role]), ("RULES", rules)):
         prompt = prompt.replace("$" + key, value)
     schema = AgentReport.model_json_schema()
     schema["properties"]["agent"] = {"type": "string", "const": role}
@@ -80,7 +82,7 @@ def run_case(case, role, config, policy, transport=http_chat, origin="live", eve
         save({"action": "tool", "tool": f"inspect_{role}", "status": view["status"]})
         if case.status == "invalid_input":
             raise ModelError("invalid_input", "Cannot diagnose an invalid evidence envelope")
-        payload = request_builder(view, role, config)
+        payload = request_builder(view, role, config, policy)
         body = json.dumps(payload, allow_nan=False).encode("utf-8")
         if len(body) > config["max_request_bytes"]:
             raise ModelError("input_limit", "Request exceeds the configured byte limit")
