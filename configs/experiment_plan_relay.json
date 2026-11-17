@@ -133,7 +133,20 @@
    "hard_stress_test": 1,
    "case_heldout_test": 1
   },
-  "reporting": "Report every test partition separately. Grouping, if any, is evaluation-side only and declared before testing."
+  "reporting": "Report every test partition separately. Grouping, if any, is evaluation-side only and declared before testing.",
+  "statistics": "Report numerator and denominator for every rate. Wilson 95% intervals for the false-accusation rate and malicious recall. Repetitions measure run-to-run variation (mean and standard deviation over repetitions, plus per-case agreement) and are not independent cases. Paired comparisons: exact McNemar on per-case correctness (one paired observation per case, alpha 0.05) for collaborative vs threshold, random_forest, single_agent and verifier_off, per repetition; five comparisons per partition are disclosed and Holm-adjusted p-values are reported alongside.",
+  "failure_handling": "Execution failures stay in every denominator and count as misses for their true class. Committed terminals are never re-run; an interrupted batch resumes with --resume only under unchanged inputs; any post-freeze fix is a new, disclosed run.",
+  "execution_order": [
+   "relay_validation_cpu",
+   "relay_validation_gpu",
+   "policy selection and freeze",
+   "relay_test_cpu",
+   "relay_test_gpu",
+   "case_heldout_test_gpu",
+   "hard_stress_test_gpu",
+   "easy_test_gpu",
+   "challenge cpu jobs"
+  ]
  },
  "required_decisions": [
   "comparator_parity",
@@ -142,5 +155,6 @@
   "limits_and_repetitions"
  ],
  "extensions": "E2/E3/E5/E6/E7 need their own implemented, versioned definitions before execution; E8 is evaluation-side subgroup analysis. This core plan neither implements nor silently defers them.",
- "split_version": "relay-split-v1"
+ "split_version": "relay-split-v1",
+ "case_scope": "Full partitions for every method: all 1,322 relay_validation cases and all cases of each test partition. T12 forecast (artifacts/dev/pilot_v2/forecast.json, measured pilot throughput at concurrency 4, triage share 0.20, 25% allowance): 38.4 GPU hours in total, so no case sampling is declared."
 }

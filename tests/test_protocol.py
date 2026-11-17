@@ -227,6 +227,25 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(report["status"], "pending")
         self.assertTrue(any("do not bind" in p for p in report["problems"]))
 
+    def test_declared_case_sampling_is_seeded_ordered_and_label_free(self):
+        plan = read(tool.RELAY_PLAN); plan["case_sampling"] = {"seed": 7, "sizes": {"relay_test": 1, "relay_validation": 1}}
+        plan_path = self.root / "plan_sampled.json"; write_json(plan_path, plan)
+        outputs = []
+        for name in ("sampled_a", "sampled_b"):
+            with patch.object(tool, "SPLITS", self.counts):
+                manifest = tool.prepare(self.root / name, self.archive, self.audit, plan_path=plan_path, inputs=self.inputs)
+            outputs.append((read(self.root / name / "cases/relay_test.json"), manifest))
+        self.assertEqual(outputs[0][0], outputs[1][0])  # same seed, same subset
+        self.assertEqual(len(outputs[0][0]), 1)
+        self.assertEqual(len(read(self.root / "sampled_a/cases/easy_test.json")), 2)  # undeclared partitions stay whole
+        self.assertEqual(outputs[0][1]["case_sampling"]["relay_test"]["partition_cases"], 2)
+        job = next(j for j in outputs[0][1]["jobs"] if j["id"] == "relay_test_gpu")
+        self.assertEqual(job["expected_predictions"], 1 * 3 * 3)
+        plan["case_sampling"]["sizes"]["relay_test"] = 5
+        write_json(plan_path, plan)
+        with patch.object(tool, "SPLITS", self.counts), self.assertRaises(ValueError):
+            tool.prepare(self.root / "too_many", self.archive, self.audit, plan_path=plan_path, inputs=self.inputs)
+
     def test_complete_synthetic_evidence_creates_exact_runner_compatible_markers(self):
         self.completed_evidence(include_failure=True)
         ref = self.receipt["validation_runs"][1]

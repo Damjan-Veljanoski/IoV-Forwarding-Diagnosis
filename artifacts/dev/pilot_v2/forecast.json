@@ -1,0 +1,70 @@
+{
+ "purpose": "T12 compute forecast from a relay_train pilot; not a result",
+ "run_id": "T10-20261117T084639578317Z",
+ "concurrency": 4,
+ "pilot_wall_s": 446.2021167999919,
+ "triage_share": 0.2002,
+ "allowance": 0.25,
+ "methods": {
+  "single_agent": {
+   "windows": 30,
+   "nontriaged_windows": 30,
+   "mean_runtime_s": 8.795266666665945,
+   "mean_calls": 1,
+   "wall_share": 0.1518118775024166,
+   "wall_s_per_nontriaged_window": 2.257959369898645,
+   "wall_s_per_window_in_pilot": 2.257959369898645
+  },
+  "verifier_off": {
+   "windows": 30,
+   "nontriaged_windows": 24,
+   "mean_runtime_s": 6.467166666666647,
+   "mean_calls": 3.8666666666666667,
+   "wall_share": 0.11162739584789425,
+   "wall_s_per_nontriaged_window": 2.0753491800083768,
+   "wall_s_per_window_in_pilot": 1.6602793440067012
+  },
+  "collaborative": {
+   "windows": 30,
+   "nontriaged_windows": 24,
+   "mean_runtime_s": 42.67286666666866,
+   "mean_calls": 4.833333333333333,
+   "wall_share": 0.7365607266496892,
+   "wall_s_per_nontriaged_window": 13.693956474284647,
+   "wall_s_per_window_in_pilot": 10.955165179427718
+  }
+ },
+ "forecast": {
+  "relay_validation": {
+   "cases": 1322,
+   "repetitions": 1,
+   "gpu_hours": 5.460686261825366,
+   "with_allowance": 6.825857827281707
+  },
+  "relay_test": {
+   "cases": 1370,
+   "repetitions": 3,
+   "gpu_hours": 16.976868786764186,
+   "with_allowance": 21.221085983455232
+  },
+  "easy_test": {
+   "cases": 500,
+   "repetitions": 1,
+   "gpu_hours": 2.0653125044725287,
+   "with_allowance": 2.5816406305906607
+  },
+  "hard_stress_test": {
+   "cases": 1000,
+   "repetitions": 1,
+   "gpu_hours": 4.130625008945057,
+   "with_allowance": 5.1632812611813215
+  },
+  "case_heldout_test": {
+   "cases": 500,
+   "repetitions": 1,
+   "gpu_hours": 2.0653125044725287,
+   "with_allowance": 2.5816406305906607
+  }
+ },
+ "total_gpu_hours_with_allowance": 38.37350633309959
+}

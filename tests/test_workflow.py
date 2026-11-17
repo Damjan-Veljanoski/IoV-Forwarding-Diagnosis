@@ -22,6 +22,10 @@ from test_evidence import CONTRACT, payload, record
 from test_specialists import supported_reports
 
 
+def read_plan():
+    return json.loads((ROOT / "configs/experiment_plan_relay.json").read_text(encoding="utf-8"))
+
+
 def script_for(reports=None):
     return {"origin": "synthetic", "first": {role: {"report": report} for role, report in (reports or supported_reports()).items()}}
 
@@ -291,6 +295,38 @@ class WorkflowTests(unittest.TestCase):
                               scripted_transport(script_for(), self.model), "mock")
         self.assertFalse(result["triage"]["closed"])
         self.assertEqual(result["triage"]["shortfall_status"], "unavailable")
+
+    def test_replay_tuned_settings_never_change_requests_corrections_or_debate(self):
+        """Validation selection replays arbitration only; the declared tuned keys must not reach any model input."""
+        from iov_diagnosis.decision import citation_rules, domain_rules, repair_guidance, verify_report
+        from iov_diagnosis.diagnose import build_request
+        from iov_diagnosis.evidence import EVIDENCE_TOOLS
+        tuned = read_plan()["validation"]["policy_selection"]
+        low = {**self.policy, **{k: min(v) for k, v in tuned["grid"].items()}}
+        high = {**self.policy, **{k: max(v) for k, v in tuned["grid"].items()}}
+        self.assertEqual(domain_rules(low), domain_rules(high))
+        reports = supported_reports()
+        reports["link"]["evidence_cited"][0]["stance"] = "opposes"  # forces a failed citation and correction guidance
+        for role in ROLES:
+            view = EVIDENCE_TOOLS[role](self.case)
+            self.assertEqual(citation_rules(role, low), citation_rules(role, high))
+            self.assertEqual(build_request(view, role, self.model, low), build_request(view, role, self.model, high))
+            checked = [verify_report(self.case, role, reports[role], p) for p in (low, high)]
+            self.assertEqual(checked[0], checked[1])
+            self.assertEqual(repair_guidance(self.case, role, reports[role], checked[0], low),
+                             repair_guidance(self.case, role, reports[role], checked[1], high))
+        sent = {}
+        for name, policy in (("low", low), ("high", high)):
+            requests = []
+            transport = scripted_transport(script_for(), self.model)
+
+            def recording(config, request, transport=transport, requests=requests):
+                requests.append(json.dumps(request, sort_keys=True))
+                return transport(config, request)
+            result = run_workflow(self.case, self.model, policy, self.config, recording, "mock")
+            sent[name] = (requests, result["debate_rounds"], [c["role"] for c in result["corrections"]])
+        self.assertEqual(sent["low"], sent["high"])
+        self.assertGreater(len(sent["low"][0]), 4)  # the debate round ran under both policies
 
 
 if __name__ == "__main__":

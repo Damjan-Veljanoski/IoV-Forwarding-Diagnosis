@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import random
 from pathlib import Path
 import subprocess
 import sys
@@ -112,6 +113,27 @@ def partition_ids(archive, audit):
     return result
 
 
+def sample_cases(ids, plan):
+    """Declared seeded subsets of partition IDs (plan case_sampling). Uses identity order only, never labels or telemetry.
+
+    A partition absent from case_sampling keeps every case. Sampled IDs keep their partition order."""
+    sampling = plan.get("case_sampling")
+    if sampling is None:
+        return ids, {}
+    seed, sizes = sampling.get("seed"), sampling.get("sizes", {})
+    if type(seed) is not int or not isinstance(sizes, dict) or not sizes or set(sizes) - set(ids) or "relay_train" in sizes:
+        raise ValueError("case_sampling needs an integer seed and sizes for known evaluation partitions")
+    result, record = dict(ids), {}
+    for split, size in sizes.items():
+        if type(size) is not int or not 1 <= size <= len(ids[split]):
+            raise ValueError("Invalid sample size for " + split)
+        chosen = sorted(random.Random(f"{seed}:{split}").sample(range(len(ids[split])), size))
+        result[split] = [ids[split][i] for i in chosen]
+        record[split] = {"partition_cases": len(ids[split]), "sampled_cases": size, "seed": seed,
+                         "rule": "random.Random(f'{seed}:{split}').sample(range(partition size), size), partition order kept"}
+    return result, record
+
+
 def protocol(archive, split, ids, methods, repeats, inputs):
     return protocol_for(archive, split, ids, methods, repeats, inputs["model"], inputs["workflow"],
                         inputs["policy"], inputs["threshold"], inputs["rf"], None,
@@ -125,7 +147,7 @@ def prepare(folder, archive, audit_path=RELAY_AUDIT, plan_path=RELAY_PLAN, input
     plan, audit = read(plan_path), read(audit_path)
     validate_plan(plan)
     check_study_archive(archive)
-    ids = partition_ids(archive, audit)
+    ids, sampling = sample_cases(partition_ids(archive, audit), plan)
     # Fingerprinting protocols loads configuration, not inference models or cases.
     jobs = []
     for stage, splits in (("validation", [plan["validation"]["split"]]), ("evaluation", plan["evaluation"]["splits"])):
@@ -158,7 +180,7 @@ def prepare(folder, archive, audit_path=RELAY_AUDIT, plan_path=RELAY_PLAN, input
                 "audit_sha256": digest(audit_path), "original_plan_sha256": digest(plan_path),
                 "evaluation_sha256": evaluation,
                 "tool_sha256": digest(Path(__file__)), "jobs": jobs,
-                "case_counts": {k: len(v) for k, v in ids.items()},
+                "case_counts": {k: len(v) for k, v in ids.items()}, "case_sampling": sampling,
                 "files_sha256": {p.relative_to(folder).as_posix(): digest(p) for p in sorted(folder.rglob("*.json"))}}
     write_json(folder / "preparation.json", manifest)
     readiness = {"version": 1, "operator": None, "preparation_sha256": digest(folder / "preparation.json"),

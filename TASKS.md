@@ -13,9 +13,9 @@ Status values: **Ready**, **Active**, **Waiting** (a required artifact or check 
 | T07 | Operator | Done | T05 | Four scoped first-round specialist calls with strict role, cause and coverage checks; mock unit tests pass. Live check pending T02. |
 | T08 | Operator | Done | T04 | Report schema, own-view verifier, arbiter, witness gate proxy and simulated ledger implemented; unit tests pass against a synthetic policy. Policy settings are unset (T24). |
 | T09 | Operator | Done | T07, T08 | Bounded workflow: one correction, strict-margin debate, re-verified revisions and rollback, final arbitration; mock unit tests pass. |
-| T10 | Operator | Done | T05, T06, T09, T11 | Five-method matched batch runner with resume, failure accounting, verifier-off and shared first round, and separate scoring; mock unit tests pass. Live acceptance pending. |
+| T10 | Operator | Done | T05, T06, T09, T11 | Five-method matched batch runner with resume, failure accounting, verifier-off and shared first round, and separate scoring; mock unit tests pass. Live acceptance: pilot v2 on relay_train, 90/90 terminal predictions, 0 failures (run T10-20261117T084639578317Z). |
 | T11 | Operator | Done | T04 | B2 random forest pipeline and declared-configuration search; unit tests pass. Fit and selection pending relay_validation. |
-| T12 | Operator | Waiting | T10, T24 | Measure timing on at least ten fixed relay_train cases per LLM method and forecast validation and test compute. |
+| T12 | Operator | Done | T10, T24 | Measure timing on at least ten fixed relay_train cases per LLM method and forecast validation and test compute. Evidence: pilot v2 (30 windows per LLM method), artifacts/dev/pilot_v2/forecast.json: 38.4 GPU hours for full partitions with a 25% allowance. |
 | T13 | Operator | Waiting | T12, T25 | Complete readiness, prepare protocols and case manifests, and freeze the configuration. |
 | T14 | Operator | Waiting | T13 | Run E1/E4 on relay_test under the frozen protocol. |
 | T15 | Operator | Waiting | T13 | Run the three challenge sets under the frozen protocol and report each separately. |
@@ -27,5 +27,5 @@ Status values: **Ready**, **Active**, **Waiting** (a required artifact or check 
 | T21 | Operator | Waiting | T18, T20 | Assemble and check the release against the course rubric. |
 | T22 | Operator | Waiting | T21 | Submit through the course portal and record the receipt. |
 | T23 | Operator | Done | - | Final Assignment 2 report and deck are in Assignment 2/; the implementation follows its single-cause reports, shared loss context, decision rule and debate contract. |
-| T24 | Operator | Active | T08, T09 | Develop the candidate on relay_train from the proposal: choose policy settings, prompts and any rule changes, decide each item in INHERITED_DESIGN.md, and record decisions and evidence in refinements.md. |
-| T25 | Operator | Waiting | T24 | Declare the validation selection procedure, commit the candidate, then obtain relay_validation; fit B1/B2 and run validation under the declared procedure. |
+| T24 | Operator | Done | T08, T09 | Develop the candidate on relay_train from the proposal: choose policy settings, prompts and any rule changes, decide each item in INHERITED_DESIGN.md, and record decisions and evidence in refinements.md. |
+| T25 | Operator | Active | T24 | Declare the validation selection procedure, commit the candidate, then obtain relay_validation; fit B1/B2 and run validation under the declared procedure. |
