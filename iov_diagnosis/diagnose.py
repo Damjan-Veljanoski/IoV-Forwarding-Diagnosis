@@ -14,7 +14,7 @@ import zipfile
 
 from .artifacts import write_json
 from .data import DEFAULT_ARCHIVE, DEFAULT_TRAIN_SPLIT, DEFAULT_POLICY, ROOT, load_case
-from .decision import AgentReport, citation_index, citation_rules, eligible_citations, load_policy, verify_report
+from .decision import AgentReport, citation_index, citation_rules, eligible_citations, load_policy, rule_checks, verify_report
 from .evidence import CAUSE_BY_ROLE, EVIDENCE_TOOLS
 from .ollama import ModelError, http_chat, response_content, strict_json, validate_config
 
@@ -53,7 +53,8 @@ def build_request(view, role, config, policy=None):
         citation["field"] = {"type": "string", "enum": eligible}
     else:
         schema["properties"]["evidence_cited"]["maxItems"] = 0
-    evidence = {"tool": f"inspect_{role}", "view": view, "citation_values": citation_index(view)}
+    evidence = {"tool": f"inspect_{role}", "view": view, "citation_values": citation_index(view),
+                "rule_checks": rule_checks(view, role, policy)}
     return {"model": config["model"], "think": False, "stream": False,
             "options": config["options"], "format": schema,
             "messages": [{"role": "system", "content": prompt + "\nSchema:\n" + json.dumps(schema)},

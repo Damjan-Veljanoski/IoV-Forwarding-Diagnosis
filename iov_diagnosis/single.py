@@ -8,7 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .data import ROOT
-from .decision import citation_index, domain_rules
+from .decision import citation_index, domain_rules, rule_checks
 from .evidence import EVIDENCE_TOOLS
 from .ledger import MockLedger
 from .ollama import ModelError, response_content, strict_json, validate_config, http_chat
@@ -37,7 +37,7 @@ class SingleReport(BaseModel):
     rationale: str = Field(max_length=2000)
 
 
-def all_evidence(case):
+def all_evidence(case, policy):
     views = {role: tool(case) for role, tool in EVIDENCE_TOOLS.items()}
     index = {}
     for view in views.values():
@@ -45,8 +45,9 @@ def all_evidence(case):
             if reference in index and index[reference] != value:
                 raise ValueError("Conflicting copies of an observation")
             index[reference] = value
+    # Same deterministic comparisons each specialist receives, for all four roles (comparator parity, B15).
     return {"method": "single_agent", "views": views, "loss_summary": views["link"]["loss_summary"],
-            "citation_values": index}
+            "citation_values": index, "rule_checks": {role: rule_checks(view, role, policy) for role, view in views.items()}}
 
 
 def run_single(case, model, policy, workflow, transport=http_chat, origin="live", event_sink=None):
@@ -69,7 +70,7 @@ def run_single(case, model, policy, workflow, transport=http_chat, origin="live"
     try:
         if case.status == "invalid_input":
             raise ModelError("invalid_input", "Invalid evidence envelope")
-        evidence = all_evidence(case)
+        evidence = all_evidence(case, policy)
         result["tool_calls"] = 4
         request = {"model": model["model"], "stream": False, "think": False, "options": model["options"],
                    "format": SingleReport.model_json_schema(), "messages": [

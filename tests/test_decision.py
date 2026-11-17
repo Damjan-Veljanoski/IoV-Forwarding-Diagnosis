@@ -160,6 +160,31 @@ class DecisionTests(unittest.TestCase):
             reports[0]["report_age_s"] = 1
             self.assertFalse(witness_gate(parse_case(record(data), "relay_train", 1, CONTRACT), self.policy)["passed"])
 
+    def test_rule_checks_match_the_verifier_and_list_missing_evidence(self):
+        from iov_diagnosis.decision import rule_checks, verify_report
+        for role in EVIDENCE_TOOLS:
+            view = EVIDENCE_TOOLS[role](self.case)
+            checks = rule_checks(view, role, self.policy)
+            self.assertFalse(any(c["reference"].startswith("loss_summary") for c in checks))
+            for check in (c for c in checks if c["available"] and c.get("verifiable", True)):
+                stance = "supports" if check["holds"] else "opposes"
+                report = {"agent": role, "cause": "malicious" if role == "witness" else role, "score": .8 if check["holds"] else .2,
+                          "confidence": .5, "coverage": view["coverage"]["fraction"], "abstain": False, "rationale": "unit",
+                          "evidence_cited": [{"field": check["reference"], "value": check["value"],
+                                              "supports": "malicious" if role == "witness" else role, "stance": stance}]}
+                self.assertTrue(verify_report(self.case, role, report, self.policy)["checks"][0]["passed"], check)
+        telemetry = payload()
+        del telemetry["raw_sources"]["node_or_neighbor_query"]["monitored_node_report"]["queue_drop_percent"]
+        telemetry["raw_sources"]["other_watchdog_query"]["watchdog_reports"] = []
+        case = parse_case(record(telemetry), "relay_train", 1, CONTRACT)
+        congestion = rule_checks(EVIDENCE_TOOLS["congestion"](case), "congestion", self.policy)
+        missing = [c for c in congestion if not c["available"]]
+        self.assertEqual([c["reference"] for c in missing], ["raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent"])
+        self.assertIn("not evidence for or against", missing[0]["statement"])
+        witness = rule_checks(EVIDENCE_TOOLS["witness"](case), "witness", self.policy)
+        self.assertTrue(any(not c["available"] and "watchdog_reports" in c["reference"] for c in witness))
+        self.assertEqual({c["observer"] for c in witness if c["available"]}, {"local_watchdog"})
+
     def test_unset_policy_settings_are_refused(self):
         for key in ("allow_local_monitor", "weak_rssi_dbm", "monitor_min_rssi_dbm", "negligible_loss_fraction", "theta_high"):
             with self.subTest(key=key), tempfile.TemporaryDirectory() as folder:

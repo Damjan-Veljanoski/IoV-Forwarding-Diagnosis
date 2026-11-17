@@ -220,7 +220,7 @@ class WorkflowTests(unittest.TestCase):
         base = scripted_transport(script_for(), self.model)
         def transport(config, request):
             response = base(config, request)
-            response.update(prompt_eval_count=9000, eval_count=20)
+            response.update(prompt_eval_count=self.model["options"]["num_ctx"] + 1, eval_count=20)
             return response
         result = run_workflow(self.case, self.model, self.policy, self.config, transport, "mock")
         self.assertEqual(result["execution_status"], "token_limit")

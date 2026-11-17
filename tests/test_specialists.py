@@ -59,7 +59,7 @@ class SpecialistTests(unittest.TestCase):
         for role, request in zip(ROLES, requests):
             user = json.loads(request["messages"][1]["content"])
             self.assertEqual(user["view"], EVIDENCE_TOOLS[role](self.case))
-            self.assertEqual(set(user), {"tool", "view", "citation_values"})
+            self.assertEqual(set(user), {"tool", "view", "citation_values", "rule_checks"})
             self.assertNotIn("SECRET", request["messages"][1]["content"])
             self.assertEqual(request["format"]["properties"]["cause"]["const"], CAUSE_BY_ROLE[role])
             self.assertTrue(result["verified_reports"][role]["assessed"])

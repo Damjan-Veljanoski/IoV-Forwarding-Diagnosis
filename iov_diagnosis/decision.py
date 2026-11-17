@@ -110,6 +110,87 @@ def supports_cause(reference, value, role, policy):
     return None
 
 
+def rule_for(reference, role):
+    """(comparison, policy key, unit) of the direction rule for a reference, mirroring supports_cause; None if none."""
+    if role == "link" and reference.endswith("#mean") and "rssi" in reference:
+        return "<=", "weak_rssi_dbm", " dBm"
+    for rule_role, suffix, key, unit in (
+            ("congestion", "queue_occupancy_percent_samples#mean", "queue_percent", "%"),
+            ("congestion", "queue_drop_percent", "queue_drop_percent", "%"),
+            ("congestion", "avg_forwarding_delay_ms", "delay_ms", " ms"),
+            ("mobility", "observed_route_change_count", "route_changes", " changes"),
+            ("mobility", "speed_samples_mps#mean", "speed_mps", " m/s"),
+            ("mobility", "heading_samples_deg#observed_total_heading_change_deg", "heading_change_deg", " degrees")):
+        if role == rule_role and reference.endswith(suffix):
+            return ">=", key, unit
+    if role == "witness" and reference.endswith(".observed_shortfall_fraction") and reference.startswith("raw_sources."):
+        return ">=", "witness_shortfall", ""
+    return None
+
+
+SUMMARY_SUFFIXES = ("", "#mean", "#observed_total_heading_change_deg")
+
+
+def observer(reference, view):
+    """Who made the observation behind a reference: kept distinct so claims and observations are not merged."""
+    if "watchdog_reports[" in reference:
+        prefix = reference.split(".observed_shortfall_fraction")[0].split("#")[0].rsplit(".", 1)[0] if not reference.endswith(".observed_shortfall_fraction") else reference.rsplit(".", 1)[0]
+        monitor = next((item.get("monitor") for item in view["observations"] if item["reference"].startswith(prefix + ".")), None)
+        return "neighbor_watchdog" + (":" + monitor if monitor else "")
+    base = reference.split("#")[0]
+    if base.endswith(".observed_shortfall_fraction"):
+        return "local_watchdog"
+    item = next((item for item in view["observations"] if item["reference"] == base), None)
+    return item["provenance"] if item else None
+
+
+def rule_checks(view, role, policy):
+    """Deterministic threshold comparisons for a role's rule-bearing evidence (refinement B15).
+
+    Observed facts computed by the tool, not explanations. For every citable value: the observer, value, threshold,
+    whether the comparison holds and which way that points for the role's cause; stale or unknown-age neighbor reports
+    are marked as unable to verify. Every rule-bearing reference that is missing, null, empty or invalid is listed as
+    unavailable: it is neither evidence for nor against the cause, and it lowers coverage. Source references and values
+    are unchanged. Shared loss context has no rule and never appears."""
+    index = citation_index(view)
+    duration = index.get("window.duration_s")
+    cause = CAUSE_BY_ROLE[role]
+    checks = []
+    for reference in eligible_citations(view, role, policy):
+        op, key, unit = rule_for(reference, role)
+        value, threshold = index[reference], policy[key]
+        holds = supports_cause(reference, value, role, policy)
+        if holds != (value <= threshold if op == "<=" else value >= threshold):
+            raise AssertionError("rule_for disagrees with supports_cause")
+        entry = {"reference": reference, "observer": observer(reference, view), "available": True,
+                 "value": value, "holds": holds,
+                 "statement": (f"{value:g}{unit} {op} {threshold:g}{unit} is {'true' if holds else 'false'}: "
+                               f"this value {'favours' if holds else 'goes against'} {cause} "
+                               f"(stance {'supports' if holds else 'opposes'})")}
+        if role == "witness" and "watchdog_reports[" in reference:
+            age = index.get(reference.rsplit(".", 1)[0] + ".report_age_s")
+            if age is None or duration is None or age > duration:
+                entry["verifiable"] = False
+                entry["statement"] += "; this neighbor report is stale or of unknown age, so a citation of it cannot verify"
+        checks.append(entry)
+    unavailable = []
+    for item in view["observations"]:
+        if item["status"] in ("available", "partial"):
+            continue
+        reference = item["reference"]
+        if role == "witness" and reference.endswith((".packets_overheard_received", ".packets_overheard_forwarded")):
+            candidates = [reference.rsplit(".", 1)[0] + ".observed_shortfall_fraction"]
+        else:
+            candidates = [reference + suffix for suffix in SUMMARY_SUFFIXES]
+        for candidate in candidates:
+            if rule_for(candidate, role) and candidate not in index and candidate not in unavailable:
+                unavailable.append(candidate)
+                checks.append({"reference": candidate, "observer": item.get("provenance"), "available": False,
+                               "status": item["status"],
+                               "statement": f"unavailable ({item['status']}): not evidence for or against {cause}; it lowers coverage"})
+    return checks
+
+
 def eligible_citations(view, role, policy):
     """References in this role's view that the verifier can direction-check: the only fields a citation may name."""
     index = citation_index(view)

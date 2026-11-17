@@ -18,7 +18,7 @@ from iov_diagnosis.batch import (Executor, expected_keys, hashed, key_for, proto
 import iov_diagnosis.batch as batch_module
 from iov_diagnosis.batch_score import score_batch
 from iov_diagnosis.data import DEFAULT_POLICY, DEFAULT_RF_DIR, DEFAULT_THRESHOLD, ROOT, parse_case
-from iov_diagnosis.decision import load_policy
+from iov_diagnosis.decision import load_policy, rule_checks
 from iov_diagnosis.evidence import EVIDENCE_TOOLS
 from iov_diagnosis.single import all_evidence, run_single
 from iov_diagnosis.workflow import run_workflow
@@ -45,6 +45,8 @@ class ComparatorTests(unittest.TestCase):
         evidence = json.loads(seen[0]["messages"][1]["content"])
         for role, view in evidence["views"].items():
             self.assertEqual(view, EVIDENCE_TOOLS[role](self.case))
+            # B3 receives exactly the comparisons each specialist receives (B15 parity).
+            self.assertEqual(evidence["rule_checks"][role], rule_checks(view, role, self.policy))
         self.assertEqual(seen[0]["options"], self.model["options"])
         self.assertEqual(seen[0]["model"], self.model["model"])
         self.assertFalse(seen[0]["think"])
