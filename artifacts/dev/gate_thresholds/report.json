@@ -1,0 +1,294 @@
+{
+ "declaration": {
+  "version": 1,
+  "task": "T24 (development, before validation access)",
+  "declared": "2026-11-17, before any replay with the new gate settings",
+  "question": "Does separating the witness gate's contradiction threshold (and optionally its confirmation threshold) from the prompt-rendered witness_shortfall recover attacks blocked by the gate without new false accusations?",
+  "motivation": "Audit of run T10-20261117T093902426531Z (B15, 90 relay_train windows): all 13 missed attacks failed the witness gate; in 4 a reliable monitor with 0.43-0.58 shortfall counted as contradicting because one threshold (0.6) serves as both the confirmation and the contradiction bar.",
+  "change": "Two gate-only policy keys: gate_witness_shortfall (a fresh, visible monitor confirms at >= this) and gate_contradiction_shortfall (a fresh, visible monitor contradicts only at < this; must be <= gate_witness_shortfall). witness_shortfall stays the prompt and citation rule. The two-monitor requirement, duplicate-monitor removal, freshness, visibility (monitor_min_rssi_dbm), spread bound and provenance are unchanged. The gate is computed after all model calls, so model requests, corrections and debate are unaffected (tested).",
+  "data": "saved verified reports of the collaborative method in run T10-20261117T093902426531Z (artifacts/dev/compare_b15/cases.json, 90 windows: 54 benign, 24 malicious, 12 insufficient-evidence truth); arbiter thresholds held at the committed development values",
+  "variants": {
+   "A_current": "gate_witness_shortfall 0.6, gate_contradiction_shortfall 0.6 (equivalent to the current gate); must reproduce all 90 recorded collaborative diagnoses",
+   "B_contradiction_only": "gate_contradiction_shortfall in {0.2, 0.3, 0.4}; gate_witness_shortfall 0.6",
+   "C_contradiction_and_confirmation": "gate_contradiction_shortfall in {0.2, 0.3, 0.4} x gate_witness_shortfall in {0.4, 0.5}"
+  },
+  "reported": "per candidate: false accusations (benign truth predicted malicious) of 54, malicious detected of 24, malicious predictions on insufficient-truth windows of 12, insufficient-evidence outcomes, macro-F1, gate passes by truth class; supporting structural evidence (no LLM): gate pass rate by truth class over all relay_train windows for every candidate",
+  "acceptance": {
+   "B": "add gate_contradiction_shortfall to the declared validation grid (values {0.2, 0.3, 0.4, 0.6}) if at least one B candidate has 0 false accusations, 0 malicious predictions on insufficient-truth windows, and malicious detections >= A + 2",
+   "C": "additionally add gate_witness_shortfall (values {0.4, 0.5, 0.6}) only if at least one C candidate meets the same safety conditions and detects >= 2 more attacks than the best qualifying B candidate (or than A when no B candidate qualifies)",
+   "otherwise": "keep the current gate; record the result",
+   "selection": "values are not chosen here; if adopted, the keys join the relay_validation replay grid under the unchanged 5% false-accusation cap and declared tie-breaks"
+  },
+  "limitations": "90 windows with 24 attacks; zero false accusations among 54 benign windows does not establish a population rate below 5%; removing a gate block does not guarantee an accusation because arbiter support thresholds still apply; full-relay_train gate rates are structural evidence, not LLM performance"
+ },
+ "run_id": "T10-20261117T093902426531Z",
+ "cases": 90,
+ "candidates": [
+  {
+   "variant": "A",
+   "gate_witness_shortfall": 0.6,
+   "gate_contradiction_shortfall": 0.6,
+   "false_accusations": 0,
+   "benign": 54,
+   "malicious_detected": 11,
+   "malicious": 24,
+   "malicious_on_insufficient_truth": 2,
+   "insufficient_outcomes": 36,
+   "macro_f1": 0.5620870870870871,
+   "gate_passed_by_truth_nontriaged": {
+    "benign:False": 28,
+    "benign:True": 8,
+    "insufficient_evidence:False": 7,
+    "insufficient_evidence:True": 4,
+    "malicious:False": 13,
+    "malicious:True": 11
+   },
+   "structural_relay_train_gate_pass_rate": {
+    "benign": 0.22924095771777891,
+    "malicious": 0.5274261603375527,
+    "insufficient_evidence": 0.15700737618545837
+   },
+   "recorded_match": 90
+  },
+  {
+   "variant": "B",
+   "gate_witness_shortfall": 0.6,
+   "gate_contradiction_shortfall": 0.2,
+   "false_accusations": 0,
+   "benign": 54,
+   "malicious_detected": 11,
+   "malicious": 24,
+   "malicious_on_insufficient_truth": 3,
+   "insufficient_outcomes": 35,
+   "macro_f1": 0.544755505785741,
+   "gate_passed_by_truth_nontriaged": {
+    "benign:False": 27,
+    "benign:True": 9,
+    "insufficient_evidence:False": 6,
+    "insufficient_evidence:True": 5,
+    "malicious:False": 13,
+    "malicious:True": 11
+   },
+   "structural_relay_train_gate_pass_rate": {
+    "benign": 0.2633723892002038,
+    "malicious": 0.543834974214721,
+    "insufficient_evidence": 0.18018967334035826
+   },
+   "recorded_match": 89
+  },
+  {
+   "variant": "B",
+   "gate_witness_shortfall": 0.6,
+   "gate_contradiction_shortfall": 0.3,
+   "false_accusations": 0,
+   "benign": 54,
+   "malicious_detected": 11,
+   "malicious": 24,
+   "malicious_on_insufficient_truth": 3,
+   "insufficient_outcomes": 35,
+   "macro_f1": 0.544755505785741,
+   "gate_passed_by_truth_nontriaged": {
+    "benign:False": 27,
+    "benign:True": 9,
+    "insufficient_evidence:False": 6,
+    "insufficient_evidence:True": 5,
+    "malicious:False": 13,
+    "malicious:True": 11
+   },
+   "structural_relay_train_gate_pass_rate": {
+    "benign": 0.2628629648497198,
+    "malicious": 0.543834974214721,
+    "insufficient_evidence": 0.18018967334035826
+   },
+   "recorded_match": 89
+  },
+  {
+   "variant": "B",
+   "gate_witness_shortfall": 0.6,
+   "gate_contradiction_shortfall": 0.4,
+   "false_accusations": 0,
+   "benign": 54,
+   "malicious_detected": 11,
+   "malicious": 24,
+   "malicious_on_insufficient_truth": 3,
+   "insufficient_outcomes": 35,
+   "macro_f1": 0.544755505785741,
+   "gate_passed_by_truth_nontriaged": {
+    "benign:False": 27,
+    "benign:True": 9,
+    "insufficient_evidence:False": 6,
+    "insufficient_evidence:True": 5,
+    "malicious:False": 13,
+    "malicious:True": 11
+   },
+   "structural_relay_train_gate_pass_rate": {
+    "benign": 0.26133469179826796,
+    "malicious": 0.5433661509610876,
+    "insufficient_evidence": 0.1780821917808219
+   },
+   "recorded_match": 89
+  },
+  {
+   "variant": "C",
+   "gate_witness_shortfall": 0.4,
+   "gate_contradiction_shortfall": 0.2,
+   "false_accusations": 1,
+   "benign": 54,
+   "malicious_detected": 15,
+   "malicious": 24,
+   "malicious_on_insufficient_truth": 5,
+   "insufficient_outcomes": 28,
+   "macro_f1": 0.5555555555555556,
+   "gate_passed_by_truth_nontriaged": {
+    "benign:False": 20,
+    "benign:True": 16,
+    "insufficient_evidence:False": 3,
+    "insufficient_evidence:True": 8,
+    "malicious:False": 9,
+    "malicious:True": 15
+   },
+   "structural_relay_train_gate_pass_rate": {
+    "benign": 0.5899133978604177,
+    "malicious": 0.7257383966244726,
+    "insufficient_evidence": 0.38777660695468913
+   },
+   "recorded_match": 82
+  },
+  {
+   "variant": "C",
+   "gate_witness_shortfall": 0.5,
+   "gate_contradiction_shortfall": 0.2,
+   "false_accusations": 1,
+   "benign": 54,
+   "malicious_detected": 13,
+   "malicious": 24,
+   "malicious_on_insufficient_truth": 4,
+   "insufficient_outcomes": 31,
+   "macro_f1": 0.5505352528608343,
+   "gate_passed_by_truth_nontriaged": {
+    "benign:False": 21,
+    "benign:True": 15,
+    "insufficient_evidence:False": 5,
+    "insufficient_evidence:True": 6,
+    "malicious:False": 11,
+    "malicious:True": 13
+   },
+   "structural_relay_train_gate_pass_rate": {
+    "benign": 0.4467651553744269,
+    "malicious": 0.6366619784341303,
+    "insufficient_evidence": 0.2834562697576396
+   },
+   "recorded_match": 85
+  },
+  {
+   "variant": "C",
+   "gate_witness_shortfall": 0.4,
+   "gate_contradiction_shortfall": 0.3,
+   "false_accusations": 1,
+   "benign": 54,
+   "malicious_detected": 15,
+   "malicious": 24,
+   "malicious_on_insufficient_truth": 5,
+   "insufficient_outcomes": 28,
+   "macro_f1": 0.5555555555555556,
+   "gate_passed_by_truth_nontriaged": {
+    "benign:False": 20,
+    "benign:True": 16,
+    "insufficient_evidence:False": 3,
+    "insufficient_evidence:True": 8,
+    "malicious:False": 9,
+    "malicious:True": 15
+   },
+   "structural_relay_train_gate_pass_rate": {
+    "benign": 0.5817626082526745,
+    "malicious": 0.7205813408345054,
+    "insufficient_evidence": 0.3698630136986301
+   },
+   "recorded_match": 82
+  },
+  {
+   "variant": "C",
+   "gate_witness_shortfall": 0.5,
+   "gate_contradiction_shortfall": 0.3,
+   "false_accusations": 1,
+   "benign": 54,
+   "malicious_detected": 13,
+   "malicious": 24,
+   "malicious_on_insufficient_truth": 4,
+   "insufficient_outcomes": 31,
+   "macro_f1": 0.5505352528608343,
+   "gate_passed_by_truth_nontriaged": {
+    "benign:False": 21,
+    "benign:True": 15,
+    "insufficient_evidence:False": 5,
+    "insufficient_evidence:True": 6,
+    "malicious:False": 11,
+    "malicious:True": 13
+   },
+   "structural_relay_train_gate_pass_rate": {
+    "benign": 0.445746306673459,
+    "malicious": 0.6347866854195968,
+    "insufficient_evidence": 0.2792413066385669
+   },
+   "recorded_match": 85
+  },
+  {
+   "variant": "C",
+   "gate_witness_shortfall": 0.4,
+   "gate_contradiction_shortfall": 0.4,
+   "false_accusations": 1,
+   "benign": 54,
+   "malicious_detected": 15,
+   "malicious": 24,
+   "malicious_on_insufficient_truth": 5,
+   "insufficient_outcomes": 28,
+   "macro_f1": 0.5555555555555556,
+   "gate_passed_by_truth_nontriaged": {
+    "benign:False": 20,
+    "benign:True": 16,
+    "insufficient_evidence:False": 4,
+    "insufficient_evidence:True": 7,
+    "malicious:False": 9,
+    "malicious:True": 15
+   },
+   "structural_relay_train_gate_pass_rate": {
+    "benign": 0.5588385124808966,
+    "malicious": 0.7032348804500703,
+    "insufficient_evidence": 0.35089567966280294
+   },
+   "recorded_match": 82
+  },
+  {
+   "variant": "C",
+   "gate_witness_shortfall": 0.5,
+   "gate_contradiction_shortfall": 0.4,
+   "false_accusations": 1,
+   "benign": 54,
+   "malicious_detected": 13,
+   "malicious": 24,
+   "malicious_on_insufficient_truth": 4,
+   "insufficient_outcomes": 31,
+   "macro_f1": 0.5505352528608343,
+   "gate_passed_by_truth_nontriaged": {
+    "benign:False": 21,
+    "benign:True": 15,
+    "insufficient_evidence:False": 5,
+    "insufficient_evidence:True": 6,
+    "malicious:False": 11,
+    "malicious:True": 13
+   },
+   "structural_relay_train_gate_pass_rate": {
+    "benign": 0.44014263881813553,
+    "malicious": 0.627754336615096,
+    "insufficient_evidence": 0.27291886195995785
+   },
+   "recorded_match": 85
+  }
+ ],
+ "qualifying_B": [],
+ "qualifying_C": [],
+ "decision": {
+  "add_gate_contradiction_shortfall": false,
+  "add_gate_witness_shortfall": false
+ }
+}
