@@ -19,7 +19,7 @@ from .artifacts import write_json, write_jsonl
 from .collaborate import scripted_transport
 from .data import (SPLITS, DEFAULT_ARCHIVE, DEFAULT_POLICY, DEFAULT_RF_DIR, DEFAULT_THRESHOLD, DEFAULT_TRAIN_SPLIT,
                    DEVELOPMENT_SPLITS, ROOT, check_baselines, check_study_archive, iter_cases)
-from .decision import CAUSE_BY_ROLE, load_policy
+from .decision import CAUSE_BY_ROLE, load_policy, triage
 from .diagnose import digest
 from .ledger import MockLedger
 from .ollama import ModelError, http_chat, strict_json, validate_config
@@ -238,6 +238,10 @@ class Executor:
             result = run_workflow(case, self.model, self.policy, self.workflow, transport, origin, sink,
                                   verifier_enabled=method != "verifier_off")
             return {**result, "first_round_source": "independent"} if method == "verifier_off" else result
+        if triage(case, self.policy)["closed"]:
+            # A triaged window makes no agent calls in either method, so there is no first round to share.
+            result = run_workflow(case, self.model, self.policy, self.workflow, transport, origin, sink, verifier_enabled=False)
+            return {**result, "first_round_source": "triaged_no_calls"}
         entry = CURRENT_ENTRY.get()
         shared = shared_first_round(self.folder, self.split, case.case_id, entry["repetition"])
         if shared is None:

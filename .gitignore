@@ -9,3 +9,7 @@ artifacts/local/
 Final_Project_Specifications.pdf
 Monitoring-Dataset/
 *.zip
+
+# Per-case values derived from the dataset stay local; aggregate summaries are versioned.
+artifacts/dev/**/features.jsonl
+artifacts/dev/**/relay_halves.json

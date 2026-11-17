@@ -8,7 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .data import DEFAULT_POLICY, ROOT
-from .evidence import CAUSE_BY_ROLE, EVIDENCE_TOOLS
+from .evidence import CAUSE_BY_ROLE, EVIDENCE_TOOLS, shared_loss_summary
 from .validation import validate_numeric
 
 
@@ -44,14 +44,15 @@ class AgentReport(BaseModel):
 
 
 RATIO_KEYS = ("theta_high", "theta_benign", "kappa_min", "K_min", "verification_min",
-              "witness_shortfall", "witness_fraction_spread", "ledger_reputation_penalty")
+              "witness_shortfall", "witness_fraction_spread", "ledger_reputation_penalty", "negligible_loss_fraction")
+RSSI_KEYS = ("weak_rssi_dbm", "monitor_min_rssi_dbm")
 NONNEGATIVE_KEYS = ("citation_tolerance", "debate_margin", "queue_percent", "queue_drop_percent", "delay_ms",
                     "route_changes", "speed_mps", "heading_change_deg")
 
 
 def load_policy(path=DEFAULT_POLICY):
     policy = json.loads(Path(path).read_text(encoding="utf-8"))
-    unset = [key for key in (*RATIO_KEYS, *NONNEGATIVE_KEYS, "weak_rssi_dbm", "allow_local_monitor") if policy.get(key) is None]
+    unset = [key for key in (*RATIO_KEYS, *NONNEGATIVE_KEYS, *RSSI_KEYS, "allow_local_monitor") if policy.get(key) is None]
     if unset:
         raise ValueError("Decision policy settings are not set: " + ", ".join(unset))
     if not isinstance(policy["allow_local_monitor"], bool):
@@ -62,8 +63,9 @@ def load_policy(path=DEFAULT_POLICY):
     for key in NONNEGATIVE_KEYS:
         if type(policy[key]) not in (int, float) or not math.isfinite(policy[key]) or policy[key] < 0:
             raise ValueError(f"Invalid policy parameter {key}")
-    if type(policy["weak_rssi_dbm"]) not in (int, float) or not math.isfinite(policy["weak_rssi_dbm"]):
-        raise ValueError("Invalid RSSI policy")
+    for key in RSSI_KEYS:
+        if type(policy[key]) not in (int, float) or not math.isfinite(policy[key]):
+            raise ValueError("Invalid RSSI policy")
     return policy
 
 
@@ -162,6 +164,8 @@ def domain_rules(policy):
             lines.append(f"- {rule_condition(role, rule, policy)}.")
     lines.append("- Shared loss context, such as loss_summary.observed_shortfall_fraction, and raw packet counts describe the loss "
                  "but cannot by themselves establish any particular cause.")
+    lines.append(f"- Triage: a window whose loss_summary.observed_shortfall_fraction is at most {policy['negligible_loss_fraction']:g} "
+                 "has negligible observed loss and is treated as benign normal forwarding.")
     return "\n".join(lines)
 
 
@@ -291,11 +295,11 @@ def witness_gate(case, policy):
         monitor, prefix = candidate["monitor"], candidate["reference"]
         shortfall, rssi, age = candidate["shortfall"], candidate["rssi"], candidate["age"]
         if shortfall is not None and rssi is not None and age is not None and (
-            rssi >= policy["weak_rssi_dbm"] and age <= duration and shortfall < policy["witness_shortfall"]
+            rssi >= policy["monitor_min_rssi_dbm"] and age <= duration and shortfall < policy["witness_shortfall"]
         ):
             contradictory.append(prefix)
         if shortfall is not None and rssi is not None and age is not None and (
-            shortfall >= policy["witness_shortfall"] and rssi >= policy["weak_rssi_dbm"] and age <= duration
+            shortfall >= policy["witness_shortfall"] and rssi >= policy["monitor_min_rssi_dbm"] and age <= duration
         ):
             selected[monitor] = candidate
     for monitor in duplicates:
@@ -312,6 +316,25 @@ def witness_gate(case, policy):
     )
     result["passed"] = not contradictory and len(fractions) >= 2 and consistent
     return result
+
+
+def triage(case, policy):
+    """Proposal 5.7 triage: close a window with negligible observed loss as normal forwarding without agent calls.
+
+    Uses only the shared loss summary (local watchdog window counts). An unavailable or undefined shortfall never
+    triages; the case then receives the full collaborative run."""
+    loss = shared_loss_summary(case)["observed_shortfall_fraction"] if case.status != "invalid_input" else {"status": "invalid_input", "value": None}
+    closed = loss["status"] == "available" and loss["value"] <= policy["negligible_loss_fraction"]
+    return {"closed": closed, "observed_shortfall_fraction": loss["value"], "shortfall_status": loss["status"],
+            "negligible_loss_fraction": policy["negligible_loss_fraction"],
+            "rule": "observed_shortfall_fraction <= negligible_loss_fraction closes the window as benign normal forwarding"}
+
+
+def triage_decision(result):
+    return {"diagnosis": "benign", "execution_status": "completed", "triaged": True,
+            "justification": "Negligible observed loss: closed as normal forwarding at triage without agent calls",
+            "triage": result, "cause_support": None, "agent_weights": None, "K": None, "benign_causes_assessed": None,
+            "witness_gate": None, "dominant_benign_causes": ["normal_forwarding"], "debate_requested": False}
 
 
 def arbitrate(verified, gate, policy):

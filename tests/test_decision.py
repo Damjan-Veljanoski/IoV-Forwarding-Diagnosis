@@ -161,15 +161,14 @@ class DecisionTests(unittest.TestCase):
             self.assertFalse(witness_gate(parse_case(record(data), "relay_train", 1, CONTRACT), self.policy)["passed"])
 
     def test_unset_policy_settings_are_refused(self):
-        for key in ("allow_local_monitor", "weak_rssi_dbm", "theta_high"):
+        for key in ("allow_local_monitor", "weak_rssi_dbm", "monitor_min_rssi_dbm", "negligible_loss_fraction", "theta_high"):
             with self.subTest(key=key), tempfile.TemporaryDirectory() as folder:
                 path = Path(folder) / "policy.json"
                 path.write_text(json.dumps({**self.policy, key: None}), encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "not set"):
                     load_policy(path)
-        shipped = json.loads((ROOT / "configs/decision_policy.json").read_text(encoding="utf-8"))
-        with self.assertRaisesRegex(ValueError, "not set"):
-            load_policy(ROOT / "configs/decision_policy.json")
+        # The development candidate (T24) sets every value; it must load and keep the proposal's debate margin.
+        shipped = load_policy(ROOT / "configs/decision_policy.json")
         self.assertEqual(shipped["debate_margin"], 0.15)
 
     def test_weak_or_missing_local_visibility_does_not_supply_second_monitor(self):

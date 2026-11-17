@@ -4,8 +4,8 @@ Status values: **Ready**, **Active**, **Waiting** (a required artifact or check 
 
 | ID | Owner | Status | Depends on | Task and evidence needed for Done |
 |---|---|---|---|---|
-| T01 | Operator | Waiting | - | Record the actual submission deadline (date, time, timezone) from the course portal. |
-| T02 | Operator | Ready | - | Record this machine's environment with scripts/check_environment.py, including a real inference check, in artifacts/setup/environment.json. |
+| T01 | Operator | Waiting | - | Record the actual submission deadline (date, time, timezone) from the course portal. The brief says "Monday 22nd Nov. 2026", but 22 November 2026 is a Sunday; confirmation requested from the operator. |
+| T02 | Operator | Done | - | Environment recorded with a real inference check in artifacts/setup/environment.json (Python 3.11.9, RTX 3090 24 GB, Ollama 0.40.16, qwen3.5:9b Q4_K_M, smoke call 3.2 s). The server was not started with OLLAMA_NUM_PARALLEL=2; batch timing waits for a restart. |
 | T03 | Operator | Done | - | Evidence allowlist and label mapping defined in configs/evidence_contract.json and configs/label_mapping.json; see DATA_CONTRACT.md. |
 | T04 | Operator | Done | T03 | Streaming loader and four role evidence tools with provenance, missingness and coverage; unit tests pass. |
 | T05 | Operator | Done | T04 | Bounded Ollama adapter, one-specialist CLI, durable traces and replay guard; mock unit tests pass. Live check pending T02. |
@@ -27,5 +27,5 @@ Status values: **Ready**, **Active**, **Waiting** (a required artifact or check 
 | T21 | Operator | Waiting | T18, T20 | Assemble and check the release against the course rubric. |
 | T22 | Operator | Waiting | T21 | Submit through the course portal and record the receipt. |
 | T23 | Operator | Done | - | Final Assignment 2 report and deck are in Assignment 2/; the implementation follows its single-cause reports, shared loss context, decision rule and debate contract. |
-| T24 | Operator | Ready | T08, T09 | Develop the candidate on relay_train from the proposal: choose policy settings, prompts and any rule changes, decide each item in INHERITED_DESIGN.md, and record decisions and evidence in refinements.md. |
+| T24 | Operator | Active | T08, T09 | Develop the candidate on relay_train from the proposal: choose policy settings, prompts and any rule changes, decide each item in INHERITED_DESIGN.md, and record decisions and evidence in refinements.md. |
 | T25 | Operator | Waiting | T24 | Declare the validation selection procedure, commit the candidate, then obtain relay_validation; fit B1/B2 and run validation under the declared procedure. |

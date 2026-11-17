@@ -262,6 +262,36 @@ class WorkflowTests(unittest.TestCase):
             self.assertIsNone(prediction["diagnosis"])
             self.assertEqual(prediction["execution_status"], "failed")
 
+    def test_triage_closes_negligible_loss_without_calls(self):
+        telemetry = payload()
+        telemetry["raw_sources"]["watchdog_direct_observation"]["packets_overheard_forwarded"] = 10
+        case = parse_case(record(telemetry), "relay_train", 1, CONTRACT)
+        policy = {**self.policy, "negligible_loss_fraction": 0.1}
+
+        def no_calls(config, request):
+            raise AssertionError("triaged windows must not call the model")
+        result = run_workflow(case, self.model, policy, self.config, no_calls, "mock")
+        self.assertEqual((result["execution_status"], result["diagnosis"], result["agent_calls"]), ("completed", "benign", 0))
+        self.assertTrue(result["decision"]["triaged"])
+        self.assertEqual(result["triage"]["observed_shortfall_fraction"], 0.0)
+        self.assertEqual(result["simulated_ledger_event"]["reputation_loss"], "0")
+
+    def test_triage_threshold_boundary_and_unavailable_loss_run_fully(self):
+        # 10 received, 3 forwarded: shortfall 0.7. At the boundary the window is triaged; just below it is not.
+        closed = run_workflow(self.case, self.model, {**self.policy, "negligible_loss_fraction": 0.7}, self.config,
+                              scripted_transport(script_for(), self.model), "mock")
+        self.assertTrue(closed["triage"]["closed"])
+        full = self.run_script()
+        self.assertFalse(full["triage"]["closed"])
+        self.assertGreaterEqual(full["agent_calls"], 4)
+        telemetry = payload()
+        del telemetry["raw_sources"]["watchdog_direct_observation"]["packets_overheard_forwarded"]
+        case = parse_case(record(telemetry), "relay_train", 1, CONTRACT)
+        result = run_workflow(case, self.model, {**self.policy, "negligible_loss_fraction": 1.0}, self.config,
+                              scripted_transport(script_for(), self.model), "mock")
+        self.assertFalse(result["triage"]["closed"])
+        self.assertEqual(result["triage"]["shortfall_status"], "unavailable")
+
 
 if __name__ == "__main__":
     unittest.main()

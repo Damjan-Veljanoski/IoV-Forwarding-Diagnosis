@@ -3,6 +3,7 @@ import _test_env  # noqa: F401  (must precede iov_diagnosis imports)
 
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -285,6 +286,16 @@ class BatchTests(unittest.TestCase):
         self.assertTrue(all("shared_first_round_calls" not in read(p) for p in (self.output / "records").glob("*.json")))
         self.assertTrue(all(read(p)["first_round_source"] == "independent" for p in (self.output / "records").glob("*.json")))
         self.assertEqual(alone["failed_predictions"], 0)
+
+    def test_triaged_windows_make_no_calls_and_verifier_off_needs_no_shared_round(self):
+        policy = read(Path(os.environ["IOV_DECISION_POLICY"])); policy["negligible_loss_fraction"] = 0.7
+        policy_path = self.root / "policy.json"; write_json(policy_path, policy)
+        final = self.run_batch(methods=("collaborative", "verifier_off"), policy_path=policy_path)
+        self.assertEqual(final["failed_predictions"], 0)
+        for r in map(read, (self.output / "records").glob("*.json")):
+            self.assertEqual((r["diagnosis"], r["agent_calls"]), ("benign", 0))
+            if r["method"] == "verifier_off":
+                self.assertEqual(r["first_round_source"], "triaged_no_calls")
 
     def collaborative_trace(self, case_id="CASE_A", repetition=0):
         key = key_for("relay_train", case_id, "collaborative", repetition)
