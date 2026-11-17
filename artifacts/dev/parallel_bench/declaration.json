@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "task": "T25 execution setting (refinement B11 follow-up)",
+ "declared": "2026-11-17, before any benchmark run",
+ "question": "Does raising OLLAMA_NUM_PARALLEL (with matching batch concurrency) reduce wall-clock time for the real method mix, without failures, CPU offload or deadline pressure?",
+ "split": "relay_train",
+ "cases": "artifacts/dev/parallel_bench/cases.json: 16 windows drawn with random.Random(630) from the 71 non-triaged windows of artifacts/dev/compare_b15/cases.json (triage under configs/decision_policy.json); 48 predictions per setting",
+ "code": "the B15 variant (adopted, commit 9e46ccb sources), run from a git worktree of that commit; only configs/batch.json concurrency is edited in the worktree per setting",
+ "settings": [4, 2, 8],
+ "procedure": "For each setting in order: stop the Ollama server, start it with OLLAMA_NUM_PARALLEL=N on 127.0.0.1:11434, confirm N in the serve log and that no other server holds the port, send one warm-up request with the configured options (num_ctx 12288) so the model is resident, record `ollama ps` (GPU/CPU split) and nvidia-smi memory, then run methods single_agent collaborative verifier_off, repeats 1, batch concurrency N.",
+ "timing": "wall time = run_manifest operations[-1].elapsed_s (model already loaded); also per-prediction runtime_s (mean, max) and failures",
+ "decision": {
+  "keep_4_unless": "another setting has wall time at least 10% below setting 4, zero execution failures or deadline terminations, 100% GPU placement, and maximum per-case runtime_s below 240 s (80% of the 300 s case limit)",
+  "tie": "if two settings qualify within 5% of each other, prefer the lower OLLAMA_NUM_PARALLEL (fewer concurrently batched requests)",
+  "disqualify": "any CPU offload, any execution failure, or any case over 240 s"
+ },
+ "reported_not_deciding": "per-setting share of (case, method) diagnoses identical to setting 4 (determinism under batching), prompt/completion tokens, VRAM",
+ "limitation": "one run per setting on 48 predictions; differences under about 10% are treated as noise"
+}

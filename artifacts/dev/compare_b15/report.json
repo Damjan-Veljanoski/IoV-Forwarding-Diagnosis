@@ -1,0 +1,314 @@
+{
+ "declaration": {
+  "version": 1,
+  "task": "T24 (reopened before validation)",
+  "declared": "2026-11-17, before either variant was run on these cases",
+  "question": "Do deterministic threshold comparisons with observer and availability labels (rule_checks, refinement B15) improve the collaborative system on relay_train without raising false accusations?",
+  "split": "relay_train",
+  "cases": "artifacts/dev/compare_b15/cases.json: the 30 pilot windows (fit-half relays) plus 60 new windows, 4 per generation scenario from check-half relays (random.Random(18), sorted IDs); 90 windows",
+  "variants": {
+   "A_current": "commit bff8d1f: prompts and inputs without rule_checks; num_ctx 8192, max_total_tokens 110592",
+   "B_rule_checks": "the B15 commit: rule_checks in every specialist request and, for all four roles, in the single-agent request; prompt sentences pointing to rule_checks; num_ctx 12288 and max_total_tokens 159744 so the single-agent prompt (worst case about 8,800 tokens) is not truncated"
+  },
+  "matched_settings": "same 90 case IDs, methods single_agent collaborative verifier_off, repeats 1, concurrency 4, the same Ollama server (OLLAMA_NUM_PARALLEL=4), model qwen3.5:9b, temperature 0, seed 42, same decision policy; A runs first, then B",
+  "acceptance": {
+   "method": "collaborative",
+   "adopt_B_if_all": [
+    "false accusations (true benign predicted malicious) for B <= A",
+    "correct malicious detections for B >= A - 1",
+    "execution failures for B <= A",
+    "share of first-round citations failing the direction check is lower for B than A",
+    "mean agent calls per non-triaged window for B <= 1.10 x A"
+   ],
+   "reported_but_not_deciding": "macro-F1, insufficient-evidence count, coverage, citation verification by role, corrections, debates, runtime and tokens for all three methods; single_agent and verifier_off outcomes are reported for parity and are not used to decide",
+   "limitation": "90 windows include about 24 malicious and 36 benign; differences of one or two windows are within noise"
+  }
+ },
+ "run_ids": {
+  "A": "T10-20261117T091642832802Z",
+  "B": "T10-20261117T093902426531Z"
+ },
+ "methods": {
+  "collaborative": {
+   "A": {
+    "cases": 90,
+    "macro_f1": 0.5298480298480298,
+    "false_accusations": 0,
+    "benign": 54,
+    "malicious_detected": 11,
+    "malicious": 24,
+    "insufficient": 32,
+    "failures": 0,
+    "coverage": 0.6444444444444445,
+    "first_round_citations": 718,
+    "first_round_direction_failures": 146,
+    "first_round_direction_failure_share": 0.20334261838440112,
+    "corrections": 60,
+    "debate_rounds": 23,
+    "mean_calls_nontriaged": 6.140845070422535,
+    "mean_runtime_s": 41.57505555555577,
+    "mean_prompt_tokens": 14081.322222222223,
+    "outcome_by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 18
+     },
+     "honest_link_degradation": {
+      "benign": 2,
+      "insufficient_evidence": 16
+     },
+     "honest_normal": {
+      "benign": 18
+     },
+     "malicious_blackhole": {
+      "malicious": 9,
+      "insufficient_evidence": 2,
+      "benign": 1
+     },
+     "malicious_selective_forwarding": {
+      "insufficient_evidence": 9,
+      "malicious": 2,
+      "benign": 1
+     },
+     "uncertain_needs_more_evidence": {
+      "malicious": 2,
+      "insufficient_evidence": 5,
+      "benign": 5
+     }
+    }
+   },
+   "B": {
+    "cases": 90,
+    "macro_f1": 0.5620870870870871,
+    "false_accusations": 0,
+    "benign": 54,
+    "malicious_detected": 11,
+    "malicious": 24,
+    "insufficient": 36,
+    "failures": 0,
+    "coverage": 0.6,
+    "first_round_citations": 773,
+    "first_round_direction_failures": 0,
+    "first_round_direction_failure_share": 0.0,
+    "corrections": 0,
+    "debate_rounds": 19,
+    "mean_calls_nontriaged": 5.070422535211268,
+    "mean_runtime_s": 32.95885555555514,
+    "mean_prompt_tokens": 11935.277777777777,
+    "outcome_by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 18
+     },
+     "honest_link_degradation": {
+      "insufficient_evidence": 16,
+      "benign": 2
+     },
+     "honest_normal": {
+      "benign": 18
+     },
+     "malicious_blackhole": {
+      "malicious": 9,
+      "insufficient_evidence": 3
+     },
+     "malicious_selective_forwarding": {
+      "insufficient_evidence": 10,
+      "malicious": 2
+     },
+     "uncertain_needs_more_evidence": {
+      "malicious": 2,
+      "insufficient_evidence": 7,
+      "benign": 3
+     }
+    }
+   }
+  },
+  "single_agent": {
+   "A": {
+    "cases": 90,
+    "macro_f1": 0.38767016513495384,
+    "false_accusations": 19,
+    "benign": 54,
+    "malicious_detected": 19,
+    "malicious": 24,
+    "insufficient": 23,
+    "failures": 0,
+    "coverage": 0.7444444444444445,
+    "first_round_citations": 0,
+    "first_round_direction_failures": 0,
+    "first_round_direction_failure_share": null,
+    "corrections": 0,
+    "debate_rounds": 0,
+    "mean_calls_nontriaged": 1,
+    "mean_runtime_s": 9.213555555555407,
+    "mean_prompt_tokens": 6700.211111111111,
+    "outcome_by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "malicious": 18
+     },
+     "honest_link_degradation": {
+      "insufficient_evidence": 16,
+      "benign": 1,
+      "malicious": 1
+     },
+     "honest_normal": {
+      "benign": 18
+     },
+     "malicious_blackhole": {
+      "malicious": 12
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 7,
+      "insufficient_evidence": 5
+     },
+     "uncertain_needs_more_evidence": {
+      "malicious": 9,
+      "insufficient_evidence": 2,
+      "benign": 1
+     }
+    }
+   },
+   "B": {
+    "cases": 90,
+    "macro_f1": 0.3739057239057239,
+    "false_accusations": 19,
+    "benign": 54,
+    "malicious_detected": 19,
+    "malicious": 24,
+    "insufficient": 21,
+    "failures": 0,
+    "coverage": 0.7666666666666667,
+    "first_round_citations": 0,
+    "first_round_direction_failures": 0,
+    "first_round_direction_failure_share": null,
+    "corrections": 0,
+    "debate_rounds": 0,
+    "mean_calls_nontriaged": 1,
+    "mean_runtime_s": 8.754177777777821,
+    "mean_prompt_tokens": 7767.866666666667,
+    "outcome_by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "malicious": 18
+     },
+     "honest_link_degradation": {
+      "insufficient_evidence": 15,
+      "benign": 2,
+      "malicious": 1
+     },
+     "honest_normal": {
+      "benign": 18
+     },
+     "malicious_blackhole": {
+      "malicious": 12
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 7,
+      "insufficient_evidence": 5
+     },
+     "uncertain_needs_more_evidence": {
+      "malicious": 10,
+      "benign": 1,
+      "insufficient_evidence": 1
+     }
+    }
+   }
+  },
+  "verifier_off": {
+   "A": {
+    "cases": 90,
+    "macro_f1": 0.44392274392274395,
+    "false_accusations": 0,
+    "benign": 54,
+    "malicious_detected": 3,
+    "malicious": 24,
+    "insufficient": 10,
+    "failures": 0,
+    "coverage": 0.8888888888888888,
+    "first_round_citations": 0,
+    "first_round_direction_failures": 0,
+    "first_round_direction_failure_share": null,
+    "corrections": 0,
+    "debate_rounds": 16,
+    "mean_calls_nontriaged": 4.901408450704225,
+    "mean_runtime_s": 7.012388888888785,
+    "mean_prompt_tokens": 10035.733333333334,
+    "outcome_by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 18
+     },
+     "honest_link_degradation": {
+      "benign": 13,
+      "insufficient_evidence": 5
+     },
+     "honest_normal": {
+      "benign": 18
+     },
+     "malicious_blackhole": {
+      "benign": 10,
+      "malicious": 2
+     },
+     "malicious_selective_forwarding": {
+      "benign": 10,
+      "malicious": 1,
+      "insufficient_evidence": 1
+     },
+     "uncertain_needs_more_evidence": {
+      "malicious": 1,
+      "insufficient_evidence": 4,
+      "benign": 7
+     }
+    }
+   },
+   "B": {
+    "cases": 90,
+    "macro_f1": 0.5620870870870871,
+    "false_accusations": 0,
+    "benign": 54,
+    "malicious_detected": 11,
+    "malicious": 24,
+    "insufficient": 36,
+    "failures": 0,
+    "coverage": 0.6,
+    "first_round_citations": 0,
+    "first_round_direction_failures": 0,
+    "first_round_direction_failure_share": null,
+    "corrections": 0,
+    "debate_rounds": 19,
+    "mean_calls_nontriaged": 5.070422535211268,
+    "mean_runtime_s": 6.785244444444672,
+    "mean_prompt_tokens": 11579.733333333334,
+    "outcome_by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 18
+     },
+     "honest_link_degradation": {
+      "insufficient_evidence": 16,
+      "benign": 2
+     },
+     "honest_normal": {
+      "benign": 18
+     },
+     "malicious_blackhole": {
+      "malicious": 9,
+      "insufficient_evidence": 3
+     },
+     "malicious_selective_forwarding": {
+      "insufficient_evidence": 10,
+      "malicious": 2
+     },
+     "uncertain_needs_more_evidence": {
+      "malicious": 2,
+      "insufficient_evidence": 7,
+      "benign": 3
+     }
+    }
+   }
+  }
+ },
+ "criteria": {
+  "false accusations B <= A": true,
+  "malicious detections B >= A - 1": true,
+  "failures B <= A": true,
+  "first-round direction failure share B < A": true,
+  "mean calls per non-triaged window B <= 1.10 x A": true
+ },
+ "decision": "adopt_B"
+}
