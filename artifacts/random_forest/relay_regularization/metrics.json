@@ -1,0 +1,133 @@
+{
+  "total_cases": 1322,
+  "received_predictions": 1322,
+  "confusion_matrix": {
+    "rows": [
+      "benign",
+      "malicious",
+      "insufficient_evidence"
+    ],
+    "columns": [
+      "benign",
+      "malicious",
+      "insufficient_evidence",
+      "failure"
+    ],
+    "counts": [
+      [
+        663,
+        16,
+        1,
+        0
+      ],
+      [
+        31,
+        388,
+        3,
+        0
+      ],
+      [
+        19,
+        18,
+        183,
+        0
+      ]
+    ]
+  },
+  "per_class": {
+    "benign": {
+      "precision": 0.9298737727910238,
+      "recall": 0.975,
+      "f1": 0.9519023689877961,
+      "support": 680
+    },
+    "malicious": {
+      "precision": 0.919431279620853,
+      "recall": 0.919431279620853,
+      "f1": 0.919431279620853,
+      "support": 422
+    },
+    "insufficient_evidence": {
+      "precision": 0.9786096256684492,
+      "recall": 0.8318181818181818,
+      "f1": 0.8992628992628993,
+      "support": 220
+    }
+  },
+  "macro_f1": 0.9235321826238495,
+  "accuracy": {
+    "numerator": 1234,
+    "denominator": 1322,
+    "value": 0.9334341906202723
+  },
+  "false_accusation_rate": {
+    "numerator": 16,
+    "denominator": 680,
+    "value": 0.023529411764705882
+  },
+  "missed_detection_rate": {
+    "numerator": 34,
+    "denominator": 422,
+    "value": 0.08056872037914692
+  },
+  "coverage": {
+    "numerator": 1135,
+    "denominator": 1322,
+    "value": 0.8585476550680786
+  },
+  "insufficient_evidence_rate": {
+    "numerator": 187,
+    "denominator": 1322,
+    "value": 0.14145234493192133
+  },
+  "failure_rate": {
+    "numerator": 0,
+    "denominator": 1322,
+    "value": 0.0
+  },
+  "quality_on_decided_cases": {
+    "numerator": 1051,
+    "denominator": 1135,
+    "value": 0.9259911894273127
+  },
+  "malicious_outcomes": {
+    "benign": 31,
+    "malicious": 388,
+    "insufficient_evidence": 3,
+    "failure": 0
+  },
+  "failure_reasons": {},
+  "zero_denominator_convention": "Per-class precision/recall/F1 use 0; undefined rates use null.",
+  "cost": {
+    "runtime_s": {
+      "total_observed": 8.063705000080517,
+      "mean_observed": 0.006099625567383145,
+      "measured_cases": 1322,
+      "unmeasured_cases": 0
+    },
+    "agent_calls": {
+      "total_observed": 0,
+      "mean_observed": 0.0,
+      "measured_cases": 1322,
+      "unmeasured_cases": 0
+    },
+    "tool_calls": {
+      "total_observed": 0,
+      "mean_observed": 0.0,
+      "measured_cases": 1322,
+      "unmeasured_cases": 0
+    },
+    "prompt_tokens": {
+      "total_observed": 0,
+      "mean_observed": 0.0,
+      "measured_cases": 1322,
+      "unmeasured_cases": 0
+    },
+    "completion_tokens": {
+      "total_observed": 0,
+      "mean_observed": 0.0,
+      "measured_cases": 1322,
+      "unmeasured_cases": 0
+    }
+  }
+}

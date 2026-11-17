@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "method": "threshold_watchdog",
+  "threshold": 0.73,
+  "selection_split": "relay_validation",
+  "objective": "maximize_three_class_macro_f1",
+  "max_false_accusation_rate": 0.05,
+  "threshold_grid": "0.00 to 1.00 inclusive, step 0.01",
+  "comparison": "observed shortfall strictly greater than threshold",
+  "tie_break": [
+    "lower_false_accusation_rate",
+    "higher_threshold"
+  ],
+  "undefined_ratio": "insufficient_evidence",
+  "invalid_input": "execution_failure",
+  "status": "development_selected; final experiment freeze pending"
+}
