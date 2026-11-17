@@ -21,7 +21,13 @@ class RegularizationTests(unittest.TestCase):
         self.assertEqual(candidates[0]["parameters"], reference)
         for row in candidates[1:3]:
             self.assertEqual(sum(v != candidates[0]["parameters"][k] for k, v in row["parameters"].items()), 1)
-        self.assertEqual(len(candidates_for(json.loads((ROOT / "configs/rf_regularization.json").read_text()))), 1)
+        # The shipped search is the reference forest plus five declared one-parameter controls (T25 declaration).
+        shipped = candidates_for(json.loads((ROOT / "configs/rf_regularization.json").read_text()))
+        self.assertEqual([c["origin"] for c in shipped], ["reference", "control:max_depth=8", "control:max_depth=16",
+                                                         "control:min_samples_leaf=5", "control:min_samples_leaf=20",
+                                                         "control:class_weight=balanced"])
+        for row in shipped[1:]:
+            self.assertEqual(sum(v != shipped[0]["parameters"][k] for k, v in row["parameters"].items()), 1)
 
     def test_fairness_cap_and_gap_tie_break(self):
         def row(i, f1, far, gap, trees=50):

@@ -63,7 +63,7 @@ class ProtocolTests(unittest.TestCase):
         executor.policy = read(self.policy)
         executor.workflow = read(tool.DEFAULTS["workflow"])
 
-    def completed_evidence(self, include_failure=False):
+    def completed_evidence(self, include_failure=False, gpu_policy=None):
         """Fabricated transport outputs are isolated to this temporary unit fixture."""
         self.receipt["operator"] = "synthetic unit-test operator"
         for task in ("T10", "T12"):
@@ -87,7 +87,8 @@ class ProtocolTests(unittest.TestCase):
             run_dir = self.root / job["id"]
             with patch("iov_diagnosis.batch.Executor.__init__", new=lambda executor, *a, **kw: self.fake_executor_init(executor, *a, **kw)), patch("iov_diagnosis.batch.Executor.predict", new=fake_predict):
                 run_batch(self.archive, job["split"], read(self.bundle / job["cases"]), job["methods"], job["repeats"], run_dir,
-                          policy_path=self.policy, threshold_path=self.inputs["threshold"], rf_dir=self.inputs["rf"],
+                          policy_path=gpu_policy if gpu_policy and job["group"] == "gpu" else self.policy,
+                          threshold_path=self.inputs["threshold"], rf_dir=self.inputs["rf"],
                           environment_path=self.inputs["environment"] if job["group"] == "gpu" else None)
             score = score_batch(run_dir, self.archive)
             refs.append({"job_id": job["id"], "run_dir": str(run_dir), "score_directory": str(score.relative_to(run_dir))})
@@ -180,6 +181,51 @@ class ProtocolTests(unittest.TestCase):
         metrics = scores / "single_agent/rep_000/metrics.json"
         value = read(metrics); value["total_cases"] = 1; write_json(metrics, value)
         self.assertEqual(tool.readiness(self.bundle, self.receipt_path)["status"], "pending")
+
+    def selection_bundle(self, base_path, name="selection"):
+        """Synthetic selection record shaped like iov_diagnosis.select_policy output (no replay in this unit fixture)."""
+        gpu = next(r for r in self.receipt["validation_runs"] if r["job_id"].endswith("_gpu"))
+        run = read(Path(gpu["run_dir"]) / "run_manifest.json")
+        folder = self.root / name; folder.mkdir()
+        (folder / "base_policy.json").write_bytes(base_path.read_bytes())
+        (folder / "selected_policy.json").write_bytes(self.policy.read_bytes())
+        write_json(folder / "grid.json", [])
+        write_json(folder / "selection.json", {
+            "run_manifest_sha256": digest(Path(gpu["run_dir"]) / "run_manifest.json"), "run_protocol_sha256": run["protocol_sha256"],
+            "run_id": run["run_id"], "split": "relay_validation",
+            "declaration": read(self.bundle / "plan.json")["validation"]["policy_selection"],
+            "base_policy_file_sha256": digest(folder / "base_policy.json"),
+            "selected_policy_file_sha256": digest(folder / "selected_policy.json"),
+            "grid_sha256": digest(folder / "grid.json"), "replay_consistency": {"cases": 2, "mismatches": 0}})
+        return folder
+
+    def test_policy_selection_binds_validation_run_to_selected_policy(self):
+        base = self.root / "base_policy.json"
+        write_json(base, {**read(self.policy), "theta_high": 0.25, "K_min": 0.2})  # tuned keys only
+        self.completed_evidence(gpu_policy=base)
+        report = tool.readiness(self.bundle, self.receipt_path)
+        self.assertEqual(report["status"], "pending")  # a pre-selection run needs a selection record
+        self.receipt["policy_selection_dir"] = str(self.selection_bundle(base))
+        write_json(self.receipt_path, self.receipt)
+        report = tool.readiness(self.bundle, self.receipt_path)
+        self.assertEqual(report["status"], "ready", report["problems"])
+        self.assertIn("policy_selection", report["evidence"]["validation"]["relay_validation_gpu"])
+        # A selection that does not end at the prepared policy is refused.
+        folder = Path(self.receipt["policy_selection_dir"])
+        selected = folder / "selected_policy.json"; original = selected.read_bytes()
+        write_json(selected, {**read(self.policy), "theta_high": 0.9})
+        self.assertEqual(tool.readiness(self.bundle, self.receipt_path)["status"], "pending")
+        selected.write_bytes(original)
+
+    def test_policy_selection_cannot_change_rule_or_prompt_settings(self):
+        base = self.root / "base_policy.json"
+        write_json(base, {**read(self.policy), "weak_rssi_dbm": -95})  # changes prompts: not replay-tunable
+        self.completed_evidence(gpu_policy=base)
+        self.receipt["policy_selection_dir"] = str(self.selection_bundle(base))
+        write_json(self.receipt_path, self.receipt)
+        report = tool.readiness(self.bundle, self.receipt_path)
+        self.assertEqual(report["status"], "pending")
+        self.assertTrue(any("do not bind" in p for p in report["problems"]))
 
     def test_complete_synthetic_evidence_creates_exact_runner_compatible_markers(self):
         self.completed_evidence(include_failure=True)

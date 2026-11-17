@@ -19,7 +19,102 @@
  "validation": {
   "split": "relay_validation",
   "repetitions": 1,
-  "selection": "To be declared before any relay_validation inference: which settings, if any, are tuned on validation, the candidate values, the selection objective and the false-accusation cap fixed beforehand (Assignment 2 sections 5.5 and 8.1). Never select from test results."
+  "selection": "Declared 17 Nov 2026, before any relay_validation inference. LLM methods: one complete collaborative/verifier_off/single_agent batch under the committed development candidate; arbiter and witness-gate settings in policy_selection are then selected by deterministic replay of the saved collaborative verified reports (iov_diagnosis.select_policy). verifier_off and single_agent are not tuned; verifier_off uses the policy selected for collaborative. B1 and B2 are selected as declared in baselines. All prompts, rule-table thresholds, triage, verification_min, model and limits stay fixed. Never select from test results.",
+  "policy_selection": {
+   "method": "collaborative",
+   "tuned_keys": [
+    "theta_high",
+    "theta_benign",
+    "kappa_min",
+    "K_min",
+    "monitor_min_rssi_dbm"
+   ],
+   "grid": {
+    "theta_high": [
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "theta_benign": [
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "kappa_min": [
+     0.5,
+     0.75,
+     1.0
+    ],
+    "K_min": [
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "monitor_min_rssi_dbm": [
+     -90,
+     -85,
+     -80,
+     -75,
+     -70
+    ]
+   },
+   "objective": "three-class macro-F1 over every relay_validation case; failures count as misses for their true class",
+   "max_far": 0.05,
+   "max_far_basis": "Assignment 2 section 5.5 example target, fixed before tuning",
+   "tie_break": "lower false-accusation rate, then higher malicious recall, then tie_break_preference in order",
+   "tie_break_preference": [
+    {
+     "key": "theta_high",
+     "direction": "higher"
+    },
+    {
+     "key": "K_min",
+     "direction": "higher"
+    },
+    {
+     "key": "kappa_min",
+     "direction": "higher"
+    },
+    {
+     "key": "monitor_min_rssi_dbm",
+     "direction": "higher"
+    },
+    {
+     "key": "theta_benign",
+     "direction": "higher"
+    }
+   ],
+   "no_feasible_candidate": "select the lowest false-accusation rate, then the same order, and report cap_unmet",
+   "fixed_from_relay_train": [
+    "weak_rssi_dbm",
+    "queue_percent",
+    "queue_drop_percent",
+    "delay_ms",
+    "route_changes",
+    "speed_mps",
+    "heading_change_deg",
+    "witness_shortfall",
+    "witness_fraction_spread",
+    "allow_local_monitor",
+    "negligible_loss_fraction",
+    "verification_min",
+    "citation_tolerance",
+    "debate_margin",
+    "ledger_reputation_penalty"
+   ]
+  },
+  "baselines": {
+   "B1_threshold": "iov_diagnosis.baseline tune: cutoffs 0.00-1.00 step 0.01 on relay_validation, max three-class macro-F1 subject to FAR <= 0.05; ties lower FAR then higher cutoff",
+   "B2_random_forest": "iov_diagnosis.rf_regularization: fit on relay_train, select on relay_validation among the candidates declared in configs/rf_regularization.json by macro-F1 subject to FAR <= 0.05, then lower FAR, smaller train-validation accuracy gap, fewer trees, earlier candidate"
+  }
  },
  "evaluation": {
   "splits": [

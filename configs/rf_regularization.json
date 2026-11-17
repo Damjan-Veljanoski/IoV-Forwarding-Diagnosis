@@ -16,8 +16,21 @@
     "random_state": 42,
     "n_jobs": 1
   },
-  "controls": {},
+  "controls": {
+    "max_depth": [
+      8,
+      16
+    ],
+    "min_samples_leaf": [
+      5,
+      20
+    ],
+    "class_weight": [
+      "balanced"
+    ]
+  },
   "random_space": {},
   "selection": "maximum validation three-class macro-F1 with FAR <= 0.05, then lower FAR, then smaller train-validation accuracy gap, then fewer trees, then earlier candidate",
-  "features": "all existing 37 numeric features; training-fitted median imputation and missing indicators; no pruning"
+  "features": "all existing 37 numeric features; training-fitted median imputation and missing indicators; no pruning",
+  "controls_declared": "17 Nov 2026, before relay_validation: one-parameter variations of the reference forest; no random search"
 }
