@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "task": "T24 (development, before validation access)",
+ "declared": "2026-11-17, before any replay with the new gate settings",
+ "question": "Does separating the witness gate's contradiction threshold (and optionally its confirmation threshold) from the prompt-rendered witness_shortfall recover attacks blocked by the gate without new false accusations?",
+ "motivation": "Audit of run T10-20261117T093902426531Z (B15, 90 relay_train windows): all 13 missed attacks failed the witness gate; in 4 a reliable monitor with 0.43-0.58 shortfall counted as contradicting because one threshold (0.6) serves as both the confirmation and the contradiction bar.",
+ "change": "Two gate-only policy keys: gate_witness_shortfall (a fresh, visible monitor confirms at >= this) and gate_contradiction_shortfall (a fresh, visible monitor contradicts only at < this; must be <= gate_witness_shortfall). witness_shortfall stays the prompt and citation rule. The two-monitor requirement, duplicate-monitor removal, freshness, visibility (monitor_min_rssi_dbm), spread bound and provenance are unchanged. The gate is computed after all model calls, so model requests, corrections and debate are unaffected (tested).",
+ "data": "saved verified reports of the collaborative method in run T10-20261117T093902426531Z (artifacts/dev/compare_b15/cases.json, 90 windows: 54 benign, 24 malicious, 12 insufficient-evidence truth); arbiter thresholds held at the committed development values",
+ "variants": {
+  "A_current": "gate_witness_shortfall 0.6, gate_contradiction_shortfall 0.6 (equivalent to the current gate); must reproduce all 90 recorded collaborative diagnoses",
+  "B_contradiction_only": "gate_contradiction_shortfall in {0.2, 0.3, 0.4}; gate_witness_shortfall 0.6",
+  "C_contradiction_and_confirmation": "gate_contradiction_shortfall in {0.2, 0.3, 0.4} x gate_witness_shortfall in {0.4, 0.5}"
+ },
+ "reported": "per candidate: false accusations (benign truth predicted malicious) of 54, malicious detected of 24, malicious predictions on insufficient-truth windows of 12, insufficient-evidence outcomes, macro-F1, gate passes by truth class; supporting structural evidence (no LLM): gate pass rate by truth class over all relay_train windows for every candidate",
+ "acceptance": {
+  "B": "add gate_contradiction_shortfall to the declared validation grid (values {0.2, 0.3, 0.4, 0.6}) if at least one B candidate has 0 false accusations, 0 malicious predictions on insufficient-truth windows, and malicious detections >= A + 2",
+  "C": "additionally add gate_witness_shortfall (values {0.4, 0.5, 0.6}) only if at least one C candidate meets the same safety conditions and detects >= 2 more attacks than the best qualifying B candidate (or than A when no B candidate qualifies)",
+  "otherwise": "keep the current gate; record the result",
+  "selection": "values are not chosen here; if adopted, the keys join the relay_validation replay grid under the unchanged 5% false-accusation cap and declared tie-breaks"
+ },
+ "limitations": "90 windows with 24 attacks; zero false accusations among 54 benign windows does not establish a population rate below 5%; removing a gate block does not guarantee an accusation because arbiter support thresholds still apply; full-relay_train gate rates are structural evidence, not LLM performance"
+}
