@@ -1,12 +1,12 @@
 {
-  "recorded_at_utc": "2026-11-17T08:27:36.850985+00:00",
+  "recorded_at_utc": "2026-11-17T08:46:13.919951+00:00",
   "python": "3.11.9",
   "executable": "C:\\Users\\USER\\Desktop\\IoV-Fresh\\.venv\\Scripts\\python.exe",
   "os": "Windows-10-10.0.22631-SP0",
   "cpu_architecture": "AMD64",
   "git_revision": {
     "status": "ok",
-    "output": "ae084abf6f77db4a790bd7add089696864f34db1"
+    "output": "cbeb707c1e91aec6dacbebd4bc5982d8e838e55e"
   },
   "gpu": {
     "status": "ok",
@@ -91,7 +91,7 @@
       "quantization_level": "Q4_K_M",
       "runner": "llamacpp"
     },
-    "elapsed_s": 3.238,
+    "elapsed_s": 3.245,
     "smoke": {
       "content": "{\"status\":\"ok\"}",
       "done": true,
@@ -104,7 +104,7 @@
         {
           "name": "qwen3.5:9b",
           "model": "qwen3.5:9b",
-          "size": 5862210928,
+          "size": 6825590128,
           "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
           "details": {
             "parent_model": "",
@@ -116,8 +116,8 @@
             "parameter_size": "9.0B",
             "quantization_level": "Q4_K_M"
           },
-          "expires_at": "2026-11-17T12:32:42.351186+04:00",
-          "size_vram": 5862210928,
+          "expires_at": "2026-11-17T12:51:19.2995184+04:00",
+          "size_vram": 6825590128,
           "context_length": 8192,
           "runner": "llamacpp"
         }

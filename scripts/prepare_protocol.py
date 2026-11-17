@@ -31,6 +31,8 @@ DEFAULTS = {
 RELAY_ARCHIVE = ROOT / "artifacts/local/relay-data-v1/relay-split-v1.zip"
 RELAY_AUDIT = ROOT / "artifacts/split_study/relay_split_v1/materialization_audit.json"
 RELAY_PLAN = ROOT / "configs/experiment_plan_relay.json"
+# Settings that act only in arbitration or the witness gate: they never change a prompt or model request.
+REPLAY_TUNABLE = {"theta_high", "theta_benign", "kappa_min", "K_min", "monitor_min_rssi_dbm"}
 
 
 def display(path):
@@ -74,6 +76,13 @@ def validate_plan(plan):
             raise ValueError("Invalid secondary repetitions")
     if plan["required_decisions"] != ["comparator_parity", "policy_and_witness_validation", "baseline_features_and_rf", "limits_and_repetitions"]:
         raise ValueError("Missing required configuration decisions")
+    selection = plan["validation"].get("policy_selection")
+    if selection is not None:
+        tuned = selection.get("tuned_keys")
+        if (not isinstance(tuned, list) or not tuned or not set(tuned) <= REPLAY_TUNABLE
+                or set(selection.get("grid", {})) != set(tuned) or type(selection.get("max_far")) not in (int, float)
+                or selection.get("method") != "collaborative"):
+            raise ValueError("Validation policy selection must declare replay-tunable keys, their grid, a FAR cap and the method")
 
 
 def partition_ids(archive, audit):
@@ -160,6 +169,7 @@ def prepare(folder, archive, audit_path=RELAY_AUDIT, plan_path=RELAY_PLAN, input
                          "available_gpu_hours": None, "concurrency": 1,
                          "pilot_cases_per_method": {m: 0 for m in plan["methods"]["gpu"]}},
                  "validation_runs": [],
+                 "policy_selection_dir": None,
                  "decisions": {k: {"status": "pending", "rationale": None} for k in plan["required_decisions"]}}
     write_json(folder / "readiness.template.json", readiness)
     commands = {}
@@ -232,7 +242,39 @@ def evidence_ref(entry):
         raise ValueError("Evidence must be a saved JSON object")
 
 
-def validation_evidence(folder, manifest, runs):
+def policy_selection_binding(folder, job, run, planned, selection_dir):
+    """Accept a GPU validation run made under the pre-selection policy only through a declared, hash-bound selection.
+
+    The run protocol must equal the prepared protocol except for the policy file hash. The selection must name this
+    exact run, start from the exact policy file the run used, end at the exact policy file the prepared configuration
+    uses, follow the plan's declaration, and change only the declared tuned keys (which never alter model requests)."""
+    if selection_dir is None:
+        raise ValueError("Validation batch is incomplete, mock, or a different candidate")
+    selection_dir = Path(selection_dir).resolve()
+    selection = read(selection_dir / "selection.json")
+    plan = read(folder / "plan.json")
+    declaration = plan["validation"]["policy_selection"]
+    other = deepcopy(run["protocol"]); other["inputs_sha256"].pop("policy")
+    expected = deepcopy(planned); expected["inputs_sha256"].pop("policy")
+    base_file, selected_file = selection_dir / "base_policy.json", selection_dir / "selected_policy.json"
+    base, selected = read(base_file), read(selected_file)
+    tuned = set(declaration["tuned_keys"])
+    if (job["group"] != "gpu" or other != expected
+            or selection.get("run_manifest_sha256") != digest(Path(run["_dir"]) / "run_manifest.json")
+            or selection.get("run_protocol_sha256") != run["protocol_sha256"] or selection.get("run_id") != run["run_id"]
+            or selection.get("declaration") != declaration or selection.get("split") != planned["split"]
+            or digest(base_file) != run["protocol"]["inputs_sha256"]["policy"]
+            or digest(base_file) != selection.get("base_policy_file_sha256")
+            or digest(selected_file) != selection.get("selected_policy_file_sha256")
+            or digest(selected_file) != planned["inputs_sha256"]["policy"]
+            or digest(selection_dir / "grid.json") != selection.get("grid_sha256")
+            or selection.get("replay_consistency", {}).get("mismatches") != 0
+            or {k for k in set(base) | set(selected) if base.get(k) != selected.get(k)} - tuned):
+        raise ValueError("Validation run and policy selection do not bind to this prepared configuration")
+    return {"selection_sha256": digest(selection_dir / "selection.json"), "selected_policy_sha256": digest(selected_file)}
+
+
+def validation_evidence(folder, manifest, runs, selection_dir=None):
     expected_jobs = {j["id"]: j for j in manifest["jobs"] if j["stage"] == "validation"}
     if not isinstance(runs, list) or len(runs) != 2 or {r["job_id"] for r in runs} != set(expected_jobs):
         raise ValueError("Both complete CPU and GPU validation batches are required")
@@ -242,8 +284,11 @@ def validation_evidence(folder, manifest, runs):
         run_dir = Path(ref["run_dir"]).resolve()
         run = read(run_dir / "run_manifest.json")
         planned = read(inside(folder, job["protocol_file"]))
-        if run["protocol"] != planned or run["protocol_sha256"] != job["protocol_sha256"] or run["status"] != "complete":
+        selection = None
+        if run["status"] != "complete":
             raise ValueError("Validation batch is incomplete, mock, or a different candidate")
+        if run["protocol"] != planned or run["protocol_sha256"] != job["protocol_sha256"]:
+            selection = policy_selection_binding(folder, job, {**run, "_dir": str(run_dir)}, planned, selection_dir)
         keys = expected_keys(planned["split"], planned["case_ids"], planned["methods"], planned["repeats"])
         hashes = {}
         for key in keys:
@@ -254,7 +299,7 @@ def validation_evidence(folder, manifest, runs):
             raise ValueError("Validation terminal accounting mismatch")
         scores = inside(run_dir, ref["score_directory"])
         scored = read(scores / "score_manifest.json")
-        if (scored["protocol_sha256"] != job["protocol_sha256"] or scored["run_id"] != run["run_id"]
+        if (scored["protocol_sha256"] != run["protocol_sha256"] or scored["run_id"] != run["run_id"]
                 or scored["terminal_sha256"] != hashes or scored["source_record_set_sha256"] != hashed(hashes)
                 or scored["batch_status"] != "complete" or scored["expected_predictions"] != len(keys)
                 or scored["available_predictions"] != len(keys)
@@ -271,10 +316,12 @@ def validation_evidence(folder, manifest, runs):
                 raise ValueError("Validation metrics are not bound to the score manifest")
             metrics = read(scores / name)
             if (metrics["purpose"] != "development" or metrics["total_cases"] != len(planned["case_ids"])
-                    or metrics["protocol_sha256"] != job["protocol_sha256"] or metrics["run_id"] != run["run_id"]
+                    or metrics["protocol_sha256"] != run["protocol_sha256"] or metrics["run_id"] != run["run_id"]
                     or metrics["method"] != method or metrics["repetition"] != 0):
                 raise ValueError("Validation metrics omit cases or use a mock/test run")
         references[job["id"]] = {"run_manifest_sha256": digest(run_dir / "run_manifest.json"), "score_manifest_sha256": digest(scores / "score_manifest.json")}
+        if selection:
+            references[job["id"]]["policy_selection"] = selection
     return references
 
 
@@ -308,7 +355,7 @@ def readiness(folder, receipt_path):
         if entry.get("status") != "resolved" or not text_present(entry.get("rationale")):
             problems.append("Configuration decision pending: " + key)
     try:
-        evidence["validation"] = validation_evidence(folder, manifest, receipt.get("validation_runs"))
+        evidence["validation"] = validation_evidence(folder, manifest, receipt.get("validation_runs"), receipt.get("policy_selection_dir"))
     except (OSError, ValueError, KeyError, TypeError) as error:
         problems.append("Validation: " + str(error))
     return {"version": 1, "status": "ready" if not problems else "pending", "problems": problems,

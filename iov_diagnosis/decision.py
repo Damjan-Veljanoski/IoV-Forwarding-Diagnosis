@@ -136,7 +136,12 @@ def rule_condition(role, rule, policy):
     """One threshold statement shared by specialist citation rules and the single-agent prompt."""
     reference, op, key, unit = rule
     threshold = policy[key]
-    return f"{reference}: the value favours {CAUSE_BY_ROLE[role]} when it is {op} {threshold:g}{unit}"
+    # Worked examples on both sides of the cut: numeric comparisons with negative dBm values were misread in the
+    # relay_train pilot (refinement B10).
+    margin = max(abs(threshold) * 0.25, 0.1)
+    favour, against = (threshold - margin, threshold + margin) if op == "<=" else (threshold + margin, threshold - margin)
+    return (f"{reference}: the value favours {CAUSE_BY_ROLE[role]} when it is {op} {threshold:g}{unit} "
+            f"(for example {favour:g}{unit} favours it and {against:g}{unit} goes against it)")
 
 
 def citation_rules(role, policy):

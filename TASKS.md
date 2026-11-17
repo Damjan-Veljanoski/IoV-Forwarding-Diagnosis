@@ -4,7 +4,7 @@ Status values: **Ready**, **Active**, **Waiting** (a required artifact or check 
 
 | ID | Owner | Status | Depends on | Task and evidence needed for Done |
 |---|---|---|---|---|
-| T01 | Operator | Waiting | - | Record the actual submission deadline (date, time, timezone) from the course portal. The brief says "Monday 22nd Nov. 2026", but 22 November 2026 is a Sunday; confirmation requested from the operator. |
+| T01 | Operator | Waiting | - | Record the actual submission deadline (date, time, timezone) from the course portal. The brief says "Monday 22nd Nov. 2026", but 22 November 2026 is a Sunday. The operator confirmed Sunday 22 November 2026 (17 Nov); the time and timezone are still unrecorded. |
 | T02 | Operator | Done | - | Environment recorded with a real inference check in artifacts/setup/environment.json (Python 3.11.9, RTX 3090 24 GB, Ollama 0.40.16, qwen3.5:9b Q4_K_M, smoke call 3.2 s). The server was not started with OLLAMA_NUM_PARALLEL=2; batch timing waits for a restart. |
 | T03 | Operator | Done | - | Evidence allowlist and label mapping defined in configs/evidence_contract.json and configs/label_mapping.json; see DATA_CONTRACT.md. |
 | T04 | Operator | Done | T03 | Streaming loader and four role evidence tools with provenance, missingness and coverage; unit tests pass. |
