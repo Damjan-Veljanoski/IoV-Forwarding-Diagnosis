@@ -1,0 +1,82 @@
+{
+ "declaration": {
+  "version": 1,
+  "task": "T25 execution setting (refinement B11 follow-up)",
+  "declared": "2026-11-17, before any benchmark run",
+  "question": "Does raising OLLAMA_NUM_PARALLEL (with matching batch concurrency) reduce wall-clock time for the real method mix, without failures, CPU offload or deadline pressure?",
+  "split": "relay_train",
+  "cases": "artifacts/dev/parallel_bench/cases.json: 16 windows drawn with random.Random(630) from the 71 non-triaged windows of artifacts/dev/compare_b15/cases.json (triage under configs/decision_policy.json); 48 predictions per setting",
+  "code": "the B15 variant (adopted, commit 9e46ccb sources), run from a git worktree of that commit; only configs/batch.json concurrency is edited in the worktree per setting",
+  "settings": [
+   4,
+   2,
+   8
+  ],
+  "procedure": "For each setting in order: stop the Ollama server, start it with OLLAMA_NUM_PARALLEL=N on 127.0.0.1:11434, confirm N in the serve log and that no other server holds the port, send one warm-up request with the configured options (num_ctx 12288) so the model is resident, record `ollama ps` (GPU/CPU split) and nvidia-smi memory, then run methods single_agent collaborative verifier_off, repeats 1, batch concurrency N.",
+  "timing": "wall time = run_manifest operations[-1].elapsed_s (model already loaded); also per-prediction runtime_s (mean, max) and failures",
+  "decision": {
+   "keep_4_unless": "another setting has wall time at least 10% below setting 4, zero execution failures or deadline terminations, 100% GPU placement, and maximum per-case runtime_s below 240 s (80% of the 300 s case limit)",
+   "tie": "if two settings qualify within 5% of each other, prefer the lower OLLAMA_NUM_PARALLEL (fewer concurrently batched requests)",
+   "disqualify": "any CPU offload, any execution failure, or any case over 240 s"
+  },
+  "reported_not_deciding": "per-setting share of (case, method) diagnoses identical to setting 4 (determinism under batching), prompt/completion tokens, VRAM",
+  "limitation": "one run per setting on 48 predictions; differences under about 10% are treated as noise"
+ },
+ "results": {
+  "4": {
+   "run_id": "T10-20261117T095904406430Z",
+   "wall_s": 263.2761833000113,
+   "operations": 1,
+   "predictions": 48,
+   "failures": 0,
+   "mean_runtime_s": 19.092104166665194,
+   "max_case_runtime_s": 69.57799999999406,
+   "prompt_tokens": 588429,
+   "completion_tokens": 56771,
+   "full_gpu": true,
+   "setup_record": "2026-11-17T09:58:59Z\nNAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3.5:9b    56671c2ab938    7.6 GB    100% GPU     12288      llamacpp    4 minutes from now    \nmemory.used [MiB], memory.total [MiB]\n9761 MiB, 24576 MiB\nmemory.used [MiB]\n9821 MiB\n",
+   "diagnoses_identical_to_4": "48/48",
+   "cause_support_identical_to_4": "32/32"
+  },
+  "2": {
+   "run_id": "T10-20261117T100354325509Z",
+   "wall_s": 315.4682051999989,
+   "operations": 1,
+   "predictions": 48,
+   "failures": 0,
+   "mean_runtime_s": 12.509520833333832,
+   "max_case_runtime_s": 44.38999999999942,
+   "prompt_tokens": 588429,
+   "completion_tokens": 56403,
+   "full_gpu": true,
+   "setup_record": "2026-11-17T10:03:49Z\nNAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3.5:9b    56671c2ab938    6.5 GB    100% GPU     12288      llamacpp    4 minutes from now    \nmemory.used [MiB], memory.total [MiB]\n8697 MiB, 24576 MiB\nmemory.used [MiB]\n8674 MiB\n",
+   "diagnoses_identical_to_4": "48/48",
+   "cause_support_identical_to_4": "29/32"
+  },
+  "8": {
+   "run_id": "T10-20261117T100936064422Z",
+   "wall_s": 289.05806389999634,
+   "operations": 1,
+   "predictions": 48,
+   "failures": 0,
+   "mean_runtime_s": 37.35091666666691,
+   "max_case_runtime_s": 148.15700000000652,
+   "prompt_tokens": 588429,
+   "completion_tokens": 56810,
+   "full_gpu": true,
+   "setup_record": "2026-11-17T10:09:31Z\nNAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3.5:9b    56671c2ab938    9.1 GB    100% GPU     12288      llamacpp    4 minutes from now    \nmemory.used [MiB], memory.total [MiB]\n11150 MiB, 24576 MiB\nmemory.used [MiB]\n11161 MiB\n",
+   "diagnoses_identical_to_4": "48/48",
+   "cause_support_identical_to_4": "21/32"
+  }
+ },
+ "speed_vs_4": {
+  "4": 1.0,
+  "2": 1.1982405747674987,
+  "8": 1.0979271283745624
+ },
+ "qualifies": {
+  "2": false,
+  "8": false
+ },
+ "decision_num_parallel": 4
+}
