@@ -188,7 +188,7 @@ def run_search(archive, config_path, output, training_split=None, validation_spl
 
 def render_report(summary, rows):
     lines = ["# Random forest baseline search", "", f"Run: {summary['run_id']}. Selection uses the declared validation partition; no test cases scored.", "",
-             "All 37 numeric features and training-fitted missing indicators retained. Models fit only the declared training partition. Selection maximizes three-class macro-F1 under 5% FAR, then lower FAR, smaller accuracy gap, fewer trees and earlier candidate. Gap is training minus validation accuracy.", "",
+             "All 43 numeric features (37 contract + 6 derived shortfall, B18) and training-fitted missing indicators retained. Models fit only the declared training partition. Selection maximizes three-class macro-F1 under 5% FAR, then lower FAR, smaller accuracy gap, fewer trees and earlier candidate. Gap is training minus validation accuracy.", "",
              f"Selected candidate: {summary['selected']['index']}. Parameters: `{json.dumps(summary['selected']['parameters'], sort_keys=True)}`.", "",
              summary["selection_caveat"], "",
              "| Index | Origin | Train accuracy | Val accuracy | Accuracy gap pp | Val macro-F1 | FAR | Recall | Parameters |",

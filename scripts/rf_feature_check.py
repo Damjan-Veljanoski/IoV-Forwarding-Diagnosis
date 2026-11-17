@@ -8,6 +8,9 @@ over fresh uniquely identified reports, and the number of fresh neighbor reports
 permutation importance (macro-F1 drop on the check half, 10 repeats, groups shuffled together) for the
 augmented set. Criterion declared here before running: adopt the derived features for B2 only if check-half
 macro-F1 improves by at least 0.01 without a higher false-accusation rate.
+
+v2 (B18): the derived features now come from iov_diagnosis.random_forest (duplicate or unidentified neighbor
+monitors excluded, as for the base aggregates); "current" is the module vector without them.
 """
 
 import argparse
@@ -22,30 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from iov_diagnosis.data import DEFAULT_ARCHIVE, iter_cases  # noqa: E402
-from iov_diagnosis.decision import citation_index  # noqa: E402
-from iov_diagnosis.evidence import EVIDENCE_TOOLS  # noqa: E402
 from iov_diagnosis.feature_study import make_model  # noqa: E402
 from iov_diagnosis.random_forest import FEATURES, extract_features  # noqa: E402
 from iov_diagnosis.scoring import load_truth  # noqa: E402
 
-OTHER = "raw_sources.other_watchdog_query."
-DERIVED = ["derived::local_shortfall", "derived::counter_shortfall", "derived::neighbor_shortfall_mean",
-           "derived::neighbor_shortfall_min", "derived::neighbor_shortfall_max", "derived::fresh_neighbor_reports"]
-
-
-def derived(case):
-    index = citation_index(EVIDENCE_TOOLS["witness"](case))
-    duration = index.get("window.duration_s")
-    local = index.get("raw_sources.watchdog_direct_observation.observed_shortfall_fraction")
-    up, down = index.get(OTHER + "upstream_sent_counter"), index.get(OTHER + "downstream_received_counter")
-    counter = (1 - down / up) if up and down is not None else None
-    prefixes = sorted({k.rsplit(".", 1)[0] for k in index if "watchdog_reports[" in k})
-    fresh = [p for p in prefixes if index.get(p + ".report_age_s") is not None and duration is not None
-             and index[p + ".report_age_s"] <= duration and index.get(p + ".observed_shortfall_fraction") is not None]
-    values = [index[p + ".observed_shortfall_fraction"] for p in fresh]
-    row = [local, counter, np.mean(values) if values else None, min(values) if values else None,
-           max(values) if values else None, len(fresh)]
-    return np.asarray([np.nan if v is None else float(v) for v in row])
 
 
 def far(truth, pred):
@@ -61,14 +44,16 @@ def main():
     halves = json.loads(args.halves.read_text(encoding="utf-8"))["case_half"]
     truth = {t["case_id"]: t["diagnosis"] for t in load_truth(DEFAULT_ARCHIVE, "relay_train")}
     cases = list(iter_cases(DEFAULT_ARCHIVE, "relay_train"))
-    base = np.vstack([extract_features(c) for c in cases])
-    extra = np.vstack([derived(c) for c in cases])
+    full = np.vstack([extract_features(c) for c in cases])
+    keep = [i for i, f in enumerate(FEATURES) if f["statistic"] != "derived"]
+    base = full[:, keep]
     y = np.asarray([truth[c.case_id] for c in cases])
     fit = np.asarray([halves[c.case_id] == "fit" for c in cases])
     params = json.loads((ROOT / "configs/rf_regularization.json").read_text(encoding="utf-8"))["base_parameters"]
-    names = [f["name"] for f in FEATURES]
+    names = [FEATURES[i]["name"] for i in keep]
+    all_names = [f["name"] for f in FEATURES]
     results = {}
-    for label, x, columns in (("current", base, names), ("augmented", np.hstack([base, extra]), names + DERIVED)):
+    for label, x, columns in (("current", base, names), ("augmented", full, all_names)):
         model = make_model(params).fit(x[fit], y[fit])
         pred = model.predict(x[~fit])
         results[label] = {"features": len(columns), "check_macro_f1": f1_score(y[~fit], pred, average="macro"),

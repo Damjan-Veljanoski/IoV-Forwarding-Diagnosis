@@ -56,8 +56,8 @@ class FeatureStudyTests(unittest.TestCase):
     def test_groups_cover_parent_summaries_and_bundle_overlap(self):
         groups = groups_for_features(FEATURES, {"radio": ["rssi"]})
         sources = [g for g in groups if g["kind"] == "source"]
-        self.assertEqual(len(sources), 18)
-        self.assertEqual(sorted(i for g in sources for i in g["columns"]), list(range(37)))
+        self.assertEqual(len(sources), 21)  # 18 contract paths + 3 derived-only source paths (B18)
+        self.assertEqual(sorted(i for g in sources for i in g["columns"]), list(range(43)))
         self.assertEqual(len(groups[-1]["columns"]), 12)
 
     def test_removal_drops_indicators_and_imputation_uses_fit_rows(self):

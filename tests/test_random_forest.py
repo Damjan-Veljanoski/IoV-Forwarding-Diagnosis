@@ -51,8 +51,25 @@ class RandomForestTests(unittest.TestCase):
         reports[1]["watchdog_id"] = reports[0]["watchdog_id"]
         vector = extract_features(self.case(telemetry))
         for spec, value in zip(FEATURES, vector):
-            if "[]" in spec["source_path"]:
+            if "[]" in spec["source_path"] and spec["statistic"] != "derived":
                 self.assertTrue(np.isnan(value))
+        derived = dict(zip((s["name"] for s in FEATURES), vector))
+        self.assertEqual(derived["derived::fresh_neighbor_reports"], 0)
+        self.assertTrue(np.isnan(derived["derived::neighbor_shortfall_mean"]))
+
+    def test_derived_shortfalls_use_fresh_unique_monitors_and_keep_missingness(self):
+        telemetry = payload()
+        reports = telemetry["raw_sources"]["other_watchdog_query"]["watchdog_reports"]
+        for item in reports: item["report_age_s"] = 1
+        names = [s["name"] for s in FEATURES]
+        vector = dict(zip(names, extract_features(self.case(telemetry))))
+        self.assertEqual(vector["derived::fresh_neighbor_reports"], len(reports))
+        self.assertLessEqual(vector["derived::neighbor_shortfall_min"], vector["derived::neighbor_shortfall_max"])
+        reports[0]["report_age_s"] = 10 ** 6  # stale reports are excluded
+        stale = dict(zip(names, extract_features(self.case(telemetry))))
+        self.assertEqual(stale["derived::fresh_neighbor_reports"], len(reports) - 1)
+        telemetry["raw_sources"]["other_watchdog_query"]["upstream_sent_counter"] = 0  # undefined ratio stays missing
+        self.assertTrue(np.isnan(dict(zip(names, extract_features(self.case(telemetry))))["derived::counter_shortfall"]))
 
     def test_training_imputation_not_refit_and_invalid_case_failure(self):
         x = np.vstack([extract_features(self.case())] * 4)
