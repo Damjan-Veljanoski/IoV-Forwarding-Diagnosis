@@ -134,19 +134,30 @@
    "case_heldout_test": 1
   },
   "reporting": "Report every test partition separately. Grouping, if any, is evaluation-side only and declared before testing.",
-  "statistics": "Report numerator and denominator for every rate. Wilson 95% intervals for the false-accusation rate and malicious recall. Repetitions measure run-to-run variation (mean and standard deviation over repetitions, plus per-case agreement) and are not independent cases. Paired comparisons: exact McNemar on per-case correctness (one paired observation per case, alpha 0.05) for collaborative vs threshold, random_forest, single_agent and verifier_off, per repetition; five comparisons per partition are disclosed and Holm-adjusted p-values are reported alongside.",
+  "statistics": "Report numerator and denominator for every rate. Wilson 95% intervals for the false-accusation rate and malicious recall, plus relay-clustered percentile bootstrap 95% intervals (2,000 resamples of relays with replacement, seed 630) for FAR, malicious recall, macro-F1 and coverage, because windows of one relay may be correlated. Repetitions measure run-to-run variation (mean and standard deviation over repetitions, plus per-case agreement) and are not independent cases.",
   "failure_handling": "Execution failures stay in every denominator and count as misses for their true class. Committed terminals are never re-run; an interrupted batch resumes with --resume only under unchanged inputs; any post-freeze fix is a new, disclosed run.",
   "execution_order": [
-   "relay_validation_cpu",
-   "relay_validation_gpu",
-   "policy selection and freeze",
+   "fit B1 (baseline tune) and B2 (rf_regularization) on relay_train/relay_validation",
+   "relay_validation GPU batch under the committed development candidate",
+   "replay policy selection (iov_diagnosis.select_policy); copy the selected policy to configs/decision_policy.json; commit",
+   "prepare protocols (scripts/prepare_protocol.py prepare)",
+   "relay_validation_cpu from the prepared command",
+   "readiness and freeze",
    "relay_test_cpu",
    "relay_test_gpu",
    "case_heldout_test_gpu",
    "hard_stress_test_gpu",
    "easy_test_gpu",
    "challenge cpu jobs"
-  ]
+  ],
+  "paired_tests": {
+   "outcome": "per-case correctness: correct iff the prediction equals the three-class truth (benign, malicious, insufficient_evidence); an insufficient_evidence prediction is correct only for insufficient_evidence truth; execution failures are incorrect",
+   "test": "exact McNemar (binomial on discordant pairs) on identical case IDs, alpha 0.05",
+   "family": "per partition and repetition: collaborative vs threshold, random_forest, single_agent and verifier_off (4 comparisons); Holm adjustment within that family; repetition r of an LLM method is paired with repetition r of collaborative, CPU methods with every repetition",
+   "secondary": "the same test on false accusations among true benign cases and on malicious detection among true malicious cases, reported without adjustment and labelled exploratory",
+   "limitation": "windows of one relay are not independent; a relay-clustered bootstrap of the paired difference in accuracy is reported alongside McNemar"
+  },
+  "coverage_analysis": "For collaborative vs verifier_off on every test partition: cases decided by verifier_off but not by collaborative (and the reverse), their correctness, the false accusations and correct malicious detections among them, and the verifier outcome that suppressed each decision (failed citation, correction, unassessed role, gate). Same for collaborative vs single_agent."
  },
  "required_decisions": [
   "comparator_parity",
