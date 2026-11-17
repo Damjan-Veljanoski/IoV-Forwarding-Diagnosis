@@ -49,7 +49,7 @@ def fresh(folder):
 
 
 def validate_plan(plan):
-    if plan.get("version") != 1 or plan.get("status") != "development_candidate_not_frozen":
+    if plan.get("version") != 2 or plan.get("status") != "development_candidate_not_frozen":
         raise ValueError("Unknown candidate plan")
     if plan["core_experiments"] != ["E1", "E4"] or plan["methods"] != {"cpu": list(CPU), "gpu": list(METHODS[2:])}:
         raise ValueError("Core methods must match the registered E1/E4 comparison")
@@ -57,9 +57,28 @@ def validate_plan(plan):
         raise ValueError("Validation must use the complete medium_validation partition once")
     if plan["evaluation"]["splits"] != [s for s in SPLITS if s.endswith("test") or s == "hard_stress_test"]:
         raise ValueError("Keep all four supplied test partitions separate")
-    repeats = plan["evaluation"]["llm_repetitions"]
-    if type(repeats) is not int or not 3 <= repeats <= 100 or plan["evaluation"]["minimum_stochastic_repetitions"] != 3:
-        raise ValueError("Evaluation requires at least three stochastic repetitions")
+    evaluation = plan["evaluation"]
+    if evaluation["main_split"] != "medium_test" or evaluation["minimum_main_repetitions"] != 3:
+        raise ValueError("Main stochastic comparisons require at least three repetitions")
+    if set(evaluation["repetitions_by_split"]) != set(evaluation["splits"]) or set(evaluation["gpu_methods_by_split"]) != set(evaluation["splits"]):
+        raise ValueError("Every supplied test split needs explicit methods/repetitions")
+    for split in evaluation["splits"]:
+        repeats = evaluation["repetitions_by_split"][split]
+        methods = evaluation["gpu_methods_by_split"][split]
+        if type(repeats) is not int or not (3 if split == "medium_test" else 1) <= repeats <= 100:
+            raise ValueError("Invalid main/secondary repetition count")
+        if methods != list(METHODS[2:] if split == "medium_test" else METHODS[2:4]):
+            raise ValueError("Keep main E1/E4 and separate secondary E1 comparisons")
+    execution = plan["execution"]
+    if (execution["validation_concurrency"] != 1 or execution["evaluation_gpu_concurrency"] != 2
+            or execution["evaluation_gpu_shards"] != 2 or execution["ollama_num_parallel"] != 2
+            or execution["shard_rule"] != "contiguous_source_order_halves"
+            or execution["server_state_policy"] != "fresh_server_per_group_fixed_warmup"
+            or execution["warmup"] != {"prompt": "Reply OK.", "num_predict": 4, "think": False, "temperature": 0, "seed": 42}):
+        raise ValueError("Unsupported or incomplete concurrency/server-state contract")
+    if any(type(plan["budget"][key]) not in (int, float) or not math.isfinite(plan["budget"][key]) or plan["budget"][key] < 0
+           for key in ("allowance_fraction", "fixed_overhead_hours")):
+        raise ValueError("Invalid forecast allowance")
     if plan["required_decisions"] != ["b3_guidance_fairness", "policy_and_witness_validation", "retained_features_and_rf", "limits_and_repetitions"]:
         raise ValueError("Missing required configuration decisions")
 
@@ -96,6 +115,76 @@ def protocol(archive, split, ids, methods, repeats, inputs):
                         inputs["environment"] if any(m not in CPU for m in methods) else None)
 
 
+def job_specs(plan, ids):
+    jobs, groups = [], []
+    for stage, splits in (("validation", ["medium_validation"]), ("evaluation", plan["evaluation"]["splits"])):
+        for split in splits:
+            for group, registered in plan["methods"].items():
+                parallel = stage == "evaluation" and group == "gpu"
+                group_id = split + "_" + group
+                methods = plan["evaluation"]["gpu_methods_by_split"][split] if parallel else registered
+                repeats = plan["evaluation"]["repetitions_by_split"][split] if parallel else 1
+                shards = 2 if parallel else 1
+                group_jobs = []
+                for shard in range(shards):
+                    name = group_id + (f"_shard_{shard:03d}" if shards > 1 else "")
+                    start, end = (len(ids[split])*shard//shards, len(ids[split])*(shard+1)//shards)
+                    selected = ids[split][start:end]
+                    if not selected:
+                        raise ValueError("Cannot produce an empty shard")
+                    jobs.append({"id": name, "stage": stage, "split": split, "group": group,
+                                 "group_id": group_id, "shard_index": shard, "shards": shards,
+                                 "concurrency": shards, "methods": methods, "repeats": repeats,
+                                 "cases": f"cases/shards/{name}.json" if shards > 1 else f"cases/{split}.json",
+                                 "protocol_file": f"protocols/{name}.json",
+                                 "expected_predictions": len(expected_keys(split, selected, methods, repeats)),
+                                 "case_ids": selected})
+                    group_jobs.append(name)
+                groups.append({"id": group_id, "stage": stage, "split": split, "group": group,
+                               "concurrency": shards, "jobs": group_jobs, "methods": methods, "repeats": repeats,
+                               "full_case_ids_sha256": hashed(ids[split]), "full_case_count": len(ids[split]),
+                               "server_state_policy": plan["execution"]["server_state_policy"] if group == "gpu" else "not_applicable"})
+    return jobs, groups
+
+
+def forecast(plan, jobs):
+    path = Path(plan["budget"]["timing_artifact"])
+    if not path.is_absolute():
+        path = ROOT / path
+    data = read(path)["t12"]
+    if data["status"].split(";", 1)[0].strip() != "accepted":
+        raise ValueError("Forecast requires accepted timing evidence")
+    speedup = data["concurrency_measurement"]["speedup_used"]
+    if type(speedup) not in (int, float) or not math.isfinite(speedup) or not 1 <= speedup <= 2:
+        raise ValueError("Invalid measured two-worker speedup")
+    mean, proxy, by_group = 0., 0., {}
+    for job in jobs:
+        if job["stage"] != "evaluation" or job["group"] != "gpu":
+            continue
+        timing = [data["timing_s"][m] for m in job["methods"]]
+        if any(t["n"] < 10 or not all(type(t[k]) in (int, float) and math.isfinite(t[k]) and t[k] > 0 for k in ("mean_s", "p90_s")) for t in timing):
+            raise ValueError("Need measured timings from at least ten cases per LLM method")
+        units = len(job["case_ids"]) * job["repeats"]
+        seconds = units * sum(t["mean_s"] for t in timing) / speedup
+        p90 = units * sum(t["p90_s"] for t in timing) / speedup
+        mean += seconds; proxy += p90
+        by_group[job["group_id"]] = by_group.get(job["group_id"], 0.) + seconds / 3600
+    allowance, overhead = plan["budget"]["allowance_fraction"], plan["budget"]["fixed_overhead_hours"]
+    return {"version": 1, "purpose": "Pilot-based forecast, not measured final runtime or a feasibility guarantee",
+            "timing_artifact": display(path), "timing_sha256": digest(path), "speedup_used": speedup,
+            "group_mean_hours": by_group, "evaluation_mean_hours": mean/3600,
+            "evaluation_p90_sum_proxy_hours": proxy/3600,
+            "allowance_fraction": allowance, "fixed_overhead_hours": overhead,
+            "planned_gpu_hours": mean/3600*(1+allowance)+overhead,
+            "p90_sum_proxy_with_allowance_hours": proxy/3600*(1+allowance)+overhead,
+            "limits": "Small training pilot; method p90 sums are a planning proxy, not a confidence bound. Completed validation excluded; actual available hours must be refreshed at freeze."}
+
+
+def execution_identity(plan, groups):
+    return hashed({"plan": plan, "groups": groups,
+                   "merge_tool_sha256": digest(ROOT / "scripts/merge_protocol_runs.py")})
+
+
 def prepare(folder, archive, audit_path=ROOT / "artifacts/data/dataset_manifest.json",
             plan_path=ROOT / "configs/experiment_plan.json", inputs=None):
     folder = fresh(folder)
@@ -105,18 +194,11 @@ def prepare(folder, archive, audit_path=ROOT / "artifacts/data/dataset_manifest.
     validate_plan(plan)
     ids = partition_ids(archive, audit)
     # Fingerprinting protocols loads configuration, not inference models or cases.
-    jobs = []
-    for stage, splits in (("validation", ["medium_validation"]), ("evaluation", plan["evaluation"]["splits"])):
-        for split in splits:
-            for group, methods in plan["methods"].items():
-                repeats = plan["validation"]["repetitions"] if stage == "validation" else plan["evaluation"]["llm_repetitions"] if group == "gpu" else 1
-                p = protocol(archive, split, ids[split], methods, repeats, inputs)
-                name = split + "_" + group
-                jobs.append({"id": name, "stage": stage, "split": split, "group": group,
-                             "methods": methods, "repeats": repeats, "cases": f"cases/{split}.json",
-                             "protocol_file": f"protocols/{name}.json", "protocol_sha256": hashed(p),
-                             "expected_predictions": len(expected_keys(split, ids[split], methods, repeats)),
-                             "protocol": p})
+    jobs, groups = job_specs(plan, ids)
+    budget = forecast(plan, jobs)
+    for job in jobs:
+        job["protocol"] = protocol(archive, job["split"], job["case_ids"], job["methods"], job["repeats"], inputs)
+        job["protocol_sha256"] = hashed(job["protocol"])
     configuration = deepcopy({k: v for k, v in jobs[1]["protocol"].items() if k not in ("split", "case_ids", "methods", "repeats", "origin")})
     configuration["inputs_sha256"].update({k: v for k, v in jobs[0]["protocol"]["inputs_sha256"].items() if k in ("threshold", "rf_config", "rf_model")})
     evaluation = {"configs/label_mapping.json": digest(ROOT / "configs/label_mapping.json")}
@@ -127,24 +209,35 @@ def prepare(folder, archive, audit_path=ROOT / "artifacts/data/dataset_manifest.
     for split, values in ids.items():
         write_json(folder / f"cases/{split}.json", values)
     for job in jobs:
+        write_json(folder / job["cases"], job.pop("case_ids"))
         write_json(folder / job["protocol_file"], job.pop("protocol"))
-    manifest = {"version": 1, "status": "prepared_not_frozen", "purpose": "T13 laptop preparation; ID metadata only, no predictions",
+    write_json(folder / "groups.json", groups)
+    write_json(folder / "forecast.json", budget)
+    write_json(folder / "execution_schedule.json", {
+        "version": 1, "max_gpu_processes": 2,
+        "gpu_group_order": [g["id"] for g in groups if g["stage"] == "evaluation" and g["group"] == "gpu"],
+        "instructions": plan["execution"]["instructions"], "execution": plan["execution"],
+        "note": "Run both shard commands in each GPU group together. CPU groups can run independently. This file does not start or configure the server."})
+    execution_id = execution_identity(plan, groups)
+    manifest = {"version": 2, "status": "prepared_not_frozen", "purpose": "T13 laptop preparation; ID metadata only, no predictions",
                 "created_at_utc": datetime.now(timezone.utc).isoformat(),
                 "git_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-                "configuration_sha256": config_id, "archive": display(archive),
+                "configuration_sha256": config_id, "execution_sha256": execution_id, "archive": display(archive),
                 "inputs": {k: display(v) for k, v in inputs.items()},
                 "audit_sha256": digest(audit_path), "original_plan_sha256": digest(plan_path),
                 "evaluation_sha256": evaluation,
-                "tool_sha256": digest(Path(__file__)), "jobs": jobs,
+                "tool_sha256": digest(Path(__file__)), "merge_tool_sha256": digest(ROOT / "scripts/merge_protocol_runs.py"),
+                "jobs": jobs, "groups": groups,
                 "case_counts": {k: len(v) for k, v in ids.items()},
                 "files_sha256": {p.relative_to(folder).as_posix(): digest(p) for p in sorted(folder.rglob("*.json"))}}
     write_json(folder / "preparation.json", manifest)
-    readiness = {"version": 1, "operator": None, "preparation_sha256": digest(folder / "preparation.json"),
-                 "configuration_sha256": config_id,
+    readiness = {"version": 2, "operator": None, "preparation_sha256": digest(folder / "preparation.json"),
+                 "configuration_sha256": config_id, "execution_sha256": execution_id,
                  "T10": {"status": "pending", "artifact": None, "sha256": None, "conclusion": None},
                  "T12": {"status": "pending", "artifact": None, "sha256": None, "conclusion": None,
-                         "llm_repetitions": plan["evaluation"]["llm_repetitions"], "estimated_gpu_hours": None,
-                         "available_gpu_hours": None, "concurrency": 1,
+                         "repetitions_by_split": plan["evaluation"]["repetitions_by_split"], "estimated_gpu_hours": budget["planned_gpu_hours"],
+                         "available_gpu_hours": None, "concurrency": plan["execution"]["evaluation_gpu_concurrency"],
+                         "server_state_policy": plan["execution"]["server_state_policy"],
                          "pilot_cases_per_method": {m: 0 for m in plan["methods"]["gpu"]}},
                  "validation_runs": [],
                  "decisions": {k: {"status": "pending", "rationale": None} for k in plan["required_decisions"]}}
@@ -161,20 +254,32 @@ def prepare(folder, archive, audit_path=ROOT / "artifacts/data/dataset_manifest.
         if job["stage"] == "evaluation":
             args += ["--freeze", "<PUBLISHED_FREEZE_DIR>/" + job["id"] + ".json"]
         args += ["--output-dir", "artifacts/local/T13-runs/" + job["id"]]
-        commands[job["id"]] = {"requires": ["T10 acceptance", "T12 timing/forecast"] if job["stage"] == "validation" else ["published T13 freeze"], "argv": args}
+        commands[job["id"]] = {"group_id": job["group_id"], "concurrency": job["concurrency"],
+                               "requires": ["T10 acceptance", "T12 timing/forecast"] if job["stage"] == "validation" else ["published T13 freeze", "group server-state contract"], "argv": args}
     write_json(folder / "commands.json", commands)
+    for group in groups:
+        if group["stage"] != "evaluation":
+            continue
+        write_json(folder / ("receipts/" + group["id"] + ".template.json"), {
+            "version": 1, "operator": None, "group_id": group["id"], "execution_sha256": execution_id,
+            "runs": [{"job_id": name, "run_dir": "artifacts/local/T13-runs/" + name} for name in group["jobs"]],
+            "execution": {"status": "pending", "concurrency": group["concurrency"],
+                          "server_state_policy": group["server_state_policy"], "ollama_num_parallel": 2,
+                          "restart_at_utc": None, "warmup": plan["execution"]["warmup"], "warmup_requests": 1,
+                          "server_log": {"path": None, "sha256": None}} if group["group"] == "gpu" else None})
     return manifest
 
 
 def verify_preparation(folder):
     folder = Path(folder).resolve()
     manifest = read(folder / "preparation.json")
-    if manifest["version"] != 1 or manifest["status"] != "prepared_not_frozen":
+    if manifest["version"] != 2 or manifest["status"] != "prepared_not_frozen":
         raise ValueError("Not a preparation bundle")
     for path, expected in manifest["files_sha256"].items():
         if digest(inside(folder, path)) != expected:
             raise ValueError("Prepared file changed: " + path)
-    validate_plan(read(folder / "plan.json"))
+    plan = read(folder / "plan.json")
+    validate_plan(plan)
     for path, expected in manifest["evaluation_sha256"].items():
         if digest(ROOT / path) != expected:
             raise ValueError("Evaluation configuration changed: " + path)
@@ -182,14 +287,23 @@ def verify_preparation(folder):
     archive = Path(manifest["archive"])
     if not archive.is_absolute():
         archive = ROOT / archive
-    for job in manifest["jobs"]:
+    ids = {split: read(folder / f"cases/{split}.json") for split in SPLITS}
+    expected_jobs, groups = job_specs(plan, ids)
+    if len(manifest["jobs"]) != len(expected_jobs) or manifest["groups"] != groups or read(folder / "groups.json") != groups:
+        raise ValueError("Prepared job/group matrix is incomplete")
+    if (manifest["execution_sha256"] != execution_identity(plan, groups)
+            or manifest["merge_tool_sha256"] != digest(ROOT / "scripts/merge_protocol_runs.py")):
+        raise ValueError("Execution contract changed")
+    for job, expected in zip(manifest["jobs"], expected_jobs):
+        case_ids = expected.pop("case_ids")
+        if job != {**expected, "protocol_sha256": job["protocol_sha256"]} or read(inside(folder, job["cases"])) != case_ids:
+            raise ValueError("Shard union/order or prepared job differs from plan")
         candidate = read(inside(folder, job["protocol_file"]))
         current = protocol(archive, job["split"], read(inside(folder, job["cases"])), job["methods"], job["repeats"], inputs)
         if candidate != current or hashed(current) != job["protocol_sha256"]:
             raise ValueError("Current source/config/runtime differs from prepared protocol: " + job["id"])
-    expected_ids = {s + "_" + group for s in ["medium_validation", *read(folder / "plan.json")["evaluation"]["splits"]] for group in ("cpu", "gpu")}
-    if len(manifest["jobs"]) != 10 or {j["id"] for j in manifest["jobs"]} != expected_ids:
-        raise ValueError("Prepared job matrix is incomplete")
+    if read(folder / "forecast.json") != forecast(plan, job_specs(plan, ids)[0]):
+        raise ValueError("Pilot timing evidence or forecast changed")
     cpu = read(folder / "protocols/medium_validation_cpu.json")
     gpu = read(folder / "protocols/medium_validation_gpu.json")
     configuration = deepcopy({k: v for k, v in gpu.items() if k not in ("split", "case_ids", "methods", "repeats", "origin")})
@@ -269,7 +383,8 @@ def readiness(folder, receipt_path):
     manifest = verify_preparation(folder)
     receipt = read(receipt_path)
     problems, evidence = [], {}
-    if receipt.get("version") != 1 or receipt.get("preparation_sha256") != digest(folder / "preparation.json") or receipt.get("configuration_sha256") != manifest["configuration_sha256"]:
+    if (receipt.get("version") != 2 or receipt.get("preparation_sha256") != digest(folder / "preparation.json")
+            or receipt.get("configuration_sha256") != manifest["configuration_sha256"] or receipt.get("execution_sha256") != manifest["execution_sha256"]):
         raise ValueError("Readiness receipt belongs to a different preparation/configuration")
     if not text_present(receipt.get("operator")):
         problems.append("Readiness operator is required")
@@ -283,8 +398,10 @@ def readiness(folder, receipt_path):
     try:
         numbers = [budget[k] for k in ("estimated_gpu_hours", "available_gpu_hours")]
         if (any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in numbers)
-                or numbers[0] > numbers[1] or budget["llm_repetitions"] != plan["evaluation"]["llm_repetitions"]
-                or type(budget["concurrency"]) is not int or budget["concurrency"] < 1
+                or numbers[0] > numbers[1] or numbers[0] < read(folder / "forecast.json")["planned_gpu_hours"]
+                or budget["repetitions_by_split"] != plan["evaluation"]["repetitions_by_split"]
+                or type(budget["concurrency"]) is not int or budget["concurrency"] != plan["execution"]["evaluation_gpu_concurrency"]
+                or budget["server_state_policy"] != plan["execution"]["server_state_policy"]
                 or any(type(budget["pilot_cases_per_method"][m]) is not int or budget["pilot_cases_per_method"][m] < 10 for m in METHODS[2:])):
             raise ValueError("Need a feasible forecast for these repetitions and at least ten pilot cases per LLM method")
     except (ValueError, KeyError, TypeError) as error:
@@ -299,7 +416,7 @@ def readiness(folder, receipt_path):
         problems.append("Validation: " + str(error))
     return {"version": 1, "status": "ready" if not problems else "pending", "problems": problems,
             "preparation_sha256": digest(folder / "preparation.json"), "readiness_sha256": digest(receipt_path),
-            "configuration_sha256": manifest["configuration_sha256"], "evidence": evidence}
+            "configuration_sha256": manifest["configuration_sha256"], "execution_sha256": manifest["execution_sha256"], "evidence": evidence}
 
 
 def freeze(folder, receipt_path, output):
@@ -314,12 +431,15 @@ def freeze(folder, receipt_path, output):
         if job["stage"] != "evaluation":
             continue
         marker = {"version": 1, "status": "frozen", "protocol_sha256": job["protocol_sha256"],
+                  "job_id": job["id"], "group_id": job["group_id"], "execution_sha256": manifest["execution_sha256"],
                   "configuration_sha256": manifest["configuration_sha256"], "preparation_sha256": report["preparation_sha256"],
                   "readiness_sha256": report["readiness_sha256"]}
         write_json(output / (job["id"] + ".json"), marker)
         jobs.append(job)
-    write_json(output / "freeze_manifest.json", {"version": 1, "status": "frozen",
+    write_json(output / "freeze_manifest.json", {"version": 2, "status": "frozen",
         "frozen_at_utc": datetime.now(timezone.utc).isoformat(), "readiness": report, "jobs": jobs,
+        "groups": [g for g in manifest["groups"] if g["stage"] == "evaluation"],
+        "execution": read(Path(folder) / "plan.json")["execution"],
         "marker_sha256": {p.name: digest(p) for p in output.glob("*.json")}})
     return report
 
@@ -351,7 +471,7 @@ def main():
             return 0 if result["status"] == "ready" else 2
         else:
             freeze(args.prepared, args.readiness, args.output_dir)
-            print("Frozen eight evaluation protocols; no inference executed")
+            print("Frozen evaluation shard protocols; no inference executed")
         return 0
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
         print("Protocol preparation failed: " + str(error), file=sys.stderr)

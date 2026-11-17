@@ -1,0 +1,241 @@
+{
+  "task": "T13",
+  "date_dubai": "2026-11-17",
+  "operator": "Codex assisting Damjan",
+  "status": "sharding_scope_and_merge_passed; final freeze pending validation/decisions",
+  "purpose": "Protocol tooling integration, not diagnosis quality or throughput",
+  "base_revision": "ff8e853e958771cb1197bff69be9c0168ca106c7",
+  "tests_command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "test_exit_code": 0,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "scripts/prepare_protocol.py",
+        "prepare",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T13-prep_20261117T082045286132Z"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 4.4440876000444405
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "scripts/prepare_protocol.py",
+        "check",
+        "--prepared",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T13-prep_20261117T082045286132Z",
+        "--readiness",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T13-prep_20261117T082045286132Z\\readiness.template.json"
+      ],
+      "exit_code": 2,
+      "elapsed_s": 3.5915332000004128
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "scripts/prepare_protocol.py",
+        "freeze",
+        "--prepared",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T13-prep_20261117T082045286132Z",
+        "--readiness",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T13-prep_20261117T082045286132Z\\readiness.template.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T13-prep_20261117T082045286132Z\\REFUSED-freeze"
+      ],
+      "exit_code": 1,
+      "elapsed_s": 3.3435145000112243
+    }
+  ],
+  "local_directory": "artifacts\\local\\T13-prep_20261117T082045286132Z",
+  "configuration_sha256": "ecfc663a2e8853a4942dc85ff993108927ff3029734cde8cb0f64d2edb0c5988",
+  "execution_sha256": "338eca7861692b84527dd9f32254b00d06b3855757210b8527768b0edae47fe5",
+  "forecast": {
+    "version": 1,
+    "purpose": "Pilot-based forecast, not measured final runtime or a feasibility guarantee",
+    "timing_artifact": "artifacts/batch/T10_T12_live_acceptance.json",
+    "timing_sha256": "eb1b97885fa28ea80cd083c4a325c8cd8e607c347a5d77db140029e157ceb077",
+    "speedup_used": 1.576,
+    "group_mean_hours": {
+      "medium_test_gpu": 24.10638747884941,
+      "easy_test_gpu": 2.3820854483925546,
+      "hard_stress_test_gpu": 4.764170896785109,
+      "case_heldout_test_gpu": 2.3820854483925546
+    },
+    "evaluation_mean_hours": 33.63472927241963,
+    "evaluation_p90_sum_proxy_hours": 47.48131697687534,
+    "allowance_fraction": 0.2,
+    "fixed_overhead_hours": 2.0,
+    "planned_gpu_hours": 42.36167512690355,
+    "p90_sum_proxy_with_allowance_hours": 58.97758037225041,
+    "limits": "Small training pilot; method p90 sums are a planning proxy, not a confidence bound. Completed validation excluded; actual available hours must be refreshed at freeze."
+  },
+  "preparation_sha256": "6be5a4fdbcb2687f9cccf9add1118f3a60feb6ec95d74f7e7ba2cb42ad54c5b4",
+  "archive_sha256": "2ae21b0ca0aec96f83cadf807491d3d6685639fe570bb1f273c9e460d7bd3d9c",
+  "identity_metadata_rows_read": 11000,
+  "telemetry_cases_projected": 0,
+  "truth_fields_used": 0,
+  "real_model_calls": 0,
+  "official_freeze_created": false,
+  "case_counts": {
+    "medium_train": 7000,
+    "medium_validation": 1000,
+    "medium_test": 1000,
+    "easy_test": 500,
+    "hard_stress_test": 1000,
+    "case_heldout_test": 500
+  },
+  "jobs": [
+    {
+      "id": "medium_validation_cpu",
+      "stage": "validation",
+      "group": "cpu",
+      "repeats": 1,
+      "expected_predictions": 2000,
+      "protocol_sha256": "b1980013aad7725407fd0c93425c0b14a6c2bc177dd5bb8b149b8bb32329e3fb"
+    },
+    {
+      "id": "medium_validation_gpu",
+      "stage": "validation",
+      "group": "gpu",
+      "repeats": 1,
+      "expected_predictions": 3000,
+      "protocol_sha256": "89d6e685379108bf59e262b94ad76a99e8ff3e414a8187d126884e12e81fe839"
+    },
+    {
+      "id": "medium_test_cpu",
+      "stage": "evaluation",
+      "group": "cpu",
+      "repeats": 1,
+      "expected_predictions": 2000,
+      "protocol_sha256": "364bf67ef32c02a6ec37805d183be56ad46a9f830acbbb064d4a403c3f1dfb71"
+    },
+    {
+      "id": "medium_test_gpu_shard_000",
+      "stage": "evaluation",
+      "group": "gpu",
+      "repeats": 3,
+      "expected_predictions": 4500,
+      "protocol_sha256": "67ba55d8ac1b192fbfc1c99d16d417589b9df6e61847f42dae66fc937574109b"
+    },
+    {
+      "id": "medium_test_gpu_shard_001",
+      "stage": "evaluation",
+      "group": "gpu",
+      "repeats": 3,
+      "expected_predictions": 4500,
+      "protocol_sha256": "f6f59a83d7c1c25672aa06045777e2807ea18827931bb7089db5dbec35ed3065"
+    },
+    {
+      "id": "easy_test_cpu",
+      "stage": "evaluation",
+      "group": "cpu",
+      "repeats": 1,
+      "expected_predictions": 1000,
+      "protocol_sha256": "4301f5441fa58edb9b468c15ed3966b30e141c14992352c48950b0f4ecff10ca"
+    },
+    {
+      "id": "easy_test_gpu_shard_000",
+      "stage": "evaluation",
+      "group": "gpu",
+      "repeats": 1,
+      "expected_predictions": 500,
+      "protocol_sha256": "52b30d92d69dc078c502a35edc6b7281bdf4989bd8a8c49e45fffb13343a4f1a"
+    },
+    {
+      "id": "easy_test_gpu_shard_001",
+      "stage": "evaluation",
+      "group": "gpu",
+      "repeats": 1,
+      "expected_predictions": 500,
+      "protocol_sha256": "47e788cf4109aa2d93890272d770dab0d9c78b9403375b916d2500538809de36"
+    },
+    {
+      "id": "hard_stress_test_cpu",
+      "stage": "evaluation",
+      "group": "cpu",
+      "repeats": 1,
+      "expected_predictions": 2000,
+      "protocol_sha256": "b77fba41cae9048d6a48508264be526341ef05c1f14cc91803fa9bb59bfb0143"
+    },
+    {
+      "id": "hard_stress_test_gpu_shard_000",
+      "stage": "evaluation",
+      "group": "gpu",
+      "repeats": 1,
+      "expected_predictions": 1000,
+      "protocol_sha256": "7c7035266a2b2babbedaa3fe1dfca5804706c35328bd7a8baf010623737900eb"
+    },
+    {
+      "id": "hard_stress_test_gpu_shard_001",
+      "stage": "evaluation",
+      "group": "gpu",
+      "repeats": 1,
+      "expected_predictions": 1000,
+      "protocol_sha256": "072f36d7f2696667e5a66916c227f41d170be89fbe3d71827df92f5017511daa"
+    },
+    {
+      "id": "case_heldout_test_cpu",
+      "stage": "evaluation",
+      "group": "cpu",
+      "repeats": 1,
+      "expected_predictions": 1000,
+      "protocol_sha256": "6ffa291e2c8cd73ce7d4422ec870a914236b94df37f1332260a6de7341b096cd"
+    },
+    {
+      "id": "case_heldout_test_gpu_shard_000",
+      "stage": "evaluation",
+      "group": "gpu",
+      "repeats": 1,
+      "expected_predictions": 500,
+      "protocol_sha256": "231f35944ed91c15a9345f27bf9f7766a9c4e38fa3fdbf3a93f09a6205fe907b"
+    },
+    {
+      "id": "case_heldout_test_gpu_shard_001",
+      "stage": "evaluation",
+      "group": "gpu",
+      "repeats": 1,
+      "expected_predictions": 500,
+      "protocol_sha256": "0baac0a3f414696e622e7ce5e5e07d260a15c05103e80a940a2b6e3a2403e293"
+    }
+  ],
+  "pending_reasons": [
+    "Readiness operator is required",
+    "T10: Passed evidence and a substantive conclusion are required",
+    "T12: Passed evidence and a substantive conclusion are required",
+    "T12 budget: Need a feasible forecast for these repetitions and at least ten pilot cases per LLM method",
+    "Configuration decision pending: b3_guidance_fairness",
+    "Configuration decision pending: policy_and_witness_validation",
+    "Configuration decision pending: retained_features_and_rf",
+    "Configuration decision pending: limits_and_repetitions",
+    "Validation: Both complete CPU and GPU validation batches are required"
+  ],
+  "checks": {
+    "original_ordered_ids_match_six_audited_partitions": true,
+    "cpu_once_main_three_secondary_one_E1_only": true,
+    "two_shards_disjoint_complete_ordered_union": true,
+    "unchanged_validation_protocols_and_configuration_id": true,
+    "merge_cli_full_split_metrics_not_shard_average": true,
+    "missing_shard_and_bad_server_contract_refused": true,
+    "validation_commands_and_exact_runner_protocols": true,
+    "pending_receipt_refuses_official_freeze": true,
+    "source_case_score_and_evidence_drift_unit_checks": true,
+    "positive_freeze_and_test_execution_synthetic_archive_only": true
+  },
+  "source_sha256": {
+    "scripts\\prepare_protocol.py": "5a162630eaca8ff22fe0654a212725bed3d49732435fdbc858edebab40728bba",
+    "scripts\\verify_protocol.py": "c664cac69040bcdfa04864efb50381b9d6c98ccc8783d549e0b1409e5d13faa5",
+    "scripts\\merge_protocol_runs.py": "666c72f1c3da2c515ed8274d26823dc9aa14c1afc33f55cfd9a83bbe07b1acb4",
+    "tests\\test_protocol.py": "67e4689b898a6b5163fca02fd08806ed72adebc2bdc5da43d5483649a0b2e41c",
+    "configs\\experiment_plan.json": "4ccfc3f94042f4834244a4cb38c6ae39f746fc2e59696697ef791464b8243690"
+  }
+}
