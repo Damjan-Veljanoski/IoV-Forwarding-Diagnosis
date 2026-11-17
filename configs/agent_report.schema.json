@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Value"
+        },
+        "supports": {
+          "enum": [
+            "link",
+            "congestion",
+            "mobility",
+            "malicious"
+          ],
+          "title": "Supports",
+          "type": "string"
+        },
+        "stance": {
+          "default": "supports",
+          "enum": [
+            "supports",
+            "opposes"
+          ],
+          "title": "Stance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "value",
+        "supports"
+      ],
+      "title": "Citation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agent": {
+      "enum": [
+        "link",
+        "congestion",
+        "mobility",
+        "witness"
+      ],
+      "title": "Agent",
+      "type": "string"
+    },
+    "cause": {
+      "enum": [
+        "link",
+        "congestion",
+        "mobility",
+        "malicious"
+      ],
+      "title": "Cause",
+      "type": "string"
+    },
+    "score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Score",
+      "type": "number"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "coverage": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Coverage",
+      "type": "number"
+    },
+    "evidence_cited": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "maxItems": 32,
+      "title": "Evidence Cited",
+      "type": "array"
+    },
+    "abstain": {
+      "title": "Abstain",
+      "type": "boolean"
+    },
+    "rationale": {
+      "maxLength": 2000,
+      "title": "Rationale",
+      "type": "string"
+    }
+  },
+  "required": [
+    "agent",
+    "cause",
+    "score",
+    "confidence",
+    "coverage",
+    "evidence_cited",
+    "abstain",
+    "rationale"
+  ],
+  "title": "AgentReport",
+  "type": "object"
+}

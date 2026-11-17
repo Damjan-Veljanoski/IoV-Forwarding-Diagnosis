@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "max_calls": 12,
+  "max_turns": 12,
+  "max_corrections": 4,
+  "max_debate_rounds": 1,
+  "max_seconds": 300,
+  "max_total_tokens": 110592,
+  "debate_margin": 0.15,
+  "simulated_reward": 1.0
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "seed": 42,
+  "max_far": 0.05,
+  "random_candidates": 0,
+  "base_parameters": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "max_features": "sqrt",
+    "max_samples": null,
+    "ccp_alpha": 0.0,
+    "bootstrap": true,
+    "class_weight": null,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "controls": {},
+  "random_space": {},
+  "selection": "maximum validation three-class macro-F1 with FAR <= 0.05, then lower FAR, then smaller train-validation accuracy gap, then fewer trees, then earlier candidate",
+  "features": "all existing 37 numeric features; training-fitted median imputation and missing indicators; no pruning"
+}

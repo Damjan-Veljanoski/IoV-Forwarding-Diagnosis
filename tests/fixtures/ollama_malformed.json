@@ -1,0 +1,8 @@
+{
+  "model": "qwen3.5:9b",
+  "done": true,
+  "done_reason": "stop",
+  "message": {"role": "assistant", "content": "not a JSON specialist report"},
+  "prompt_eval_count": 100,
+  "eval_count": 10
+}

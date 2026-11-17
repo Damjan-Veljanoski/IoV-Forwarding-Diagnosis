@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "methods": [
+    "threshold",
+    "random_forest",
+    "single_agent",
+    "collaborative",
+    "verifier_off"
+  ],
+  "cpu_repetitions": 1,
+  "repetition_seed_rule": "Use the same configured seed for every method and repetition; record repeats separately.",
+  "resume_rule": "Skip every committed terminal, including failures; recover committed outcomes; terminalize uncommitted in-flight work as interrupted. No automatic re-execution.",
+  "verifier_off_rule": "Neutral citation weights 1, no citation correction/retries, empty passed-citation peer lists. Structural/coverage/abstention checks, witness/benign gates, budgets and own-view changed-score debate safeguard remain.",
+  "test_rule": "A matching frozen protocol signature is required before loading a test partition.",
+  "concurrency": 2,
+  "concurrency_rule": "Number of cases executed at once by one batch writer (worker threads). Match OLLAMA_NUM_PARALLEL on a freshly restarted server. Bound into every protocol.",
+  "first_round_reuse_rule": "Primary E4 is a shared-first-round comparison. When collaborative and verifier_off run in the same batch, verifier_off replays collaborative's committed first-round responses for the same case and repetition from its integrity-checked trace (version 2 stores the returned answer text), all four roles or none. Eligibility is transport-level: each call returned a complete response; report validity and verification do not matter. If unavailable, verifier_off fails as shared_first_round_unavailable with no fresh fallback; a request that differs from the stored one fails as shared_first_round_mismatch. The original first-round durations are debited from verifier_off's case deadline; records keep actual runtime_s, reused_debit_s and effective_runtime_s separately, and report shared tokens separately from the logical workload."
+}

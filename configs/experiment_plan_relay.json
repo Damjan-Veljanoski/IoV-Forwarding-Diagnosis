@@ -1,0 +1,51 @@
+{
+ "version": 1,
+ "status": "development_candidate_not_frozen",
+ "core_experiments": [
+  "E1",
+  "E4"
+ ],
+ "methods": {
+  "cpu": [
+   "threshold",
+   "random_forest"
+  ],
+  "gpu": [
+   "single_agent",
+   "collaborative",
+   "verifier_off"
+  ]
+ },
+ "validation": {
+  "split": "relay_validation",
+  "repetitions": 1,
+  "selection": "To be declared before any relay_validation inference: which settings, if any, are tuned on validation, the candidate values, the selection objective and the false-accusation cap fixed beforehand (Assignment 2 sections 5.5 and 8.1). Never select from test results."
+ },
+ "evaluation": {
+  "splits": [
+   "relay_test",
+   "easy_test",
+   "hard_stress_test",
+   "case_heldout_test"
+  ],
+  "llm_repetitions": 3,
+  "minimum_stochastic_repetitions": 3,
+  "seed_rule": "Same configured seed per method/repetition, as in configs/batch.json; repetitions remain separately scored.",
+  "priority": "relay_test first; report each challenge set separately",
+  "repetitions_by_split": {
+   "relay_test": 3,
+   "easy_test": 1,
+   "hard_stress_test": 1,
+   "case_heldout_test": 1
+  },
+  "reporting": "Report every test partition separately. Grouping, if any, is evaluation-side only and declared before testing."
+ },
+ "required_decisions": [
+  "comparator_parity",
+  "policy_and_witness_validation",
+  "baseline_features_and_rf",
+  "limits_and_repetitions"
+ ],
+ "extensions": "E2/E3/E5/E6/E7 need their own implemented, versioned definitions before execution; E8 is evaluation-side subgroup analysis. This core plan neither implements nor silently defers them.",
+ "split_version": "relay-split-v1"
+}

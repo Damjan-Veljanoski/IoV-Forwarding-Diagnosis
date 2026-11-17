@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "allow_local_monitor": null,
+  "theta_high": null,
+  "theta_benign": null,
+  "kappa_min": null,
+  "K_min": null,
+  "verification_min": null,
+  "citation_tolerance": 1e-06,
+  "debate_margin": 0.15,
+  "weak_rssi_dbm": null,
+  "queue_percent": null,
+  "queue_drop_percent": null,
+  "delay_ms": null,
+  "route_changes": null,
+  "speed_mps": null,
+  "heading_change_deg": null,
+  "witness_shortfall": null,
+  "witness_fraction_spread": null,
+  "ledger_reputation_penalty": null
+}

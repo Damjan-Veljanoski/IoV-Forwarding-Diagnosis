@@ -1,0 +1,231 @@
+{
+  "version": 2,
+  "status": "implementation allowlist selected from the training schema",
+  "path_root": "parsed user-message JSON",
+  "series_item_keys": [
+    "t_s",
+    "value"
+  ],
+  "fields": [
+    {
+      "path": "window.duration_s",
+      "roles": [
+        "link",
+        "congestion",
+        "mobility",
+        "witness"
+      ],
+      "kind": "integer",
+      "unit": "s",
+      "provenance": "window_metadata",
+      "minimum": 1
+    },
+    {
+      "path": "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "roles": [
+        "witness"
+      ],
+      "kind": "integer",
+      "unit": "packets",
+      "provenance": "local_watchdog",
+      "minimum": 0
+    },
+    {
+      "path": "raw_sources.watchdog_direct_observation.packets_overheard_forwarded",
+      "roles": [
+        "witness"
+      ],
+      "kind": "integer",
+      "unit": "packets",
+      "provenance": "local_watchdog",
+      "minimum": 0
+    },
+    {
+      "path": "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms",
+      "roles": [
+        "congestion"
+      ],
+      "kind": "number",
+      "unit": "ms",
+      "provenance": "local_watchdog",
+      "minimum": 0
+    },
+    {
+      "path": "raw_sources.watchdog_direct_observation.observed_route_change_count",
+      "roles": [
+        "mobility"
+      ],
+      "kind": "integer",
+      "unit": "changes",
+      "provenance": "local_watchdog",
+      "minimum": 0
+    },
+    {
+      "path": "raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples",
+      "roles": [
+        "link",
+        "witness"
+      ],
+      "kind": "series",
+      "unit": "dBm",
+      "provenance": "local_watchdog"
+    },
+    {
+      "path": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples",
+      "roles": [
+        "congestion"
+      ],
+      "kind": "series",
+      "unit": "percent",
+      "provenance": "relay_self_report",
+      "minimum": 0,
+      "maximum": 100
+    },
+    {
+      "path": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent",
+      "roles": [
+        "congestion"
+      ],
+      "kind": "number",
+      "unit": "percent",
+      "provenance": "relay_self_report",
+      "minimum": 0,
+      "maximum": 100
+    },
+    {
+      "path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples",
+      "roles": [
+        "link"
+      ],
+      "kind": "series",
+      "unit": "dBm",
+      "provenance": "node_or_neighbor_report_reporter_unspecified"
+    },
+    {
+      "path": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples",
+      "roles": [
+        "link"
+      ],
+      "kind": "series",
+      "unit": "dBm",
+      "provenance": "node_or_neighbor_report_reporter_unspecified"
+    },
+    {
+      "path": "raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps",
+      "roles": [
+        "mobility"
+      ],
+      "kind": "series",
+      "unit": "m/s",
+      "provenance": "advertised_protocol",
+      "minimum": 0
+    },
+    {
+      "path": "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg",
+      "roles": [
+        "mobility"
+      ],
+      "kind": "series",
+      "unit": "degrees",
+      "provenance": "advertised_protocol",
+      "minimum": 0,
+      "maximum": 360
+    },
+    {
+      "path": "raw_sources.other_watchdog_query.upstream_sent_counter",
+      "roles": [
+        "witness"
+      ],
+      "kind": "integer",
+      "unit": "packets",
+      "provenance": "queried_counters_reporter_unspecified",
+      "minimum": 0
+    },
+    {
+      "path": "raw_sources.other_watchdog_query.downstream_received_counter",
+      "roles": [
+        "witness"
+      ],
+      "kind": "integer",
+      "unit": "packets",
+      "provenance": "queried_counters_reporter_unspecified",
+      "minimum": 0
+    },
+    {
+      "path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_received",
+      "roles": [
+        "witness"
+      ],
+      "kind": "integer",
+      "unit": "packets",
+      "provenance": "neighbor_watchdog",
+      "minimum": 0
+    },
+    {
+      "path": "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded",
+      "roles": [
+        "witness"
+      ],
+      "kind": "integer",
+      "unit": "packets",
+      "provenance": "neighbor_watchdog",
+      "minimum": 0
+    },
+    {
+      "path": "raw_sources.other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm",
+      "roles": [
+        "witness"
+      ],
+      "kind": "number",
+      "unit": "dBm",
+      "provenance": "neighbor_watchdog"
+    },
+    {
+      "path": "raw_sources.other_watchdog_query.watchdog_reports[].report_age_s",
+      "roles": [
+        "witness"
+      ],
+      "kind": "integer",
+      "unit": "s",
+      "provenance": "neighbor_watchdog",
+      "minimum": 0
+    }
+  ],
+  "internal_only_paths": {
+    "session_id": "audit grouping only",
+    "monitored_node": "audit grouping only",
+    "window.start_s": "validate timestamps, then use relative times",
+    "window.end_s": "validate timestamps, then use relative times",
+    "raw_sources.other_watchdog_query.watchdog_reports[].watchdog_id": "count distinct monitors within one case, replace identity with local ordinal before any model input"
+  },
+  "excluded_observable_paths": [
+    "raw_sources.blockchain_read",
+    "raw_sources.protocol_message.willingness_samples"
+  ],
+  "forbidden_record_paths": [
+    "metadata",
+    "ground_truth",
+    "messages[role=assistant]",
+    "messages[role=system]"
+  ],
+  "missing_policy": "Keep absent, null, empty and zero distinct. Null numeric values are unavailable, never zero.",
+  "feature_policy": "Only listed causal paths plus the shared loss summary. Rebuild selected series from relative t_s and value. Deny unknown nested fields. Normalize witness identifiers locally. No true visibility probability.",
+  "source_revision": "Assignment 2 report revised 29 October 2026, sections 5.1 and 5.2",
+  "shared_loss_summary": {
+    "roles": [
+      "link",
+      "congestion",
+      "mobility",
+      "witness"
+    ],
+    "observed_shortfall_fraction_source_paths": [
+      "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "raw_sources.watchdog_direct_observation.packets_overheard_forwarded"
+    ],
+    "loss_timing": "unavailable in supplied window counts",
+    "affected_packets_or_types": "unavailable in supplied window counts",
+    "causal_support": false,
+    "included_in_causal_coverage": false
+  },
+  "coverage_policy": "Present substantive field occurrences / expected occurrences. Partially populated series with valid values count as present; null, empty, missing and invalid fields do not. Shared loss summary and window duration are excluded."
+}

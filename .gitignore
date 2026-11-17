@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+artifacts/local/
+
+# Course-provided material stays local.
+Final_Project_Specifications.pdf
+Monitoring-Dataset/
+*.zip
