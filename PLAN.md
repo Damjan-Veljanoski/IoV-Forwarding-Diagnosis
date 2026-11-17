@@ -135,6 +135,8 @@ T26 completed Nov 15: all 66 settings measured and 62 tests passed. The macro-F1
 
 ## Submission checklist by rubric
 
+**T19 laptop checkpoint, 17 November:** scripts/demo.py delegates explicit mock/live training capture to the existing T09 CLI and exports a standalone local HTML playback. Saved evidence/provenance/missingness, own-cause reports/citation checks, correction, frozen-peer debate/rollback, arbitration and simulated ledger outcomes are replayed without model/scorer/ledger execution. Committed T09 bundles and collaborative/verifier_off batch terminals are integrity-checked; tampered/partial/mismatched sources fail closed. The 141-test suite and hidden-profile Edge desktop/mobile/control checks pass. All fourteen prior T13 protocols and configuration/execution identities still match. [Demo instructions](DEMO.md), [verification](artifacts/demo/verification.json). This is mock rehearsal, not real-model quality/throughput or a completed slide rehearsal. T19 stays Waiting for Osama's actual live walkthrough plus recorded presentation deck version; his existing live traces can be replayed without GPU work.
+
 | Rubric | Evidence required to close |
 |---|---|
 | Working pipeline · 30% | Installation and data instructions, real sample command, bounded failure tests, restartable evaluation and saved traces |

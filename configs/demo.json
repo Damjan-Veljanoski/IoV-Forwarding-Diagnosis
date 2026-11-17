@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "source_stage": "bounded_collaborative_diagnosis",
+  "max_source_bytes": 67108864,
+  "max_export_bytes": 8388608,
+  "max_cases": 8,
+  "max_frames": 64,
+  "max_attempts": 12,
+  "play_interval_ms": 1700,
+  "child_timeout_s": 420,
+  "purpose": "Recorded workflow playback; no inference, policy recomputation, scoring or ledger mutation during replay. Live/mock capture delegates only to the existing medium_train entry point."
+}

@@ -1,0 +1,16 @@
+{
+  "task": "T19",
+  "date_dubai": "2026-11-17",
+  "check": "verify_preparation on the existing complete T13 v2 bundle after adding demo files",
+  "configuration_sha256": "ecfc663a2e8853a4942dc85ff993108927ff3029734cde8cb0f64d2edb0c5988",
+  "execution_sha256": "338eca7861692b84527dd9f32254b00d06b3855757210b8527768b0edae47fe5",
+  "previous_verification_sha256": "4b1c09766d5d2d808bdd7da2880430d97480ced45462d4f680364b36c4bab9ba",
+  "all_14_prepared_protocols_still_match": true,
+  "validation_protocol_sha256": {
+    "medium_validation_cpu": "b1980013aad7725407fd0c93425c0b14a6c2bc177dd5bb8b149b8bb32329e3fb",
+    "medium_validation_gpu": "89d6e685379108bf59e262b94ad76a99e8ff3e414a8187d126884e12e81fe839"
+  },
+  "model_calls": 0,
+  "telemetry_projection": false,
+  "official_freeze_created": false
+}

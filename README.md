@@ -13,9 +13,10 @@ Given one relay observation window, can four specialists distinguish malicious f
 | [Refinements](refinements.md) | Changes from the final Assignment 2 proposal, reasons and validation status |
 | [Project log](PROJECT_LOG.md) | Decisions, risks, dated work, experiment records and actual contributions |
 | [Validation and freeze protocol](EXPERIMENT_PROTOCOL.md) | T13 candidate definitions, ID-only manifests, readiness evidence and frozen run configuration tooling |
+| [Demo and replay](DEMO.md) | T19 local interactive playback, explicit mock/live training capture and Osama's rehearsal handoff |
 | [Contributor instructions](AGENTS.md) · [Claude instructions](CLAUDE.md) | How to pick up work and leave a verifiable handoff |
 
-**Current state, 17 November 2026 (Dubai).** Damjan owns laptop development, CPU baselines and analysis; Osama owns GPU setup and real-model inference. T01 awaits the portal cutoff. T02 is approved: laptop readiness and Osama's real GPU-PC setup/inference records passed [review](artifacts/setup/T02_review.json). T05/T07/T09/T10/T12 live acceptance is complete. T13 v2 scope/sharding/merge tooling is verified with 132 passing tests and preserves existing validation signatures; final freeze remains pending validation evidence and configuration decisions. T03/T04/T06/T08/T11/T23/T24/T25/T26 are complete; the selected full-feature T26 forest has validation macro-F1 0.911633 and FAR 12/501. Final configuration freeze remains T13. The internal target is a submission-ready package on **Saturday 21 November**. The course brief pairs Monday with 22 November, which falls on Sunday. See [GPU handoff](GPU_HANDOFF.md).
+**Current state, 17 November 2026 (Dubai).** Damjan owns laptop development, CPU baselines and analysis; Osama owns GPU setup and real-model inference. T01 awaits the portal cutoff. T02 is approved: laptop readiness and Osama's real GPU-PC setup/inference records passed [review](artifacts/setup/T02_review.json). T05/T07/T09/T10/T12 live acceptance is complete. T13 v2 scope/sharding/merge tooling preserves existing validation signatures; final freeze remains pending validation evidence and configuration decisions. T19 laptop demo/replay is verified with the current 141-test suite and browser QA; Osama's live/slide rehearsal remains pending. T03/T04/T06/T08/T11/T23/T24/T25/T26 are complete; the selected full-feature T26 forest has validation macro-F1 0.911633 and FAR 12/501. Final configuration freeze remains T13. The internal target is a submission-ready package on **Saturday 21 November**. The course brief pairs Monday with 22 November, which falls on Sunday. See [GPU handoff](GPU_HANDOFF.md).
 
 **Independent GPU workflow, 16 November:** Osama checks the documented acceptance evidence, closes his GPU milestones and continues without waiting for Damjan's approval. He waits only for a missing prerequisite from Damjan's work, such as code, an extension or the T13 frozen configuration/case manifests. He can prepare training acceptance/pilot cases and finish T12's timing/forecast himself. Full details and the dependency map are in [GPU_HANDOFF.md](GPU_HANDOFF.md). The freeze remains required before test runs.
 
@@ -30,6 +31,8 @@ The Assignment 2 report and deck are the final supplied revision, dated 29 Octob
 - The supplied archive is `Monitoring-Dataset 2.zip` at the repository root. Its six JSONL files are under `Monitoring-Dataset/` inside the archive. Obtain it through the course if it is absent from a checkout. Preserve the supplied partitions.
 
 ## Running the project
+
+The T19 laptop demo now captures the existing training workflow and exports a standalone, offline HTML replay with evidence, own-cause reports/checks, correction/debate and the recorded final outcome. All 141 tests and desktop/mobile/browser-control checks passed. It preserves current inference fingerprints. [Commands and live rehearsal requirements](DEMO.md).
 
 The evidence loader and four role-scoped tools are implemented. Keep the supplied archive at the repository root. T05 provides a one-specialist smoke CLI with validated mock traces; Osama's real-model acceptance remains pending. T18 will record evaluation and trace-replay commands, measured runtime and known limitations here. The demo starts from training case MEDIUM_01210.
 
@@ -135,7 +138,7 @@ The [baseline protocol](BASELINE_EVALUATION.md) documents threshold selection, f
 
 [Decision rules](DECISION_RULES.md) document the implemented verifier, arbiter and simulated ledger, with provisional settings and witness-gate limitations. The [controlled review](artifacts/decision/MEDIUM_01210_review.json) uses synthetic specialist reports over a real training case. All 37 suite checks passed. Live model reports remain T05/T07. The exact review command is in the decision rules.
 
-The witness gate now permits a qualified local watchdog plus a neighbor under policy v2. [The refinement register](refinements.md) records all adaptations from the final proposal and the training-only eligibility comparison. The latest suite passes 132 checks, including T09/T10 workflows and T13 manifests, freeze, shard union and full-split merge/scoring.
+The witness gate now permits a qualified local watchdog plus a neighbor under policy v2. [The refinement register](refinements.md) records all adaptations from the final proposal and the training-only eligibility comparison. The latest suite passes 141 checks, including T09/T10 workflows, T13 freeze/merge and T19 capture/replay integrity, uncertainty/failure and safe HTML projection.
 
 ## Random forest baseline (B2)
 
@@ -259,3 +262,12 @@ The laptop tooling prepares the core E1/E4 validation and evaluation definitions
 ```
 
 Use a new destination if it exists. The initial check intentionally exits 2 with missing evidence/decisions. T10/T12, full validation outputs and resolved candidate choices are required before producing final markers. Osama can continue T10/T12 on his fixed revision; no inference code, prompt or current model/policy config changed for this preparation. [Protocol and complete workflow](EXPERIMENT_PROTOCOL.md) · [Verification](artifacts/protocol/verification.json).
+
+## Interactive saved-run demo (T19)
+
+```powershell
+.\.venv\Scripts\python.exe scripts/demo.py run --mode mock --case-id MEDIUM_01210 --mock-reports artifacts/decision/controlled_reports.json --output-dir artifacts/local/T19-mock
+.\.venv\Scripts\python.exe scripts/demo.py replay --run-dir artifacts/local/T19-mock/source --output-dir artifacts/local/T19-replay
+```
+
+Open replay/index.html within the capture folder, or index.html in the replay destination. The page runs without a model/server/archive, with case selection and step/slider/play controls. It checks source integrity before export, distinguishes completed uncertainty from execution failure and retains unknown usage. It makes no inference or ledger writes during playback. No current prompts/policy/model settings changed. [Full mock/uncertain/failure rehearsal and live command](DEMO.md), [verification](artifacts/demo/verification.json).

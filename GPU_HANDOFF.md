@@ -95,3 +95,13 @@ Set-Content -LiteralPath artifacts/local/T10-cases.json -Value '["MEDIUM_01210"]
 Executed and accepted 16 November (T10 and T12 Done; [T10/T12 live record](artifacts/batch/T10_T12_live_acceptance.json)). Return run/score manifests, terminal records, traces, exact environment/model identity, timing/tokens and failures. Check B3's four-view request fits actual context, all methods use matched model/options/cases, and partial-run resume preserves existing terminals. Completed accounting can contain failures; inspect counters/statuses. Source/config hashes are checked at startup/resume, so transfer a fixed revision and keep it unchanged while running. Check remote service state before resuming after a local timeout.
 
 [BATCH_RUNNER.md](BATCH_RUNNER.md) defines E4: neutral citation weights and no corrections, while structural/coverage/witness gates and own-view checks for changed debate scores remain. Osama checks that interpretation against live behavior and records discrepancies for T13. T12 then measures at least ten fixed training windows per LLM method, including missing/slow cases, and Osama computes the forecast for the proposed five repetitions. Mock timings are not a GPU estimate. Damjan prepares frozen manifests and reproduction tools in parallel; any budget cross-check is nonblocking. No actual test split is projected before the published T13 protocol freeze.
+
+## T19 live demo pickup (17 November)
+
+Damjan's local viewer/capture wrapper is implemented outside inference fingerprints. [DEMO.md](DEMO.md) covers replay of your existing T09 bundles, committed collaborative/verifier_off batch traces and explicit mock/live capture. Use offline replay during long GPU runs; do not stop a matching validation batch for this demo tooling.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/demo.py run --mode live --case-id MEDIUM_01210 --environment artifacts/local/gpu-environment.json --output-dir artifacts/local/T19-live
+```
+
+This new wrapper command awaits your real-model execution. A valid failed source remains a failed outcome, with no fabricated diagnosis/penalty. Record the real walkthrough, source/capture/replay hashes, uncertainty/failure replay, timing/limitations and exact slide-deck version/SHA used; update T19 when its acceptance evidence exists and continue independently. The laptop rehearsal uses synthetic responses and is not model performance. No presentation deck or live rehearsal is claimed complete by that verification.

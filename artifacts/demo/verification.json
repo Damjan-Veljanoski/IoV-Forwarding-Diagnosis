@@ -1,0 +1,203 @@
+{
+  "task": "T19",
+  "date_dubai": "2026-11-17",
+  "operator": "Codex assisting Damjan",
+  "status": "laptop_demo_and_mock_rehearsal_passed; Osama live-model rehearsal/slide-version acceptance pending",
+  "purpose": "Mock training-case demo integration and browser QA, not measured diagnosis quality or GPU performance",
+  "base_revision": "3939f75711667beded71999682c2fdd074c630fe",
+  "tests_command": [
+    "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "test_exit_code": 0,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "scripts/demo.py",
+        "run",
+        "--mode",
+        "mock",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-script",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\supported.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\supported"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 9.811814299959224
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "scripts/demo.py",
+        "run",
+        "--mode",
+        "mock",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-script",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\uncertain.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\uncertain"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 9.685852900031023
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "scripts/demo.py",
+        "run",
+        "--mode",
+        "mock",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-script",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\failure.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\failure"
+      ],
+      "exit_code": 1,
+      "elapsed_s": 9.47346639999887
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "scripts/demo.py",
+        "run",
+        "--mode",
+        "mock",
+        "--case-id",
+        "MEDIUM_01210",
+        "--mock-script",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\correction_rollback.json",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\correction_rollback"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 9.651026400038972
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "scripts/demo.py",
+        "replay",
+        "--run-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\correction_rollback\\source",
+        "--run-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\uncertain\\source",
+        "--run-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\failure\\source",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\gallery"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 3.0914907000260428
+    },
+    {
+      "command": [
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\.venv\\Scripts\\python.exe",
+        "scripts/demo.py",
+        "replay",
+        "--run-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\tampered",
+        "--output-dir",
+        "C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\REFUSED-replay"
+      ],
+      "exit_code": 1,
+      "elapsed_s": 2.987263699993491
+    }
+  ],
+  "local_directory": "artifacts\\local\\T19-check_20261117T094315016022Z",
+  "gallery": "artifacts\\local\\T19-check_20261117T094315016022Z\\gallery\\index.html",
+  "case_ids": [
+    "MEDIUM_01210"
+  ],
+  "split": "medium_train",
+  "origins": [
+    "mock"
+  ],
+  "real_model_calls": 0,
+  "validation_cases_loaded": 0,
+  "official_test_cases_loaded": 0,
+  "checks": {
+    "capture_and_offline_replay_success_uncertainty_failure": true,
+    "correction_and_unsupported_revision_rollback": true,
+    "source_hash_and_metadata_tamper_refusal": true,
+    "replay_without_archive_server_scorer_or_ledger_writes": true,
+    "batch_verifier_off_replay_unit_check": true,
+    "escaped_HTML_and_no_raw_prompts_or_thinking": true,
+    "capture_timeout_does_not_promote_partial_trace": true,
+    "inference_fingerprints_unchanged": true
+  },
+  "runs": {
+    "supported": {
+      "run_id": "T09-20261117T094324007021Z",
+      "status": "completed",
+      "manifest_sha256": "50785b232726f78d0511690686ae34a9cda03200dafa6fbe67593020a968f736"
+    },
+    "uncertain": {
+      "run_id": "T09-20261117T094333715686Z",
+      "status": "completed",
+      "manifest_sha256": "b1d8e9af1a0ed771b2ff84d17126ee07f92e52d6616566a88f15b667c248ea0f"
+    },
+    "failure": {
+      "run_id": "T09-20261117T094343160134Z",
+      "status": "failed",
+      "manifest_sha256": "cbc21201d9c86051be4bc426b5ea2cea75b6a723c559420097b23db01d610ffc"
+    },
+    "correction_rollback": {
+      "run_id": "T09-20261117T094352751762Z",
+      "status": "completed",
+      "manifest_sha256": "d7c7013603639bf0a68a255fe02185e6e32770df1cc61a99e8501b703df3ece7"
+    }
+  },
+  "browser": {
+    "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "command": [
+      "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "--headless=new",
+      "--disable-gpu",
+      "--no-first-run",
+      "--disable-background-networking",
+      "--disable-extensions",
+      "--remote-debugging-port=0",
+      "--remote-allow-origins=*",
+      "--user-data-dir=C:\\Users\\damja\\IoV-Forwarding-Diagnosis\\artifacts\\local\\T19-check_20261117T094315016022Z\\browser\\profile",
+      "file:///C:/Users/damja/IoV-Forwarding-Diagnosis/artifacts/local/T19-check_20261117T094315016022Z/gallery/index.html"
+    ],
+    "initial_step": "Step 1 of 20",
+    "checks": [
+      "CSP/JSON initialization",
+      "next/previous",
+      "timed play/pause",
+      "case selection",
+      "slider/final outcomes",
+      "mobile no horizontal overflow",
+      "no JS exception or page HTTP requests"
+    ],
+    "screenshots": [
+      "supported.png",
+      "uncertain.png",
+      "failure.png",
+      "mobile.png"
+    ]
+  },
+  "gallery_manifest_sha256": "7ecdb19361631d2a280ac8af67ac1972ac5cac24e5c889cc3392e3858f46bc7c",
+  "source_sha256": {
+    "scripts\\demo.py": "1750721080b41c21c45f93d291a1cef4c5c3b9684eff64826cb943dd9a2217d8",
+    "scripts\\check_demo_browser.py": "71b3a7a4768dc8df136b4d49f66ed8d05ad7d7861bdd54e51cbf70d173d2294f",
+    "scripts\\verify_demo.py": "10b3aec14bd8537e8012d3dc309adf41aaea26a5dca6e07c9d2644b6629bc212",
+    "tests\\test_demo.py": "569547d97c4ca7c6ddb1066883810c3578109d803c8dda6691a15c6124e7bbcc",
+    "configs\\demo.json": "de0f46bca37d6c2889f6026bfa06bc1bf545c797629d9532cd10939e681567d2",
+    "assets\\demo\\style.css": "dfded80479eec92025b575112f6f493d92a71f1bd03bb0673c2f98220661f17f",
+    "assets\\demo\\viewer.js": "61c3df68ebcdca0d8b68762a453c93b87c654e4dec9c2958fd0ee64546902cff"
+  }
+}
