@@ -90,7 +90,7 @@ def main():
     decision_grid = {"theta_high": [0.2, 0.3, 0.4, 0.5, 0.6], "theta_benign": [0.2, 0.3, 0.4, 0.5, 0.6]}
     results = []
     for weak, ws in itertools.product(rule_grid["weak_rssi_dbm"], rule_grid["witness_shortfall"]):
-        policy = {**fixed, "weak_rssi_dbm": weak, "witness_shortfall": ws}
+        policy = {**fixed, "weak_rssi_dbm": weak, "witness_shortfall": ws, "gate_witness_shortfall": ws, "gate_contradiction_shortfall": ws}
         prepared = []
         for c in cases:
             verified = {role: mock_verified(views[c.case_id][role], role, policy) for role in EVIDENCE_TOOLS}

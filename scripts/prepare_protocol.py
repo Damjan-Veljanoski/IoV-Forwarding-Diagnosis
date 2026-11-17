@@ -33,7 +33,8 @@ RELAY_ARCHIVE = ROOT / "artifacts/local/relay-data-v1/relay-split-v1.zip"
 RELAY_AUDIT = ROOT / "artifacts/split_study/relay_split_v1/materialization_audit.json"
 RELAY_PLAN = ROOT / "configs/experiment_plan_relay.json"
 # Settings that act only in arbitration or the witness gate: they never change a prompt or model request.
-REPLAY_TUNABLE = {"theta_high", "theta_benign", "kappa_min", "K_min", "monitor_min_rssi_dbm"}
+REPLAY_TUNABLE = {"theta_high", "theta_benign", "kappa_min", "K_min", "monitor_min_rssi_dbm",
+                  "gate_witness_shortfall", "gate_contradiction_shortfall"}
 
 
 def display(path):

@@ -117,6 +117,33 @@ class DecisionTests(unittest.TestCase):
         reports.append(third)
         self.assertFalse(witness_gate(parse_case(record(data), "relay_train", 1, CONTRACT), self.policy)["passed"])
 
+    def test_gate_neutral_band_between_contradiction_and_confirmation(self):
+        data = payload()
+        reports = data["raw_sources"]["other_watchdog_query"]["watchdog_reports"]
+        for item in reports: item["report_age_s"] = 1
+        third = deepcopy(reports[1]);third.update(watchdog_id="third", packets_overheard_forwarded=10)
+        reports.append(third)
+        case = parse_case(record(data), "relay_train", 1, CONTRACT)
+        base = witness_gate(case, self.policy)
+        self.assertFalse(base["passed"])
+        self.assertTrue(base["contradictory_reliable_reports"])
+        # A monitor at or above gate_contradiction_shortfall but below gate_witness_shortfall is neutral.
+        bar = max(c["shortfall"] for c in base["monitor_checks"] if c["reference"] in base["contradictory_reliable_reports"])
+        neutral = {**self.policy, "gate_contradiction_shortfall": bar}
+        result = witness_gate(case, neutral)
+        self.assertEqual(result["contradictory_reliable_reports"], [])
+        self.assertEqual(len(result["qualifying_monitors"]), len(base["qualifying_monitors"]))
+        self.assertTrue(result["passed"])
+        # Two confirming monitors are still required at the confirmation threshold.
+        self.assertFalse(witness_gate(case, {**neutral, "gate_witness_shortfall": 1.0})["passed"])
+
+    def test_gate_contradiction_threshold_cannot_exceed_confirmation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "policy.json"
+            path.write_text(json.dumps({**self.policy, "gate_witness_shortfall": 0.4, "gate_contradiction_shortfall": 0.5}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "must not exceed"):
+                load_policy(path)
+
     def test_paper_full_precision_example(self):
         values = [("link", .8, 1., 1., .1), ("congestion", .75, 1., .9, .85),
                   ("mobility", .7, 1., .67, .15), ("witness", .4, .75, .5, .4)]
@@ -186,7 +213,8 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual({c["observer"] for c in witness if c["available"]}, {"local_watchdog"})
 
     def test_unset_policy_settings_are_refused(self):
-        for key in ("allow_local_monitor", "weak_rssi_dbm", "monitor_min_rssi_dbm", "negligible_loss_fraction", "theta_high"):
+        for key in ("allow_local_monitor", "weak_rssi_dbm", "monitor_min_rssi_dbm", "negligible_loss_fraction", "theta_high",
+                    "gate_witness_shortfall", "gate_contradiction_shortfall"):
             with self.subTest(key=key), tempfile.TemporaryDirectory() as folder:
                 path = Path(folder) / "policy.json"
                 path.write_text(json.dumps({**self.policy, key: None}), encoding="utf-8")

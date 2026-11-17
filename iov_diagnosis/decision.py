@@ -44,7 +44,8 @@ class AgentReport(BaseModel):
 
 
 RATIO_KEYS = ("theta_high", "theta_benign", "kappa_min", "K_min", "verification_min",
-              "witness_shortfall", "witness_fraction_spread", "ledger_reputation_penalty", "negligible_loss_fraction")
+              "witness_shortfall", "witness_fraction_spread", "ledger_reputation_penalty", "negligible_loss_fraction",
+              "gate_witness_shortfall", "gate_contradiction_shortfall")
 RSSI_KEYS = ("weak_rssi_dbm", "monitor_min_rssi_dbm")
 NONNEGATIVE_KEYS = ("citation_tolerance", "debate_margin", "queue_percent", "queue_drop_percent", "delay_ms",
                     "route_changes", "speed_mps", "heading_change_deg")
@@ -66,6 +67,8 @@ def load_policy(path=DEFAULT_POLICY):
     for key in RSSI_KEYS:
         if type(policy[key]) not in (int, float) or not math.isfinite(policy[key]):
             raise ValueError("Invalid RSSI policy")
+    if policy["gate_contradiction_shortfall"] > policy["gate_witness_shortfall"]:
+        raise ValueError("gate_contradiction_shortfall must not exceed gate_witness_shortfall")
     return policy
 
 
@@ -333,7 +336,11 @@ def verify_report(case, role, raw_report, policy):
 
 
 def witness_gate(case, policy):
-    """A documented observable proxy; packet matching and clean channels remain unknown."""
+    """A documented observable proxy; packet matching and clean channels remain unknown.
+
+    A fresh, visible monitor confirms dropping at gate_witness_shortfall or above and contradicts it only below
+    gate_contradiction_shortfall; between the two it is neutral. Both are gate-only settings: witness_shortfall
+    remains the prompt and citation rule, and the gate runs after every model call."""
     view = EVIDENCE_TOOLS["witness"](case)
     include_local = policy["allow_local_monitor"]
     result = {"passed": False, "mode": "window_count_proxy", "qualifying_monitors": [],
@@ -381,11 +388,11 @@ def witness_gate(case, policy):
         monitor, prefix = candidate["monitor"], candidate["reference"]
         shortfall, rssi, age = candidate["shortfall"], candidate["rssi"], candidate["age"]
         if shortfall is not None and rssi is not None and age is not None and (
-            rssi >= policy["monitor_min_rssi_dbm"] and age <= duration and shortfall < policy["witness_shortfall"]
+            rssi >= policy["monitor_min_rssi_dbm"] and age <= duration and shortfall < policy["gate_contradiction_shortfall"]
         ):
             contradictory.append(prefix)
         if shortfall is not None and rssi is not None and age is not None and (
-            shortfall >= policy["witness_shortfall"] and rssi >= policy["monitor_min_rssi_dbm"] and age <= duration
+            shortfall >= policy["gate_witness_shortfall"] and rssi >= policy["monitor_min_rssi_dbm"] and age <= duration
         ):
             selected[monitor] = candidate
     for monitor in duplicates:

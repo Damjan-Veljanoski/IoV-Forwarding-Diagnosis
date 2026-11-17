@@ -55,7 +55,8 @@ def load_traces(run_dir, method, repetition=0):
     return manifest, traces
 
 
-GATE_KEYS = ("allow_local_monitor", "witness_shortfall", "monitor_min_rssi_dbm", "witness_fraction_spread")
+GATE_KEYS = ("allow_local_monitor", "gate_witness_shortfall", "gate_contradiction_shortfall", "monitor_min_rssi_dbm",
+             "witness_fraction_spread")
 
 
 def replay(case, record, trace, policy, gates=None):

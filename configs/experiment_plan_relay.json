@@ -103,6 +103,8 @@
     "heading_change_deg",
     "witness_shortfall",
     "witness_fraction_spread",
+    "gate_witness_shortfall",
+    "gate_contradiction_shortfall",
     "allow_local_monitor",
     "negligible_loss_fraction",
     "verification_min",

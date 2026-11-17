@@ -304,6 +304,9 @@ class WorkflowTests(unittest.TestCase):
         tuned = read_plan()["validation"]["policy_selection"]
         low = {**self.policy, **{k: min(v) for k, v in tuned["grid"].items()}}
         high = {**self.policy, **{k: max(v) for k, v in tuned["grid"].items()}}
+        # Gate-only thresholds are replay-tunable whether or not the current grid lists them.
+        low.update(gate_witness_shortfall=0.3, gate_contradiction_shortfall=0.0)
+        high.update(gate_witness_shortfall=1.0, gate_contradiction_shortfall=1.0)
         self.assertEqual(domain_rules(low), domain_rules(high))
         reports = supported_reports()
         reports["link"]["evidence_cited"][0]["stance"] = "opposes"  # forces a failed citation and correction guidance

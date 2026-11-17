@@ -20,5 +20,7 @@
   "witness_fraction_spread": 0.25,
   "negligible_loss_fraction": 0.0,
   "ledger_reputation_penalty": 0.2,
-  "note": "Synthetic values for tests only; not a development or selected policy."
+  "note": "Synthetic values for tests only; not a development or selected policy.",
+  "gate_witness_shortfall": 0.4,
+  "gate_contradiction_shortfall": 0.4
 }
