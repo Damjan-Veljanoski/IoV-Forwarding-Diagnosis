@@ -75,8 +75,11 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts/dev/ft_trial/report.json")
     parser.add_argument("--steps", type=int, default=4)
     parser.add_argument("--rank", type=int, default=16)
+    parser.add_argument("--train-cases", default="specialist_typical,single_agent_longest",
+                        help="comma-separated subset of specialist_typical, single_agent_longest; empty skips training")
+    parser.add_argument("--note", default="")
     args = parser.parse_args()
-    report = {"model_dir": args.model_dir.name, "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0)}
+    report = {"model_dir": args.model_dir.name, "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0), "note": args.note}
     tokenizer = AutoTokenizer.from_pretrained(args.model_dir)
     specialist, single = samples(args.run_dir, 60)
     enc_s = [encode(tokenizer, m, c) for m, c in specialist]
@@ -103,7 +106,10 @@ def main():
     longest = max(enc_b, key=lambda e: len(e[0]) + len(e[1]))
     model.train()
     report["train"] = {}
+    wanted = [n for n in args.train_cases.split(",") if n]
     for name, (p, c) in (("specialist_typical", typical), ("single_agent_longest", longest)):
+        if name not in wanted:
+            continue
         try:
             report["train"][name] = train_steps(model, optimizer, p + c, len(p), args.steps)
         except torch.OutOfMemoryError as error:
