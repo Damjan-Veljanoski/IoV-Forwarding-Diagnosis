@@ -10,7 +10,7 @@ echo "ollama create exit=$?"
 .venv/Scripts/python.exe scripts/check_environment.py --config artifacts/dev/ft1/model.json --inference --output artifacts/dev/ft1/environment.json > artifacts/local/ft1_env.log 2>&1
 echo "environment check exit=$?"
 .venv/Scripts/python.exe -m iov_diagnosis.batch --split relay_train --cases artifacts/dev/rule_candidates/baseline_check300/cases.json \
-  --methods single_agent collaborative verifier_off --repeats 1 --environment artifacts/setup/environment.json \
+  --methods single_agent collaborative verifier_off --repeats 1 --environment artifacts/dev/ft1/environment.json \
   --model-config artifacts/dev/ft1/model.json --policy-config artifacts/dev/ft1/policy.json \
   --output-dir artifacts/local/runs/ft1_check300 > artifacts/local/runs/ft1_check300.log 2>&1
 echo "batch exit=$?"
