@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "base_url": "http://127.0.0.1:11434",
+  "model": "iov-qwen35-ft1",
+  "think": false,
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 12288,
+    "num_predict": 1024
+  },
+  "timeout_s": 120,
+  "max_request_bytes": 131072,
+  "max_response_bytes": 262144,
+  "max_calls": 1
+}
