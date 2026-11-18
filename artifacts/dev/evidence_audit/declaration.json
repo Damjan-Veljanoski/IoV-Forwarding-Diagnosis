@@ -1,0 +1,52 @@
+{
+ "task": "T27",
+ "date": "2026-11-19",
+ "purpose": "Descriptive CPU audit of why the collaborative system misses selective forwarding and abstains on honest link degradation. It separates evidence and rule limits (model-independent) from steps that depend on the model's reading. No threshold, prompt, rule or model changes; nothing is adopted from this audit.",
+ "protocol": "SPLIT_PROTOCOL.md Amendment 1. relay_validation parts are validation-informed analysis. The script refuses every split except relay_train and relay_validation.",
+ "policy": "configs/decision_policy.json at commit 625fd8a (development policy, the policy the traces were recorded under). Support ceilings and gate outcomes are also reported under artifacts/validation/policy_selection/selected_policy.json, as a secondary view.",
+ "focus_labels": ["malicious_selective_forwarding", "honest_link_degradation"],
+ "comparison_labels": "every other detailed label is reported for each deterministic measure, so that a property found in a focus class can be checked against benign, insufficient and blackhole windows.",
+ "deterministic_layer": {
+  "cases": "all relay_train windows (primary evidence) and all relay_validation windows (to link with the trace layer)",
+  "triage": "D0: triaged by negligible_loss_fraction (no agent calls)",
+  "measures": {
+   "D1_coverage": "coverage fraction per role",
+   "D2_rule_outcomes": "per role: rule-bearing checks available, checks whose rule holds in favour of the role's cause, and for the witness role whether each check is verifiable (fresh)",
+   "D3_benign_reachable": "a benign verdict is reachable only if some benign role (link, congestion, mobility) has an available rule check that holds for its cause (a score >= 0.5 needs a verified supporting citation) and coverage >= theta_benign (support = confidence x verification x coverage x score <= coverage)",
+   "D4_malicious_reachable": "an accusation is reachable only if all of these hold: the witness role has a verifiable check that holds for malicious and coverage >= theta_high; each benign role has at least one available check (needed for a verified opposing citation) and coverage >= kappa_min; mean role coverage >= K_min; and the deterministic witness gate passes. Each failing condition is counted separately.",
+   "D5_gate_breakdown": "number of qualifying monitors (0, 1, 2+); for each non-qualifying monitor the first failing condition in the order missing value, stale or unknown age, RSSI below monitor_min_rssi_dbm, shortfall below gate_witness_shortfall; duplicate monitor IDs; contradicting reliable monitors; shortfall spread above witness_fraction_spread",
+   "D6_distributions": "per label quantiles (10, 25, 50, 75, 90) of local observed shortfall, fresh neighbor shortfall mean, counter shortfall and the three link RSSI means, to show where the focus classes overlap"
+  }
+ },
+ "trace_layer": {
+  "runs": {
+   "relay_validation": "artifacts/local/runs/relay_validation_gpu (run T10-20261117T102505625054Z, collaborative, development policy)",
+   "relay_train": "artifacts/local/runs/compare_b15_B (90 relay_train windows, same LLM inputs as the validation candidate)"
+  },
+  "consistency_check": "re-arbitrating each saved verified report with the recorded policy must reproduce every recorded diagnosis; any mismatch is reported and the trace layer is not interpreted",
+  "target_outcome": {"malicious_selective_forwarding": "malicious", "honest_link_degradation": "benign"},
+  "target_role": {"malicious_selective_forwarding": "witness", "honest_link_degradation": "link"},
+  "first_failing_step_order": [
+   "correct: recorded diagnosis equals the target outcome",
+   "triaged",
+   "execution_failure",
+   "unreachable_deterministic: D3 (link degradation) or D4 without the gate (selective forwarding) fails, so no model output could reach the target",
+   "target_role_not_assessed: sub-reason abstained, coverage mismatch, no verified citation in the direction of the conclusion, or citations failed (value, direction, stale)",
+   "target_role_reading_against_rules: target role assessed with score < 0.5 although a verifiable check holds for its cause (residual: the model weighed the evidence differently from the rule outcome; not by itself a misreading)",
+   "target_role_reading_consistent_with_rules: target role assessed with score < 0.5 and its available checks go against its cause or are mixed",
+   "aggregation_below_threshold: target role score >= 0.5 but its support (confidence x verification x coverage x score) is below theta_benign or theta_high, or K < K_min",
+   "competing_cause: for selective forwarding, leading benign support >= theta_benign; for link degradation, another cause wins",
+   "benign_roles_not_assessed: (selective forwarding) a benign role is unassessed or below kappa_min",
+   "gate: (selective forwarding) every other accusation condition holds and the gate fails"
+  ]
+ },
+ "b2_layer": {
+  "data": "relay_train only; fit and check halves from artifacts/dev/train_analysis_v1/relay_halves.json; the reference forest parameters of configs/rf_regularization.json; the validation-selected model is not used",
+  "measures": {
+   "univariate_auc": "fit half, selective forwarding vs honest link degradation, per feature (NaN rows excluded, availability reported)",
+   "two_class_permutation_importance": "check half restricted to selective forwarding and honest link degradation windows: drop in the accuracy of predicting their true three-class diagnosis when each feature group is shuffled within that subset (10 repeats, seed 630)",
+   "check_half_outcomes": "B2 three-class outcomes on check-half selective forwarding and link degradation windows"
+  }
+ },
+ "acceptance": "Descriptive only. The audit is complete when every declared case is placed in exactly one first-failing-step category, the replay consistency check passes, and the report states how many misses are unreachable for any model, how many depend on the model's reading, and how many are decided by aggregation thresholds or the gate. Any candidate change is declared separately, afterwards, and screened on relay_train."
+}
