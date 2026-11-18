@@ -1,0 +1,1994 @@
+{
+ "declaration": "artifacts/dev/evidence_audit/declaration.json",
+ "policy": "configs/decision_policy.json",
+ "relay_train": {
+  "deterministic": {
+   "honest_congestion_full_queue": {
+    "windows": 976,
+    "invalid_input": 0,
+    "triaged": 0,
+    "not_triaged": 976,
+    "benign_reachable": 976,
+    "benign_reachable_by_role": {
+     "link": 0,
+     "congestion": 976,
+     "mobility": 40
+    },
+    "role_has_supporting_rule": {
+     "link": 0,
+     "congestion": 976,
+     "mobility": 40,
+     "witness": 775
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 201,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 775,
+    "gate_passed": 425,
+    "malicious_reachable": 425,
+    "gate_outcome": {
+     "contradiction_and_fewer_than_two": 439,
+     "passed": 425,
+     "1_qualifying_monitor": 59,
+     "contradiction": 53
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "shortfall_below_confirmation": 719,
+     "stale_or_unknown_age": 36
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 976,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 976,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 976,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 976,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 976,
+      "p10": 0.4702,
+      "p25": 0.5513,
+      "p50": 0.6312,
+      "p75": 0.6977,
+      "p90": 0.7355
+     },
+     "counter_shortfall": {
+      "n": 976,
+      "p10": 0.5542,
+      "p25": 0.618,
+      "p50": 0.6936,
+      "p75": 0.759,
+      "p90": 0.7968
+     },
+     "neighbor_shortfall_mean": {
+      "n": 865,
+      "p10": 0.5105,
+      "p25": 0.5812,
+      "p50": 0.65,
+      "p75": 0.7191,
+      "p90": 0.7804
+     },
+     "fresh_neighbor_reports": {
+      "n": 976,
+      "p10": 0.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 976,
+      "p10": -69.7504,
+      "p25": -66.4245,
+      "p50": -60.1708,
+      "p75": -53.5894,
+      "p90": -49.8049
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 976,
+      "p10": -69.4285,
+      "p25": -65.1728,
+      "p50": -58.776,
+      "p75": -52.8234,
+      "p90": -49.3391
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 976,
+      "p10": -67.682,
+      "p25": -64.2175,
+      "p50": -58.6911,
+      "p75": -52.8237,
+      "p90": -49.1357
+     }
+    }
+   },
+   "honest_link_degradation": {
+    "windows": 1051,
+    "invalid_input": 0,
+    "triaged": 71,
+    "not_triaged": 980,
+    "benign_reachable": 533,
+    "benign_reachable_by_role": {
+     "link": 450,
+     "congestion": 0,
+     "mobility": 163
+    },
+    "role_has_supporting_rule": {
+     "link": 450,
+     "congestion": 0,
+     "mobility": 163,
+     "witness": 158
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 822,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 158,
+    "gate_passed": 25,
+    "malicious_reachable": 25,
+    "gate_outcome": {
+     "contradiction_and_fewer_than_two": 911,
+     "passed": 25,
+     "0_qualifying_monitors": 18,
+     "contradiction": 15,
+     "1_qualifying_monitor": 11
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "shortfall_below_confirmation": 1751,
+     "rssi_below_visibility": 105,
+     "stale_or_unknown_age": 30
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 980,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 980,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 980,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 980,
+      "p10": 0.5556,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 1051,
+      "p10": 0.1635,
+      "p25": 0.2404,
+      "p50": 0.3855,
+      "p75": 0.521,
+      "p90": 0.5949
+     },
+     "counter_shortfall": {
+      "n": 1051,
+      "p10": 0.1538,
+      "p25": 0.2439,
+      "p50": 0.4144,
+      "p75": 0.5806,
+      "p90": 0.6807
+     },
+     "neighbor_shortfall_mean": {
+      "n": 914,
+      "p10": 0.2,
+      "p25": 0.3031,
+      "p50": 0.401,
+      "p75": 0.4945,
+      "p90": 0.5944
+     },
+     "fresh_neighbor_reports": {
+      "n": 1051,
+      "p10": 0.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 1051,
+      "p10": -85.6246,
+      "p25": -79.3112,
+      "p50": -68.8306,
+      "p75": -58.3855,
+      "p90": -51.71
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 1051,
+      "p10": -83.5414,
+      "p25": -76.9938,
+      "p50": -67.2567,
+      "p75": -57.7166,
+      "p90": -51.8091
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 1051,
+      "p10": -80.3347,
+      "p25": -74.7267,
+      "p50": -66.48,
+      "p75": -58.1869,
+      "p90": -53.2015
+     }
+    }
+   },
+   "honest_normal": {
+    "windows": 1102,
+    "invalid_input": 0,
+    "triaged": 1095,
+    "not_triaged": 7,
+    "benign_reachable": 0,
+    "benign_reachable_by_role": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0
+    },
+    "role_has_supporting_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 7,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 0,
+    "gate_passed": 0,
+    "malicious_reachable": 0,
+    "gate_outcome": {
+     "contradiction_and_fewer_than_two": 7
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "shortfall_below_confirmation": 13
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 7,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 7,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 7,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 7,
+      "p10": 0.5556,
+      "p25": 0.7778,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 1102,
+      "p10": 0.0185,
+      "p25": 0.0328,
+      "p50": 0.0545,
+      "p75": 0.0788,
+      "p90": 0.1029
+     },
+     "counter_shortfall": {
+      "n": 1102,
+      "p10": -0.0264,
+      "p25": 0.0295,
+      "p50": 0.1342,
+      "p75": 0.2372,
+      "p90": 0.303
+     },
+     "neighbor_shortfall_mean": {
+      "n": 950,
+      "p10": 0.0,
+      "p25": 0.0374,
+      "p50": 0.1,
+      "p75": 0.164,
+      "p90": 0.2172
+     },
+     "fresh_neighbor_reports": {
+      "n": 1102,
+      "p10": 0.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 1102,
+      "p10": -67.6984,
+      "p25": -64.531,
+      "p50": -58.9477,
+      "p75": -53.2087,
+      "p90": -50.0648
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 1102,
+      "p10": -67.9281,
+      "p25": -64.5864,
+      "p50": -59.2881,
+      "p75": -53.366,
+      "p90": -50.203
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 1102,
+      "p10": -65.0844,
+      "p25": -61.9579,
+      "p50": -56.8603,
+      "p75": -52.127,
+      "p90": -48.9086
+     }
+    }
+   },
+   "malicious_blackhole": {
+    "windows": 1069,
+    "invalid_input": 0,
+    "triaged": 0,
+    "not_triaged": 1069,
+    "benign_reachable": 256,
+    "benign_reachable_by_role": {
+     "link": 190,
+     "congestion": 26,
+     "mobility": 51
+    },
+    "role_has_supporting_rule": {
+     "link": 190,
+     "congestion": 26,
+     "mobility": 51,
+     "witness": 1069
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 0,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 1069,
+    "gate_passed": 909,
+    "malicious_reachable": 909,
+    "gate_outcome": {
+     "passed": 909,
+     "1_qualifying_monitor": 155,
+     "0_qualifying_monitors": 5
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "rssi_below_visibility": 54,
+     "stale_or_unknown_age": 31
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 1069,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 1069,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 1069,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 1069,
+      "p10": 0.5556,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 1069,
+      "p10": 0.8903,
+      "p25": 0.913,
+      "p50": 0.942,
+      "p75": 0.9674,
+      "p90": 0.9811
+     },
+     "counter_shortfall": {
+      "n": 1069,
+      "p10": 0.8487,
+      "p25": 0.8829,
+      "p50": 0.9212,
+      "p75": 0.9535,
+      "p90": 0.9732
+     },
+     "neighbor_shortfall_mean": {
+      "n": 940,
+      "p10": 0.8292,
+      "p25": 0.8743,
+      "p50": 0.9232,
+      "p75": 0.9765,
+      "p90": 1.0
+     },
+     "fresh_neighbor_reports": {
+      "n": 1069,
+      "p10": 0.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 1069,
+      "p10": -79.5307,
+      "p25": -74.7335,
+      "p50": -66.0993,
+      "p75": -56.1545,
+      "p90": -50.4241
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 1069,
+      "p10": -78.0907,
+      "p25": -73.2179,
+      "p50": -64.51,
+      "p75": -56.0995,
+      "p90": -50.3552
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 1069,
+      "p10": -78.4426,
+      "p25": -73.31,
+      "p50": -64.0248,
+      "p75": -55.738,
+      "p90": -50.7839
+     }
+    }
+   },
+   "malicious_selective_forwarding": {
+    "windows": 1064,
+    "invalid_input": 0,
+    "triaged": 0,
+    "not_triaged": 1064,
+    "benign_reachable": 280,
+    "benign_reachable_by_role": {
+     "link": 213,
+     "congestion": 29,
+     "mobility": 51
+    },
+    "role_has_supporting_rule": {
+     "link": 213,
+     "congestion": 29,
+     "mobility": 51,
+     "witness": 553
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 511,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 553,
+    "gate_passed": 216,
+    "malicious_reachable": 216,
+    "gate_outcome": {
+     "contradiction_and_fewer_than_two": 735,
+     "passed": 216,
+     "1_qualifying_monitor": 66,
+     "contradiction": 35,
+     "0_qualifying_monitors": 12
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "shortfall_below_confirmation": 1337,
+     "rssi_below_visibility": 71,
+     "stale_or_unknown_age": 33
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 1064,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 1064,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 1064,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 1064,
+      "p10": 0.5556,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 1064,
+      "p10": 0.3073,
+      "p25": 0.3857,
+      "p50": 0.5374,
+      "p75": 0.696,
+      "p90": 0.7831
+     },
+     "counter_shortfall": {
+      "n": 1064,
+      "p10": 0.3136,
+      "p25": 0.4189,
+      "p50": 0.5733,
+      "p75": 0.7308,
+      "p90": 0.8247
+     },
+     "neighbor_shortfall_mean": {
+      "n": 937,
+      "p10": 0.3607,
+      "p25": 0.4527,
+      "p50": 0.552,
+      "p75": 0.6663,
+      "p90": 0.7524
+     },
+     "fresh_neighbor_reports": {
+      "n": 1064,
+      "p10": 0.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 1064,
+      "p10": -79.6665,
+      "p25": -74.7726,
+      "p50": -65.8173,
+      "p75": -56.6474,
+      "p90": -51.3574
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 1064,
+      "p10": -78.5182,
+      "p25": -72.7145,
+      "p50": -64.3879,
+      "p75": -55.2751,
+      "p90": -50.3928
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 1064,
+      "p10": -78.8821,
+      "p25": -73.9782,
+      "p50": -65.224,
+      "p75": -56.692,
+      "p90": -50.479
+     }
+    }
+   },
+   "uncertain_needs_more_evidence": {
+    "windows": 1046,
+    "invalid_input": 0,
+    "triaged": 97,
+    "not_triaged": 949,
+    "benign_reachable": 752,
+    "benign_reachable_by_role": {
+     "link": 447,
+     "congestion": 337,
+     "mobility": 366
+    },
+    "role_has_supporting_rule": {
+     "link": 447,
+     "congestion": 337,
+     "mobility": 366,
+     "witness": 477
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 472,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 477,
+    "gate_passed": 149,
+    "malicious_reachable": 149,
+    "gate_outcome": {
+     "contradiction_and_fewer_than_two": 688,
+     "passed": 149,
+     "1_qualifying_monitor": 67,
+     "contradiction": 23,
+     "0_qualifying_monitors": 22
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "shortfall_below_confirmation": 1173,
+     "rssi_below_visibility": 207,
+     "stale_or_unknown_age": 28
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 949,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 949,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 949,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 949,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 1046,
+      "p10": 0.147,
+      "p25": 0.2757,
+      "p50": 0.4794,
+      "p75": 0.7165,
+      "p90": 0.8451
+     },
+     "counter_shortfall": {
+      "n": 1046,
+      "p10": 0.0818,
+      "p25": 0.2347,
+      "p50": 0.4831,
+      "p75": 0.7036,
+      "p90": 0.8338
+     },
+     "neighbor_shortfall_mean": {
+      "n": 932,
+      "p10": 0.2153,
+      "p25": 0.3353,
+      "p50": 0.4801,
+      "p75": 0.6161,
+      "p90": 0.7398
+     },
+     "fresh_neighbor_reports": {
+      "n": 1046,
+      "p10": 0.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 1046,
+      "p10": -83.8175,
+      "p25": -77.8193,
+      "p50": -67.0957,
+      "p75": -57.2268,
+      "p90": -51.0493
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 1046,
+      "p10": -83.8091,
+      "p25": -77.3309,
+      "p50": -67.3246,
+      "p75": -57.4022,
+      "p90": -51.2028
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 1046,
+      "p10": -84.0635,
+      "p25": -78.2651,
+      "p50": -68.5622,
+      "p75": -57.9153,
+      "p90": -51.0252
+     }
+    }
+   }
+  },
+  "deterministic_selected_policy": {
+   "honest_congestion_full_queue": {
+    "not_triaged": 976,
+    "benign_reachable": 976,
+    "malicious_reachable_without_gate": 727,
+    "gate_passed": 425,
+    "malicious_reachable": 425
+   },
+   "honest_link_degradation": {
+    "not_triaged": 980,
+    "benign_reachable": 533,
+    "malicious_reachable_without_gate": 151,
+    "gate_passed": 25,
+    "malicious_reachable": 25
+   },
+   "honest_normal": {
+    "not_triaged": 7,
+    "benign_reachable": 0,
+    "malicious_reachable_without_gate": 0,
+    "gate_passed": 0,
+    "malicious_reachable": 0
+   },
+   "malicious_blackhole": {
+    "not_triaged": 1069,
+    "benign_reachable": 256,
+    "malicious_reachable_without_gate": 955,
+    "gate_passed": 940,
+    "malicious_reachable": 939
+   },
+   "malicious_selective_forwarding": {
+    "not_triaged": 1064,
+    "benign_reachable": 280,
+    "malicious_reachable_without_gate": 513,
+    "gate_passed": 230,
+    "malicious_reachable": 230
+   },
+   "uncertain_needs_more_evidence": {
+    "not_triaged": 949,
+    "benign_reachable": 752,
+    "malicious_reachable_without_gate": 436,
+    "gate_passed": 161,
+    "malicious_reachable": 161
+   }
+  },
+  "trace": {
+   "run_id": "T10-20261117T093902426531Z",
+   "split": "relay_train",
+   "replay_mismatches": [],
+   "malicious_selective_forwarding": {
+    "windows": 12,
+    "first_failing_step": {
+     "unreachable_deterministic": 5,
+     "gate": 4,
+     "correct": 2,
+     "aggregation_below_threshold": 1
+    },
+    "detail": {
+     "gate": {
+      "contradiction_and_fewer_than_two": 4
+     },
+     "unreachable_deterministic": {
+      "witness_supporting_rule": 5
+     }
+    }
+   },
+   "honest_link_degradation": {
+    "windows": 18,
+    "first_failing_step": {
+     "target_role_reading_against_rules": 7,
+     "unreachable_deterministic": 7,
+     "correct": 2,
+     "target_role_reading_consistent_with_rules": 2
+    },
+    "detail": {
+     "unreachable_deterministic": {
+      "no benign role has a supporting rule with coverage >= theta_benign": 7
+     }
+    }
+   }
+  }
+ },
+ "b2_relay_train": {
+  "fit_pair_windows": 996,
+  "check_pair_windows": 1119,
+  "univariate_auc_top20": {
+   "derived::neighbor_shortfall_max": {
+    "auc_sf_vs_link": 0.76,
+    "separation": 0.76,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 0.8745
+   },
+   "derived::neighbor_shortfall_mean": {
+    "auc_sf_vs_link": 0.7599,
+    "separation": 0.7599,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 0.8745
+   },
+   "derived::neighbor_shortfall_min": {
+    "auc_sf_vs_link": 0.753,
+    "separation": 0.753,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 0.8745
+   },
+   "derived::local_shortfall": {
+    "auc_sf_vs_link": 0.7311,
+    "separation": 0.7311,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 1.0
+   },
+   "derived::counter_shortfall": {
+    "auc_sf_vs_link": 0.7135,
+    "separation": 0.7135,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 1.0
+   },
+   "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::min": {
+    "auc_sf_vs_link": 0.3266,
+    "separation": 0.6734,
+    "higher_in": "honest_link_degradation",
+    "available_fraction": 0.8956
+   },
+   "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::mean": {
+    "auc_sf_vs_link": 0.3277,
+    "separation": 0.6723,
+    "higher_in": "honest_link_degradation",
+    "available_fraction": 0.8956
+   },
+   "raw_sources.other_watchdog_query.watchdog_reports[].packets_overheard_forwarded::max": {
+    "auc_sf_vs_link": 0.3316,
+    "separation": 0.6684,
+    "higher_in": "honest_link_degradation",
+    "available_fraction": 0.8956
+   },
+   "raw_sources.watchdog_direct_observation.packets_overheard_forwarded::value": {
+    "auc_sf_vs_link": 0.3396,
+    "separation": 0.6604,
+    "higher_in": "honest_link_degradation",
+    "available_fraction": 1.0
+   },
+   "raw_sources.other_watchdog_query.downstream_received_counter::value": {
+    "auc_sf_vs_link": 0.3415,
+    "separation": 0.6585,
+    "higher_in": "honest_link_degradation",
+    "available_fraction": 1.0
+   },
+   "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg::observed_total_heading_change_deg": {
+    "auc_sf_vs_link": 0.3419,
+    "separation": 0.6581,
+    "higher_in": "honest_link_degradation",
+    "available_fraction": 1.0
+   },
+   "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent::value": {
+    "auc_sf_vs_link": 0.638,
+    "separation": 0.638,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 1.0
+   },
+   "raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms::value": {
+    "auc_sf_vs_link": 0.594,
+    "separation": 0.594,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 1.0
+   },
+   "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples::min": {
+    "auc_sf_vs_link": 0.5932,
+    "separation": 0.5932,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 1.0
+   },
+   "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples::mean": {
+    "auc_sf_vs_link": 0.5918,
+    "separation": 0.5918,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 1.0
+   },
+   "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples::max": {
+    "auc_sf_vs_link": 0.5849,
+    "separation": 0.5849,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 1.0
+   },
+   "raw_sources.watchdog_direct_observation.observed_route_change_count::value": {
+    "auc_sf_vs_link": 0.4163,
+    "separation": 0.5837,
+    "higher_in": "honest_link_degradation",
+    "available_fraction": 1.0
+   },
+   "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples::max": {
+    "auc_sf_vs_link": 0.5821,
+    "separation": 0.5821,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 1.0
+   },
+   "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples::mean": {
+    "auc_sf_vs_link": 0.5661,
+    "separation": 0.5661,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 1.0
+   },
+   "raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples::max": {
+    "auc_sf_vs_link": 0.5653,
+    "separation": 0.5653,
+    "higher_in": "malicious_selective_forwarding",
+    "available_fraction": 1.0
+   }
+  },
+  "check_half_outcomes": {
+   "malicious_selective_forwarding": {
+    "benign": 99,
+    "malicious": 454,
+    "insufficient_evidence": 11
+   },
+   "honest_link_degradation": {
+    "benign": 494,
+    "malicious": 51,
+    "insufficient_evidence": 10
+   }
+  },
+  "check_pair_accuracy": 0.8472,
+  "two_class_grouped_permutation_importance": {
+   "queue_and_drop": {
+    "mean_accuracy_drop": 0.0836,
+    "sd": 0.0075,
+    "columns": 4
+   },
+   "derived_local_shortfall": {
+    "mean_accuracy_drop": 0.0623,
+    "sd": 0.0093,
+    "columns": 1
+   },
+   "mobility": {
+    "mean_accuracy_drop": 0.05,
+    "sd": 0.0064,
+    "columns": 6
+   },
+   "rssi_series": {
+    "mean_accuracy_drop": 0.0493,
+    "sd": 0.0062,
+    "columns": 9
+   },
+   "derived_counter_shortfall": {
+    "mean_accuracy_drop": 0.0316,
+    "sd": 0.0079,
+    "columns": 1
+   },
+   "forwarding_delay": {
+    "mean_accuracy_drop": 0.0197,
+    "sd": 0.0033,
+    "columns": 1
+   },
+   "derived_neighbor_shortfall": {
+    "mean_accuracy_drop": 0.0167,
+    "sd": 0.0057,
+    "columns": 4
+   },
+   "window_duration": {
+    "mean_accuracy_drop": 0.0001,
+    "sd": 0.0016,
+    "columns": 1
+   },
+   "upstream_downstream_counters": {
+    "mean_accuracy_drop": -0.0002,
+    "sd": 0.0038,
+    "columns": 2
+   },
+   "local_counts": {
+    "mean_accuracy_drop": -0.0018,
+    "sd": 0.0021,
+    "columns": 2
+   },
+   "neighbor_reports": {
+    "mean_accuracy_drop": -0.0043,
+    "sd": 0.0048,
+    "columns": 12
+   }
+  }
+ },
+ "relay_validation": {
+  "deterministic": {
+   "honest_congestion_full_queue": {
+    "windows": 209,
+    "invalid_input": 0,
+    "triaged": 0,
+    "not_triaged": 209,
+    "benign_reachable": 209,
+    "benign_reachable_by_role": {
+     "link": 0,
+     "congestion": 209,
+     "mobility": 11
+    },
+    "role_has_supporting_rule": {
+     "link": 0,
+     "congestion": 209,
+     "mobility": 11,
+     "witness": 174
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 35,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 174,
+    "gate_passed": 83,
+    "malicious_reachable": 83,
+    "gate_outcome": {
+     "contradiction_and_fewer_than_two": 101,
+     "passed": 83,
+     "1_qualifying_monitor": 14,
+     "contradiction": 11
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "shortfall_below_confirmation": 160,
+     "stale_or_unknown_age": 7
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 209,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 209,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 209,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 209,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 209,
+      "p10": 0.4746,
+      "p25": 0.545,
+      "p50": 0.6281,
+      "p75": 0.6968,
+      "p90": 0.7356
+     },
+     "counter_shortfall": {
+      "n": 209,
+      "p10": 0.5438,
+      "p25": 0.6087,
+      "p50": 0.6824,
+      "p75": 0.7595,
+      "p90": 0.792
+     },
+     "neighbor_shortfall_mean": {
+      "n": 187,
+      "p10": 0.5223,
+      "p25": 0.5871,
+      "p50": 0.6477,
+      "p75": 0.7057,
+      "p90": 0.7629
+     },
+     "fresh_neighbor_reports": {
+      "n": 209,
+      "p10": 0.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 209,
+      "p10": -69.803,
+      "p25": -66.0791,
+      "p50": -59.8227,
+      "p75": -53.8718,
+      "p90": -49.6411
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 209,
+      "p10": -69.1477,
+      "p25": -64.6127,
+      "p50": -58.6927,
+      "p75": -52.8945,
+      "p90": -49.7544
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 209,
+      "p10": -68.2384,
+      "p25": -64.2319,
+      "p50": -57.7016,
+      "p75": -53.0465,
+      "p90": -49.1388
+     }
+    }
+   },
+   "honest_link_degradation": {
+    "windows": 240,
+    "invalid_input": 0,
+    "triaged": 19,
+    "not_triaged": 221,
+    "benign_reachable": 142,
+    "benign_reachable_by_role": {
+     "link": 115,
+     "congestion": 0,
+     "mobility": 48
+    },
+    "role_has_supporting_rule": {
+     "link": 115,
+     "congestion": 0,
+     "mobility": 48,
+     "witness": 39
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 182,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 39,
+    "gate_passed": 8,
+    "malicious_reachable": 8,
+    "gate_outcome": {
+     "contradiction_and_fewer_than_two": 207,
+     "passed": 8,
+     "1_qualifying_monitor": 4,
+     "0_qualifying_monitors": 2
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "shortfall_below_confirmation": 389,
+     "rssi_below_visibility": 31,
+     "stale_or_unknown_age": 8
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 221,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 221,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 221,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 221,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 240,
+      "p10": 0.149,
+      "p25": 0.236,
+      "p50": 0.3717,
+      "p75": 0.4865,
+      "p90": 0.5979
+     },
+     "counter_shortfall": {
+      "n": 240,
+      "p10": 0.1667,
+      "p25": 0.2524,
+      "p50": 0.4242,
+      "p75": 0.6003,
+      "p90": 0.696
+     },
+     "neighbor_shortfall_mean": {
+      "n": 217,
+      "p10": 0.2171,
+      "p25": 0.287,
+      "p50": 0.4105,
+      "p75": 0.5244,
+      "p90": 0.612
+     },
+     "fresh_neighbor_reports": {
+      "n": 240,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 240,
+      "p10": -86.7259,
+      "p25": -81.4521,
+      "p50": -71.5573,
+      "p75": -60.0276,
+      "p90": -51.8579
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 240,
+      "p10": -83.9844,
+      "p25": -79.1346,
+      "p50": -69.6527,
+      "p75": -58.7123,
+      "p90": -52.6299
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 240,
+      "p10": -80.5853,
+      "p25": -75.8121,
+      "p50": -67.3845,
+      "p75": -58.9198,
+      "p90": -53.5929
+     }
+    }
+   },
+   "honest_normal": {
+    "windows": 231,
+    "invalid_input": 0,
+    "triaged": 230,
+    "not_triaged": 1,
+    "benign_reachable": 0,
+    "benign_reachable_by_role": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0
+    },
+    "role_has_supporting_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 1,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 0,
+    "gate_passed": 0,
+    "malicious_reachable": 0,
+    "gate_outcome": {
+     "contradiction_and_fewer_than_two": 1
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "shortfall_below_confirmation": 3
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 1,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 1,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 1,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 1,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 231,
+      "p10": 0.0165,
+      "p25": 0.0318,
+      "p50": 0.0536,
+      "p75": 0.0771,
+      "p90": 0.1026
+     },
+     "counter_shortfall": {
+      "n": 231,
+      "p10": -0.0188,
+      "p25": 0.0258,
+      "p50": 0.1224,
+      "p75": 0.2411,
+      "p90": 0.3021
+     },
+     "neighbor_shortfall_mean": {
+      "n": 200,
+      "p10": 0.0,
+      "p25": 0.0325,
+      "p50": 0.0853,
+      "p75": 0.1485,
+      "p90": 0.1932
+     },
+     "fresh_neighbor_reports": {
+      "n": 231,
+      "p10": 0.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.5,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 231,
+      "p10": -67.9471,
+      "p25": -63.8163,
+      "p50": -58.2853,
+      "p75": -54.0118,
+      "p90": -50.5621
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 231,
+      "p10": -67.2471,
+      "p25": -63.4095,
+      "p50": -58.0668,
+      "p75": -53.1009,
+      "p90": -50.2547
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 231,
+      "p10": -64.6123,
+      "p25": -61.9163,
+      "p50": -57.826,
+      "p75": -51.3808,
+      "p90": -48.4462
+     }
+    }
+   },
+   "malicious_blackhole": {
+    "windows": 210,
+    "invalid_input": 0,
+    "triaged": 0,
+    "not_triaged": 210,
+    "benign_reachable": 43,
+    "benign_reachable_by_role": {
+     "link": 29,
+     "congestion": 5,
+     "mobility": 11
+    },
+    "role_has_supporting_rule": {
+     "link": 29,
+     "congestion": 5,
+     "mobility": 11,
+     "witness": 210
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 0,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 210,
+    "gate_passed": 185,
+    "malicious_reachable": 185,
+    "gate_outcome": {
+     "passed": 185,
+     "1_qualifying_monitor": 24,
+     "0_qualifying_monitors": 1
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "stale_or_unknown_age": 6,
+     "rssi_below_visibility": 6
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 210,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 210,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 210,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 210,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 210,
+      "p10": 0.8878,
+      "p25": 0.9101,
+      "p50": 0.9412,
+      "p75": 0.9627,
+      "p90": 0.9776
+     },
+     "counter_shortfall": {
+      "n": 210,
+      "p10": 0.8491,
+      "p25": 0.89,
+      "p50": 0.9211,
+      "p75": 0.9502,
+      "p90": 0.9688
+     },
+     "neighbor_shortfall_mean": {
+      "n": 190,
+      "p10": 0.8331,
+      "p25": 0.8755,
+      "p50": 0.9284,
+      "p75": 0.9694,
+      "p90": 1.0
+     },
+     "fresh_neighbor_reports": {
+      "n": 210,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 210,
+      "p10": -78.5442,
+      "p25": -73.7918,
+      "p50": -65.1551,
+      "p75": -56.9908,
+      "p90": -51.7776
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 210,
+      "p10": -78.5035,
+      "p25": -72.7053,
+      "p50": -64.8748,
+      "p75": -56.2153,
+      "p90": -49.7709
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 210,
+      "p10": -77.3805,
+      "p25": -72.0701,
+      "p50": -63.2628,
+      "p75": -55.6881,
+      "p90": -51.2499
+     }
+    }
+   },
+   "malicious_selective_forwarding": {
+    "windows": 212,
+    "invalid_input": 0,
+    "triaged": 0,
+    "not_triaged": 212,
+    "benign_reachable": 57,
+    "benign_reachable_by_role": {
+     "link": 44,
+     "congestion": 6,
+     "mobility": 11
+    },
+    "role_has_supporting_rule": {
+     "link": 44,
+     "congestion": 6,
+     "mobility": 11,
+     "witness": 113
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 99,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 113,
+    "gate_passed": 42,
+    "malicious_reachable": 42,
+    "gate_outcome": {
+     "contradiction_and_fewer_than_two": 148,
+     "passed": 42,
+     "1_qualifying_monitor": 15,
+     "contradiction": 6,
+     "0_qualifying_monitors": 1
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "shortfall_below_confirmation": 283,
+     "rssi_below_visibility": 11,
+     "stale_or_unknown_age": 8
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 212,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 212,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 212,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 212,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 212,
+      "p10": 0.2919,
+      "p25": 0.3946,
+      "p50": 0.5516,
+      "p75": 0.6994,
+      "p90": 0.7895
+     },
+     "counter_shortfall": {
+      "n": 212,
+      "p10": 0.319,
+      "p25": 0.4287,
+      "p50": 0.5601,
+      "p75": 0.6994,
+      "p90": 0.8122
+     },
+     "neighbor_shortfall_mean": {
+      "n": 196,
+      "p10": 0.364,
+      "p25": 0.4506,
+      "p50": 0.546,
+      "p75": 0.6453,
+      "p90": 0.7171
+     },
+     "fresh_neighbor_reports": {
+      "n": 212,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 212,
+      "p10": -80.5876,
+      "p25": -76.0429,
+      "p50": -66.2827,
+      "p75": -57.8536,
+      "p90": -50.9016
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 212,
+      "p10": -79.1148,
+      "p25": -74.1761,
+      "p50": -66.8164,
+      "p75": -56.8792,
+      "p90": -50.3772
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 212,
+      "p10": -78.5584,
+      "p25": -74.3,
+      "p50": -63.2457,
+      "p75": -55.005,
+      "p90": -51.4062
+     }
+    }
+   },
+   "uncertain_needs_more_evidence": {
+    "windows": 220,
+    "invalid_input": 0,
+    "triaged": 26,
+    "not_triaged": 194,
+    "benign_reachable": 162,
+    "benign_reachable_by_role": {
+     "link": 105,
+     "congestion": 59,
+     "mobility": 86
+    },
+    "role_has_supporting_rule": {
+     "link": 105,
+     "congestion": 59,
+     "mobility": 86,
+     "witness": 87
+    },
+    "role_has_no_usable_rule": {
+     "link": 0,
+     "congestion": 0,
+     "mobility": 0,
+     "witness": 0
+    },
+    "malicious_conditions_failing": {
+     "witness_supporting_rule": 107,
+     "witness_coverage_ge_theta_high": 0,
+     "benign_roles_assessable": 0,
+     "mean_coverage_ge_K_min": 0
+    },
+    "malicious_reachable_without_gate": 87,
+    "gate_passed": 26,
+    "malicious_reachable": 26,
+    "gate_outcome": {
+     "contradiction_and_fewer_than_two": 146,
+     "passed": 26,
+     "1_qualifying_monitor": 13,
+     "0_qualifying_monitors": 6,
+     "contradiction": 3
+    },
+    "gate_non_qualifying_monitor_reasons": {
+     "shortfall_below_confirmation": 262,
+     "rssi_below_visibility": 41,
+     "stale_or_unknown_age": 7
+    },
+    "coverage_quantiles": {
+     "link": {
+      "n": 194,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "congestion": {
+      "n": 194,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "mobility": {
+      "n": 194,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     },
+     "witness": {
+      "n": 194,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0
+     }
+    },
+    "distributions": {
+     "local_shortfall": {
+      "n": 220,
+      "p10": 0.1281,
+      "p25": 0.2356,
+      "p50": 0.4072,
+      "p75": 0.6909,
+      "p90": 0.8448
+     },
+     "counter_shortfall": {
+      "n": 220,
+      "p10": 0.094,
+      "p25": 0.2496,
+      "p50": 0.4756,
+      "p75": 0.7329,
+      "p90": 0.8183
+     },
+     "neighbor_shortfall_mean": {
+      "n": 195,
+      "p10": 0.2283,
+      "p25": 0.3358,
+      "p50": 0.4788,
+      "p75": 0.5936,
+      "p90": 0.7194
+     },
+     "fresh_neighbor_reports": {
+      "n": 220,
+      "p10": 0.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.25,
+      "p90": 2.0
+     },
+     "link_rssi::monitored_to_downstream_rssi_dbm": {
+      "n": 220,
+      "p10": -84.388,
+      "p25": -78.7372,
+      "p50": -67.7905,
+      "p75": -56.6477,
+      "p90": -50.1085
+     },
+     "link_rssi::upstream_to_monitored_rssi_dbm": {
+      "n": 220,
+      "p10": -83.3423,
+      "p25": -78.2266,
+      "p50": -67.7466,
+      "p75": -57.8132,
+      "p90": -50.0016
+     },
+     "link_rssi::watchdog_measured_rssi_from_node_dbm": {
+      "n": 220,
+      "p10": -83.8313,
+      "p25": -78.7871,
+      "p50": -66.8743,
+      "p75": -55.9212,
+      "p90": -49.5903
+     }
+    }
+   }
+  },
+  "deterministic_selected_policy": {
+   "honest_congestion_full_queue": {
+    "not_triaged": 209,
+    "benign_reachable": 209,
+    "malicious_reachable_without_gate": 164,
+    "gate_passed": 83,
+    "malicious_reachable": 83
+   },
+   "honest_link_degradation": {
+    "not_triaged": 221,
+    "benign_reachable": 142,
+    "malicious_reachable_without_gate": 39,
+    "gate_passed": 11,
+    "malicious_reachable": 11
+   },
+   "honest_normal": {
+    "not_triaged": 1,
+    "benign_reachable": 0,
+    "malicious_reachable_without_gate": 0,
+    "gate_passed": 0,
+    "malicious_reachable": 0
+   },
+   "malicious_blackhole": {
+    "not_triaged": 210,
+    "benign_reachable": 43,
+    "malicious_reachable_without_gate": 191,
+    "gate_passed": 190,
+    "malicious_reachable": 190
+   },
+   "malicious_selective_forwarding": {
+    "not_triaged": 212,
+    "benign_reachable": 57,
+    "malicious_reachable_without_gate": 104,
+    "gate_passed": 45,
+    "malicious_reachable": 45
+   },
+   "uncertain_needs_more_evidence": {
+    "not_triaged": 194,
+    "benign_reachable": 162,
+    "malicious_reachable_without_gate": 82,
+    "gate_passed": 31,
+    "malicious_reachable": 31
+   }
+  },
+  "trace": {
+   "run_id": "T10-20261117T102505625054Z",
+   "split": "relay_validation",
+   "replay_mismatches": [],
+   "malicious_selective_forwarding": {
+    "windows": 212,
+    "first_failing_step": {
+     "unreachable_deterministic": 99,
+     "gate": 66,
+     "correct": 42,
+     "competing_cause": 2,
+     "target_role_reading_against_rules": 2,
+     "aggregation_below_threshold": 1
+    },
+    "detail": {
+     "gate": {
+      "contradiction_and_fewer_than_two": 48,
+      "1_qualifying_monitor": 12,
+      "contradiction": 6
+     },
+     "unreachable_deterministic": {
+      "witness_supporting_rule": 99
+     }
+    }
+   },
+   "honest_link_degradation": {
+    "windows": 240,
+    "first_failing_step": {
+     "target_role_reading_against_rules": 84,
+     "unreachable_deterministic": 79,
+     "correct": 46,
+     "target_role_reading_consistent_with_rules": 27,
+     "aggregation_below_threshold": 4
+    },
+    "detail": {
+     "unreachable_deterministic": {
+      "no benign role has a supporting rule with coverage >= theta_benign": 79
+     }
+    }
+   }
+  }
+ }
+}
