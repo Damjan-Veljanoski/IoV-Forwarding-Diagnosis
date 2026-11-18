@@ -55,9 +55,9 @@ def replay_run(run_dir, split, pols):
                     "other_changes": dict(Counter(f"{base[c]} -> {pred[c]}" for c in changed if pred[c] != "malicious" and base[c] != "malicious")),
                     "new_accusations_despite_fresh_visible_low_loss_monitor": by_label(low_loss, truth),
                     "changed_case_ids": sorted(changed)}
-            by_label = {}
+            label_outcomes = {}
             for label in sorted({truth[c]["detailed_label"] for c in pred}):
-                by_label[label] = dict(Counter(pred[c] or "failed" for c in pred if truth[c]["detailed_label"] == label))
+                label_outcomes[label] = dict(Counter(pred[c] or "failed" for c in pred if truth[c]["detailed_label"] == label))
             benign = [c for c in pred if truth[c]["diagnosis"] == "benign"]
             mal = [c for c in pred if truth[c]["diagnosis"] == "malicious"]
             unc = [c for c in pred if truth[c]["diagnosis"] == "insufficient_evidence"]
@@ -67,7 +67,7 @@ def replay_run(run_dir, split, pols):
                 "uncertain_accused": f"{sum(pred[c] == 'malicious' for c in unc)}/{len(unc)}",
                 "insufficient_outputs": sum(p == "insufficient_evidence" for p in pred.values()),
                 "decided_coverage": round(sum(p in ("benign", "malicious") for p in pred.values()) / len(pred), 4),
-                "by_detailed_label": by_label}
+                "by_detailed_label": label_outcomes}
         out[method] = res
     return out
 
