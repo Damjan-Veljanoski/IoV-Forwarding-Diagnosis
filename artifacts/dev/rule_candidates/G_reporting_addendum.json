@@ -1,0 +1,16 @@
+{
+ "date": "2026-11-19",
+ "added_before_measurement": true,
+ "changes_to_candidates_or_eligibility": "none",
+ "added_reporting": [
+  "M2 paired changes against the current gate for each setting and method: previously missed attacks recovered, previously detected attacks lost, new benign accusations, new uncertain-window accusations, other changes, and the changed case IDs",
+  "M1 and M2: windows admitted by the single-monitor path although a fresh, visible monitor reports shortfall below gate_contradiction_shortfall (the current contradiction standard)",
+  "per-label results of the 300-window balanced sample, kept distinct from any naturally distributed full-partition result",
+  "the validation replay (M3) runs only after the operator has reviewed the check-half tradeoff"
+ ],
+ "interpretation_constraints": [
+  "Low claimed queue drops and low advertised heading change are predictive conditions learned from relay_train, not proof that benign explanations are absent; weak links and monitoring failures remain possible.",
+  "The dataset has no mobility truth class; heading change is predictive in relay_train but is not shown to explain forwarding loss causally.",
+  "A gate pass is an opportunity for an accusation; only the saved-report replay shows changed verdicts."
+ ]
+}
