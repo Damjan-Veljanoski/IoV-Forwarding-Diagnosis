@@ -29,9 +29,9 @@ def samples(run_dir, limit):
             continue
         trace = json.loads((run_dir / "cases" / record["case_key"] / f"attempt_{record['attempt']:06d}" / "trace.json").read_text(encoding="utf-8"))
         if record["method"] == "single_agent" and len(single) < limit:
-            response = trace.get("response") or {}
-            content = (response.get("message") or {}).get("content") if isinstance(response, dict) else None
-            single.append((trace["request"]["messages"], content or ""))
+            # Single-agent traces keep the parsed report, not the raw text; re-serialising it gives an answer of
+            # realistic length (the recorded completion_tokens are about 300).
+            single.append((trace["request"]["messages"], json.dumps(trace.get("report") or {}, indent=2)))
         elif record["method"] == "collaborative" and len(specialist) < limit:
             for attempt in trace["attempts"]:
                 t = attempt.get("trace") or {}
@@ -47,16 +47,25 @@ def encode(tokenizer, messages, completion):
     return p, c
 
 
-def train_steps(model, optimizer, ids, n_prompt, steps):
+def answer_only_loss(model, x, n_prompt):
+    """Cross-entropy over the answer tokens only: logits are computed for the last n_answer + 1 positions instead
+    of every position, so the vocabulary-sized score table covers about 330 tokens, not the whole prompt."""
+    n_answer = x.shape[1] - n_prompt
+    logits = model(input_ids=x, logits_to_keep=n_answer + 1).logits[:, :-1, :].float()
+    return torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]), x[:, n_prompt:].reshape(-1))
+
+
+def train_steps(model, optimizer, ids, n_prompt, steps, loss_mode="full"):
     x = torch.tensor([ids], device="cuda")
     labels = x.clone()
     labels[:, :n_prompt] = -100
     times = []
+    torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
     for _ in range(steps):
         torch.cuda.synchronize()
         start = time.perf_counter()
-        loss = model(input_ids=x, labels=labels).loss
+        loss = answer_only_loss(model, x, n_prompt) if loss_mode == "answer_only" else model(input_ids=x, labels=labels).loss
         loss.backward()
         optimizer.step()
         optimizer.zero_grad(set_to_none=True)
@@ -65,7 +74,9 @@ def train_steps(model, optimizer, ids, n_prompt, steps):
     return {"tokens": len(ids), "seconds_per_step": [round(t, 2) for t in times],
             "steady_seconds_per_step": round(statistics.median(times[1:] or times), 2),
             "tokens_per_second": round(len(ids) / statistics.median(times[1:] or times), 1),
-            "peak_memory_gib": round(torch.cuda.max_memory_allocated() / 2**30, 2), "last_loss": round(float(loss), 4)}
+            "peak_memory_gib": round(torch.cuda.max_memory_allocated() / 2**30, 2),
+            "peak_reserved_gib": round(torch.cuda.max_memory_reserved() / 2**30, 2), "loss_mode": loss_mode,
+            "last_loss": round(float(loss), 4)}
 
 
 def main():
@@ -78,6 +89,8 @@ def main():
     parser.add_argument("--train-cases", default="specialist_typical,single_agent_longest",
                         help="comma-separated subset of specialist_typical, single_agent_longest; empty skips training")
     parser.add_argument("--note", default="")
+    parser.add_argument("--loss", choices=("full", "answer_only"), default="full")
+    parser.add_argument("--skip-inference", action="store_true")
     args = parser.parse_args()
     report = {"model_dir": args.model_dir.name, "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0), "note": args.note}
     tokenizer = AutoTokenizer.from_pretrained(args.model_dir)
@@ -111,11 +124,15 @@ def main():
         if name not in wanted:
             continue
         try:
-            report["train"][name] = train_steps(model, optimizer, p + c, len(p), args.steps)
+            report["train"][name] = train_steps(model, optimizer, p + c, len(p), args.steps, args.loss)
         except torch.OutOfMemoryError as error:
             report["train"][name] = {"tokens": len(p) + len(c), "error": "out_of_memory", "detail": str(error)[:300]}
             torch.cuda.empty_cache()
         print(name, report["train"][name])
+    if args.skip_inference:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+        return
     model.eval()
     p, _ = typical
     x = torch.tensor([p], device="cuda")
