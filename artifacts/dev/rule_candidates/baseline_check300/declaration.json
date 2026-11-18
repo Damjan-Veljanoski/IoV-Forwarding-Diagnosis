@@ -1,0 +1,11 @@
+{
+ "task": "T29",
+ "date": "2026-11-19",
+ "declared": "before the run",
+ "purpose": "Trace baseline for rule candidates: the current candidate (commit at run time; prompts, rule_checks, policy configs/decision_policy.json unchanged since validation pass 1 apart from documentation) on a stratified relay_train check-half sample, so that gate-only candidates replay exactly on saved reports and prompt-level candidates rerun the same cases.",
+ "split": "relay_train",
+ "cases": "cases.json: 50 windows per detailed label from check-half relays (artifacts/dev/train_analysis_v1/relay_halves.json), random.Random(29).sample over sorted IDs per label, labels in sorted order; 300 windows",
+ "settings": "methods single_agent collaborative verifier_off, repeats 1, concurrency 4 (configs/batch.json), OLLAMA_NUM_PARALLEL=4 server already running, qwen3.5:9b, configs as committed",
+ "command": ".venv/Scripts/python.exe -m iov_diagnosis.batch --split relay_train --cases artifacts/dev/rule_candidates/baseline_check300/cases.json --methods single_agent collaborative verifier_off --repeats 1 --environment artifacts/setup/environment.json --output-dir artifacts/local/runs/rule_baseline_check300",
+ "use": "Descriptive baseline; no acceptance decision is made from this run alone. Candidate comparisons are declared separately."
+}
