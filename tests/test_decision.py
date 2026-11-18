@@ -137,6 +137,46 @@ class DecisionTests(unittest.TestCase):
         # Two confirming monitors are still required at the confirmation threshold.
         self.assertFalse(witness_gate(case, {**neutral, "gate_witness_shortfall": 1.0})["passed"])
 
+    def test_single_monitor_path_needs_heavy_observation_and_no_benign_claim(self):
+        # Fixture: neighbor reports are stale; the local watchdog sees shortfall 0.7; queue-drop claim 40; heading change 2.
+        self.assertFalse(witness_gate(self.case, self.policy)["passed"])
+        self.assertNotIn("single_monitor_path", witness_gate(self.case, self.policy))
+        single = {**self.policy, "gate_single_monitor_shortfall": 0.65, "gate_single_monitor_max_queue_drop_claim": 40,
+                  "gate_single_monitor_max_heading_change": 75}
+        result = witness_gate(self.case, single)
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["single_monitor_path"]["strong_monitors"], ["local_watchdog"])
+        self.assertEqual(len(result["qualifying_monitors"]), 1)  # one qualifying monitor: the two-monitor standard fails
+        self.assertFalse(witness_gate(self.case, {**single, "gate_single_monitor_max_queue_drop_claim": 30})["passed"])
+        self.assertFalse(witness_gate(self.case, {**single, "gate_single_monitor_max_heading_change": 1})["passed"])
+        self.assertFalse(witness_gate(self.case, {**single, "gate_single_monitor_shortfall": 0.75})["passed"])
+        self.assertFalse(witness_gate(self.case, {**single, "monitor_min_rssi_dbm": -10})["passed"])
+        data = payload()
+        del data["raw_sources"]["node_or_neighbor_query"]["monitored_node_report"]["queue_drop_percent"]
+        missing_claim = parse_case(record(data), "relay_train", 1, CONTRACT)
+        self.assertFalse(witness_gate(missing_claim, single)["passed"])
+        # A reliable contradiction blocks the two-monitor standard but not this path; duplicates never count.
+        data = payload()
+        reports = data["raw_sources"]["other_watchdog_query"]["watchdog_reports"]
+        for item in reports: item["report_age_s"] = 1
+        reports[1]["watchdog_id"] = reports[0]["watchdog_id"]
+        duplicate = parse_case(record(data), "relay_train", 1, CONTRACT)
+        local_off = {**single, "allow_local_monitor": False}
+        self.assertFalse(witness_gate(duplicate, local_off)["passed"])
+
+    def test_single_monitor_settings_are_all_or_none_and_at_least_witness_shortfall(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "policy.json"
+            base = json.loads(Path(ROOT / "tests/fixtures/decision_policy_test.json").read_text(encoding="utf-8"))
+            for bad in ({"gate_single_monitor_shortfall": 0.65},
+                        {"gate_single_monitor_shortfall": base["witness_shortfall"] - 0.01,
+                         "gate_single_monitor_max_queue_drop_claim": 40, "gate_single_monitor_max_heading_change": 75}):
+                path.write_text(json.dumps({**base, **bad}), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    load_policy(path)
+            path.write_text(json.dumps({**base, "gate_single_monitor_shortfall": None}), encoding="utf-8")
+            self.assertIsNone(load_policy(path).get("gate_single_monitor_shortfall"))
+
     def test_gate_contradiction_threshold_cannot_exceed_confirmation(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "policy.json"

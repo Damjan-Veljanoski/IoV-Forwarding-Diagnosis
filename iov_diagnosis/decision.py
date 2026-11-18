@@ -47,6 +47,11 @@ RATIO_KEYS = ("theta_high", "theta_benign", "kappa_min", "K_min", "verification_
               "witness_shortfall", "witness_fraction_spread", "ledger_reputation_penalty", "negligible_loss_fraction",
               "gate_witness_shortfall", "gate_contradiction_shortfall")
 RSSI_KEYS = ("weak_rssi_dbm", "monitor_min_rssi_dbm")
+# Optional single-monitor gate path (refinement B20 candidate); all three unset or null disables it.
+SINGLE_MONITOR_KEYS = ("gate_single_monitor_shortfall", "gate_single_monitor_max_queue_drop_claim",
+                       "gate_single_monitor_max_heading_change")
+QUEUE_DROP_CLAIM = "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent"
+HEADING_ADVERTISED = "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg#observed_total_heading_change_deg"
 NONNEGATIVE_KEYS = ("citation_tolerance", "debate_margin", "queue_percent", "queue_drop_percent", "delay_ms",
                     "route_changes", "speed_mps", "heading_change_deg")
 
@@ -69,6 +74,12 @@ def load_policy(path=DEFAULT_POLICY):
             raise ValueError("Invalid RSSI policy")
     if policy["gate_contradiction_shortfall"] > policy["gate_witness_shortfall"]:
         raise ValueError("gate_contradiction_shortfall must not exceed gate_witness_shortfall")
+    single = [policy.get(key) for key in SINGLE_MONITOR_KEYS]
+    if any(value is not None for value in single):
+        if any(type(value) not in (int, float) or not math.isfinite(value) or value < 0 for value in single):
+            raise ValueError("Single-monitor gate settings must all be set to finite non-negative numbers")
+        if not policy["witness_shortfall"] <= single[0] <= 1:
+            raise ValueError("gate_single_monitor_shortfall must lie between witness_shortfall and 1")
     return policy
 
 
@@ -408,7 +419,31 @@ def witness_gate(case, policy):
         or math.isclose(spread, policy["witness_fraction_spread"], abs_tol=1e-12, rel_tol=0)
     )
     result["passed"] = not contradictory and len(fractions) >= 2 and consistent
+    if policy.get("gate_single_monitor_shortfall") is not None and not result["passed"]:
+        result["single_monitor_path"] = single_monitor_path(case, candidates, duplicates, duration, policy)
+        result["passed"] = result["single_monitor_path"]["passed"]
     return result
+
+
+def single_monitor_path(case, candidates, duplicates, duration, policy):
+    """Optional gate path (refinement B20 candidate): one heavy independent observation and no benign claim.
+
+    Passes when a fresh, visible, uniquely identified monitor observes shortfall >= gate_single_monitor_shortfall
+    and the relay's own queue-drop claim and advertised heading change are both available and at or below their
+    limits. A relay that claims congestion drops or reports movement keeps the two-monitor standard; a missing
+    claim disables the path. The claims are unauthenticated: the path does not model a relay that lies about them."""
+    strong = [c for c in candidates
+              if c["monitor"] not in duplicates and None not in (c["shortfall"], c["rssi"], c["age"])
+              and c["rssi"] >= policy["monitor_min_rssi_dbm"] and c["age"] <= duration
+              and c["shortfall"] >= policy["gate_single_monitor_shortfall"]]
+    queue_drop = citation_index(EVIDENCE_TOOLS["congestion"](case)).get(QUEUE_DROP_CLAIM)
+    heading = citation_index(EVIDENCE_TOOLS["mobility"](case)).get(HEADING_ADVERTISED)
+    passed = (bool(strong) and queue_drop is not None and heading is not None
+              and queue_drop <= policy["gate_single_monitor_max_queue_drop_claim"]
+              and heading <= policy["gate_single_monitor_max_heading_change"])
+    return {"passed": passed, "strong_monitors": [c["monitor"] for c in strong],
+            "queue_drop_claim": queue_drop, "heading_change_advertised": heading,
+            "limitations": ["single_independent_observation", "relay_claims_unauthenticated"]}
 
 
 def triage(case, policy):

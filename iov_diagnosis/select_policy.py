@@ -56,7 +56,8 @@ def load_traces(run_dir, method, repetition=0):
 
 
 GATE_KEYS = ("allow_local_monitor", "gate_witness_shortfall", "gate_contradiction_shortfall", "monitor_min_rssi_dbm",
-             "witness_fraction_spread")
+             "witness_fraction_spread", "gate_single_monitor_shortfall", "gate_single_monitor_max_queue_drop_claim",
+             "gate_single_monitor_max_heading_change")
 
 
 def replay(case, record, trace, policy, gates=None):
@@ -68,7 +69,7 @@ def replay(case, record, trace, policy, gates=None):
     if gates is None:
         gate = witness_gate(case, policy)
     else:
-        key = (case.case_id, tuple(policy[k] for k in GATE_KEYS))
+        key = (case.case_id, tuple(policy.get(k) for k in GATE_KEYS))
         if key not in gates:
             gates[key] = witness_gate(case, policy)
         gate = gates[key]
