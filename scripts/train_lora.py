@@ -39,7 +39,10 @@ def batch_loss(model, batch, pad_id):
         mask[i, offset:] = 1
         targets[i, keep - 1 - len(c):] = torch.tensor(c)
     ids, mask, targets = ids.cuda(), mask.cuda(), targets.cuda()
-    logits = model(input_ids=ids, attention_mask=mask, logits_to_keep=keep).logits[:, :-1, :].float()
+    # Without padding, pass no mask: SDPA can then use its causal flash / memory-efficient kernel instead of
+    # materialising a full attention matrix (which ran out of memory at 8,892 tokens).
+    unpadded = bool(mask.all())
+    logits = model(input_ids=ids, attention_mask=None if unpadded else mask, logits_to_keep=keep).logits[:, :-1, :].float()
     loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]), targets.reshape(-1), ignore_index=-100, reduction="sum")
     return loss, int((targets != -100).sum())
 
@@ -62,8 +65,18 @@ def main():
     parser.add_argument("--seed", type=int, default=32)
     parser.add_argument("--benchmark", type=int, default=0)
     parser.add_argument("--benchmark-task", default="")
+    parser.add_argument("--no-math-sdp", action="store_true", help="forbid the SDPA math fallback (full attention matrix)")
+    parser.add_argument("--repeat-kv-sdpa", action="store_true", help="repeat key/value heads instead of the GQA shortcuts in SDPA")
     args = parser.parse_args()
     random.seed(args.seed); torch.manual_seed(args.seed)
+    if args.no_math_sdp:
+        torch.backends.cuda.enable_math_sdp(False)
+    if args.repeat_kv_sdpa:
+        # Qwen3.5 full attention is grouped-query (16 query, 4 key/value heads, head_dim 256). transformers' GQA
+        # shortcuts (enable_gqa or folding query heads) leave only the math SDPA kernel on an RTX 3090, which builds
+        # the full attention matrix. Repeating key/value heads lets the memory-efficient kernel run instead.
+        import transformers.integrations.sdpa_attention as sdpa_module
+        sdpa_module.use_gqa_in_sdpa = lambda *a, **k: False
     tokenizer = AutoTokenizer.from_pretrained(args.model_dir)
     pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
     rows = [json.loads(line) for line in args.data.read_text(encoding="utf-8").splitlines()]

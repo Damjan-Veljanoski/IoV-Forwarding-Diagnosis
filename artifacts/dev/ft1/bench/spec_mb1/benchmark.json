@@ -1,0 +1,56 @@
+{
+ "examples": 503,
+ "skipped_over_max_tokens": 0,
+ "args": {
+  "model_dir": "/home/osama/iov-ft/models/Qwen3.5-9B",
+  "data": "artifacts/local/ft1/train.jsonl",
+  "output_dir": "artifacts/dev/ft1/bench/spec_mb1",
+  "rank": "16",
+  "alpha": "32",
+  "dropout": "0.05",
+  "lr": "0.0001",
+  "warmup": "20",
+  "micro_batch": "1",
+  "effective_batch": "4",
+  "epochs": "1.0",
+  "max_tokens": "9200",
+  "attn": "sdpa",
+  "seed": "32",
+  "benchmark": "3",
+  "benchmark_task": "witness"
+ },
+ "attn_implementation": "sdpa",
+ "steps": 3,
+ "seconds": 63.6,
+ "tokens_seen": 48694,
+ "peak_memory_gib": 17.95,
+ "history": [
+  {
+   "step": 1,
+   "of": 3,
+   "loss": 0.1152,
+   "lr": 0.0001,
+   "elapsed_s": 21.9,
+   "tokens_per_s": 746.4,
+   "peak_gib": 17.78
+  },
+  {
+   "step": 2,
+   "of": 3,
+   "loss": 0.1085,
+   "lr": 5e-05,
+   "elapsed_s": 42.7,
+   "tokens_per_s": 761.9,
+   "peak_gib": 17.95
+  },
+  {
+   "step": 3,
+   "of": 3,
+   "loss": 0.0593,
+   "lr": 0.0,
+   "elapsed_s": 63.6,
+   "tokens_per_s": 765.4,
+   "peak_gib": 17.95
+  }
+ ]
+}
