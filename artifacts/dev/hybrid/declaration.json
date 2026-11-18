@@ -1,0 +1,21 @@
+{
+ "task": "T30",
+ "date": "2026-11-19",
+ "declared": "before the trace baseline run (artifacts/local/runs/rule_baseline_check300) was read for any purpose and before any comparator below was computed",
+ "question": "Does a learned decision layer that sees agent outputs beat B2, and do the agent-derived features add information beyond a learned selector that sees only B2 outputs and permitted observations?",
+ "split": "relay_train only. B2 predictions on the 300 check-half windows come from a forest fitted on fit-half relays only (cross-fitting; artifacts/dev/train_analysis_v1/relay_halves.json). The selectors are evaluated out of fold by relay-grouped 5-fold cross-validation within the 300 windows (sklearn GroupKFold on monitored-node relay IDs, read on the scoring side), so no selector is scored on windows from relays it was trained on.",
+ "cases": "artifacts/dev/rule_candidates/baseline_check300/cases.json (50 per detailed label, relay_train check half); relay_train is near-balanced by detailed label (976-1102 each), so this sample is close to the natural label mix; a prior-reweighted estimate using relay_train detailed-label frequencies is reported as well",
+ "comparators": {
+  "C0_B2": "B2 as selected (configs/rf_regularization.json base parameters, argmax), fitted on the fit half, predicting the 300 windows",
+  "C1_selector_no_agents": "multinomial logistic regression (StandardScaler, C = 1.0, max_iter 5000, argmax; fixed, not tuned) on: B2 cross-fitted class probabilities (3); deterministic rule-layer features: triaged, current gate passed, witness has a verifiable supporting rule, benign verdict reachable, number of fresh visible monitors, maximum fresh visible shortfall (0 when none)",
+  "C2_hybrid": "the same model and settings on C1's features plus agent-derived features from the saved collaborative trace: cause support for link, congestion, mobility and malicious; K; benign causes assessed; per-role assessed flag and assessed score (0 when not assessed) for the four roles; collaborative diagnosis (one-hot benign, malicious, insufficient); debate rounds used; corrections made. Triaged windows have no agent calls; their agent features are 0 and the triaged flag carries the information."
+ },
+ "metrics": "out-of-fold three-class macro-F1 (sample and prior-reweighted), per detailed label outcomes, benign false accusations / 150, uncertain-window accusations / 50, malicious recall / 100, insufficient outputs; paired relay-clustered bootstrap (2,000 resamples of relays, seed 630) 95% intervals for C1 - C0, C2 - C0 and C2 - C1 sample macro-F1",
+ "decisions_declared": {
+  "agents_add_information": "only if the C2 - C1 interval lower bound is above 0",
+  "hybrid_eligible_for_a_validation_design": "C2 macro-F1 >= C0 + 0.01 (sample and reweighted), C2 benign FAR <= 0.05, and C2 uncertain accusations <= C0 uncertain accusations + 2",
+  "otherwise": "report the result as a negative or inconclusive finding; no feature or model change is made to rescue it on these 300 windows"
+ },
+ "limitations": "300 windows give wide intervals; the agent features come from the current restrictive rules and Qwen3.5 9B zero-shot; the result informs the output design for fine-tuning and is not a validation estimate.",
+ "mobility": "mobility features are used as observed agent outputs; no mobility target is constructed"
+}
