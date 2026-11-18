@@ -169,5 +169,24 @@
  ],
  "extensions": "E2/E3/E5/E6/E7 need their own implemented, versioned definitions before execution; E8 is evaluation-side subgroup analysis. This core plan neither implements nor silently defers them.",
  "split_version": "relay-split-v1",
- "case_scope": "Full partitions for every method: all 1,322 relay_validation cases and all cases of each test partition. T12 forecast (artifacts/dev/pilot_v2/forecast.json, measured pilot throughput at concurrency 4, triage share 0.20, 25% allowance): 38.4 GPU hours in total, so no case sampling is declared."
+ "case_scope": "Full partitions for every method: all 1,322 relay_validation cases and all cases of each test partition. T12 forecast (artifacts/dev/pilot_v2/forecast.json, measured pilot throughput at concurrency 4, triage share 0.20, 25% allowance): 38.4 GPU hours in total, so no case sampling is declared.",
+ "protocol_amendments": [
+  {
+   "id": "amendment_1",
+   "date": "2026-11-19",
+   "document": "SPLIT_PROTOCOL.md, section Amendment 1 (19 November 2026)",
+   "summary": "relay_validation failure analysis may inform development; fitting and screening stay on relay_train; final selection on a new validation pass of the final candidate with a procedure declared before that pass (macro-F1, FAR cap 0.05 unchanged); validation scores are development estimates; test partitions unchanged until freeze.",
+   "validation_policy_selection_17_nov": "retained as a record (artifacts/validation/policy_selection); not adopted; configs/decision_policy.json unchanged"
+  }
+ ],
+ "validation_passes": [
+  {
+   "pass": 1,
+   "date": "2026-11-17",
+   "run_id": "T10-20261117T102505625054Z",
+   "candidate_commit": "93fcb21",
+   "purpose": "declared selection (validation.selection above)",
+   "status": "complete, 3966/3966 predictions, 0 failures; selection recorded, not adopted (amendment_1)"
+  }
+ ]
 }

@@ -12,8 +12,8 @@ This repository implements the COSC 630/788 Track 1 project from the final Assig
 
 [SPLIT_PROTOCOL.md](SPLIT_PROTOCOL.md) governs partition use.
 
-1. Develop, design rules and prompts, and fit models on relay_train only.
-2. Before requesting relay_validation, commit the candidate and declare the validation selection procedure in configs/experiment_plan_relay.json: what is tuned, candidate values, objective, and a false-accusation cap fixed in advance.
+1. Fit models on relay_train only. Design rules and prompts on relay_train. Under Amendment 1 of SPLIT_PROTOCOL.md (19 Nov 2026), relay_validation failure analysis may inform development; log each validation-informed analysis and change.
+2. Before each relay_validation pass, commit the candidate and declare the validation selection procedure in configs/experiment_plan_relay.json: what is tuned, candidate values, objective, and a false-accusation cap fixed in advance.
 3. Freeze the configuration and exact case manifests before any test partition is loaded. Never select or revise from test results.
 4. Keep labels, metadata and reference answers out of the inference path. Use an explicit observable-field allowlist.
 
