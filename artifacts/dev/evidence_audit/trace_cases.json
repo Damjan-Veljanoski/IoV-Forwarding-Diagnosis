@@ -69,7 +69,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_02066": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -119,12 +119,12 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_07685": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_05516": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -134,22 +134,22 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_03819": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_07124": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_04120": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_03192": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    }
@@ -793,7 +793,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02720": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -823,7 +823,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_00015": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1225,7 +1225,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_05061": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1270,7 +1270,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_06876": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1295,12 +1295,12 @@
     "diagnosis": "benign"
    },
    "MEDIUM_00270": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_03992": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1310,17 +1310,17 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_08297": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_04462": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_07958": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1365,7 +1365,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_05262": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1375,7 +1375,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02495": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1390,7 +1390,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_07676": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1405,12 +1405,12 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_08487": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_07350": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1420,12 +1420,12 @@
     "diagnosis": "benign"
    },
    "MEDIUM_06199": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_06170": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1435,12 +1435,12 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_08226": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_05002": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1450,7 +1450,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_00180": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1460,17 +1460,17 @@
     "diagnosis": "benign"
    },
    "MEDIUM_07749": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01011": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01583": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1480,7 +1480,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_00136": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1500,12 +1500,12 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02464": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_04289": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1520,7 +1520,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_02354": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1555,7 +1555,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02701": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1585,7 +1585,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_04308": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1595,7 +1595,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01887": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1620,12 +1620,12 @@
     "diagnosis": "benign"
    },
    "MEDIUM_06491": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01308": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1635,7 +1635,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02330": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1670,7 +1670,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_02390": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1710,7 +1710,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_06112": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1730,7 +1730,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_04164": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1740,7 +1740,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_04807": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1760,7 +1760,7 @@
     "diagnosis": "malicious"
    },
    "MEDIUM_02789": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1805,7 +1805,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01161": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1815,17 +1815,17 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01369": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01826": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02065": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1850,7 +1850,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_07193": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1860,7 +1860,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_04345": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1875,7 +1875,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01516": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1890,22 +1890,22 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_07244": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02639": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02976": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_05306": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1915,17 +1915,17 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02624": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_08560": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_05372": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1940,12 +1940,12 @@
     "diagnosis": "benign"
    },
    "MEDIUM_01165": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_06497": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1955,12 +1955,12 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_07273": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02854": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -1980,17 +1980,17 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_03290": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_08861": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01004": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2015,12 +2015,12 @@
     "diagnosis": "malicious"
    },
    "MEDIUM_04114": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02473": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2035,7 +2035,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_05212": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2050,12 +2050,12 @@
     "diagnosis": "benign"
    },
    "MEDIUM_06240": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01259": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2075,7 +2075,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_00613": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2090,7 +2090,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_01603": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2120,7 +2120,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_05706": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2130,12 +2130,12 @@
     "diagnosis": "benign"
    },
    "MEDIUM_05612": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_07321": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2145,12 +2145,12 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_05951": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02413": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2170,7 +2170,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_08388": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2180,17 +2180,17 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_00328": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02988": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_01512": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2200,12 +2200,12 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_04597": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_00016": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2230,7 +2230,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_04147": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2245,7 +2245,7 @@
     "diagnosis": "benign"
    },
    "MEDIUM_04791": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2285,7 +2285,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_04921": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2295,7 +2295,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_03420": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2305,7 +2305,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_06744": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2325,7 +2325,7 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_03047": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2355,12 +2355,12 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02666": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02649": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
@@ -2375,12 +2375,12 @@
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_02685": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },
    "MEDIUM_06740": {
-    "step": "target_role_reading_against_rules",
+    "step": "target_role_reading_consistent_with_rules",
     "detail": "holds 1 / against 2",
     "diagnosis": "insufficient_evidence"
    },

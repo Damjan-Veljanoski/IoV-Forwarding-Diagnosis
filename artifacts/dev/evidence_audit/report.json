@@ -863,6 +863,19 @@
    "run_id": "T10-20261117T093902426531Z",
    "split": "relay_train",
    "replay_mismatches": [],
+   "gate_vs_diagnosis_untriaged (added after the declaration, 19 Nov)": {
+    "honest_congestion_full_queue | gate_failed | benign": 10,
+    "honest_congestion_full_queue | gate_passed | benign": 8,
+    "honest_link_degradation | gate_failed | benign": 2,
+    "honest_link_degradation | gate_failed | insufficient_evidence": 16,
+    "malicious_blackhole | gate_failed | insufficient_evidence": 3,
+    "malicious_blackhole | gate_passed | malicious": 9,
+    "malicious_selective_forwarding | gate_failed | insufficient_evidence": 10,
+    "malicious_selective_forwarding | gate_passed | malicious": 2,
+    "uncertain_needs_more_evidence | gate_failed | insufficient_evidence": 7,
+    "uncertain_needs_more_evidence | gate_passed | benign": 2,
+    "uncertain_needs_more_evidence | gate_passed | malicious": 2
+   },
    "malicious_selective_forwarding": {
     "windows": 12,
     "first_failing_step": {
@@ -883,10 +896,9 @@
    "honest_link_degradation": {
     "windows": 18,
     "first_failing_step": {
-     "target_role_reading_against_rules": 7,
+     "target_role_reading_consistent_with_rules": 9,
      "unreachable_deterministic": 7,
-     "correct": 2,
-     "target_role_reading_consistent_with_rules": 2
+     "correct": 2
     },
     "detail": {
      "unreachable_deterministic": {
@@ -1953,6 +1965,24 @@
    "run_id": "T10-20261117T102505625054Z",
    "split": "relay_validation",
    "replay_mismatches": [],
+   "gate_vs_diagnosis_untriaged (added after the declaration, 19 Nov)": {
+    "honest_congestion_full_queue | gate_failed | benign": 126,
+    "honest_congestion_full_queue | gate_passed | benign": 83,
+    "honest_link_degradation | gate_failed | benign": 27,
+    "honest_link_degradation | gate_failed | insufficient_evidence": 186,
+    "honest_link_degradation | gate_passed | malicious": 8,
+    "honest_normal | gate_failed | insufficient_evidence": 1,
+    "malicious_blackhole | gate_failed | benign": 1,
+    "malicious_blackhole | gate_failed | insufficient_evidence": 24,
+    "malicious_blackhole | gate_passed | malicious": 185,
+    "malicious_selective_forwarding | gate_failed | benign": 2,
+    "malicious_selective_forwarding | gate_failed | insufficient_evidence": 168,
+    "malicious_selective_forwarding | gate_passed | malicious": 42,
+    "uncertain_needs_more_evidence | gate_failed | benign": 31,
+    "uncertain_needs_more_evidence | gate_failed | insufficient_evidence": 137,
+    "uncertain_needs_more_evidence | gate_passed | benign": 2,
+    "uncertain_needs_more_evidence | gate_passed | malicious": 24
+   },
    "malicious_selective_forwarding": {
     "windows": 212,
     "first_failing_step": {
@@ -1960,7 +1990,7 @@
      "gate": 66,
      "correct": 42,
      "competing_cause": 2,
-     "target_role_reading_against_rules": 2,
+     "target_role_reading_consistent_with_rules": 2,
      "aggregation_below_threshold": 1
     },
     "detail": {
@@ -1977,10 +2007,9 @@
    "honest_link_degradation": {
     "windows": 240,
     "first_failing_step": {
-     "target_role_reading_against_rules": 84,
+     "target_role_reading_consistent_with_rules": 111,
      "unreachable_deterministic": 79,
      "correct": 46,
-     "target_role_reading_consistent_with_rules": 27,
      "aggregation_below_threshold": 4
     },
     "detail": {

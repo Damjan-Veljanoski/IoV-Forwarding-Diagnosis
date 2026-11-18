@@ -182,9 +182,11 @@ def first_failing_step(label, record, trace, det, policy, case):
             return "target_role_not_assessed", "no_verified_citation_in_conclusion_direction"
         return "target_role_not_assessed", "abstained"
     if v["score"] < 0.5:
-        if det["rules"][role]["holds"] > 0:
-            return "target_role_reading_against_rules", f"holds {det['rules'][role]['holds']} / against {det['rules'][role]['against']}"
-        return "target_role_reading_consistent_with_rules", f"holds 0 / against {det['rules'][role]['against']}"
+        holds, against = det["rules"][role]["holds"], det["rules"][role]["against"]
+        # Declared: "against" only when the role's checks hold for its cause; mixed checks count as consistent.
+        if holds > 0 and against == 0:
+            return "target_role_reading_against_rules", f"holds {holds} / against {against}"
+        return "target_role_reading_consistent_with_rules", f"holds {holds} / against {against}"
     gate = witness_gate(case, policy)
     arb = arbitrate(trace["verified_reports"], gate, policy)
     support = arb["cause_support"][CAUSE_BY_ROLE[role]]
@@ -212,8 +214,14 @@ def trace_layer(run_dir, split, cases, truth, dets, policy):
         replayed = arbitrate(trace["verified_reports"], witness_gate(cases[cid], policy), policy)["diagnosis"]
         if replayed != record["diagnosis"]:
             mismatches.append(cid)
+    gate_vs_diagnosis = Counter()
+    for cid, (record, trace) in traces.items():
+        if record["execution_status"] == "completed" and not (trace.get("decision") or {}).get("triaged"):
+            gate_vs_diagnosis["%s | %s | %s" % (truth[cid]["detailed_label"], "gate_passed" if dets[cid]["gate"]["passed"] else "gate_failed",
+                                                record["diagnosis"])] += 1
     out = {"run_id": json.loads((run_dir / "run_manifest.json").read_text(encoding="utf-8"))["run_id"],
-           "split": split, "replay_mismatches": mismatches}
+           "split": split, "replay_mismatches": mismatches,
+           "gate_vs_diagnosis_untriaged (added after the declaration, 19 Nov)": dict(sorted(gate_vs_diagnosis.items()))}
     for label in FOCUS:
         steps, details, per_case = Counter(), defaultdict(Counter), {}
         for cid, (record, trace) in traces.items():
