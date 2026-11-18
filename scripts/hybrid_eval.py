@@ -58,7 +58,7 @@ def case_duration(case):
 def agent_features(trace):
     decision = trace.get("decision") or {}
     if decision.get("triaged"):
-        return [0.0] * 20
+        return [0.0] * 19  # 4 supports, K, benign assessed, 4 x (assessed, score), 3 diagnosis, debate, corrections
     support = decision.get("cause_support") or {}
     verified = trace.get("verified_reports") or {}
     row = [float(support.get(c, 0.0)) for c in CAUSES] + [float(decision.get("K") or 0.0), float(bool(decision.get("benign_causes_assessed")))]
