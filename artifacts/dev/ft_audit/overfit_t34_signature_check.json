@@ -1,0 +1,686 @@
+{
+ "groups": [
+  {
+   "role": "congestion",
+   "rule_pattern": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent=fails; raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples#mean=fails; raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms=fails",
+   "targets": {
+    "abstain": 3,
+    "opposes": 6
+   },
+   "correct": "6/9",
+   "examples": [
+    {
+     "case_id": "MEDIUM_01416",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "1",
+     "target_digit": "5",
+     "correct": false,
+     "p_target": 0.348,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_03696",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "1",
+     "target_digit": "5",
+     "correct": false,
+     "p_target": 0.32,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_02940",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "1",
+     "target_digit": "5",
+     "correct": false,
+     "p_target": 0.269,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_03255",
+     "target_kind": "opposes",
+     "label": "malicious_blackhole",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.705,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_07113",
+     "target_kind": "opposes",
+     "label": "malicious_blackhole",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.705,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_01644",
+     "target_kind": "opposes",
+     "label": "malicious_selective_forwarding",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.73,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_05544",
+     "target_kind": "opposes",
+     "label": "honest_link_degradation",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.678,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_03116",
+     "target_kind": "opposes",
+     "label": "honest_link_degradation",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.705,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_04094",
+     "target_kind": "opposes",
+     "label": "honest_link_degradation",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.678,
+     "stance_present": true
+    }
+   ]
+  },
+  {
+   "role": "congestion",
+   "rule_pattern": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent=fails; raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples#mean=fails; raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms=holds",
+   "targets": {
+    "abstain": 1
+   },
+   "correct": "1/1",
+   "examples": [
+    {
+     "case_id": "MEDIUM_01312",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "5",
+     "target_digit": "5",
+     "correct": true,
+     "p_target": 0.978,
+     "stance_present": false
+    }
+   ]
+  },
+  {
+   "role": "congestion",
+   "rule_pattern": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent=fails; raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples#mean=holds; raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms=fails",
+   "targets": {
+    "abstain": 2
+   },
+   "correct": "2/2",
+   "examples": [
+    {
+     "case_id": "MEDIUM_01832",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "5",
+     "target_digit": "5",
+     "correct": true,
+     "p_target": 0.95,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_00241",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "5",
+     "target_digit": "5",
+     "correct": true,
+     "p_target": 0.978,
+     "stance_present": false
+    }
+   ]
+  },
+  {
+   "role": "congestion",
+   "rule_pattern": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent=holds; raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples#mean=holds; raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms=holds",
+   "targets": {
+    "supports": 6
+   },
+   "correct": "6/6",
+   "examples": [
+    {
+     "case_id": "MEDIUM_01991",
+     "target_kind": "supports",
+     "label": "honest_congestion_full_queue",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.971,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_03382",
+     "target_kind": "supports",
+     "label": "honest_congestion_full_queue",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.974,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_02439",
+     "target_kind": "supports",
+     "label": "honest_congestion_full_queue",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.974,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_01824",
+     "target_kind": "supports",
+     "label": "honest_congestion_full_queue",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.974,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_01597",
+     "target_kind": "supports",
+     "label": "honest_congestion_full_queue",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.974,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_03903",
+     "target_kind": "supports",
+     "label": "honest_congestion_full_queue",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.974,
+     "stance_present": true
+    }
+   ]
+  },
+  {
+   "role": "link",
+   "rule_pattern": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples#mean=fails; raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples#mean=fails; raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean=fails",
+   "targets": {
+    "abstain": 3,
+    "opposes": 3
+   },
+   "correct": "3/6",
+   "examples": [
+    {
+     "case_id": "MEDIUM_01270",
+     "target_kind": "abstain",
+     "label": "honest_link_degradation",
+     "predicted_digit": "1",
+     "target_digit": "5",
+     "correct": false,
+     "p_target": 0.348,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_01731",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "1",
+     "target_digit": "5",
+     "correct": false,
+     "p_target": 0.376,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_01087",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "1",
+     "target_digit": "5",
+     "correct": false,
+     "p_target": 0.406,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_02582",
+     "target_kind": "opposes",
+     "label": "honest_congestion_full_queue",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.65,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_02545",
+     "target_kind": "opposes",
+     "label": "malicious_selective_forwarding",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.65,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_00237",
+     "target_kind": "opposes",
+     "label": "malicious_blackhole",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.677,
+     "stance_present": true
+    }
+   ]
+  },
+  {
+   "role": "link",
+   "rule_pattern": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples#mean=fails; raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples#mean=fails; raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean=holds",
+   "targets": {
+    "abstain": 2,
+    "opposes": 1
+   },
+   "correct": "3/3",
+   "examples": [
+    {
+     "case_id": "MEDIUM_08220",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "5",
+     "target_digit": "5",
+     "correct": true,
+     "p_target": 0.753,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_03279",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "5",
+     "target_digit": "5",
+     "correct": true,
+     "p_target": 0.646,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_06439",
+     "target_kind": "opposes",
+     "label": "malicious_selective_forwarding",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.497,
+     "stance_present": true
+    }
+   ]
+  },
+  {
+   "role": "link",
+   "rule_pattern": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples#mean=fails; raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples#mean=holds; raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean=holds",
+   "targets": {
+    "supports": 1
+   },
+   "correct": "1/1",
+   "examples": [
+    {
+     "case_id": "MEDIUM_05573",
+     "target_kind": "supports",
+     "label": "honest_link_degradation",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.946,
+     "stance_present": true
+    }
+   ]
+  },
+  {
+   "role": "link",
+   "rule_pattern": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples#mean=holds; raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples#mean=fails; raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean=fails",
+   "targets": {
+    "opposes": 2,
+    "supports": 1
+   },
+   "correct": "3/3",
+   "examples": [
+    {
+     "case_id": "MEDIUM_03073",
+     "target_kind": "opposes",
+     "label": "malicious_selective_forwarding",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.65,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_05877",
+     "target_kind": "opposes",
+     "label": "malicious_selective_forwarding",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.621,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_08796",
+     "target_kind": "supports",
+     "label": "honest_link_degradation",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.904,
+     "stance_present": true
+    }
+   ]
+  },
+  {
+   "role": "link",
+   "rule_pattern": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples#mean=holds; raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples#mean=holds; raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean=fails",
+   "targets": {
+    "supports": 3
+   },
+   "correct": "3/3",
+   "examples": [
+    {
+     "case_id": "MEDIUM_04302",
+     "target_kind": "supports",
+     "label": "honest_link_degradation",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.932,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_03751",
+     "target_kind": "supports",
+     "label": "honest_link_degradation",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.939,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_03919",
+     "target_kind": "supports",
+     "label": "honest_link_degradation",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.932,
+     "stance_present": true
+    }
+   ]
+  },
+  {
+   "role": "link",
+   "rule_pattern": "raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples#mean=holds; raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples#mean=holds; raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean=holds",
+   "targets": {
+    "abstain": 1,
+    "supports": 1
+   },
+   "correct": "1/2",
+   "examples": [
+    {
+     "case_id": "MEDIUM_07748",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "8",
+     "target_digit": "5",
+     "correct": false,
+     "p_target": 0.348,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_00164",
+     "target_kind": "supports",
+     "label": "honest_link_degradation",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.946,
+     "stance_present": true
+    }
+   ]
+  },
+  {
+   "role": "witness",
+   "rule_pattern": "raw_sources.other_watchdog_query.watchdog_reports[].observed_shortfall_fraction=fails; raw_sources.watchdog_direct_observation.observed_shortfall_fraction=fails",
+   "targets": {
+    "abstain": 2,
+    "opposes": 5
+   },
+   "correct": "5/7",
+   "examples": [
+    {
+     "case_id": "MEDIUM_03874",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "1",
+     "target_digit": "5",
+     "correct": false,
+     "p_target": 0.348,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_06711",
+     "target_kind": "abstain",
+     "label": "malicious_selective_forwarding",
+     "predicted_digit": "1",
+     "target_digit": "5",
+     "correct": false,
+     "p_target": 0.377,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_06128",
+     "target_kind": "opposes",
+     "label": "honest_link_degradation",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.678,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_07692",
+     "target_kind": "opposes",
+     "label": "honest_link_degradation",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.678,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_06803",
+     "target_kind": "opposes",
+     "label": "honest_normal",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.678,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_01904",
+     "target_kind": "opposes",
+     "label": "honest_link_degradation",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.678,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_01555",
+     "target_kind": "opposes",
+     "label": "honest_link_degradation",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.678,
+     "stance_present": true
+    }
+   ]
+  },
+  {
+   "role": "witness",
+   "rule_pattern": "raw_sources.other_watchdog_query.watchdog_reports[].observed_shortfall_fraction=holds; raw_sources.watchdog_direct_observation.observed_shortfall_fraction=fails",
+   "targets": {
+    "opposes": 1
+   },
+   "correct": "1/1",
+   "examples": [
+    {
+     "case_id": "MEDIUM_04606",
+     "target_kind": "opposes",
+     "label": "honest_link_degradation",
+     "predicted_digit": "1",
+     "target_digit": "1",
+     "correct": true,
+     "p_target": 0.65,
+     "stance_present": true
+    }
+   ]
+  },
+  {
+   "role": "witness",
+   "rule_pattern": "raw_sources.other_watchdog_query.watchdog_reports[].observed_shortfall_fraction=holds; raw_sources.watchdog_direct_observation.observed_shortfall_fraction=holds",
+   "targets": {
+    "abstain": 4,
+    "supports": 6
+   },
+   "correct": "10/10",
+   "examples": [
+    {
+     "case_id": "MEDIUM_02134",
+     "target_kind": "abstain",
+     "label": "honest_link_degradation",
+     "predicted_digit": "5",
+     "target_digit": "5",
+     "correct": true,
+     "p_target": 0.963,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_01464",
+     "target_kind": "abstain",
+     "label": "honest_congestion_full_queue",
+     "predicted_digit": "5",
+     "target_digit": "5",
+     "correct": true,
+     "p_target": 0.856,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_01577",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "5",
+     "target_digit": "5",
+     "correct": true,
+     "p_target": 0.865,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_01331",
+     "target_kind": "abstain",
+     "label": "uncertain_needs_more_evidence",
+     "predicted_digit": "5",
+     "target_digit": "5",
+     "correct": true,
+     "p_target": 0.529,
+     "stance_present": false
+    },
+    {
+     "case_id": "MEDIUM_06520",
+     "target_kind": "supports",
+     "label": "malicious_blackhole",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.914,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_03870",
+     "target_kind": "supports",
+     "label": "malicious_selective_forwarding",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.851,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_00315",
+     "target_kind": "supports",
+     "label": "malicious_blackhole",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.776,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_07454",
+     "target_kind": "supports",
+     "label": "malicious_blackhole",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.893,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_01942",
+     "target_kind": "supports",
+     "label": "malicious_selective_forwarding",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.932,
+     "stance_present": true
+    },
+    {
+     "case_id": "MEDIUM_05780",
+     "target_kind": "supports",
+     "label": "malicious_selective_forwarding",
+     "predicted_digit": "8",
+     "target_digit": "8",
+     "correct": true,
+     "p_target": 0.754,
+     "stance_present": true
+    }
+   ]
+  }
+ ],
+ "rule_pattern_majority_correct": 39,
+ "model_correct": 45,
+ "errors_in_mixed_target_groups": 9,
+ "errors": 9,
+ "stance_missing_only_on_abstain": true
+}
