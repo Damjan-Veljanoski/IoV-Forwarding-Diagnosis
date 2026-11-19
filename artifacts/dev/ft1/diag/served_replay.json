@@ -1,0 +1,19 @@
+{
+ "what": "Served ft1 (Ollama iov-qwen35-ft1:latest, Q4_K_M) replayed on 12 fit-half congestion training examples on malicious windows (random.Random(1) sample), prompts rebuilt with build_request and checked byte-identical to train.jsonl",
+ "script": "scripts/ft1_served_replay.py (with-format pass); the with/without-format comparison used the same sample and request with the 'format' key removed",
+ "recorded_from": "console output, 19 Nov 2026 ~07:00 AST (not re-run: GPU busy with the matched zero-shot batch)",
+ "prompt_identical": "12/12",
+ "target_vs_served_with_format": {
+  "opposes->opposes": 4,
+  "opposes->abstain": 8
+ },
+ "target_vs_served_without_format": {
+  "opposes->opposes": 4,
+  "opposes->abstain": 8
+ },
+ "conclusion": "Constrained JSON decoding is not the cause (identical with and without format). On the same 12 examples the training-time HF model (NF4 base + adapter, greedy; artifacts/dev/ft1/diag/probe_adapter.json) gave 7 oppose / 5 abstain against served Q4_K_M 4 / 8. Decision probabilities were 0.40-0.59, near ties, so the quantisation difference can flip them: under-training is established, serving fidelity is untested while decisions are near ties.",
+ "hf_training_time_same_12": {
+  "opposes->opposes": 7,
+  "opposes->abstain": 5
+ }
+}

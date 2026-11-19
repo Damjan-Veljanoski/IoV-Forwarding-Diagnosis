@@ -1,7 +1,7 @@
 {
   "version": 1,
   "base_url": "http://127.0.0.1:11434",
-  "model": "iov-qwen35-ft1",
+  "model": "iov-qwen35-ft1:latest",
   "think": false,
   "options": {
     "temperature": 0,

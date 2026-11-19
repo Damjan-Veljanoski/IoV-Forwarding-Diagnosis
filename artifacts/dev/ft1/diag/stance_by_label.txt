@@ -1,0 +1,112 @@
+===  artifacts/local/runs/ft1_check300
+honest_congestion_full_queue
+    link {'opposes': 31, 'abstain': 19}
+    congestion {'supports': 50}
+    mobility {'opposes': 32, 'abstain': 18}
+    witness {'supports': 32, 'abstain': 18}
+    gate {'True': 42, 'False': 8}  benign_assessed {'True': 36, 'False': 14}
+      49 benign | A verified benign explanation reaches its sup
+      1 insufficient_evidence | Unresolved cause or accusation gate
+honest_link_degradation
+    link {'opposes': 15, 'abstain': 29, 'supports': 3}
+    congestion {'abstain': 43, 'opposes': 4}
+    mobility {'supports': 11, 'opposes': 25, 'abstain': 11}
+    witness {'supports': 18, 'opposes': 17, 'abstain': 12}
+    gate {'False': 37, 'True': 10, 'None': 3}  benign_assessed {'False': 30, 'True': 17, 'None': 3}
+      39 insufficient_evidence | Unresolved cause or accusation gate
+      4 benign | A verified benign explanation reaches its sup
+      3 insufficient_evidence | Insufficient verified evidence support
+      3 benign | None
+      1 malicious | All accusation conditions passed under the wi
+honest_normal
+    link {'opposes': 2, 'abstain': 1}
+    congestion {'abstain': 3}
+    mobility {'opposes': 2, 'abstain': 1}
+    witness {'abstain': 2, 'opposes': 1}
+    gate {'None': 47, 'False': 3}  benign_assessed {'None': 47, 'True': 3}
+      47 benign | None
+      3 insufficient_evidence | Unresolved cause or accusation gate
+malicious_blackhole
+    link {'opposes': 21, 'abstain': 25, 'supports': 4}
+    congestion {'abstain': 47, 'opposes': 3}
+    mobility {'abstain': 9, 'opposes': 40, 'supports': 1}
+    witness {'abstain': 9, 'supports': 41}
+    gate {'True': 50}  benign_assessed {'True': 10, 'False': 40}
+      39 insufficient_evidence | Unresolved cause or accusation gate
+      5 malicious | All accusation conditions passed under the wi
+      3 insufficient_evidence | Insufficient verified evidence support
+      3 benign | A verified benign explanation reaches its sup
+malicious_selective_forwarding
+    link {'opposes': 13, 'abstain': 36, 'supports': 1}
+    congestion {'abstain': 42, 'opposes': 7, 'supports': 1}
+    mobility {'opposes': 29, 'abstain': 15, 'supports': 6}
+    witness {'supports': 24, 'abstain': 17, 'opposes': 9}
+    gate {'True': 27, 'False': 23}  benign_assessed {'False': 29, 'True': 21}
+      39 insufficient_evidence | Unresolved cause or accusation gate
+      6 insufficient_evidence | Insufficient verified evidence support
+      4 malicious | All accusation conditions passed under the wi
+      1 benign | A verified benign explanation reaches its sup
+uncertain_needs_more_evidence
+    link {'abstain': 31, 'opposes': 13, 'supports': 2}
+    congestion {'abstain': 41, 'supports': 4, 'opposes': 1}
+    mobility {'opposes': 16, 'abstain': 17, 'supports': 13}
+    witness {'opposes': 10, 'abstain': 18, 'supports': 18}
+    gate {'False': 31, 'True': 15, 'None': 4}  benign_assessed {'False': 31, 'True': 15, 'None': 4}
+      24 insufficient_evidence | Unresolved cause or accusation gate
+      12 benign | A verified benign explanation reaches its sup
+      9 insufficient_evidence | Insufficient verified evidence support
+      4 benign | None
+      1 malicious | All accusation conditions passed under the wi
+===  artifacts/local/runs/rule_baseline_check300
+honest_congestion_full_queue
+    link {'opposes': 50}
+    congestion {'supports': 50}
+    mobility {'opposes': 50}
+    witness {'supports': 44, 'opposes': 6}
+    gate {'True': 22, 'False': 28}  benign_assessed {'True': 50}
+      50 benign | A verified benign explanation reaches its sup
+honest_link_degradation
+    link {'opposes': 44, 'supports': 3}
+    congestion {'opposes': 47}
+    mobility {'opposes': 47}
+    witness {'supports': 12, 'opposes': 35}
+    gate {'False': 45, 'None': 3, 'True': 2}  benign_assessed {'True': 47, 'None': 3}
+      42 insufficient_evidence | Unresolved cause or accusation gate
+      3 benign | None
+      3 benign | A verified benign explanation reaches its sup
+      2 malicious | All accusation conditions passed under the wi
+honest_normal
+    link {'opposes': 3}
+    congestion {'opposes': 3}
+    mobility {'opposes': 3}
+    witness {'opposes': 3}
+    gate {'None': 47, 'False': 3}  benign_assessed {'None': 47, 'True': 3}
+      47 benign | None
+      3 insufficient_evidence | Unresolved cause or accusation gate
+malicious_blackhole
+    link {'opposes': 48, 'supports': 2}
+    congestion {'opposes': 50}
+    mobility {'opposes': 50}
+    witness {'supports': 50}
+    gate {'False': 11, 'True': 39}  benign_assessed {'True': 50}
+      38 malicious | All accusation conditions passed under the wi
+      10 insufficient_evidence | Unresolved cause or accusation gate
+      2 benign | A verified benign explanation reaches its sup
+malicious_selective_forwarding
+    link {'opposes': 50}
+    congestion {'opposes': 50}
+    mobility {'opposes': 50}
+    witness {'supports': 26, 'opposes': 24}
+    gate {'True': 11, 'False': 39}  benign_assessed {'True': 50}
+      39 insufficient_evidence | Unresolved cause or accusation gate
+      11 malicious | All accusation conditions passed under the wi
+uncertain_needs_more_evidence
+    link {'opposes': 40, 'supports': 6}
+    congestion {'opposes': 41, 'supports': 5}
+    mobility {'opposes': 44, 'supports': 2}
+    witness {'opposes': 26, 'supports': 20}
+    gate {'False': 39, 'True': 7, 'None': 4}  benign_assessed {'True': 46, 'None': 4}
+      32 insufficient_evidence | Unresolved cause or accusation gate
+      9 benign | A verified benign explanation reaches its sup
+      5 malicious | All accusation conditions passed under the wi
+      4 benign | None

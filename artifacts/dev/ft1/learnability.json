@@ -1,0 +1,185 @@
+{
+ "ft1|link": {
+  "fit_n": 2423,
+  "check_n": 246,
+  "target_counts_check": {
+   "abstain": 58,
+   "opposes": 149,
+   "supports": 39
+  },
+  "balanced_accuracy": 0.511,
+  "labels": [
+   "abstain",
+   "opposes",
+   "supports"
+  ],
+  "confusion": [
+   [
+    22,
+    30,
+    6
+   ],
+   [
+    18,
+    126,
+    5
+   ],
+   [
+    6,
+    21,
+    12
+   ]
+  ]
+ },
+ "ft1|congestion": {
+  "fit_n": 2423,
+  "check_n": 246,
+  "target_counts_check": {
+   "abstain": 46,
+   "opposes": 150,
+   "supports": 50
+  },
+  "balanced_accuracy": 0.88,
+  "labels": [
+   "abstain",
+   "opposes",
+   "supports"
+  ],
+  "confusion": [
+   [
+    30,
+    16,
+    0
+   ],
+   [
+    2,
+    148,
+    0
+   ],
+   [
+    0,
+    0,
+    50
+   ]
+  ]
+ },
+ "ft1|witness": {
+  "fit_n": 2423,
+  "check_n": 246,
+  "target_counts_check": {
+   "abstain": 110,
+   "opposes": 43,
+   "supports": 93
+  },
+  "balanced_accuracy": 0.652,
+  "labels": [
+   "abstain",
+   "opposes",
+   "supports"
+  ],
+  "confusion": [
+   [
+    78,
+    15,
+    17
+   ],
+   [
+    13,
+    25,
+    5
+   ],
+   [
+    26,
+    5,
+    62
+   ]
+  ]
+ },
+ "evidence_benign|link": {
+  "fit_n": 2423,
+  "check_n": 246,
+  "target_counts_check": {
+   "abstain": 18,
+   "opposes": 189,
+   "supports": 39
+  },
+  "balanced_accuracy": 0.529,
+  "labels": [
+   "abstain",
+   "opposes",
+   "supports"
+  ],
+  "confusion": [
+   [
+    8,
+    8,
+    2
+   ],
+   [
+    2,
+    177,
+    10
+   ],
+   [
+    0,
+    31,
+    8
+   ]
+  ]
+ },
+ "evidence_benign|congestion": {
+  "fit_n": 2423,
+  "check_n": 246,
+  "target_counts_check": {
+   "opposes": 196,
+   "supports": 50
+  },
+  "balanced_accuracy": 1.0,
+  "labels": [
+   "opposes",
+   "supports"
+  ],
+  "confusion": [
+   [
+    196,
+    0
+   ],
+   [
+    0,
+    50
+   ]
+  ]
+ },
+ "evidence_benign|witness": {
+  "fit_n": 2423,
+  "check_n": 246,
+  "target_counts_check": {
+   "abstain": 110,
+   "opposes": 43,
+   "supports": 93
+  },
+  "balanced_accuracy": 0.652,
+  "labels": [
+   "abstain",
+   "opposes",
+   "supports"
+  ],
+  "confusion": [
+   [
+    78,
+    15,
+    17
+   ],
+   [
+    13,
+    25,
+    5
+   ],
+   [
+    26,
+    5,
+    62
+   ]
+  ]
+ }
+}

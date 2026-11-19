@@ -1,0 +1,230 @@
+{
+ "declaration": "artifacts/dev/ft1/declaration.json",
+ "policy": "C:/Users/USER/Desktop/IoV-Fresh/artifacts/dev/ft1/policy.json",
+ "methods": {
+  "collaborative": {
+   "windows": 300,
+   "macro_f1": 0.4074,
+   "benign_false_accusations": "1/150",
+   "malicious_detected": "9/100",
+   "uncertain_accused": "1/50",
+   "insufficient_outputs": 166,
+   "failures": 0,
+   "by_detailed_label": {
+    "honest_congestion_full_queue": {
+     "benign": 49,
+     "insufficient_evidence": 1
+    },
+    "honest_link_degradation": {
+     "insufficient_evidence": 42,
+     "benign": 7,
+     "malicious": 1
+    },
+    "honest_normal": {
+     "benign": 47,
+     "insufficient_evidence": 3
+    },
+    "malicious_blackhole": {
+     "malicious": 5,
+     "insufficient_evidence": 42,
+     "benign": 3
+    },
+    "malicious_selective_forwarding": {
+     "insufficient_evidence": 45,
+     "malicious": 4,
+     "benign": 1
+    },
+    "uncertain_needs_more_evidence": {
+     "insufficient_evidence": 33,
+     "benign": 16,
+     "malicious": 1
+    }
+   },
+   "mean_runtime_s": 26.79,
+   "mean_prompt_tokens": 15101.3,
+   "execution_status": {
+    "completed": 300
+   },
+   "gate_variants_replay": {
+    "candidate_gate": {
+     "windows": 300,
+     "macro_f1": 0.4074,
+     "benign_false_accusations": "1/150",
+     "malicious_detected": "9/100",
+     "uncertain_accused": "1/50",
+     "insufficient_outputs": 166,
+     "failures": 0
+    },
+    "two_monitor_gate": {
+     "windows": 300,
+     "macro_f1": 0.3762,
+     "benign_false_accusations": "1/150",
+     "malicious_detected": "4/100",
+     "uncertain_accused": "1/50",
+     "insufficient_outputs": 171,
+     "failures": 0
+    },
+    "no_gate": {
+     "windows": 300,
+     "macro_f1": 0.4102,
+     "benign_false_accusations": "2/150",
+     "malicious_detected": "10/100",
+     "uncertain_accused": "2/50",
+     "insufficient_outputs": 163,
+     "failures": 0
+    }
+   },
+   "replay_matches_recorded": true,
+   "first_round_citation_pass_rate": 0.9992
+  },
+  "single_agent": {
+   "windows": 300,
+   "macro_f1": 0.5736,
+   "benign_false_accusations": "36/150",
+   "malicious_detected": "92/100",
+   "uncertain_accused": "25/50",
+   "insufficient_outputs": 21,
+   "failures": 0,
+   "by_detailed_label": {
+    "honest_congestion_full_queue": {
+     "benign": 38,
+     "malicious": 12
+    },
+    "honest_link_degradation": {
+     "benign": 18,
+     "insufficient_evidence": 8,
+     "malicious": 24
+    },
+    "honest_normal": {
+     "benign": 50
+    },
+    "malicious_blackhole": {
+     "malicious": 50
+    },
+    "malicious_selective_forwarding": {
+     "malicious": 42,
+     "insufficient_evidence": 5,
+     "benign": 3
+    },
+    "uncertain_needs_more_evidence": {
+     "benign": 17,
+     "malicious": 25,
+     "insufficient_evidence": 8
+    }
+   },
+   "mean_runtime_s": 5.36,
+   "mean_prompt_tokens": 7842.7,
+   "execution_status": {
+    "completed": 300
+   }
+  },
+  "verifier_off": {
+   "windows": 300,
+   "macro_f1": 0.4058,
+   "benign_false_accusations": "2/150",
+   "malicious_detected": "10/100",
+   "uncertain_accused": "2/50",
+   "insufficient_outputs": 153,
+   "failures": 0,
+   "by_detailed_label": {
+    "honest_congestion_full_queue": {
+     "benign": 49,
+     "insufficient_evidence": 1
+    },
+    "honest_link_degradation": {
+     "insufficient_evidence": 37,
+     "malicious": 2,
+     "benign": 11
+    },
+    "honest_normal": {
+     "benign": 47,
+     "insufficient_evidence": 3
+    },
+    "malicious_blackhole": {
+     "malicious": 6,
+     "insufficient_evidence": 41,
+     "benign": 3
+    },
+    "malicious_selective_forwarding": {
+     "insufficient_evidence": 42,
+     "benign": 4,
+     "malicious": 4
+    },
+    "uncertain_needs_more_evidence": {
+     "insufficient_evidence": 29,
+     "benign": 19,
+     "malicious": 2
+    }
+   },
+   "mean_runtime_s": 9.65,
+   "mean_prompt_tokens": 14646.2,
+   "execution_status": {
+    "completed": 300
+   },
+   "gate_variants_replay": {
+    "candidate_gate": {
+     "windows": 300,
+     "macro_f1": 0.4058,
+     "benign_false_accusations": "2/150",
+     "malicious_detected": "10/100",
+     "uncertain_accused": "2/50",
+     "insufficient_outputs": 153,
+     "failures": 0
+    },
+    "two_monitor_gate": {
+     "windows": 300,
+     "macro_f1": 0.3693,
+     "benign_false_accusations": "2/150",
+     "malicious_detected": "4/100",
+     "uncertain_accused": "2/50",
+     "insufficient_outputs": 159,
+     "failures": 0
+    },
+    "no_gate": {
+     "windows": 300,
+     "macro_f1": 0.4114,
+     "benign_false_accusations": "4/150",
+     "malicious_detected": "11/100",
+     "uncertain_accused": "2/50",
+     "insufficient_outputs": 150,
+     "failures": 0
+    }
+   },
+   "replay_matches_recorded": true,
+   "first_round_citation_pass_rate": null
+  }
+ },
+ "zero_shot": {
+  "collaborative": {
+   "windows": 300,
+   "macro_f1": 0.5621,
+   "benign_false_accusations": "6/150",
+   "malicious_detected": "57/100",
+   "uncertain_accused": "8/50",
+   "insufficient_outputs": 63,
+   "failures": 1
+  },
+  "single_agent": {
+   "windows": 300,
+   "macro_f1": 0.4741,
+   "benign_false_accusations": "73/150",
+   "malicious_detected": "91/100",
+   "uncertain_accused": "29/50",
+   "insufficient_outputs": 40,
+   "failures": 0
+  }
+ },
+ "C0_B2_fit_half": {
+  "macro_f1": 0.9275,
+  "benign_false_accusations": "6/150",
+  "malicious_detected": "92/100",
+  "uncertain_accused": "3/50",
+  "insufficient_outputs": 46
+ },
+ "run_id": "T10-20261119T022634515417Z",
+ "beats_C0_on_macro_f1": {
+  "collaborative": false,
+  "single_agent": false
+ },
+ "gap_to_C0_best_method": -0.3539
+}
