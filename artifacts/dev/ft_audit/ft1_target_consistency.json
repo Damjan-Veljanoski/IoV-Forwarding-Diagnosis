@@ -1,0 +1,41 @@
+{
+ "link": {
+  "examples": 503,
+  "targets": {
+   "abstain": 140,
+   "opposes": 298,
+   "supports": 65
+  },
+  "exact_prompt_conflicts": 0,
+  "rule_signature_groups": 8,
+  "groups_with_conflicting_targets": 8,
+  "examples_in_conflicting_groups": 503,
+  "min_irreducible_errors_given_rule_signature": 188
+ },
+ "congestion": {
+  "examples": 503,
+  "targets": {
+   "supports": 100,
+   "opposes": 303,
+   "abstain": 100
+  },
+  "exact_prompt_conflicts": 0,
+  "rule_signature_groups": 7,
+  "groups_with_conflicting_targets": 2,
+  "examples_in_conflicting_groups": 389,
+  "min_irreducible_errors_given_rule_signature": 69
+ },
+ "witness": {
+  "examples": 503,
+  "targets": {
+   "abstain": 241,
+   "supports": 182,
+   "opposes": 80
+  },
+  "exact_prompt_conflicts": 0,
+  "rule_signature_groups": 15,
+  "groups_with_conflicting_targets": 12,
+  "examples_in_conflicting_groups": 496,
+  "min_irreducible_errors_given_rule_signature": 230
+ }
+}

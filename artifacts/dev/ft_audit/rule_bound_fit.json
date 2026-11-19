@@ -1,0 +1,64 @@
+{
+ "windows": 3061,
+ "b2_oof_macro_f1": 0.8976,
+ "variants": {
+  "A0": {
+   "reachable_correct": {
+    "benign": "1461/1538",
+    "malicious": "808/1010",
+    "insufficient_evidence": "464/513"
+   },
+   "unreachable_by_label": {
+    "honest_link_degradation": 74,
+    "malicious_selective_forwarding": 198,
+    "uncertain_needs_more_evidence": 49,
+    "honest_normal": 3,
+    "malicious_blackhole": 4
+   },
+   "proven_macro_f1_max": 0.9377
+  },
+  "A1": {
+   "reachable_correct": {
+    "benign": "1461/1538",
+    "malicious": "929/1010",
+    "insufficient_evidence": "464/513"
+   },
+   "unreachable_by_label": {
+    "honest_link_degradation": 74,
+    "malicious_selective_forwarding": 81,
+    "uncertain_needs_more_evidence": 49,
+    "honest_normal": 3
+   },
+   "proven_macro_f1_max": 0.9608
+  },
+  "A2": {
+   "reachable_correct": {
+    "benign": "1461/1538",
+    "malicious": "808/1010",
+    "insufficient_evidence": "464/513"
+   },
+   "unreachable_by_label": {
+    "honest_link_degradation": 74,
+    "malicious_selective_forwarding": 198,
+    "uncertain_needs_more_evidence": 49,
+    "honest_normal": 3,
+    "malicious_blackhole": 4
+   },
+   "proven_macro_f1_max": 0.9377
+  },
+  "A3": {
+   "reachable_correct": {
+    "benign": "1461/1538",
+    "malicious": "929/1010",
+    "insufficient_evidence": "464/513"
+   },
+   "unreachable_by_label": {
+    "honest_link_degradation": 74,
+    "malicious_selective_forwarding": 81,
+    "uncertain_needs_more_evidence": 49,
+    "honest_normal": 3
+   },
+   "proven_macro_f1_max": 0.9608
+  }
+ }
+}

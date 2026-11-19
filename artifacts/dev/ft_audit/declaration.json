@@ -1,0 +1,34 @@
+{
+ "task": "T33",
+ "declared": "2026-11-19",
+ "purpose": "Bounded joint target-and-arbiter audit before any ft2 run, plus a train vs held-out decision probe of the ft1 adapter. Development on relay_train only; labels build targets and score results, never enter an inference path.",
+ "audit": {
+  "windows": "relay_train fit-half windows (artifacts/dev/train_analysis_v1/relay_halves.json); invalid inputs scored as failures; triage applied as in the collaborative path. The 300 check-half windows are not used.",
+  "folds": "GroupKFold(5) by monitored_node (relay), on the fit half",
+  "target_schemes": {
+   "ft1": "scripts/build_ft_data.py rule, applied to all four roles (mobility included, so no mixed-model system)",
+   "evidence_benign": "link/congestion/mobility: label decides only their own cause (support if a check holds, else abstain); otherwise oppose if a check is against, else abstain. Witness as ft1",
+   "verdict_consistent": "targets chosen so a perfect specialist set yields the labelled verdict where the verifier allows: benign-cause label -> own role supports; honest_normal -> every benign role with a holding check supports, others oppose if possible; malicious -> witness supports, benign roles oppose if a check is against; uncertain -> all abstain"
+  },
+  "arbiters": {
+   "A0": "current arbitrate() with the ft1 candidate witness gate",
+   "A1": "current arbitrate() without the gate",
+   "A2": "accusation does not require all benign causes assessed nor K_min: malicious if witness support >= theta_high, no benign support >= theta_benign, gate passed; benign and insufficient paths unchanged",
+   "A3": "A2 without the gate"
+  },
+  "checks": {
+   "perfect": "each role emits its target exactly; reports pass through verify_report and the arbiter",
+   "learned_proxy": "per role, HistGradientBoostingClassifier(max_iter=200, random_state=0) on that role's own evidence view only (numeric citation-index values pooled over indexed references by max/min/count, plus rule-check holds counts; missing kept as NaN), fit on 4 folds, predicts the target kind on the held-out fold; the predicted kind becomes a report citing the matching rule checks, then verifier and arbiter",
+   "fine_tuned": "deferred: only run if a design passes"
+  },
+  "comparator": "B2 random forest (configs/rf_regularization.json base_parameters) fitted on the same in-fold relays, argmax prediction, out of fold on the same windows",
+  "go_criteria": "Proceed to an ft2 run only if one design has BOTH (a) perfect-target macro-F1 >= 0.95 (aspirational design screen) AND (b) learned-proxy out-of-fold macro-F1 above the matched B2 out-of-fold macro-F1 with benign false accusations <= 5%. Otherwise report a negative result and recommend a different architecture.",
+  "reporting": "macro-F1, benign false accusations, attacks detected, uncertain accused, insufficient outputs, per-detailed-label outcomes, per-role out-of-fold balanced accuracy",
+  "caveats": "The best of 12 designs on the same folds is optimistic. The HGB proxy measures whether accessible signal exists in the inputs; it neither bounds nor guarantees what an LLM learns. No designs beyond this grid will be tried on these folds in T33."
+ },
+ "probe": {
+  "model": "ft1 adapter on the 4-bit base, teacher-forced (scripts/ft_probe.py extended)",
+  "examples": "up to 6 per role (link, congestion, witness) x target kind x {train: from artifacts/local/ft1/train.jsonl; held_out: check-half windows outside the 300 check set, targets built with the same ft1 rule}",
+  "measures": "decision digit after '\"score\": 0.': argmax error and loss; '\"abstain\": ' field argmax error; first citation stance argmax error; by target kind, train vs held-out"
+ }
+}
