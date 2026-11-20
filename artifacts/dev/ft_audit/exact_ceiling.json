@@ -1,0 +1,175 @@
+{
+ "policy": "artifacts/dev/ft1/policy.json",
+ "comparators": {
+  "fit_half_3061": "B2 out of fold 0.8976",
+  "check300": "C0 0.9275"
+ },
+ "fit_half_3061": {
+  "A0": {
+   "exact_max_macro_f1": 0.8832,
+   "per_class_f1": [
+    0.912,
+    0.8807,
+    0.8569
+   ],
+   "best_assignment_of_unreachable": {
+    "benign -> {'insufficient_evidence': 60}": 60,
+    "malicious -> {'benign': 156, 'insufficient_evidence': 0}": 156,
+    "malicious -> {'insufficient_evidence': 46}": 46,
+    "benign -> {'insufficient_evidence': 0, 'malicious': 17}": 17
+   },
+   "insufficient_fallback_macro_f1": 0.8621,
+   "unreachable_groups": {
+    "benign reach=['insufficient_evidence']": 60,
+    "malicious reach=['benign', 'insufficient_evidence']": 156,
+    "malicious reach=['insufficient_evidence']": 46,
+    "benign reach=['insufficient_evidence', 'malicious']": 17
+   }
+  },
+  "A1": {
+   "exact_max_macro_f1": 0.9259,
+   "per_class_f1": [
+    0.9395,
+    0.9379,
+    0.9001
+   ],
+   "best_assignment_of_unreachable": {
+    "benign -> {'insufficient_evidence': 0, 'malicious': 42}": 42,
+    "benign -> {'insufficient_evidence': 35}": 35,
+    "malicious -> {'insufficient_evidence': 19}": 19,
+    "malicious -> {'benign': 62, 'insufficient_evidence': 0}": 62
+   },
+   "insufficient_fallback_macro_f1": 0.9115,
+   "unreachable_groups": {
+    "benign reach=['insufficient_evidence', 'malicious']": 42,
+    "benign reach=['insufficient_evidence']": 35,
+    "malicious reach=['insufficient_evidence']": 19,
+    "malicious reach=['benign', 'insufficient_evidence']": 62
+   }
+  },
+  "A2": {
+   "exact_max_macro_f1": 0.8832,
+   "per_class_f1": [
+    0.912,
+    0.8807,
+    0.8569
+   ],
+   "best_assignment_of_unreachable": {
+    "benign -> {'insufficient_evidence': 60}": 60,
+    "malicious -> {'benign': 156, 'insufficient_evidence': 0}": 156,
+    "malicious -> {'insufficient_evidence': 46}": 46,
+    "benign -> {'insufficient_evidence': 0, 'malicious': 17}": 17
+   },
+   "insufficient_fallback_macro_f1": 0.8621,
+   "unreachable_groups": {
+    "benign reach=['insufficient_evidence']": 60,
+    "malicious reach=['benign', 'insufficient_evidence']": 156,
+    "malicious reach=['insufficient_evidence']": 46,
+    "benign reach=['insufficient_evidence', 'malicious']": 17
+   }
+  },
+  "A3": {
+   "exact_max_macro_f1": 0.9259,
+   "per_class_f1": [
+    0.9395,
+    0.9379,
+    0.9001
+   ],
+   "best_assignment_of_unreachable": {
+    "benign -> {'insufficient_evidence': 0, 'malicious': 42}": 42,
+    "benign -> {'insufficient_evidence': 35}": 35,
+    "malicious -> {'insufficient_evidence': 19}": 19,
+    "malicious -> {'benign': 62, 'insufficient_evidence': 0}": 62
+   },
+   "insufficient_fallback_macro_f1": 0.9115,
+   "unreachable_groups": {
+    "benign reach=['insufficient_evidence', 'malicious']": 42,
+    "benign reach=['insufficient_evidence']": 35,
+    "malicious reach=['insufficient_evidence']": 19,
+    "malicious reach=['benign', 'insufficient_evidence']": 62
+   }
+  }
+ },
+ "check300": {
+  "A0": {
+   "exact_max_macro_f1": 0.8676,
+   "per_class_f1": [
+    0.9038,
+    0.8701,
+    0.8288
+   ],
+   "best_assignment_of_unreachable": {
+    "malicious -> {'benign': 17, 'insufficient_evidence': 0}": 17,
+    "benign -> {'insufficient_evidence': 9}": 9,
+    "malicious -> {'insufficient_evidence': 6}": 6
+   },
+   "insufficient_fallback_macro_f1": 0.8482,
+   "unreachable_groups": {
+    "malicious reach=['benign', 'insufficient_evidence']": 17,
+    "benign reach=['insufficient_evidence']": 9,
+    "malicious reach=['insufficient_evidence']": 6
+   }
+  },
+  "A1": {
+   "exact_max_macro_f1": 0.9245,
+   "per_class_f1": [
+    0.94,
+    0.949,
+    0.8846
+   ],
+   "best_assignment_of_unreachable": {
+    "malicious -> {'benign': 5, 'insufficient_evidence': 0}": 5,
+    "benign -> {'insufficient_evidence': 0, 'malicious': 3}": 3,
+    "benign -> {'insufficient_evidence': 6}": 6,
+    "malicious -> {'insufficient_evidence': 2}": 2
+   },
+   "insufficient_fallback_macro_f1": 0.9137,
+   "unreachable_groups": {
+    "malicious reach=['benign', 'insufficient_evidence']": 5,
+    "benign reach=['insufficient_evidence', 'malicious']": 3,
+    "benign reach=['insufficient_evidence']": 6,
+    "malicious reach=['insufficient_evidence']": 2
+   }
+  },
+  "A2": {
+   "exact_max_macro_f1": 0.8676,
+   "per_class_f1": [
+    0.9038,
+    0.8701,
+    0.8288
+   ],
+   "best_assignment_of_unreachable": {
+    "malicious -> {'benign': 17, 'insufficient_evidence': 0}": 17,
+    "benign -> {'insufficient_evidence': 9}": 9,
+    "malicious -> {'insufficient_evidence': 6}": 6
+   },
+   "insufficient_fallback_macro_f1": 0.8482,
+   "unreachable_groups": {
+    "malicious reach=['benign', 'insufficient_evidence']": 17,
+    "benign reach=['insufficient_evidence']": 9,
+    "malicious reach=['insufficient_evidence']": 6
+   }
+  },
+  "A3": {
+   "exact_max_macro_f1": 0.9245,
+   "per_class_f1": [
+    0.94,
+    0.949,
+    0.8846
+   ],
+   "best_assignment_of_unreachable": {
+    "malicious -> {'benign': 5, 'insufficient_evidence': 0}": 5,
+    "benign -> {'insufficient_evidence': 0, 'malicious': 3}": 3,
+    "benign -> {'insufficient_evidence': 6}": 6,
+    "malicious -> {'insufficient_evidence': 2}": 2
+   },
+   "insufficient_fallback_macro_f1": 0.9137,
+   "unreachable_groups": {
+    "malicious reach=['benign', 'insufficient_evidence']": 5,
+    "benign reach=['insufficient_evidence', 'malicious']": 3,
+    "benign reach=['insufficient_evidence']": 6,
+    "malicious reach=['insufficient_evidence']": 2
+   }
+  }
+ }
+}
