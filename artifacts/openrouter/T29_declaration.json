@@ -1,0 +1,50 @@
+{
+  "task": "T29",
+  "declared_at_utc": "2026-11-23T22:11:29.254533+00:00",
+  "declared_before_run": true,
+  "authorization": "The user's instruction of 24 November: go back to the original rules and try a different model that may be better for this task.",
+  "rules": "Original decision rules: iov_diagnosis and configs/decision_policy.json identical to main (policy version 2, no no-shortfall rule).",
+  "model_choice": {
+    "model": "qwen/qwen4-max",
+    "endpoint": "alibaba",
+    "reason": "Flagship of the same model family as the local Qwen3.5 9B, so the comparison isolates model scale. It is the newest large model on OpenRouter that keeps the project's decoding contract: temperature 0, seed 42, reasoning disabled and schema-constrained output.",
+    "excluded": "Models with mandatory reasoning (Claude Sonnet/Opus 5.5, Gemini 4, GPT-6.2) and models whose endpoints accept no temperature (Claude Haiku 5.5, GPT-6.1 Terra) cannot run under validate_config's thinking-off, temperature-0 contract.",
+    "preflight": "artifacts/local/openrouter-environment-qwen4max-a.json, ready; strict schemas accepted, 0 reasoning tokens, data_collection deny in force"
+  },
+  "screen": {
+    "split": "medium_train",
+    "cases": 61,
+    "selection": "first 10 medium_train cases in file order for each of the six detailed labels, plus any of the 13 T10/T12 windows not already included",
+    "case_ids_sha256": "8bd6545ac10fcb60ec032e6490bd55c4b8f88e493a04d024dafcba8d001e2690",
+    "methods": [
+      "threshold",
+      "random_forest",
+      "single_agent",
+      "collaborative"
+    ],
+    "repetitions": 1,
+    "shards": 6,
+    "models": [
+      "deepseek/deepseek-v4.1-flash-1017 (reference, same cases)",
+      "qwen/qwen4-max"
+    ],
+    "verifier_off": "omitted to limit cost; it was indistinguishable from collaborative in T27"
+  },
+  "reported": [
+    "macro-F1, accuracy, false accusations, missed attacks, insufficient-evidence outcomes, failures with reasons",
+    "per-label outcomes",
+    "paired correctness between the two models",
+    "tokens, time and cost",
+    "the 13 T10/T12 windows separately, beside the local Qwen3.5 9B result"
+  ],
+  "cost_rule": "A full 1,000-case validation pass with Qwen4 Max is estimated at 40 to 75 USD, more than ten times any earlier run. It is not started without the user's approval; this screen supplies the evidence for that decision.",
+  "inputs_sha256": {
+    "configs/openrouter_qwen4max_diagnosis.json": "99f32a3f59776730d0ede4c5ccac6115dd5f3f7ee0a7714bd81c004f72b88214",
+    "configs/openrouter_qwen4max_routing.json": "76df1be36166892f20f140fa283fb60a6dea26ae26a0689192563a38db440b7b",
+    "configs/openrouter_diagnosis.json": "086c41f8a1a4d540860280a831e244c00a5967546c4ca338ef845a74320c72a0",
+    "configs/openrouter_routing.json": "4424ed5f7963a92b8df6445809b05a10a2888965714e049c167b585e317686dd",
+    "configs/decision_policy.json": "9054a789d4eae716c63a719895024ca4c203fc175ffdead02b1c88fee87fba7e",
+    "iov_diagnosis/decision.py": "24063e3e426c3e910a25bfba6e6900821333b4bd9dfcefe815b94f9ea227ac53"
+  },
+  "status_of_results": "Training-split development screen with labels used to choose cases; not validation and not held-out performance."
+}

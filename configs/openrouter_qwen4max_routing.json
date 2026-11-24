@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "provider": "openrouter",
+  "api_key_env": "OPENROUTER",
+  "model": "qwen/qwen4-max",
+  "accepted_returned_models": [
+    "qwen/qwen4-max",
+    "qwen/qwen4-max-20261115"
+  ],
+  "expected_provider_name": "Alibaba",
+  "routing": {
+    "order": ["alibaba"],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "data_collection": "deny",
+    "quantizations": ["unknown"]
+  },
+  "reasoning": {"effort": "none", "exclude": true},
+  "structured_output": {"mode": "json_schema", "strict": true}
+}

@@ -1,0 +1,38 @@
+{
+  "note": "Hand-written synthetic relay window for the OpenRouter preflight. Not derived from the course archive; carries no label.",
+  "sample_id": "SYNTHETIC_PREFLIGHT",
+  "messages": [{"role": "user", "content": {
+    "session_id": "synthetic-session", "monitored_node": "synthetic-relay",
+    "window": {"start_s": 10, "end_s": 20, "duration_s": 10},
+    "raw_sources": {
+      "watchdog_direct_observation": {
+        "packets_overheard_received": 10, "packets_overheard_forwarded": 3,
+        "avg_forwarding_delay_ms": 12.5, "observed_route_change_count": 2,
+        "watchdog_measured_rssi_from_node_dbm_samples": [{"t_s": 10, "value": -55.0}, {"t_s": 20, "value": -60.0}]
+      },
+      "node_or_neighbor_query": {
+        "monitored_node_report": {
+          "queue_occupancy_percent_samples": [{"t_s": 10, "value": 95.0}, {"t_s": 20, "value": 99.0}],
+          "queue_drop_percent": 40.0
+        },
+        "reported_link_quality_window": {
+          "upstream_to_monitored_rssi_dbm_samples": [{"t_s": 10, "value": -55.0}, {"t_s": 20, "value": -60.0}],
+          "monitored_to_downstream_rssi_dbm_samples": [{"t_s": 10, "value": -55.0}, {"t_s": 20, "value": -60.0}]
+        }
+      },
+      "protocol_message": {"advertised_mobility_window": {
+        "speed_samples_mps": [{"t_s": 10, "value": 10.0}, {"t_s": 20, "value": 12.0}],
+        "heading_samples_deg": [{"t_s": 10, "value": 359.0}, {"t_s": 20, "value": 1.0}]
+      }},
+      "other_watchdog_query": {
+        "upstream_sent_counter": 12, "downstream_received_counter": 3,
+        "watchdog_reports": [
+          {"watchdog_id": "synthetic-w1", "packets_overheard_received": 10, "packets_overheard_forwarded": 3,
+           "avg_rssi_from_monitored_node_dbm": -58.0, "report_age_s": 12},
+          {"watchdog_id": "synthetic-w2", "packets_overheard_received": 10, "packets_overheard_forwarded": 3,
+           "avg_rssi_from_monitored_node_dbm": -58.0, "report_age_s": 12}
+        ]
+      }
+    }
+  }}]
+}

@@ -1,0 +1,944 @@
+{
+  "task": "T27",
+  "created_at_utc": "2026-11-23T20:58:34.585369+00:00",
+  "split": "medium_validation",
+  "cases": 1000,
+  "case_ids_sha256": "5da5497268cad8d7ab079a6496d56a44912aa69c08db4d57fc320a6467527089",
+  "common_protocol": {
+    "version": 1,
+    "split": "medium_validation",
+    "methods": [
+      "threshold",
+      "random_forest",
+      "single_agent",
+      "collaborative",
+      "verifier_off"
+    ],
+    "repeats": 1,
+    "origin": "live",
+    "inputs_sha256": {
+      "registry": "d353116b2d3b8fd347ac9c3b6d713fc4aea03a42e480df79f121887ee2cadbfe",
+      "archive": "9728d56ba5da6558a3ae7f92cc14b1b2367e2233b966a39e9cb18911dd44bddd",
+      "workflow": "69facd77afae62f0cdda3b16b2eac5bbb920df9b977f1debf12bb8982f67a089",
+      "policy": "9054a789d4eae716c63a719895024ca4c203fc175ffdead02b1c88fee87fba7e",
+      "threshold": "039b89144e4686da8f010d34f943ee7b6cb325c13f13a0fe3894b008d6e87daf",
+      "rf_config": "7e0eb7cebe363636c6a3557c08af6b78193e64feaddf4cc2117596506532d3a2",
+      "rf_model": "58244d775bcf8abd5eda65f68d573648b7e605e58ee0fe1e0ee784c5260a1f23",
+      "model": "086c41f8a1a4d540860280a831e244c00a5967546c4ca338ef845a74320c72a0",
+      "routing": "4424ed5f7963a92b8df6445809b05a10a2888965714e049c167b585e317686dd",
+      "environment": "60f290c2799d4117390d8e4dcdbd94704d3ec173b739fa75bff25b0349e86ca8"
+    },
+    "contract_sha256": "2b47526cb84102823e76fbdc61bbdc21e69afb6a9046951b13036ba366d887e3",
+    "dependency_lock_sha256": "2ae6ac78ef562502f5125c10dd5d53d83ed86c900b277817b144a541c05eecc0",
+    "runtime": {
+      "python": "3.11.18",
+      "numpy": "2.4.6",
+      "scikit-learn": "1.9.1",
+      "pydantic": "2.14.3",
+      "langgraph": "1.2.21"
+    },
+    "source_sha256": {
+      "__init__.py": "ecb0382fa88adb5012f00c343ae09eaf13833fad9f4534d433d1225f894eb17c",
+      "__main__.py": "0d97943790bfee12e591d1221d0510ff95cc1fc94c87a0003832816454b318d8",
+      "artifacts.py": "f65ef227ed8f4c31bcc120f4131fa5be29fb6b53a2495c37b39dd5438838f855",
+      "baseline.py": "3f71d2c7a86b49f6ab62395669aab811395d239a203807fa367042cdc760fad3",
+      "batch.py": "28e2bb8bc35876fb428f2824f944be2d137c1d086ff23db1094a821ae275e4a4",
+      "batch_score.py": "8dca2c66d69d57d1376018bc93ebd06f8933cc3e7b2f588d199fecd3e285b83f",
+      "collaborate.py": "5820424f481d48f93f32f4719536ea850739fd9b6b3ab71aff07386fe728a4a3",
+      "data.py": "22794247467a3364b3d3b81d4dd3c980e714a1ff2777be9996830a4f82a4b670",
+      "decision.py": "24063e3e426c3e910a25bfba6e6900821333b4bd9dfcefe815b94f9ea227ac53",
+      "diagnose.py": "0381f1f0c4a61d214de0d0415245148784f8e76fa63931f41a3eb7019898459a",
+      "evidence.py": "db78632131102f7248db503153b020d489f49837b289607df3b7574ebbafe59c",
+      "feature_study.py": "36da3d6b7fc2ccd1d46aeaa89b2eb60f2d74fa990fa9c7dd6a76f41faa3fd509",
+      "ledger.py": "920016090b87ed755090266586bcc23f3bcfd897f735b0b27ec0dbb8fc8fe0b0",
+      "ollama.py": "a67d479c6eea290d4622993c26d79008cb8ad6801a7bd1dfa714065f7b61e5cb",
+      "random_forest.py": "8c75aa2f9fcbba9490e270398f5dd625599d7711e11ce072aabd72304e94232c",
+      "review.py": "0bf0db18d9644ba458043e102d2fb8bdca55720539c6a5ea2f461b46968a1416",
+      "rf_baseline.py": "f35975b0d87892f5ada3dc872923d619df64022ec752dd6b97418ea36e1ead9e",
+      "rf_regularization.py": "4ff7d140012d25c3a6344e840bb4b2040f16624b34bf356254a7ba81b22e9d11",
+      "scoring.py": "8b21a0e02234682ebf08758334c875453cd355253138a784c7f3a3c5fcfa4c86",
+      "single.py": "9806d4f29864584fd2a01061353007e366d4a819909bf7e76e93917fd1c165c2",
+      "specialists.py": "104e9f79a4e84e86b0e81f46e9c7bc8a0add855acb57a599f3ec9ea01d5a9d65",
+      "threshold.py": "b8be1a91a0c7b8de374aeb6534e28985fe501b3b65ed82c3312a682b607c7c28",
+      "validation.py": "2863e588e9f17edef00f6de1d224e7dd1e4dd75145cc5549e71916cf267097a0",
+      "workflow.py": "84351ef2ef4430fc6f51ad91efae87c85a58f0d8d0528e2decfa9b4ceba0aae0"
+    },
+    "prompt_sha256": {
+      "correction_v1.txt": "43d71703efc0ae2fd955304a36a119d4714b7749a3dc331e394cfdff7eb7cabb",
+      "correction_v2.txt": "50948568e5e47b66619cf9eb0559aeab3d29c97f4d06793a441d2540fc0ef6c5",
+      "debate_v1.txt": "d62bb5a94b7e161b80a38254da69f686f8d31cb492e719a66a7ef9b3e35fefe1",
+      "single_agent_v1.txt": "06ae6d09e806e3dfad4bac9c28c81b188ff6ec5ea804782a3d20f2e836dcd930",
+      "specialist_v1.txt": "deb93f59b3e02e0d32c081342fe7e3828024c65c2753b756a8a8196fd80de67f",
+      "specialist_v2.txt": "c710fdb1997461fac80015ad8c46d809dab735d15854e2ab79e65394772adf05"
+    },
+    "provider": {
+      "name": "openrouter",
+      "endpoint": "deepinfra/fp8",
+      "source_sha256": {
+        "transport.py": "dc60bc0bf9ba3c09a49b2abe23b48441663d2aedb4622f2f6e679faadf2f49d0",
+        "batch.py": "0ac200649766204933aea80bbc9ef480bb86229907c41321c768fb20c2811370",
+        "check.py": "ebf71ba03d42d9a6ef7308efcc6c88ba7338a3e765bf5101fe43b17112715f57"
+      }
+    }
+  },
+  "shards": [
+    {
+      "directory": "shard_00",
+      "run_id": "T10-20261123T201908366686Z",
+      "protocol_sha256": "43c5a0251c32a75af42d0e4f947f47a80a35b3e2196e7ee7c0f0abbb48b5fd98",
+      "cases": 50,
+      "run_manifest_sha256": "2cc379c92e29ff2be5d72b6c3c5512b0bb2cd9de46dd611984ca619fcc48e1fb",
+      "terminal_set_sha256": "a0a73bdfb73de9028a13b72c6547ed17bd9957c5c6fea9db33385e300dc2946b",
+      "elapsed_s": 2190.8244164169882,
+      "api_usage": {
+        "entries": 684,
+        "http_attempts": 684,
+        "statuses": {
+          "ok": 684
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1960106,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 223025,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1117440,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.1514358916,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_01",
+      "run_id": "T10-20261123T201908084293Z",
+      "protocol_sha256": "68d328031f612ed717ee42fa393fa3b6c7cbbe96d88d14dca30beba29bc1889f",
+      "cases": 50,
+      "run_manifest_sha256": "5eef0cb414749cad40df610a2f70d67ba935db99087eaf2f93d52638a62eadee",
+      "terminal_set_sha256": "2cf452e73d149564ba70cb30c8d397c7d3dd2e0920a9476c7b24830bdbc079a6",
+      "elapsed_s": 2086.178248125012,
+      "api_usage": {
+        "entries": 647,
+        "http_attempts": 647,
+        "statuses": {
+          "ok": 647
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1848495,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 212907,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1052160,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.14372883840000006,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_02",
+      "run_id": "T10-20261123T201908099254Z",
+      "protocol_sha256": "144d2963e96f06b9cf8fb969195d94b3f5a889c7ed4667c311f00424aa801cc0",
+      "cases": 50,
+      "run_manifest_sha256": "a69449a3caa0950c2fc927f4dad86075768111ee63d02e2755a3bfa4a39a285c",
+      "terminal_set_sha256": "6662816ed0bddd313677cb8941c462e92987aee166470f7176b922a2c51a473e",
+      "elapsed_s": 2025.1040306249633,
+      "api_usage": {
+        "entries": 630,
+        "http_attempts": 630,
+        "statuses": {
+          "ok": 630
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1805977,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 209014,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1014912,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.14195832728,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_03",
+      "run_id": "T10-20261123T201908479133Z",
+      "protocol_sha256": "655b45e75c6a1ab3b10b4c675255d7bb32ec59e312703c771d1c4f9a05b54912",
+      "cases": 50,
+      "run_manifest_sha256": "37f3d1d196dd894eaebab2afb6ba7b5c05b84bf023dab0c59002a415bbb25d40",
+      "terminal_set_sha256": "04f888728f31443b3a5056629bba24b604692d4cf74f349c5d5643bebf2bdf2b",
+      "elapsed_s": 2175.533898291993,
+      "api_usage": {
+        "entries": 682,
+        "http_attempts": 682,
+        "statuses": {
+          "ok": 682
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1949203,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 220248,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1115264,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.14975781015999998,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_04",
+      "run_id": "T10-20261123T201908326573Z",
+      "protocol_sha256": "2d034a1a713e30ba1bb6e2c631429a2422cf0c9e86c0b22e5bd18166a781782f",
+      "cases": 50,
+      "run_manifest_sha256": "a40a79c489eb488ce6b23cd83fd1bfe055b82685f444accee8fc841ff566731a",
+      "terminal_set_sha256": "667bc82b489d40290e226a92c689d0005e080aee22db7375cccfc22705bef513",
+      "elapsed_s": 2062.749850500026,
+      "api_usage": {
+        "entries": 634,
+        "http_attempts": 634,
+        "statuses": {
+          "ok": 634
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1805554,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 209995,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1027968,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.14096418392000007,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_05",
+      "run_id": "T10-20261123T201908404696Z",
+      "protocol_sha256": "515ad0b054e8b29e1d2fb5b247b5e144278bed0aa88dfb0ac605704d07f1a0f0",
+      "cases": 50,
+      "run_manifest_sha256": "72009b1ea0ae0379db563879aad9addc54225ee659af717b0d799411a493f21a",
+      "terminal_set_sha256": "27e2c2e9d2d4bf37c43637ded6ba2020484e48c90996af9dfeefdaa27efa4e2e",
+      "elapsed_s": 2082.76338679099,
+      "api_usage": {
+        "entries": 639,
+        "http_attempts": 639,
+        "statuses": {
+          "ok": 639
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1824576,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 212645,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1032576,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.14316940344000004,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_06",
+      "run_id": "T10-20261123T201908415334Z",
+      "protocol_sha256": "b63dd065a1a3587960917704b4f5e780f2403c0d4dbdfb0f68bba69d74997f5d",
+      "cases": 50,
+      "run_manifest_sha256": "74e6be9c5afe892717746ddd2a17e992495cd52e9246ac46ff858c205f46f9eb",
+      "terminal_set_sha256": "32b9c0ffb9b0020258c490fc5162523c380b70ed6b6f0e05f32ec0722b19ae32",
+      "elapsed_s": 2220.4132931670174,
+      "api_usage": {
+        "entries": 689,
+        "http_attempts": 689,
+        "statuses": {
+          "ok": 689
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1982493,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 227040,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1124608,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.1541288375200002,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_07",
+      "run_id": "T10-20261123T201908711823Z",
+      "protocol_sha256": "91000d4b9ed0f3faa30f619fbe7925d77649a0a949187785c9d0dc5a62ba479b",
+      "cases": 50,
+      "run_manifest_sha256": "01c2641e0c8dff45243bfacdf4dbf60669cc139726069705ae582744154f28ca",
+      "terminal_set_sha256": "a000b1e0e28fbbb17980a84028f60edc36a38fb5288d2bef7397c0d601f5764f",
+      "elapsed_s": 2163.6776777080377,
+      "api_usage": {
+        "entries": 670,
+        "http_attempts": 670,
+        "statuses": {
+          "ok": 670
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1926767,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 221277,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1101568,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.14916354992000014,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_08",
+      "run_id": "T10-20261123T201906797584Z",
+      "protocol_sha256": "d1c520302dfdb1ecdf54f3529e2e7aa52f9c83cc73b986d7fb3a01befea22509",
+      "cases": 50,
+      "run_manifest_sha256": "7ee3e6f8d7eed77e59d1ab952b54309c5527baad5f57362794e1c8394b99e919",
+      "terminal_set_sha256": "74f01506834b40ed8890243637e96276c70ad73308a4bf1f5ae4ba4f3179a94b",
+      "elapsed_s": 2185.6859887919854,
+      "api_usage": {
+        "entries": 683,
+        "http_attempts": 683,
+        "statuses": {
+          "ok": 683
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1954054,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 224180,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1116544,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.15126753935999998,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_09",
+      "run_id": "T10-20261123T201908254804Z",
+      "protocol_sha256": "e18c55d6570429ee9e1d42a433d47d1be1b7853f1c100ed2fff21d330f24ba55",
+      "cases": 50,
+      "run_manifest_sha256": "d960783069f2efa6c0434f65f54d6b72333c1433a404579cd5f40174eeb44efd",
+      "terminal_set_sha256": "d8fca0e5c4a288485ceeceda2d97bfe3e815f8de691fc9f8434d68854bc83f8f",
+      "elapsed_s": 2232.68910954101,
+      "api_usage": {
+        "entries": 695,
+        "http_attempts": 695,
+        "statuses": {
+          "ok": 695
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 2000922,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 228254,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1148288,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.15404077471999997,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_10",
+      "run_id": "T10-20261123T201908654094Z",
+      "protocol_sha256": "4a864ee8bb6c57b06591edf07eaa0bbbbd5980bcbab2e1284a1341ba309ae8f8",
+      "cases": 50,
+      "run_manifest_sha256": "516fdb973b7ed5263af9daa4f987b58a6a1f64adf3453ba63bc4c8d9596ab29e",
+      "terminal_set_sha256": "93362a729d06f2c1fa9eebe4cc8a1a3ac31d969162dea30a59997096f636db5a",
+      "elapsed_s": 2170.828598291031,
+      "api_usage": {
+        "entries": 674,
+        "http_attempts": 674,
+        "statuses": {
+          "ok": 674
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1936098,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 222372,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1104896,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.15008355824000016,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_11",
+      "run_id": "T10-20261123T201908472622Z",
+      "protocol_sha256": "871b71d792bf74359edece0e14af7d75f841caf125ac4ceefeef7d1e85394b6c",
+      "cases": 50,
+      "run_manifest_sha256": "dd24068905e6a742900d9b576883bda7be60830cd6dcf00f73ed1915b6b1600d",
+      "terminal_set_sha256": "34c3f3834b9b08597d4772a93ec91386051d0f21f228a93a9e9dd896e2eb36d2",
+      "elapsed_s": 2202.666724999959,
+      "api_usage": {
+        "entries": 686,
+        "http_attempts": 686,
+        "statuses": {
+          "ok": 686
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1966774,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 224592,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1130112,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.15134545327999993,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_12",
+      "run_id": "T10-20261123T201908717885Z",
+      "protocol_sha256": "d48d96c0e80b3c8a719df90cebb70925e1b9a5a16339ead7d17fb70a52b5db76",
+      "cases": 50,
+      "run_manifest_sha256": "dce7da8444e8050f7621c1991b51e4ec4604f0c14cb3d7dfd19311d8ed0c2ea6",
+      "terminal_set_sha256": "b1f9b18a42eb57b24180dfac31e0854682fdcde1d108e96210e152ca4f9ee4b3",
+      "elapsed_s": 2139.8043020839687,
+      "api_usage": {
+        "entries": 659,
+        "http_attempts": 659,
+        "statuses": {
+          "ok": 659
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1875734,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 219347,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1065344,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.1470383493600002,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_13",
+      "run_id": "T10-20261123T201908493065Z",
+      "protocol_sha256": "f2058632c285750aa792a220fd9e702e271e0415b9d34a1488547d42f6b16dfe",
+      "cases": 50,
+      "run_manifest_sha256": "375665e1b019df124c15351b8e7c892e5d01cb81f772313a6b62d2ade61aa31e",
+      "terminal_set_sha256": "2dc0d0bcf715a8238ac46fd378fdcdaea52ebfaf674713017e6593269f81dddc",
+      "elapsed_s": 2174.518396917032,
+      "api_usage": {
+        "entries": 683,
+        "http_attempts": 683,
+        "statuses": {
+          "ok": 683
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1964326,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 222115,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1120640,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.15127771959999992,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_14",
+      "run_id": "T10-20261123T201908377807Z",
+      "protocol_sha256": "cd5a9cd362651e4d885d142551120243954b25b6277a89757caedb5970d29d1b",
+      "cases": 50,
+      "run_manifest_sha256": "4f136ccecb4f7239731ae4a59bda6c61bcc497fdb4e70005fb834bd14038d6f9",
+      "terminal_set_sha256": "ed5ebc391e785aaf02cd6b860e2bd5a059ae304fb0bed218c202b347e36832df",
+      "elapsed_s": 2149.9137323329924,
+      "api_usage": {
+        "entries": 662,
+        "http_attempts": 662,
+        "statuses": {
+          "ok": 662
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1904087,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 220217,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1080064,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.14867344015999995,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_15",
+      "run_id": "T10-20261123T201908390305Z",
+      "protocol_sha256": "9b59467fe18945896ff4cd92fab89f6a28aeb251ff13365dd4444106b67ac167",
+      "cases": 50,
+      "run_manifest_sha256": "7d11778e2ad7db50fd22fbc83344465d68cfa3d11b690570f9909c8b5ef819d1",
+      "terminal_set_sha256": "8faef86f6a67dbe827b77803140719a2e4f9c2686c17235e7ac19524168d4746",
+      "elapsed_s": 2094.2009248340037,
+      "api_usage": {
+        "entries": 658,
+        "http_attempts": 658,
+        "statuses": {
+          "ok": 658
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1884476,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 214631,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1069696,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.14609486024000015,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_16",
+      "run_id": "T10-20261123T201908201913Z",
+      "protocol_sha256": "d0789713146fe65cdd8b14ac9a9a39706ec24583f0308d476d52d565cb742eea",
+      "cases": 50,
+      "run_manifest_sha256": "c7061df8319ce9d8e610aca3cec4e731afabd45d2aaacb5a8ff0c856a7605c61",
+      "terminal_set_sha256": "5c2487e3021ed76a037912797559bd4b9bf228d1ee3e356f1fa911a786bec37b",
+      "elapsed_s": 2316.800521917001,
+      "api_usage": {
+        "entries": 720,
+        "http_attempts": 720,
+        "statuses": {
+          "ok": 720
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 2070265,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 235922,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1193344,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.15880775736,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_17",
+      "run_id": "T10-20261123T201908424904Z",
+      "protocol_sha256": "832bc0ecec00cd297be29af4c1f18dbae7d36c26236518fead2d5636bdd4cd86",
+      "cases": 50,
+      "run_manifest_sha256": "5bbb429e721f5c94bfb7bb6762548855ce05f2cac42eb61ccf3ee5582177fb90",
+      "terminal_set_sha256": "420cdefb9ec00bc1f4cbfcdd71d2b950af96b3fa33e39ffe50647fd55573b08f",
+      "elapsed_s": 2343.1169442500104,
+      "api_usage": {
+        "entries": 738,
+        "http_attempts": 738,
+        "statuses": {
+          "ok": 738
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 2107254,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 237062,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1218688,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.16035863872,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_18",
+      "run_id": "T10-20261123T201908716490Z",
+      "protocol_sha256": "6f448ee6f873f4f70d5fb729ef7c3119bbc6acdad9e618616dba845cad124dd6",
+      "cases": 50,
+      "run_manifest_sha256": "ff3cb0a3d7e712bac208509c52c3367f4e0e8be779f5275b915b03467f211285",
+      "terminal_set_sha256": "fdd5ce2d6387149ec93b81cf7e230ce2ac8afac99fe33832a5ac3edb0247d08f",
+      "elapsed_s": 2057.1352117089555,
+      "api_usage": {
+        "entries": 639,
+        "http_attempts": 639,
+        "statuses": {
+          "ok": 639
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 1844483,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 210515,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1042816,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.14352065504000017,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_19",
+      "run_id": "T10-20261123T201908537713Z",
+      "protocol_sha256": "b5ec436e71cf1a4d7bb52a2e472975975863d6be71fffffae335d8c3e508f10e",
+      "cases": 50,
+      "run_manifest_sha256": "0946b7876777d9f33bd37cf0f11af3d7300714fd83d488b68b16b817be2dbd4c",
+      "terminal_set_sha256": "126c51e5fb088953c278b06292f6a7932057f72e83c097e2cd97718e1ce3f373",
+      "elapsed_s": 2234.3800198749523,
+      "api_usage": {
+        "entries": 698,
+        "http_attempts": 698,
+        "statuses": {
+          "ok": 698
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 2000866,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 228468,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 1153536,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.15359932783999988,
+          "unmeasured_calls": 0
+        }
+      }
+    }
+  ],
+  "expected_predictions": 5000,
+  "archive_sha256": "9728d56ba5da6558a3ae7f92cc14b1b2367e2233b966a39e9cb18911dd44bddd",
+  "scorer_sha256": "8b21a0e02234682ebf08758334c875453cd355253138a784c7f3a3c5fcfa4c86",
+  "tool_sha256": "cbdbef3b96cac20847d8e6df8dc70f39772bdc5885a001d6a165404b59bdc9a5",
+  "artifacts_sha256": {
+    "collaborative/rep_000/metrics.json": "e7249b06096e355d789e9554e655bddb74ed4c053fbdc82565d4ea1252fe07a7",
+    "collaborative/rep_000/scored_cases.jsonl": "d10549a09d562fbee352d83ae1975257ed4073cf4b5893c5f7ce2306c5d9c216",
+    "predictions.jsonl": "63c2dabfd3465a1b8354eed9eb378d95f864e42cf840748ee2fbe432dd64184e",
+    "random_forest/rep_000/metrics.json": "aa50cfc5de2a4ae18f7ba91d9ecb4fa50afe0df76dbe613fce331073516b9a10",
+    "random_forest/rep_000/scored_cases.jsonl": "431e5c03c6199f0048be6df35c9f9404c754aeaef9b71d1a014317fb69fcd5b1",
+    "single_agent/rep_000/metrics.json": "a9a537980f1286e263ed160524a7eb26119b92bbeeb4e0684a65a2e4eb1fab8c",
+    "single_agent/rep_000/scored_cases.jsonl": "0f0fec2f664e1ce2846bcaf77b7e2625dc023625da53fbe2de76ffef75741f63",
+    "summary.json": "35dbf2c1f29d9cc12837c64e251fc23c0563e591a4beaeb9bed2f0e3d52927ec",
+    "threshold/rep_000/metrics.json": "2e7e91eaa07ded5753e2a9aae93bf003cfd3b4389b88183691bd7014cc769af8",
+    "threshold/rep_000/scored_cases.jsonl": "124783dc50ec3ba7424d92506562535efe94965ad99252ab927008bcc5a05de3",
+    "verifier_off/rep_000/metrics.json": "f47ad317cd243bc899d72dc27c63cdc765a9e43fd48f424b3d93d4616d9bee74",
+    "verifier_off/rep_000/scored_cases.jsonl": "6ab14d97307324c466a146e64c1d56ab49e852894d0ceeb7b674a73e843bc4fe"
+  }
+}

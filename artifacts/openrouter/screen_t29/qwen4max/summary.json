@@ -1,0 +1,148 @@
+[
+  {
+    "method": "threshold",
+    "repetition": 0,
+    "macro_f1": 0.49170437405731526,
+    "accuracy": {
+      "numerator": 42,
+      "denominator": 61,
+      "value": 0.6885245901639344
+    },
+    "false_accusation_rate": {
+      "numerator": 0,
+      "denominator": 30,
+      "value": 0.0
+    },
+    "missed_detection_rate": {
+      "numerator": 9,
+      "denominator": 21,
+      "value": 0.42857142857142855
+    },
+    "coverage": {
+      "numerator": 61,
+      "denominator": 61,
+      "value": 1.0
+    },
+    "insufficient_evidence_rate": {
+      "numerator": 0,
+      "denominator": 61,
+      "value": 0.0
+    },
+    "failure_rate": {
+      "numerator": 0,
+      "denominator": 61,
+      "value": 0.0
+    },
+    "failure_reasons": {}
+  },
+  {
+    "method": "random_forest",
+    "repetition": 0,
+    "macro_f1": 1.0,
+    "accuracy": {
+      "numerator": 61,
+      "denominator": 61,
+      "value": 1.0
+    },
+    "false_accusation_rate": {
+      "numerator": 0,
+      "denominator": 30,
+      "value": 0.0
+    },
+    "missed_detection_rate": {
+      "numerator": 0,
+      "denominator": 21,
+      "value": 0.0
+    },
+    "coverage": {
+      "numerator": 51,
+      "denominator": 61,
+      "value": 0.8360655737704918
+    },
+    "insufficient_evidence_rate": {
+      "numerator": 10,
+      "denominator": 61,
+      "value": 0.16393442622950818
+    },
+    "failure_rate": {
+      "numerator": 0,
+      "denominator": 61,
+      "value": 0.0
+    },
+    "failure_reasons": {}
+  },
+  {
+    "method": "single_agent",
+    "repetition": 0,
+    "macro_f1": 0.20657782563826443,
+    "accuracy": {
+      "numerator": 8,
+      "denominator": 61,
+      "value": 0.13114754098360656
+    },
+    "false_accusation_rate": {
+      "numerator": 0,
+      "denominator": 30,
+      "value": 0.0
+    },
+    "missed_detection_rate": {
+      "numerator": 19,
+      "denominator": 21,
+      "value": 0.9047619047619048
+    },
+    "coverage": {
+      "numerator": 6,
+      "denominator": 61,
+      "value": 0.09836065573770492
+    },
+    "insufficient_evidence_rate": {
+      "numerator": 9,
+      "denominator": 61,
+      "value": 0.14754098360655737
+    },
+    "failure_rate": {
+      "numerator": 46,
+      "denominator": 61,
+      "value": 0.7540983606557377
+    },
+    "failure_reasons": {
+      "output_limit": 46
+    }
+  },
+  {
+    "method": "collaborative",
+    "repetition": 0,
+    "macro_f1": 0.27595628415300544,
+    "accuracy": {
+      "numerator": 20,
+      "denominator": 61,
+      "value": 0.32786885245901637
+    },
+    "false_accusation_rate": {
+      "numerator": 0,
+      "denominator": 30,
+      "value": 0.0
+    },
+    "missed_detection_rate": {
+      "numerator": 21,
+      "denominator": 21,
+      "value": 1.0
+    },
+    "coverage": {
+      "numerator": 10,
+      "denominator": 61,
+      "value": 0.16393442622950818
+    },
+    "insufficient_evidence_rate": {
+      "numerator": 51,
+      "denominator": 61,
+      "value": 0.8360655737704918
+    },
+    "failure_rate": {
+      "numerator": 0,
+      "denominator": 61,
+      "value": 0.0
+    },
+    "failure_reasons": {}
+  }
+]

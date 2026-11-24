@@ -1,0 +1,1965 @@
+{
+  "task": "T27",
+  "phase": "1 and 2",
+  "recorded_dubai_date": "2026-11-23",
+  "operator": "Claude Code assisting the user (git: moeMohammad)",
+  "base_git_revision": "e46b0ee821a3ff6df3b66d03f245e788f8004ff9",
+  "branch": "api",
+  "committed": false,
+  "machine": "macOS, CPython 3.11.18 venv created with uv from requirements.txt",
+  "scope": "Transport, preflight, single-case runner, batch wrapper over the unchanged runner, and evaluation-side merge/compare. All outside iov_diagnosis.",
+  "checks": [
+    {
+      "name": "new_tests",
+      "command": ".venv/bin/python -m unittest discover -s tests -p test_openrouter.py",
+      "result": "10 tests, OK",
+      "network": false
+    },
+    {
+      "name": "full_suite_symlink_free_tmpdir",
+      "command": "TMPDIR=<resolved path> .venv/bin/python -m unittest discover -s tests",
+      "result": "151 tests, OK"
+    },
+    {
+      "name": "full_suite_default_macos_tmpdir",
+      "command": ".venv/bin/python -m unittest discover -s tests",
+      "result": "151 tests, 5 errors, all in test_protocol",
+      "note": "The same 5 errors occur at the base revision before any T27 file exists (141 tests, 5 errors). macOS temp paths resolve /var to /private/var and a relative-path check in the protocol tooling then fails. Not changed here."
+    },
+    {
+      "name": "existing_files_unchanged",
+      "command": "git diff --stat main -- iov_diagnosis prompts requirements.txt requirements.in scripts configs/diagnosis.json configs/orchestration.json configs/batch.json configs/decision_policy.json configs/specialists.json configs/local.json configs/experiment_plan.json",
+      "result": "empty"
+    },
+    {
+      "name": "live_preflight_listing_and_key",
+      "command": ".venv/bin/python -m iov_openrouter.check --output artifacts/local/openrouter-listing-20261123.json",
+      "result": "ready",
+      "openrouter_status": "model_available",
+      "checks": {
+        "model_listed": true,
+        "canonical_slug_accepted": true,
+        "reasoning_can_be_disabled": true,
+        "endpoint_listed": true,
+        "provider_name_matches": true,
+        "quantization_matches": true,
+        "endpoint_supports_parameters": true,
+        "key_accepted": true
+      },
+      "endpoint": {
+        "tag": "deepinfra/fp8",
+        "provider_name": "DeepInfra",
+        "quantization": "fp8"
+      },
+      "record_sha256": "752015a25ec530b92d66296c9f653dfdbab688904cfd522799f27ec5a9d1c85d",
+      "note": "Two public listing requests and one key-status request. No inference, no billed call, no course data. The record stays under ignored artifacts/local."
+    },
+    {
+      "name": "key_absent_from_new_files",
+      "result": "passed",
+      "note": "Checked the preflight record, package, tests and specification for the key value without printing it."
+    }
+  ],
+  "not_done": [
+    "T13 v2 signature-compatibility recheck on the machine holding that bundle (no hashed file changed)",
+    "Any test partition (refused by design before the T13 freeze)",
+    "A matched large-sample local-model comparison: the local model has no committed result on these 1,000 cases"
+  ],
+  "known_incompatibility": "scripts/demo.py standalone replay requires task == 'T09' and refuses T27 bundles. The demo tool was not changed.",
+  "files_sha256": {
+    "iov_openrouter/__init__.py": "5535bd79cb6c82d2e5c77ef8a33efcf5cee68654775064ef6013be3d256dc6be",
+    "iov_openrouter/transport.py": "dc60bc0bf9ba3c09a49b2abe23b48441663d2aedb4622f2f6e679faadf2f49d0",
+    "iov_openrouter/check.py": "ebf71ba03d42d9a6ef7308efcc6c88ba7338a3e765bf5101fe43b17112715f57",
+    "iov_openrouter/run.py": "8b81b881c43e04b924eb0705ec3669ed1824c5e7e9a077d8c971b650de259506",
+    "iov_openrouter/batch.py": "0ac200649766204933aea80bbc9ef480bb86229907c41321c768fb20c2811370",
+    "iov_openrouter/merge.py": "cbdbef3b96cac20847d8e6df8dc70f39772bdc5885a001d6a165404b59bdc9a5",
+    "iov_openrouter/compare.py": "c8ae776bf25e5bfaf6f7eae1d463a2349be83956d475ea9a8bf3181c8217fd14",
+    "iov_openrouter/synthetic_window.json": "7587c446e3fc219045b092322d1785ef3b5eabf80b1a5fa5d3ef7b5e58e05190",
+    "configs/openrouter_diagnosis.json": "086c41f8a1a4d540860280a831e244c00a5967546c4ca338ef845a74320c72a0",
+    "configs/openrouter_routing.json": "4424ed5f7963a92b8df6445809b05a10a2888965714e049c167b585e317686dd",
+    "tests/test_openrouter.py": "be469dbc8589fb4d0fd6f8e0fd731fd26e66f92707b4253e79edeb963a795dce"
+  },
+  "live_24_november_dubai": {
+    "authorization": "The user approved the billed smoke calls and sending training case MEDIUM_01210 to OpenRouter and the pinned provider (chat, 24 November Dubai). No other case was sent.",
+    "git_revision": "e46b0ee821a3ff6df3b66d03f245e788f8004ff9",
+    "working_tree": "uncommitted T27 files; their hashes are in files_sha256 and in every run manifest's source_sha256",
+    "archive": {
+      "path": "artifacts/local/Monitoring-Dataset-rezipped.zip",
+      "sha256": "9728d56ba5da6558a3ae7f92cc14b1b2367e2233b966a39e9cb18911dd44bddd",
+      "note": "Re-zipped from the extracted folder because the original zip is not on this machine. All six members match the audited partition hashes and row counts; the zip's own hash differs from the audited archive hash 2ae21b0c...d3d9c."
+    },
+    "preflight": {
+      "command": ".venv/bin/python -m iov_openrouter.check --output artifacts/local/openrouter-environment-20261124a.json --inference",
+      "status": "ready",
+      "openrouter_status": "inference_verified",
+      "checks": {
+        "model_listed": true,
+        "canonical_slug_accepted": true,
+        "reasoning_can_be_disabled": true,
+        "endpoint_listed": true,
+        "provider_name_matches": true,
+        "quantization_matches": true,
+        "endpoint_supports_parameters": true,
+        "key_accepted": true,
+        "status_reply": true,
+        "specialist_schema_completed": true,
+        "single_agent_schema_completed": true,
+        "no_reasoning_tokens": true
+      },
+      "smoke": {
+        "status_reply": {
+          "status": "ok",
+          "done_reason": "stop"
+        },
+        "specialist_report": {
+          "status": "completed",
+          "error": null,
+          "prompt_tokens": 1713,
+          "completion_tokens": 316
+        },
+        "single_agent_report": {
+          "status": "completed",
+          "error": null,
+          "prompt_tokens": 5360,
+          "completion_tokens": 654
+        }
+      },
+      "usage": {
+        "entries": 3,
+        "http_attempts": 3,
+        "statuses": {
+          "ok": 3
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 7086,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 976,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.000981372,
+          "unmeasured_calls": 0
+        }
+      },
+      "record_sha256": "60f290c2799d4117390d8e4dcdbd94704d3ec173b739fa75bff25b0349e86ca8",
+      "course_data_sent": false
+    },
+    "observed": {
+      "strict_json_schema_accepted_unmodified": true,
+      "returned_model_name": "deepseek/deepseek-v4.1-flash-1017",
+      "provider_name": "DeepInfra",
+      "reasoning_tokens": 0,
+      "data_collection_deny_keeps_endpoint_eligible": true,
+      "largest_prompt_tokens_single_agent": 6955,
+      "local_prompt_bound_num_ctx": 8192
+    },
+    "case_runs": {
+      "split": "medium_train",
+      "case_id": "MEDIUM_01210",
+      "runs": {
+        "specialist": {
+          "run_id": "T27-20261123T200005043855Z",
+          "command": "-m iov_openrouter.run specialist --role congestion --archive artifacts/local/Monitoring-Dataset-rezipped.zip --case-id MEDIUM_01210 --environment artifacts/local/openrouter-environment-20261124a.json --allow-data-egress --output-dir artifacts/local/T27-MEDIUM_01210-specialist",
+          "execution_status": "completed",
+          "diagnosis": null,
+          "agent_calls": 1,
+          "runtime_s": 4.67,
+          "prompt_tokens": 1978,
+          "completion_tokens": 307,
+          "reasoning_tokens": 0,
+          "cached_tokens": 1024,
+          "api_cost_usd": 0.000187,
+          "providers": [
+            "DeepInfra"
+          ],
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "run_manifest_sha256": "f6db682bab04795684f20aa9387e0fc368af90fa104516bc6c449ab5fd7cece1",
+          "call_log_sha256": "1f95b5c78d71c05192b84538a453759d7b3712b0136170b21c18a540dabbcd5f",
+          "local_dir": "artifacts/local/T27-MEDIUM_01210-specialist"
+        },
+        "specialists": {
+          "run_id": "T27-20261123T200012621070Z",
+          "command": "-m iov_openrouter.run specialists --archive artifacts/local/Monitoring-Dataset-rezipped.zip --case-id MEDIUM_01210 --environment artifacts/local/openrouter-environment-20261124a.json --allow-data-egress --output-dir artifacts/local/T27-MEDIUM_01210-specialists",
+          "execution_status": "completed",
+          "diagnosis": null,
+          "agent_calls": 4,
+          "runtime_s": 15.48,
+          "prompt_tokens": 10438,
+          "completion_tokens": 1254,
+          "reasoning_tokens": 0,
+          "cached_tokens": 1920,
+          "api_cost_usd": 0.001209,
+          "providers": [
+            "DeepInfra"
+          ],
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "run_manifest_sha256": "6348125bf186077684052a34b89e56345c976a99c731f0cee2c15038b082a1d3",
+          "call_log_sha256": "4f57325c0aa0980858f44c7d9f31ecfe19b85b4c6c5420fbcc59dda604beacf6",
+          "local_dir": "artifacts/local/T27-MEDIUM_01210-specialists"
+        },
+        "collaborate": {
+          "run_id": "T27-20261123T200031024074Z",
+          "command": "-m iov_openrouter.run collaborate --archive artifacts/local/Monitoring-Dataset-rezipped.zip --case-id MEDIUM_01210 --environment artifacts/local/openrouter-environment-20261124a.json --allow-data-egress --output-dir artifacts/local/T27-MEDIUM_01210-collaborate",
+          "execution_status": "completed",
+          "diagnosis": "benign",
+          "agent_calls": 8,
+          "runtime_s": 33.21,
+          "prompt_tokens": 23578,
+          "completion_tokens": 2478,
+          "reasoning_tokens": 0,
+          "cached_tokens": 13696,
+          "api_cost_usd": 0.001737,
+          "providers": [
+            "DeepInfra"
+          ],
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "run_manifest_sha256": "3262b60136b6b9ebaabf3e3ed4e073cc860f82989d8bd4e552c998d79dd80819",
+          "call_log_sha256": "16f3ef8a3e67bc1154e05fe2dd0462154535f0fd835067d4e463f5bdf728e964",
+          "local_dir": "artifacts/local/T27-MEDIUM_01210-collaborate"
+        },
+        "verifier_off": {
+          "run_id": "T27-20261123T200107381957Z",
+          "command": "-m iov_openrouter.run collaborate --verifier-off --archive artifacts/local/Monitoring-Dataset-rezipped.zip --case-id MEDIUM_01210 --environment artifacts/local/openrouter-environment-20261124a.json --allow-data-egress --output-dir artifacts/local/T27-MEDIUM_01210-verifier_off",
+          "execution_status": "completed",
+          "diagnosis": "benign",
+          "agent_calls": 4,
+          "runtime_s": 17.52,
+          "prompt_tokens": 10490,
+          "completion_tokens": 1280,
+          "reasoning_tokens": 0,
+          "cached_tokens": 10240,
+          "api_cost_usd": 0.000431,
+          "providers": [
+            "DeepInfra"
+          ],
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "run_manifest_sha256": "7b531a18fa5ee66daad397c5ad72856b5b3662028c3099208e36996ebceefc60",
+          "call_log_sha256": "9bd06340ac611f8df2c9b2c0e3244586eebb8897343a2a9116da089b69b79546",
+          "local_dir": "artifacts/local/T27-MEDIUM_01210-verifier_off"
+        },
+        "single": {
+          "run_id": "T27-20261123T200127798722Z",
+          "command": "-m iov_openrouter.run single --archive artifacts/local/Monitoring-Dataset-rezipped.zip --case-id MEDIUM_01210 --environment artifacts/local/openrouter-environment-20261124a.json --allow-data-egress --output-dir artifacts/local/T27-MEDIUM_01210-single",
+          "execution_status": "completed",
+          "diagnosis": "insufficient_evidence",
+          "agent_calls": 1,
+          "runtime_s": 9.18,
+          "prompt_tokens": 6955,
+          "completion_tokens": 834,
+          "reasoning_tokens": 0,
+          "cached_tokens": 512,
+          "api_cost_usd": 0.000878,
+          "providers": [
+            "DeepInfra"
+          ],
+          "returned_models": [
+            "deepseek/deepseek-v4.1-flash-1017"
+          ],
+          "run_manifest_sha256": "3cccba3b535cbfd47f69cf1185c1c61802b8e647eb04c4a7b49bd58369ab0ebb",
+          "call_log_sha256": "55e3197dfa62a4a87dee71371385221adc525b7e727cdcff4abc76cca272ed6d",
+          "local_dir": "artifacts/local/T27-MEDIUM_01210-single"
+        }
+      },
+      "total_api_cost_usd": 0.004442,
+      "note": "One case, one run per mode. Structural acceptance only: not a quality, repeatability or timing measurement. No label or scorer was consulted."
+    },
+    "server_free_replay": {
+      "command": ".venv/bin/python -m iov_diagnosis.review --archive artifacts/local/Monitoring-Dataset-rezipped.zip --split medium_train --case-id MEDIUM_01210 --reports artifacts/local/T27-MEDIUM_01210-specialists/reports.json --output artifacts/local/T27-MEDIUM_01210-specialists-review.json",
+      "exit_code": 0,
+      "decision": "benign"
+    },
+    "failure_path": {
+      "input": "synthetic preflight window, deliberately unknown model id",
+      "http_status": 400,
+      "execution_status": "service_error",
+      "http_attempts": 1,
+      "report": null,
+      "trace_sha256": "515ae6993e95e2c3d29dd1682a419a4ab0d05c30a5031765e31b1c084e09cc0d",
+      "note": "OpenRouter answers an unknown model id with HTTP 400, not 404, so the status is service_error rather than model_unavailable."
+    },
+    "demo_replay": {
+      "command": ".venv/bin/python scripts/demo.py replay --run-dir artifacts/local/T27-MEDIUM_01210-collaborate --output-dir artifacts/local/T27-demo-replay-attempt",
+      "result": "refused: Expected a committed T09 collaborative bundle; no export created"
+    }
+  },
+  "batch_24_november_dubai": {
+    "authorization": "The user's goal instruction: run the whole pipeline and report how the API model compares with the local model and the random forest.",
+    "tests": {
+      "command": "TMPDIR=<resolved path> .venv/bin/python -m unittest discover -s tests",
+      "result": "see final_test_run"
+    },
+    "pilot": {
+      "split": "medium_train",
+      "design": "the 13 fixed T10/T12 windows, five methods, two LLM repetitions, four parallel shards; same scope as the local run T10-20261116T132838750173Z",
+      "command": "artifacts/local/T27-pilot/launch.sh (python -m iov_openrouter.batch per shard), then python -m iov_openrouter.merge and python -m iov_openrouter.compare",
+      "shards": 4,
+      "run_ids": [
+        "T10-20261123T201252350903Z",
+        "T10-20261123T201252374699Z",
+        "T10-20261123T201252365053Z",
+        "T10-20261123T201252342257Z"
+      ],
+      "cases": 13,
+      "predictions": 104,
+      "http_calls": 318,
+      "call_statuses": {
+        "ok": 318
+      },
+      "api_cost_usd": 0.054,
+      "prompt_tokens": 917148,
+      "completion_tokens": 106802,
+      "reasoning_tokens": 0,
+      "cached_tokens": 707328,
+      "providers": [
+        "DeepInfra"
+      ],
+      "returned_models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "shard_wall_s": [
+        329,
+        316,
+        270,
+        285
+      ],
+      "merge_manifest_sha256": "51183b712dfdeeede0c31fe947f84de140060acac8f831d1541440f6cefb936b",
+      "summary": [
+        {
+          "method": "threshold",
+          "repetition": 0,
+          "macro_f1": 0.5,
+          "accuracy": {
+            "numerator": 9,
+            "denominator": 13,
+            "value": 0.6923076923076923
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "coverage": {
+            "numerator": 13,
+            "denominator": 13,
+            "value": 1.0
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 0,
+            "denominator": 13,
+            "value": 0.0
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 13,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "random_forest",
+          "repetition": 0,
+          "macro_f1": 1.0,
+          "accuracy": {
+            "numerator": 13,
+            "denominator": 13,
+            "value": 1.0
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0
+          },
+          "coverage": {
+            "numerator": 11,
+            "denominator": 13,
+            "value": 0.8461538461538461
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 2,
+            "denominator": 13,
+            "value": 0.15384615384615385
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 13,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "single_agent",
+          "repetition": 0,
+          "macro_f1": 0.2828282828282828,
+          "accuracy": {
+            "numerator": 4,
+            "denominator": 13,
+            "value": 0.3076923076923077
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "coverage": {
+            "numerator": 4,
+            "denominator": 13,
+            "value": 0.3076923076923077
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 9,
+            "denominator": 13,
+            "value": 0.6923076923076923
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 13,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "single_agent",
+          "repetition": 1,
+          "macro_f1": 0.3611111111111111,
+          "accuracy": {
+            "numerator": 5,
+            "denominator": 13,
+            "value": 0.38461538461538464
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "coverage": {
+            "numerator": 3,
+            "denominator": 13,
+            "value": 0.23076923076923078
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 10,
+            "denominator": 13,
+            "value": 0.7692307692307693
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 13,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "collaborative",
+          "repetition": 0,
+          "macro_f1": 0.5499999999999999,
+          "accuracy": {
+            "numerator": 7,
+            "denominator": 13,
+            "value": 0.5384615384615384
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "coverage": {
+            "numerator": 5,
+            "denominator": 13,
+            "value": 0.38461538461538464
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 8,
+            "denominator": 13,
+            "value": 0.6153846153846154
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 13,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "collaborative",
+          "repetition": 1,
+          "macro_f1": 0.46296296296296297,
+          "accuracy": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.46153846153846156
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "coverage": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.46153846153846156
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 7,
+            "denominator": 13,
+            "value": 0.5384615384615384
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 13,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "verifier_off",
+          "repetition": 0,
+          "macro_f1": 0.46296296296296297,
+          "accuracy": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.46153846153846156
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "coverage": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.46153846153846156
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 7,
+            "denominator": 13,
+            "value": 0.5384615384615384
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 13,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "verifier_off",
+          "repetition": 1,
+          "macro_f1": 0.46296296296296297,
+          "accuracy": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.46153846153846156
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "coverage": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.46153846153846156
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 7,
+            "denominator": 13,
+            "value": 0.5384615384615384
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 13,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        }
+      ]
+    },
+    "validation": {
+      "split": "medium_validation",
+      "design": "all 1,000 cases in file order, five methods, one repetition, 20 contiguous shards of 50 in parallel",
+      "declaration": "artifacts/openrouter/validation_declaration.json",
+      "declaration_sha256": "6207f5bf6af1699452b76bf73d17d46e171531fb11045b6c95f1480736ca2fa4",
+      "command": "artifacts/local/T27-validation/launch.sh 00 .. 19, then python -m iov_openrouter.merge --expected-cases and python -m iov_openrouter.compare",
+      "integrity_check": "re-run random forest 0.911633 (920/1000, FA 12/501) and threshold 0.480979 (681/1000) equal the repository's recorded validation metrics",
+      "shards": 20,
+      "run_ids": [
+        "T10-20261123T201908366686Z",
+        "T10-20261123T201908084293Z",
+        "T10-20261123T201908099254Z",
+        "T10-20261123T201908479133Z",
+        "T10-20261123T201908326573Z",
+        "T10-20261123T201908404696Z",
+        "T10-20261123T201908415334Z",
+        "T10-20261123T201908711823Z",
+        "T10-20261123T201906797584Z",
+        "T10-20261123T201908254804Z",
+        "T10-20261123T201908654094Z",
+        "T10-20261123T201908472622Z",
+        "T10-20261123T201908717885Z",
+        "T10-20261123T201908493065Z",
+        "T10-20261123T201908377807Z",
+        "T10-20261123T201908390305Z",
+        "T10-20261123T201908201913Z",
+        "T10-20261123T201908424904Z",
+        "T10-20261123T201908716490Z",
+        "T10-20261123T201908537713Z"
+      ],
+      "cases": 1000,
+      "predictions": 5000,
+      "http_calls": 13470,
+      "call_statuses": {
+        "ok": 13470
+      },
+      "api_cost_usd": 2.9904,
+      "prompt_tokens": 38612510,
+      "completion_tokens": 4423826,
+      "reasoning_tokens": 0,
+      "cached_tokens": 22030464,
+      "providers": [
+        "DeepInfra"
+      ],
+      "returned_models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "shard_wall_s": [
+        2191,
+        2086,
+        2025,
+        2176,
+        2063,
+        2083,
+        2220,
+        2164,
+        2186,
+        2233,
+        2171,
+        2203,
+        2140,
+        2175,
+        2150,
+        2094,
+        2317,
+        2343,
+        2057,
+        2234
+      ],
+      "merge_manifest_sha256": "0f390feb796f8b37d435e15565be28abf4c21b3875a1a22016dc10517207c236",
+      "summary": [
+        {
+          "method": "threshold",
+          "repetition": 0,
+          "macro_f1": 0.48097858282382705,
+          "accuracy": {
+            "numerator": 681,
+            "denominator": 1000,
+            "value": 0.681
+          },
+          "false_accusation_rate": {
+            "numerator": 12,
+            "denominator": 501,
+            "value": 0.023952095808383235
+          },
+          "missed_detection_rate": {
+            "numerator": 142,
+            "denominator": 334,
+            "value": 0.4251497005988024
+          },
+          "coverage": {
+            "numerator": 1000,
+            "denominator": 1000,
+            "value": 1.0
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "random_forest",
+          "repetition": 0,
+          "macro_f1": 0.911632514882479,
+          "accuracy": {
+            "numerator": 920,
+            "denominator": 1000,
+            "value": 0.92
+          },
+          "false_accusation_rate": {
+            "numerator": 12,
+            "denominator": 501,
+            "value": 0.023952095808383235
+          },
+          "missed_detection_rate": {
+            "numerator": 36,
+            "denominator": 334,
+            "value": 0.10778443113772455
+          },
+          "coverage": {
+            "numerator": 860,
+            "denominator": 1000,
+            "value": 0.86
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 140,
+            "denominator": 1000,
+            "value": 0.14
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "single_agent",
+          "repetition": 0,
+          "macro_f1": 0.3154966959471352,
+          "accuracy": {
+            "numerator": 315,
+            "denominator": 1000,
+            "value": 0.315
+          },
+          "false_accusation_rate": {
+            "numerator": 1,
+            "denominator": 501,
+            "value": 0.001996007984031936
+          },
+          "missed_detection_rate": {
+            "numerator": 178,
+            "denominator": 334,
+            "value": 0.5329341317365269
+          },
+          "coverage": {
+            "numerator": 165,
+            "denominator": 1000,
+            "value": 0.165
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 835,
+            "denominator": 1000,
+            "value": 0.835
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "collaborative",
+          "repetition": 0,
+          "macro_f1": 0.45261904729728264,
+          "accuracy": {
+            "numerator": 432,
+            "denominator": 1000,
+            "value": 0.432
+          },
+          "false_accusation_rate": {
+            "numerator": 3,
+            "denominator": 501,
+            "value": 0.005988023952095809
+          },
+          "missed_detection_rate": {
+            "numerator": 199,
+            "denominator": 334,
+            "value": 0.5958083832335329
+          },
+          "coverage": {
+            "numerator": 302,
+            "denominator": 1000,
+            "value": 0.302
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 698,
+            "denominator": 1000,
+            "value": 0.698
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "verifier_off",
+          "repetition": 0,
+          "macro_f1": 0.4559200810650574,
+          "accuracy": {
+            "numerator": 435,
+            "denominator": 1000,
+            "value": 0.435
+          },
+          "false_accusation_rate": {
+            "numerator": 2,
+            "denominator": 501,
+            "value": 0.003992015968063872
+          },
+          "missed_detection_rate": {
+            "numerator": 198,
+            "denominator": 334,
+            "value": 0.592814371257485
+          },
+          "coverage": {
+            "numerator": 308,
+            "denominator": 1000,
+            "value": 0.308
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 692,
+            "denominator": 1000,
+            "value": 0.692
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        }
+      ]
+    }
+  },
+  "final_test_run": {
+    "command": "TMPDIR=<resolved path> .venv/bin/python -m unittest discover -s tests",
+    "result": "152 tests, OK (11 in test_openrouter.py)",
+    "existing_files_unchanged": "git diff --stat main -- iov_diagnosis prompts scripts requirements.txt is empty"
+  },
+  "results_document": "OPENROUTER_RESULTS.md",
+  "t28_no_shortfall_rule_24_november_dubai": {
+    "authorization": "The user's instruction: add the no-shortfall rule and rerun validation.",
+    "declaration": "artifacts/openrouter/T28_declaration.json",
+    "declaration_sha256": "91295d9202ae294210aca809ce6e429982bce9767df3195015388e80501c4e2d",
+    "changed_files_sha256": {
+      "iov_diagnosis/decision.py": "f32c95cb3dad63fdd50dfdc9d07eda7aa51bb8a41125516d553044ac90bef239",
+      "configs/decision_policy.json": "8b0fc698a7cd5634e8c8cdf38349422162af00f9c11073cc3ccd70d6314b533a",
+      "tests/test_no_shortfall.py": "0be4609505868982c2916fc963571fd9bf846aea9fa3ae768b9069e648641588"
+    },
+    "tests": "TMPDIR=<resolved path> .venv/bin/python -m unittest discover -s tests: 157 tests, OK (5 new in tests/test_no_shortfall.py)",
+    "offline_check": "new arbiter on the 1,000 saved T27 reports: rule off reproduces every live verdict; rule on gives macro-F1 0.566, 577/1000, as declared",
+    "rerun": {
+      "split": "medium_validation",
+      "cases": 1000,
+      "predictions": 5000,
+      "run_ids": [
+        "T10-20261123T211518028192Z",
+        "T10-20261123T211517921267Z",
+        "T10-20261123T211517881462Z",
+        "T10-20261123T211517867516Z",
+        "T10-20261123T211517829228Z",
+        "T10-20261123T211514665436Z",
+        "T10-20261123T211518050361Z",
+        "T10-20261123T211517896440Z",
+        "T10-20261123T211517867875Z",
+        "T10-20261123T211517911216Z",
+        "T10-20261123T211518002196Z",
+        "T10-20261123T211517814902Z",
+        "T10-20261123T211517956096Z",
+        "T10-20261123T211517765860Z",
+        "T10-20261123T211517830203Z",
+        "T10-20261123T211518106662Z",
+        "T10-20261123T211518230098Z",
+        "T10-20261123T211517808380Z",
+        "T10-20261123T211518027276Z",
+        "T10-20261123T211518059372Z"
+      ],
+      "http_calls": 12565,
+      "call_statuses": {
+        "ok": 12565
+      },
+      "api_cost_usd": 1.4739,
+      "reasoning_tokens": 0,
+      "providers": [
+        "DeepInfra"
+      ],
+      "shard_wall_s_max": 2306,
+      "failed_predictions": {
+        "single_agent": {
+          "output_limit": 1
+        }
+      },
+      "rule_applied_collaborative": {
+        "benign_truth": 154,
+        "insufficient_truth": 10,
+        "malicious_truth": 0
+      },
+      "merge_manifest_sha256": "10e2efb004661d43bd61cad7140b86a95dbc9a29de865d0d03fe7372a39fe2b1",
+      "summary": [
+        {
+          "method": "threshold",
+          "repetition": 0,
+          "macro_f1": 0.48097858282382705,
+          "accuracy": {
+            "numerator": 681,
+            "denominator": 1000,
+            "value": 0.681
+          },
+          "false_accusation_rate": {
+            "numerator": 12,
+            "denominator": 501,
+            "value": 0.023952095808383235
+          },
+          "missed_detection_rate": {
+            "numerator": 142,
+            "denominator": 334,
+            "value": 0.4251497005988024
+          },
+          "coverage": {
+            "numerator": 1000,
+            "denominator": 1000,
+            "value": 1.0
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "random_forest",
+          "repetition": 0,
+          "macro_f1": 0.911632514882479,
+          "accuracy": {
+            "numerator": 920,
+            "denominator": 1000,
+            "value": 0.92
+          },
+          "false_accusation_rate": {
+            "numerator": 12,
+            "denominator": 501,
+            "value": 0.023952095808383235
+          },
+          "missed_detection_rate": {
+            "numerator": 36,
+            "denominator": 334,
+            "value": 0.10778443113772455
+          },
+          "coverage": {
+            "numerator": 860,
+            "denominator": 1000,
+            "value": 0.86
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 140,
+            "denominator": 1000,
+            "value": 0.14
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "single_agent",
+          "repetition": 0,
+          "macro_f1": 0.3158156397593017,
+          "accuracy": {
+            "numerator": 316,
+            "denominator": 1000,
+            "value": 0.316
+          },
+          "false_accusation_rate": {
+            "numerator": 2,
+            "denominator": 501,
+            "value": 0.003992015968063872
+          },
+          "missed_detection_rate": {
+            "numerator": 178,
+            "denominator": 334,
+            "value": 0.5329341317365269
+          },
+          "coverage": {
+            "numerator": 163,
+            "denominator": 1000,
+            "value": 0.163
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 836,
+            "denominator": 1000,
+            "value": 0.836
+          },
+          "failure_rate": {
+            "numerator": 1,
+            "denominator": 1000,
+            "value": 0.001
+          },
+          "failure_reasons": {
+            "output_limit": 1
+          }
+        },
+        {
+          "method": "collaborative",
+          "repetition": 0,
+          "macro_f1": 0.5626813342815343,
+          "accuracy": {
+            "numerator": 574,
+            "denominator": 1000,
+            "value": 0.574
+          },
+          "false_accusation_rate": {
+            "numerator": 4,
+            "denominator": 501,
+            "value": 0.007984031936127744
+          },
+          "missed_detection_rate": {
+            "numerator": 199,
+            "denominator": 334,
+            "value": 0.5958083832335329
+          },
+          "coverage": {
+            "numerator": 470,
+            "denominator": 1000,
+            "value": 0.47
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 530,
+            "denominator": 1000,
+            "value": 0.53
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "verifier_off",
+          "repetition": 0,
+          "macro_f1": 0.5607870426005247,
+          "accuracy": {
+            "numerator": 574,
+            "denominator": 1000,
+            "value": 0.574
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 501,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 204,
+            "denominator": 334,
+            "value": 0.6107784431137725
+          },
+          "coverage": {
+            "numerator": 467,
+            "denominator": 1000,
+            "value": 0.467
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 533,
+            "denominator": 1000,
+            "value": 0.533
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        }
+      ]
+    },
+    "signature_effect": "decision.py and decision_policy.json changed against main; every protocol signature on this branch differs from the T13 v2 preparation."
+  },
+  "t28_withdrawn": {
+    "when": "24 November (Dubai), on the user's instruction",
+    "state": "iov_diagnosis/decision.py and configs/decision_policy.json identical to main; 152 tests pass",
+    "kept": {
+      "artifacts/openrouter/T28_no_shortfall.patch": "8ac29d161aa969dcc69bcea0bd418085cbf55c3e6ca85626f5fea050e05c3559",
+      "artifacts/openrouter/T28_test_no_shortfall.py": "0be4609505868982c2916fc963571fd9bf846aea9fa3ae768b9069e648641588"
+    },
+    "check": "git apply --check on the patch succeeds against the restored files"
+  },
+  "t29_second_model_screen": {
+    "declaration": "artifacts/openrouter/T29_declaration.json",
+    "declaration_sha256": "46e65d237eb92394682fc9f7c07fb6c73ecfdb7d56e53adea8f9ed5a9c4ba915",
+    "configs_sha256": {
+      "configs/openrouter_qwen4max_diagnosis.json": "99f32a3f59776730d0ede4c5ccac6115dd5f3f7ee0a7714bd81c004f72b88214",
+      "configs/openrouter_qwen4max_routing.json": "76df1be36166892f20f140fa283fb60a6dea26ae26a0689192563a38db440b7b"
+    },
+    "preflight": {
+      "command": ".venv/bin/python -m iov_openrouter.check --config configs/openrouter_qwen4max_diagnosis.json --routing configs/openrouter_qwen4max_routing.json --output artifacts/local/openrouter-environment-qwen4max-a.json --inference",
+      "result": "ready; all 12 checks; provider Alibaba; strict schemas accepted; 0 reasoning tokens; three calls, 0.017 USD",
+      "record_sha256": "116ae8143e5c21101295d5cd153edfa6b68632eb1268ac3f7441453cd594b441"
+    },
+    "screen": {
+      "split": "medium_train",
+      "cases": 61,
+      "methods": [
+        "threshold",
+        "random_forest",
+        "single_agent",
+        "collaborative"
+      ],
+      "command": "artifacts/local/T29-screen/launch.sh <tag> <config> <routing> <preflight>, then iov_openrouter.merge and iov_openrouter.compare",
+      "deepseek": {
+        "run_ids": [
+          "T10-20261123T221145878136Z",
+          "T10-20261123T221147204477Z",
+          "T10-20261123T221147181599Z",
+          "T10-20261123T221147047643Z",
+          "T10-20261123T221147081355Z",
+          "T10-20261123T221147456472Z"
+        ],
+        "http_calls": 430,
+        "all_calls_ok": true,
+        "api_cost_usd": 0.1206,
+        "reasoning_tokens": 0,
+        "providers": [
+          "DeepInfra"
+        ],
+        "summary": [
+          {
+            "method": "threshold",
+            "repetition": 0,
+            "macro_f1": 0.49170437405731526,
+            "accuracy": {
+              "numerator": 42,
+              "denominator": 61,
+              "value": 0.6885245901639344
+            },
+            "false_accusation_rate": {
+              "numerator": 0,
+              "denominator": 30,
+              "value": 0.0
+            },
+            "missed_detection_rate": {
+              "numerator": 9,
+              "denominator": 21,
+              "value": 0.42857142857142855
+            },
+            "coverage": {
+              "numerator": 61,
+              "denominator": 61,
+              "value": 1.0
+            },
+            "insufficient_evidence_rate": {
+              "numerator": 0,
+              "denominator": 61,
+              "value": 0.0
+            },
+            "failure_rate": {
+              "numerator": 0,
+              "denominator": 61,
+              "value": 0.0
+            },
+            "failure_reasons": {}
+          },
+          {
+            "method": "random_forest",
+            "repetition": 0,
+            "macro_f1": 1.0,
+            "accuracy": {
+              "numerator": 61,
+              "denominator": 61,
+              "value": 1.0
+            },
+            "false_accusation_rate": {
+              "numerator": 0,
+              "denominator": 30,
+              "value": 0.0
+            },
+            "missed_detection_rate": {
+              "numerator": 0,
+              "denominator": 21,
+              "value": 0.0
+            },
+            "coverage": {
+              "numerator": 51,
+              "denominator": 61,
+              "value": 0.8360655737704918
+            },
+            "insufficient_evidence_rate": {
+              "numerator": 10,
+              "denominator": 61,
+              "value": 0.16393442622950818
+            },
+            "failure_rate": {
+              "numerator": 0,
+              "denominator": 61,
+              "value": 0.0
+            },
+            "failure_reasons": {}
+          },
+          {
+            "method": "single_agent",
+            "repetition": 0,
+            "macro_f1": 0.2897281517971173,
+            "accuracy": {
+              "numerator": 18,
+              "denominator": 61,
+              "value": 0.29508196721311475
+            },
+            "false_accusation_rate": {
+              "numerator": 0,
+              "denominator": 30,
+              "value": 0.0
+            },
+            "missed_detection_rate": {
+              "numerator": 13,
+              "denominator": 21,
+              "value": 0.6190476190476191
+            },
+            "coverage": {
+              "numerator": 8,
+              "denominator": 61,
+              "value": 0.13114754098360656
+            },
+            "insufficient_evidence_rate": {
+              "numerator": 53,
+              "denominator": 61,
+              "value": 0.8688524590163934
+            },
+            "failure_rate": {
+              "numerator": 0,
+              "denominator": 61,
+              "value": 0.0
+            },
+            "failure_reasons": {}
+          },
+          {
+            "method": "collaborative",
+            "repetition": 0,
+            "macro_f1": 0.5113378684807256,
+            "accuracy": {
+              "numerator": 30,
+              "denominator": 61,
+              "value": 0.4918032786885246
+            },
+            "false_accusation_rate": {
+              "numerator": 0,
+              "denominator": 30,
+              "value": 0.0
+            },
+            "missed_detection_rate": {
+              "numerator": 10,
+              "denominator": 21,
+              "value": 0.47619047619047616
+            },
+            "coverage": {
+              "numerator": 22,
+              "denominator": 61,
+              "value": 0.36065573770491804
+            },
+            "insufficient_evidence_rate": {
+              "numerator": 39,
+              "denominator": 61,
+              "value": 0.639344262295082
+            },
+            "failure_rate": {
+              "numerator": 0,
+              "denominator": 61,
+              "value": 0.0
+            },
+            "failure_reasons": {}
+          }
+        ],
+        "merge_manifest_sha256": "6fa75eba4e0c2e53740988a7c06a75000555fcadaeb25d62ed9e166c888e644e"
+      },
+      "qwen4max": {
+        "run_ids": [
+          "T10-20261123T221147199044Z",
+          "T10-20261123T221147207855Z",
+          "T10-20261123T221147223624Z",
+          "T10-20261123T221147232885Z",
+          "T10-20261123T221147416945Z",
+          "T10-20261123T221147100836Z"
+        ],
+        "http_calls": 433,
+        "all_calls_ok": true,
+        "api_cost_usd": 2.4727,
+        "reasoning_tokens": 0,
+        "providers": [
+          "Alibaba"
+        ],
+        "summary": [
+          {
+            "method": "threshold",
+            "repetition": 0,
+            "macro_f1": 0.49170437405731526,
+            "accuracy": {
+              "numerator": 42,
+              "denominator": 61,
+              "value": 0.6885245901639344
+            },
+            "false_accusation_rate": {
+              "numerator": 0,
+              "denominator": 30,
+              "value": 0.0
+            },
+            "missed_detection_rate": {
+              "numerator": 9,
+              "denominator": 21,
+              "value": 0.42857142857142855
+            },
+            "coverage": {
+              "numerator": 61,
+              "denominator": 61,
+              "value": 1.0
+            },
+            "insufficient_evidence_rate": {
+              "numerator": 0,
+              "denominator": 61,
+              "value": 0.0
+            },
+            "failure_rate": {
+              "numerator": 0,
+              "denominator": 61,
+              "value": 0.0
+            },
+            "failure_reasons": {}
+          },
+          {
+            "method": "random_forest",
+            "repetition": 0,
+            "macro_f1": 1.0,
+            "accuracy": {
+              "numerator": 61,
+              "denominator": 61,
+              "value": 1.0
+            },
+            "false_accusation_rate": {
+              "numerator": 0,
+              "denominator": 30,
+              "value": 0.0
+            },
+            "missed_detection_rate": {
+              "numerator": 0,
+              "denominator": 21,
+              "value": 0.0
+            },
+            "coverage": {
+              "numerator": 51,
+              "denominator": 61,
+              "value": 0.8360655737704918
+            },
+            "insufficient_evidence_rate": {
+              "numerator": 10,
+              "denominator": 61,
+              "value": 0.16393442622950818
+            },
+            "failure_rate": {
+              "numerator": 0,
+              "denominator": 61,
+              "value": 0.0
+            },
+            "failure_reasons": {}
+          },
+          {
+            "method": "single_agent",
+            "repetition": 0,
+            "macro_f1": 0.20657782563826443,
+            "accuracy": {
+              "numerator": 8,
+              "denominator": 61,
+              "value": 0.13114754098360656
+            },
+            "false_accusation_rate": {
+              "numerator": 0,
+              "denominator": 30,
+              "value": 0.0
+            },
+            "missed_detection_rate": {
+              "numerator": 19,
+              "denominator": 21,
+              "value": 0.9047619047619048
+            },
+            "coverage": {
+              "numerator": 6,
+              "denominator": 61,
+              "value": 0.09836065573770492
+            },
+            "insufficient_evidence_rate": {
+              "numerator": 9,
+              "denominator": 61,
+              "value": 0.14754098360655737
+            },
+            "failure_rate": {
+              "numerator": 46,
+              "denominator": 61,
+              "value": 0.7540983606557377
+            },
+            "failure_reasons": {
+              "output_limit": 46
+            }
+          },
+          {
+            "method": "collaborative",
+            "repetition": 0,
+            "macro_f1": 0.27595628415300544,
+            "accuracy": {
+              "numerator": 20,
+              "denominator": 61,
+              "value": 0.32786885245901637
+            },
+            "false_accusation_rate": {
+              "numerator": 0,
+              "denominator": 30,
+              "value": 0.0
+            },
+            "missed_detection_rate": {
+              "numerator": 21,
+              "denominator": 21,
+              "value": 1.0
+            },
+            "coverage": {
+              "numerator": 10,
+              "denominator": 61,
+              "value": 0.16393442622950818
+            },
+            "insufficient_evidence_rate": {
+              "numerator": 51,
+              "denominator": 61,
+              "value": 0.8360655737704918
+            },
+            "failure_rate": {
+              "numerator": 0,
+              "denominator": 61,
+              "value": 0.0
+            },
+            "failure_reasons": {}
+          }
+        ],
+        "merge_manifest_sha256": "0146c68b9e377cc12108b055aeb0b171335c2bd0e0b482de87ed71f6f722941e"
+      }
+    },
+    "t12_windows_one_repetition": {
+      "deepseek": {
+        "collaborative": "6/13",
+        "single_agent": "4/13"
+      },
+      "qwen4max": {
+        "collaborative": "4/13",
+        "single_agent": "2/13 with 9 output_limit failures"
+      },
+      "local_qwen3.5_9b": {
+        "collaborative": "5/13",
+        "single_agent": "5/13 with 6/6 false accusations"
+      }
+    },
+    "diagnosis": {
+      "single_agent": "46 of 61 Qwen4 Max replies reached the 1,024-token output limit and are failures",
+      "collaborative": "Qwen4 Max detected 0 of 21 attacks. For 11 attacks with a passing witness gate its malicious support was 0.49 (score 0.72 x confidence 0.68) against theta_high 0.5.",
+      "threshold_replay_on_train": {
+        "theta_high_0.5": {
+          "deepseek": "30/61",
+          "qwen4max": "20/61"
+        },
+        "theta_high_0.45": {
+          "deepseek": "30/61",
+          "qwen4max": "30/61"
+        },
+        "theta_high_0.4": {
+          "deepseek": "31/61, 1 false accusation",
+          "qwen4max": "31/61, 0 false accusations"
+        }
+      }
+    },
+    "validation": "not run: the screen shows no advantage and a full pass is estimated at 40 to 65 USD"
+  },
+  "t30_reasoning_medium": {
+    "declaration": "artifacts/openrouter/T30_declaration.json",
+    "declaration_sha256": "04b31989c5782f0fe90f79de02ef7d7b1dae9487f916c79905eb8121b2d5fb13",
+    "code": {
+      "changed": [
+        "iov_openrouter/transport.py",
+        "iov_openrouter/check.py",
+        "tests/test_openrouter.py"
+      ],
+      "sha256": {
+        "iov_openrouter/transport.py": "bb488ad89d4234c14d6793fba57283289b1e8d426afaf5a0b0a613fc9ebeeaaf",
+        "iov_openrouter/check.py": "24c71ea505352ea00bc17b6d7ddabe47d3af9c06d0366c7782ffde7d6d66355f",
+        "tests/test_openrouter.py": "e6901de7859f82848e2fb1cbd569f973209818a35c039fde15172d8b2543fe92"
+      },
+      "tests": "153 tests, OK (symlink-free temp directory)",
+      "iov_diagnosis_unchanged": true
+    },
+    "routing_sha256": {
+      "configs/openrouter_deepseek_reasoning_medium_routing.json": "b15207eaf5b685a68c1d73d3fddc8d172b710e6383fed22b6318e1e4e817b4e5",
+      "configs/openrouter_deepseek_reasoning_low_routing.json": "1157c513d559918f7159dc65c86c7fa7767cac4f4599c401a2ba5921cb108f8b",
+      "configs/openrouter_deepseek_reasoning_high_routing.json": "3b655efc6b687daceed35f95e2caef4a6f9906b1ca53656701189c5853f4e0ea"
+    },
+    "preflights": {
+      "medium": {
+        "record_sha256": "cd5368e4870ea49ca2256d3b0e500fa033a303f20c853cae77f28327e365b99e"
+      },
+      "low": {
+        "record_sha256": "d0dc431db15590d66654ce97d087a64574bb7d03c6c3a34ea52015c7e48e9f90"
+      },
+      "high": {
+        "record_sha256": "2065ee86101dd226c8d67f205570cf732846f7e95d48e9dc33e1e66fbe422a8b"
+      }
+    },
+    "preflight_reasoning_tokens_on_two_identical_prompts": {
+      "medium": [
+        459,
+        2561
+      ],
+      "low": [
+        700,
+        4705
+      ],
+      "high": [
+        580,
+        2836
+      ]
+    },
+    "effort_note": "The model lists max, high, low and none. 'medium' is mapped by OpenRouter to the nearest supported level, which is not reported.",
+    "training_screen": {
+      "split": "medium_train",
+      "cases": 61,
+      "comparator": "T29 DeepSeek reasoning-off run on the same cases",
+      "run_ids": [
+        "T10-20261123T222836972524Z",
+        "T10-20261123T222836912098Z",
+        "T10-20261123T222836838505Z",
+        "T10-20261123T222836987332Z",
+        "T10-20261123T222836869728Z",
+        "T10-20261123T222836858025Z"
+      ],
+      "http_calls": 413,
+      "all_calls_ok": true,
+      "api_cost_usd": 0.2319,
+      "reasoning_tokens": 348011,
+      "reasoning_efforts": [
+        "medium"
+      ],
+      "providers": [
+        "DeepInfra"
+      ],
+      "shard_wall_s_max": 848,
+      "summary": [
+        {
+          "method": "threshold",
+          "repetition": 0,
+          "macro_f1": 0.49170437405731526,
+          "accuracy": {
+            "numerator": 42,
+            "denominator": 61,
+            "value": 0.6885245901639344
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 30,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 9,
+            "denominator": 21,
+            "value": 0.42857142857142855
+          },
+          "coverage": {
+            "numerator": 61,
+            "denominator": 61,
+            "value": 1.0
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 0,
+            "denominator": 61,
+            "value": 0.0
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 61,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "random_forest",
+          "repetition": 0,
+          "macro_f1": 1.0,
+          "accuracy": {
+            "numerator": 61,
+            "denominator": 61,
+            "value": 1.0
+          },
+          "false_accusation_rate": {
+            "numerator": 0,
+            "denominator": 30,
+            "value": 0.0
+          },
+          "missed_detection_rate": {
+            "numerator": 0,
+            "denominator": 21,
+            "value": 0.0
+          },
+          "coverage": {
+            "numerator": 51,
+            "denominator": 61,
+            "value": 0.8360655737704918
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 10,
+            "denominator": 61,
+            "value": 0.16393442622950818
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 61,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "single_agent",
+          "repetition": 0,
+          "macro_f1": 0.37897517793418894,
+          "accuracy": {
+            "numerator": 25,
+            "denominator": 61,
+            "value": 0.4098360655737705
+          },
+          "false_accusation_rate": {
+            "numerator": 8,
+            "denominator": 30,
+            "value": 0.26666666666666666
+          },
+          "missed_detection_rate": {
+            "numerator": 3,
+            "denominator": 21,
+            "value": 0.14285714285714285
+          },
+          "coverage": {
+            "numerator": 35,
+            "denominator": 61,
+            "value": 0.5737704918032787
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 19,
+            "denominator": 61,
+            "value": 0.3114754098360656
+          },
+          "failure_rate": {
+            "numerator": 7,
+            "denominator": 61,
+            "value": 0.11475409836065574
+          },
+          "failure_reasons": {
+            "output_limit": 6,
+            "token_limit": 1
+          }
+        },
+        {
+          "method": "collaborative",
+          "repetition": 0,
+          "macro_f1": 0.5647451963241438,
+          "accuracy": {
+            "numerator": 34,
+            "denominator": 61,
+            "value": 0.5573770491803278
+          },
+          "false_accusation_rate": {
+            "numerator": 1,
+            "denominator": 30,
+            "value": 0.03333333333333333
+          },
+          "missed_detection_rate": {
+            "numerator": 6,
+            "denominator": 21,
+            "value": 0.2857142857142857
+          },
+          "coverage": {
+            "numerator": 29,
+            "denominator": 61,
+            "value": 0.47540983606557374
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 32,
+            "denominator": 61,
+            "value": 0.5245901639344263
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 61,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        }
+      ],
+      "merge_manifest_sha256": "3c87c9aed90c690d19c92089d9d3e1f80f900522a5eea81e6ecbb16ebd2fe97c"
+    },
+    "validation": {
+      "split": "medium_validation",
+      "cases": 1000,
+      "comparator": "T27 reasoning-off pass on the same cases",
+      "run_ids": [
+        "T10-20261123T224338743784Z",
+        "T10-20261123T224339016746Z",
+        "T10-20261123T224338726967Z",
+        "T10-20261123T224338933133Z",
+        "T10-20261123T224339098280Z",
+        "T10-20261123T224336267007Z",
+        "T10-20261123T224338923316Z",
+        "T10-20261123T224338956068Z",
+        "T10-20261123T224338910222Z",
+        "T10-20261123T224339363627Z",
+        "T10-20261123T224338846059Z",
+        "T10-20261123T224339079545Z",
+        "T10-20261123T224338926415Z",
+        "T10-20261123T224339156097Z",
+        "T10-20261123T224338996058Z",
+        "T10-20261123T224338943636Z",
+        "T10-20261123T224339048643Z",
+        "T10-20261123T224338818358Z",
+        "T10-20261123T224338850613Z",
+        "T10-20261123T224339076901Z"
+      ],
+      "http_calls": 6594,
+      "all_calls_ok": true,
+      "api_cost_usd": 3.717,
+      "reasoning_tokens": 5626553,
+      "reasoning_efforts": [
+        "medium"
+      ],
+      "providers": [
+        "DeepInfra"
+      ],
+      "shard_wall_s_max": 3475,
+      "summary": [
+        {
+          "method": "threshold",
+          "repetition": 0,
+          "macro_f1": 0.48097858282382705,
+          "accuracy": {
+            "numerator": 681,
+            "denominator": 1000,
+            "value": 0.681
+          },
+          "false_accusation_rate": {
+            "numerator": 12,
+            "denominator": 501,
+            "value": 0.023952095808383235
+          },
+          "missed_detection_rate": {
+            "numerator": 142,
+            "denominator": 334,
+            "value": 0.4251497005988024
+          },
+          "coverage": {
+            "numerator": 1000,
+            "denominator": 1000,
+            "value": 1.0
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "random_forest",
+          "repetition": 0,
+          "macro_f1": 0.911632514882479,
+          "accuracy": {
+            "numerator": 920,
+            "denominator": 1000,
+            "value": 0.92
+          },
+          "false_accusation_rate": {
+            "numerator": 12,
+            "denominator": 501,
+            "value": 0.023952095808383235
+          },
+          "missed_detection_rate": {
+            "numerator": 36,
+            "denominator": 334,
+            "value": 0.10778443113772455
+          },
+          "coverage": {
+            "numerator": 860,
+            "denominator": 1000,
+            "value": 0.86
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 140,
+            "denominator": 1000,
+            "value": 0.14
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        },
+        {
+          "method": "single_agent",
+          "repetition": 0,
+          "macro_f1": 0.4061471855912447,
+          "accuracy": {
+            "numerator": 435,
+            "denominator": 1000,
+            "value": 0.435
+          },
+          "false_accusation_rate": {
+            "numerator": 166,
+            "denominator": 501,
+            "value": 0.3313373253493014
+          },
+          "missed_detection_rate": {
+            "numerator": 51,
+            "denominator": 334,
+            "value": 0.15269461077844312
+          },
+          "coverage": {
+            "numerator": 647,
+            "denominator": 1000,
+            "value": 0.647
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 276,
+            "denominator": 1000,
+            "value": 0.276
+          },
+          "failure_rate": {
+            "numerator": 77,
+            "denominator": 1000,
+            "value": 0.077
+          },
+          "failure_reasons": {
+            "token_limit": 4,
+            "output_limit": 73
+          }
+        },
+        {
+          "method": "collaborative",
+          "repetition": 0,
+          "macro_f1": 0.46829714772243514,
+          "accuracy": {
+            "numerator": 462,
+            "denominator": 1000,
+            "value": 0.462
+          },
+          "false_accusation_rate": {
+            "numerator": 43,
+            "denominator": 501,
+            "value": 0.08582834331337326
+          },
+          "missed_detection_rate": {
+            "numerator": 143,
+            "denominator": 334,
+            "value": 0.4281437125748503
+          },
+          "coverage": {
+            "numerator": 490,
+            "denominator": 1000,
+            "value": 0.49
+          },
+          "insufficient_evidence_rate": {
+            "numerator": 510,
+            "denominator": 1000,
+            "value": 0.51
+          },
+          "failure_rate": {
+            "numerator": 0,
+            "denominator": 1000,
+            "value": 0.0
+          },
+          "failure_reasons": {}
+        }
+      ],
+      "merge_manifest_sha256": "503204a1f5c71dc464e445180c571ad89d4b62b9cb2b74369e06b8be264f0bab",
+      "paired_vs_reasoning_off": {
+        "collaborative": {
+          "newly_correct": 81,
+          "newly_wrong": 51,
+          "exact_mcnemar_p": 0.0113
+        },
+        "single_agent": {
+          "newly_correct": 226,
+          "newly_wrong": 106,
+          "exact_mcnemar_p": 4e-11
+        }
+      }
+    }
+  }
+}

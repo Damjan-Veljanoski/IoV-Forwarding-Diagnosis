@@ -1,0 +1,67 @@
+diff --git a/configs/decision_policy.json b/configs/decision_policy.json
+index c9bef39..22ed10f 100644
+--- a/configs/decision_policy.json
++++ b/configs/decision_policy.json
+@@ -1,7 +1,7 @@
+ {
+-  "version": 2,
++  "version": 3,
+   "allow_local_monitor": true,
+-  "status": "development defaults, validation tuning and T13 freeze pending",
++  "status": "development defaults plus the T28 no-shortfall rule; validation tuning and T13 freeze pending",
+   "theta_high": 0.5,
+   "theta_benign": 0.5,
+   "kappa_min": 0.5,
+@@ -18,5 +18,6 @@
+   "heading_change_deg": 30.0,
+   "witness_shortfall": 0.3,
+   "witness_fraction_spread": 0.2,
++  "no_shortfall_below": 0.2,
+   "ledger_reputation_penalty": 0.1
+ }
+diff --git a/iov_diagnosis/decision.py b/iov_diagnosis/decision.py
+index 60e3d6c..feb2b6e 100644
+--- a/iov_diagnosis/decision.py
++++ b/iov_diagnosis/decision.py
+@@ -59,6 +59,11 @@ def load_policy(path=ROOT / "configs/decision_policy.json"):
+             raise ValueError(f"Invalid policy parameter {key}")
+     if type(policy["weak_rssi_dbm"]) not in (int, float) or not math.isfinite(policy["weak_rssi_dbm"]):
+         raise ValueError("Invalid RSSI policy")
++    # Policies before version three have no no-shortfall rule and keep their original outcomes.
++    policy.setdefault("no_shortfall_below", None)
++    limit = policy["no_shortfall_below"]
++    if limit is not None and (type(limit) not in (int, float) or not math.isfinite(limit) or not 0 <= limit <= 1):
++        raise ValueError("Invalid policy parameter no_shortfall_below")
+     return policy
+ 
+ 
+@@ -304,8 +309,16 @@ def arbitrate(verified, gate, policy):
+                    and not verified[role]["abstain"] and verified[role]["coverage"] >= policy["kappa_min"]
+                    for role in benign)
+     leading = max(supports[role] for role in benign)
++    # A relay with no observed loss has no loss cause to support, so no cause can reach theta_benign.
++    observed = [check["shortfall"] for check in gate.get("monitor_checks", []) if check.get("shortfall") is not None]
++    limit = policy.get("no_shortfall_below")
++    # A value at the limit counts as a shortfall; the tolerance absorbs 1 - forwarded/received rounding.
++    no_shortfall = (limit is not None and bool(observed) and max(observed) < limit
++                    and not math.isclose(max(observed), limit, abs_tol=1e-12, rel_tol=0))
+     diagnosis, reason = "insufficient_evidence", "Unresolved cause or accusation gate"
+-    if evidence_support < policy["K_min"]:
++    if no_shortfall:
++        diagnosis, reason = "benign", "No monitor observed a forwarding shortfall"
++    elif evidence_support < policy["K_min"]:
+         reason = "Insufficient verified evidence support"
+     elif supports["malicious"] >= policy["theta_high"] and assessed and leading < policy["theta_benign"] and gate["passed"]:
+         diagnosis, reason = "malicious", "All accusation conditions passed under the window-count proxy"
+@@ -315,8 +328,9 @@ def arbitrate(verified, gate, policy):
+     return {"diagnosis": diagnosis, "execution_status": "completed", "justification": reason,
+             "cause_support": supports, "agent_weights": weights, "K": evidence_support,
+             "benign_causes_assessed": assessed, "witness_gate": gate,
+-            "dominant_benign_causes": [role for role in benign if supports[role] == leading] if diagnosis == "benign" else [],
+-            "debate_requested": gap < policy["debate_margin"]}
++            "no_shortfall": {"applied": no_shortfall, "limit": limit, "max_observed_shortfall": max(observed) if observed else None},
++            "dominant_benign_causes": [role for role in benign if supports[role] == leading] if diagnosis == "benign" and not no_shortfall else [],
++            "debate_requested": gap < policy["debate_margin"] and not no_shortfall}
+ 
+ 
+ def diagnose_reports(case, reports, policy):

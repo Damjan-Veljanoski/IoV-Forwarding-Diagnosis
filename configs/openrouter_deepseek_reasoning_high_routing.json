@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "provider": "openrouter",
+  "api_key_env": "OPENROUTER",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "accepted_returned_models": [
+    "deepseek/deepseek-v4.1-flash-1017",
+    "deepseek/deepseek-v4.1-flash-20261017"
+  ],
+  "expected_provider_name": "DeepInfra",
+  "routing": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "data_collection": "deny",
+    "quantizations": [
+      "fp8"
+    ]
+  },
+  "reasoning": {
+    "effort": "high",
+    "exclude": true
+  },
+  "structured_output": {
+    "mode": "json_schema",
+    "strict": true
+  },
+  "reasoning_token_allowance": 8192
+}

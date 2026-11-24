@@ -271,3 +271,27 @@ Use a new destination if it exists. The initial check intentionally exits 2 with
 ```
 
 Open replay/index.html within the capture folder, or index.html in the replay destination. The page runs without a model/server/archive, with case selection and step/slider/play controls. It checks source integrity before export, distinguishes completed uncertainty from execution failure and retains unknown usage. It makes no inference or ledger writes during playback. No current prompts/policy/model settings changed. [Full mock/uncertain/failure rehearsal and live command](DEMO.md), [verification](artifacts/demo/verification.json).
+
+## OpenRouter transport (T27, Phase 1)
+
+An optional second transport runs the unchanged specialist, collaborative, verifier-off and single-agent code against `deepseek/deepseek-v4.1-flash-1017` on OpenRouter. It lives in `iov_openrouter/`, outside the hashed `iov_diagnosis` package. Design, limits and open decisions are in [OPENROUTER_ADAPTER.md](OPENROUTER_ADAPTER.md); checks are in [verification](artifacts/openrouter/verification.json). The key is read from `OPENROUTER` in the environment or the ignored `.env`.
+
+Verified 23–24 November on macOS (use `.venv\Scripts\python.exe` on Windows):
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_openrouter.py
+.venv/bin/python -m iov_openrouter.check --output artifacts/local/openrouter-environment.json --inference
+.venv/bin/python -m iov_openrouter.run collaborate --case-id MEDIUM_01210 --environment artifacts/local/openrouter-environment.json --allow-data-egress --output-dir artifacts/local/T27-collaborate
+```
+
+The tests use simulated HTTP only. The preflight reads OpenRouter's listings and key status and, with `--inference`, makes three billed calls on a synthetic window; it sends no course data. The runner modes are `specialist`, `specialists`, `collaborate` (optionally `--verifier-off`) and `single`, on `medium_train` only. A case run sends that case's observations to OpenRouter and the pinned provider and requires `--allow-data-egress`. Use a new output path each time.
+
+Batches reuse the unchanged batch runner (development splits only, one process per disjoint case list), then merge and score once over all cases:
+
+```bash
+.venv/bin/python -m iov_openrouter.batch --split medium_validation --cases cases_00.json --environment artifacts/local/openrouter-environment.json --allow-data-egress --output-dir artifacts/local/run/shard_00
+.venv/bin/python -m iov_openrouter.merge --shards artifacts/local/run/shard_00 artifacts/local/run/shard_01 --expected-cases cases.json --output-dir artifacts/local/run/merged
+.venv/bin/python -m iov_openrouter.compare --merged artifacts/local/run/merged --output artifacts/local/run/comparison.json
+```
+
+Run 24 November: a 13-case training pilot and one declared pass over all 1,000 `medium_validation` cases. Results and their limits are in [OPENROUTER_RESULTS.md](OPENROUTER_RESULTS.md). They are development estimates. API results are a different model on different infrastructure and are not pooled with the GPU runs.

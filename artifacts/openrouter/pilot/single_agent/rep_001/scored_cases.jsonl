@@ -1,0 +1,13 @@
+{"case_id": "MEDIUM_06584", "truth": "insufficient_evidence", "prediction": "insufficient_evidence", "execution_status": "completed"}
+{"case_id": "MEDIUM_00486", "truth": "benign", "prediction": "insufficient_evidence", "execution_status": "completed"}
+{"case_id": "MEDIUM_01210", "truth": "benign", "prediction": "insufficient_evidence", "execution_status": "completed"}
+{"case_id": "MEDIUM_06968", "truth": "benign", "prediction": "insufficient_evidence", "execution_status": "completed"}
+{"case_id": "MEDIUM_07769", "truth": "malicious", "prediction": "insufficient_evidence", "execution_status": "completed"}
+{"case_id": "MEDIUM_00261", "truth": "malicious", "prediction": "malicious", "execution_status": "completed"}
+{"case_id": "MEDIUM_06069", "truth": "insufficient_evidence", "prediction": "insufficient_evidence", "execution_status": "completed"}
+{"case_id": "MEDIUM_01688", "truth": "benign", "prediction": "insufficient_evidence", "execution_status": "completed"}
+{"case_id": "MEDIUM_00948", "truth": "benign", "prediction": "insufficient_evidence", "execution_status": "completed"}
+{"case_id": "MEDIUM_05679", "truth": "malicious", "prediction": "insufficient_evidence", "execution_status": "completed"}
+{"case_id": "MEDIUM_00009", "truth": "benign", "prediction": "insufficient_evidence", "execution_status": "completed"}
+{"case_id": "MEDIUM_00433", "truth": "malicious", "prediction": "malicious", "execution_status": "completed"}
+{"case_id": "MEDIUM_08149", "truth": "malicious", "prediction": "malicious", "execution_status": "completed"}

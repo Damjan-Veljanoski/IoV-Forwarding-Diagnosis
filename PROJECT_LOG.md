@@ -455,3 +455,161 @@ Codex assisting Damjan implemented the Ollama adapter and one-specialist diagnos
 **Signature/data scope:** re-ran verify_preparation on the existing complete T13 v2 bundle; all fourteen protocol hashes and configuration/execution identities still match (signature_compatibility.json). No need to stop/rerun matching validation for this demo tooling. Real model/GPU calls 0; no validation/test case loaded, no official freeze/test scoring, no RF fitting or feature change. Model names/timings in the mocks are configured targets/local mock timings, never measured GPU throughput. The baseline/RF/study results and Osama's v1/v2/live timing records remain unchanged. R42/R43 describe the design choices.
 
 **Handoff:** publish DEMO.md and updated GPU_HANDOFF.md. Osama can replay existing actual T09 bundles or immutable batch terminals without GPU work, and schedule a new explicit live training capture between long GPU jobs. He records actual model/environment/run/export hashes, evidence-to-verdict walkthrough, uncertain/failure path, timing/failures/limitations and the exact presentation deck path/version/SHA used, then closes his portion independently. The full task remains open until that rehearsal/slide evidence exists. No direct message to Osama, actual model request or final presentation rehearsal occurred in this session.
+
+## T27 OpenRouter transport specification, 23 November 2026
+
+**Request and scope:** the user asked whether the agents can run through OpenRouter instead of the local model, then asked for a specification using `deepseek/deepseek-v4.1-flash-1017` with the key stored as `OPENROUTER` in `.env`. Claude Code assisting the user wrote [OPENROUTER_ADAPTER.md](OPENROUTER_ADAPTER.md) on the `api` branch. This is a plan. No transport code, test, model call or result exists.
+
+**Checks made:** read the transport, request builders, budget, batch gate and protocol hashing in `iov_diagnosis`; called the existing `validate_config` on the planned OpenRouter-shaped config (accepted); read OpenRouter's public model list, the model's 51 endpoint listings and the structured-output, provider-routing, reasoning, error, usage and limits documentation. Confirmed the `.env` key name without reading its value, and that `.env` is ignored and untracked. No authenticated request was made and no course data was sent anywhere.
+
+**Findings recorded in the specification:** the transport is Ollama-specific but every runner accepts an injected transport; batch needs an edit; protocol signatures hash every `iov_diagnosis/*.py` file, so Phase 1 stays outside that package; the model's endpoints differ in quantization and in `structured_outputs`/`seed` support, so one endpoint must be pinned; reasoning is on by default and must be disabled; this checkout has no `.venv` and no course archive.
+
+**Next step:** settle D1 (data egress) and D2 (endpoint pin), then implement Phase 1 and its tests under T27. R44 records the deviation from the report's local-model commitment. Existing runs, configurations, baselines and the T13 v2 preparation are unchanged.
+
+## T27 Phase 1 implementation, 23 November 2026
+
+**Work:** at the user's go-ahead, Claude Code assisting the user implemented Phase 1 of [OPENROUTER_ADAPTER.md](OPENROUTER_ADAPTER.md) on the `api` branch (base e46b0ee, uncommitted). Added `iov_openrouter/` (transport, preflight, single-case runner, one hand-written synthetic window), `configs/openrouter_diagnosis.json`, `configs/openrouter_routing.json` and `tests/test_openrouter.py`. Nothing under `iov_diagnosis/`, `prompts/`, `scripts/`, the existing configs or the dependency lock was edited.
+
+**Checks and outcomes:** created a Python 3.11.18 `.venv` from requirements.txt with uv. The 10 new tests pass with simulated HTTP. The full suite passes (151 tests) when the temp directory has no symlink. With macOS's default temp directory 5 `test_protocol` tests error; the same 5 error at the base revision before any T27 file existed (141 tests), because `/var` resolves to `/private/var`. That tooling was not changed. `git diff --stat main` over the existing package, prompts, scripts, configs and lock is empty. One real preflight without `--inference` ran against OpenRouter: model listed, `deepinfra/fp8` listed as DeepInfra fp8 with every required parameter, key accepted. The key value is absent from the record and all new files.
+
+**Not done:** no inference call through OpenRouter (the three billed smoke calls were not run), no run on any course case (the archive is not in this checkout and D1 is open), no pilot, no Phase 2. The T13 v2 signature-compatibility recheck needs the machine that holds that bundle. `scripts/demo.py` standalone replay refuses T27 bundles because it requires `task == "T09"`; recorded, not changed.
+
+**Deviations from the written specification, now reflected in it:** the synthetic preflight window lives in the package and goes through the real `run_case`/`run_single`; `--inference` is opt-in and skipped when a listing or key check fails; the call log keeps the provider's error text (300 characters, key redacted); manifests hash every source file of both packages.
+
+**Artifacts:** [verification](artifacts/openrouter/verification.json) with commands, results and file hashes. The preflight record is `artifacts/local/openrouter-listing-20261123.json` (ignored, local).
+
+**Next step:** with the user's approval run `python -m iov_openrouter.check --inference`, then record the returned model/provider names, schema acceptance and reasoning-token result. Course-case runs follow only after D1.
+
+## T27 live preflight and one-case acceptance, 24 November 2026
+
+**Authorization and scope:** the user placed the extracted dataset folder in the checkout and approved, in chat, the billed smoke calls and sending training case `MEDIUM_01210` to OpenRouter and the pinned provider. Claude Code assisting the user ran everything below on macOS (Python 3.11.18, base revision e46b0ee with the uncommitted T27 files). No other case was sent. No validation or test partition was loaded for inference, and no label or scorer was consulted.
+
+**Data check:** all six partitions in `Monitoring-Dataset/` match the audited manifest's hashes and row counts. The original zip is not on this machine, so the folder was re-zipped to `artifacts/local/Monitoring-Dataset-rezipped.zip` (sha256 9728d56b…44bddd). Its members were re-verified against the manifest. The zip's own hash differs from the audited archive hash, and the run manifests record the re-zipped hash.
+
+**Preflight:** `python -m iov_openrouter.check --output artifacts/local/openrouter-environment-20261124a.json --inference` returned `ready` with all 12 checks passed. Endpoint `deepinfra/fp8` accepted the unmodified report schemas in strict mode, reported model `deepseek/deepseek-v4.1-flash-1017` and provider `DeepInfra`, produced 0 reasoning tokens and stayed eligible under `data_collection: deny`. Three calls on synthetic input, $0.00098.
+
+**Runs (medium_train, MEDIUM_01210, origin live, provider openrouter, one run per mode, seed 42, temperature 0):**
+
+| Run ID | Mode | Status | Diagnosis | Calls | Prompt / completion tokens | Runtime s | API cost USD |
+|---|---|---|---|---:|---:|---:|---:|
+| T27-20261123T200005043855Z | specialist (congestion) | completed | — | 1 | 1,978 / 307 | 4.7 | 0.000187 |
+| T27-20261123T200012621070Z | specialists | completed | — | 4 | 10,438 / 1,254 | 15.5 | 0.001209 |
+| T27-20261123T200031024074Z | collaborate | completed | benign | 8 | 23,578 / 2,478 | 33.2 | 0.001737 |
+| T27-20261123T200107381957Z | collaborate --verifier-off | completed | benign | 4 | 10,490 / 1,280 | 17.5 | 0.000431 |
+| T27-20261123T200127798722Z | single | completed | insufficient_evidence | 1 | 6,955 / 834 | 9.2 | 0.000878 |
+
+Run IDs carry UTC timestamps. All 18 case calls returned HTTP 200 from DeepInfra with 0 reasoning tokens; every call-log line joins its trace by request hash; every artifact hash matches its manifest; the key value is absent from all outputs. These are structural acceptance runs, not quality, repeatability or timing measurements.
+
+**Failure path and replay:** an unknown model id on the synthetic window returned HTTP 400 and was recorded as `service_error` after one attempt with no report (OpenRouter does not use 404 here). `python -m iov_diagnosis.review` replayed the four-specialist reports without a server (exit 0). `scripts/demo.py replay` refused the T27 collaborative bundle as expected and created no export. An earlier loop attempt failed in the shell before any request because of argument quoting; it created no output.
+
+**Observations for later work:** the single-agent prompt used 6,955 of the 8,192-token local bound and its reply 834 of 1,024, so larger windows may hit `token_limit` or `output_limit`. Provider prompt caching varied from 0 to 13,696 cached tokens per run, so per-case cost is not yet stable.
+
+**Artifacts:** [verification](artifacts/openrouter/verification.json) holds commands, statuses, token/cost totals and hashes. Raw traces, call logs, the preflight record and the re-zipped archive stay under ignored `artifacts/local/`.
+
+**Next step:** T27 stays Active. The 13-window pilot needs the user's approval to send those training cases; the T13 v2 signature recheck needs the machine holding that bundle. Existing runs, configurations and the T13 preparation are unchanged.
+
+## T27 batch runs and three-way comparison, 24 November 2026
+
+**Authorization and scope:** the user set the goal "run the whole pipeline and report how the API model compares to the local model and the random forest". Claude Code assisting the user treated that as approval to send the 13 pilot training cases and all 1,000 `medium_validation` cases to OpenRouter and the pinned provider. No test partition was loaded; the batch wrapper refuses them. Operator machine: macOS, Python 3.11.18, base revision e46b0ee with uncommitted T27 files.
+
+**Implementation (R45):** `iov_openrouter/batch.py` drives the unchanged `iov_diagnosis.batch.run_batch` by substituting its transport, protocol and dispatch bindings for one call; `merge.py` and `compare.py` are evaluation-side. Nothing under `iov_diagnosis/`, `prompts/`, `scripts/` or the dependency lock changed against `main`. All 152 tests pass with a symlink-free temp directory (11 in `tests/test_openrouter.py`, simulated HTTP only).
+
+**Finding about available local results:** the only local-model result committed for this pipeline is the 13-case T10/T12 run at 86c4892, whose inference code, prompts and configuration are byte-identical to e46b0ee. The local validation pass on `medium_validation` was never committed. A larger local run exists on the unrelated-history branch `origin/osama`, with relay-grouped partitions and a modified pipeline; it is cited as context only.
+
+**Pilot (medium_train, 13 fixed T10/T12 windows, five methods, two LLM repetitions, four shards):** run IDs in artifacts/openrouter/pilot/merge_manifest.json. 104/104 terminal predictions, 0 failures, 318 calls all HTTP 200, 0 reasoning tokens, $0.054. Re-run random forest 13/13 and threshold 9/13 equal the local run. API collaborative 7/13 and 6/13 (local 5/13), verifier-off 6/13 (local 6/13), single agent 4/13 and 5/13 with 0/6 false accusations (local 5/13 with 6/6). Repeated verdicts identical 37/39 (local 39/39). Largest prompt 7,167 of 8,192 tokens; largest reply 838 of 1,024.
+
+**Validation (medium_validation, all 1,000 cases in file order, five methods, one pass, 20 contiguous shards of 50):** declared in artifacts/openrouter/validation_declaration.json before launch. 5,000/5,000 terminal predictions, 0 failures, 13,470 calls all HTTP 200 from DeepInfra, 0 reasoning tokens, 38.6M prompt and 4.4M completion tokens (22.0M cached), $2.99, shard wall time 2,025–2,343 s. Integrity check passed: re-run random forest 0.911633 (920/1000, FA 12/501) and threshold 0.480979 (681/1000) equal the recorded values.
+
+| Method | Macro-F1 | Accuracy | False accusations | Missed attacks | Insufficient-evidence outcomes |
+|---|---:|---:|---:|---:|---:|
+| random_forest | 0.9116 | 920/1000 | 12/501 | 36/334 | 140 |
+| threshold | 0.4810 | 681/1000 | 12/501 | 142/334 | 0 |
+| collaborative (API) | 0.4526 | 432/1000 | 3/501 | 199/334 | 698 |
+| verifier_off (API) | 0.4559 | 435/1000 | 2/501 | 198/334 | 692 |
+| single_agent (API) | 0.3155 | 315/1000 | 1/501 | 178/334 | 835 |
+
+Paired exact McNemar: random forest vs collaborative 518 vs 30 discordant (p < 1e-100); collaborative vs verifier-off 10 vs 13 (p = 0.68); collaborative vs single agent 170 vs 53 (p = 2e-15). The API collaborative method returned insufficient evidence on all 178 normal honest windows and detected 19 of 167 selective-forwarding attacks.
+
+**Status of these numbers:** development estimates from one pass with no tuning; not held-out performance and not pooled with GPU runs. The random forest's settings were selected on this same split. The archive is the re-zipped copy whose members match the audited partition hashes.
+
+**Artifacts:** [results](OPENROUTER_RESULTS.md); aggregates, scored cases, manifests and comparisons under artifacts/openrouter/; raw traces, call logs and shard directories under ignored artifacts/local/T27-pilot and artifacts/local/T27-validation.
+
+**Next step:** T27 is Done. Open and nonblocking: the T13 v2 signature recheck on the bundle machine, and decision D3 on whether these results enter the paper. A like-for-like local comparison at scale needs the local model's saved predictions on these 1,000 cases or an API run through the `origin/osama` pipeline.
+
+## T27 follow-up: why the API pipeline abstains (offline diagnosis), 24 November 2026
+
+**Question and method:** the user asked whether the weak API results can be fixed. Claude Code assisting the user analysed the 1,000 saved collaborative validation traces and profiled observable loss signals on medium_train. No model call and no code change. Validation labels were used for failure analysis, so every number here is a validation-informed development estimate. Re-arbitrating the saved verified reports under the current policy reproduces all 1,000 live verdicts.
+
+**Findings:** (1) Honest normal relays are 0/178 because the arbiter returns benign only when a loss cause reaches theta_benign, and a relay with no loss has no such cause. (2) On medium_train, "no monitor reports a shortfall of at least 0.2" holds for 1,042 honest-normal, 67 link-degradation and 74 uncertain windows and no attack; at 0.3 it holds for 1,434 benign, 165 uncertain and 22 selective-forwarding windows. (3) Applying that rule to the saved validation reports raises macro-F1 from 0.453 to 0.566 (0.2) or 0.590 (0.3), with false accusations 3/501 and missed attacks 199/334 unchanged. (4) Tuning theta_high and theta_benign on half the validation cases gives no further gain on the other half. (5) The two-witness gate passes for only 200 of 334 attacks (blackhole 118/167, selective forwarding 82/167), so a model that decided every reachable case correctly would reach about 0.82, below the random forest's 0.912.
+
+**Artifacts and next step:** [diagnosis](artifacts/openrouter/diagnosis.json); analysis scripts under ignored artifacts/local/T27-diagnosis. T28 is added as Ready and not started, because the rule edits `iov_diagnosis/decision.py`, changes every protocol signature and departs from the proposal's decision rule.
+
+## T28 no-shortfall rule and validation rerun, 24 November 2026
+
+**Authorization:** the user instructed "add the no-shortfall rule and rerun validation". Claude Code assisting the user did the work on the `api` branch (uncommitted).
+
+**Declared before implementation:** [T28_declaration.json](artifacts/openrouter/T28_declaration.json) fixes the rule, the limit 0.2 (chosen on medium_train with no model output: 1,109 benign, 74 uncertain, 0 attack windows), the unchanged items, the rerun design and the replay prediction (collaborative 0.566, 577/1000).
+
+**Change:** `iov_diagnosis/decision.py` (optional policy key `no_shortfall_below`; benign with no debate when every monitor with a defined shortfall is below it; a value at the limit counts as a shortfall) and `configs/decision_policy.json` (version 3). Policies without the key behave as before. New tests in `tests/test_no_shortfall.py`; all 157 tests pass with a symlink-free temp directory. Offline check on the 1,000 saved T27 reports: rule off reproduces every live verdict, rule on gives exactly the declared 0.566 and 577/1000. R46 records the deviation from the proposal's decision rule.
+
+**Rerun (medium_validation, same 1,000 cases, five methods, one pass, 20 shards, same model and endpoint):** run IDs in artifacts/openrouter/validation_t28/merge_manifest.json. 5,000/5,000 terminal predictions, 12,565 calls all HTTP 200, 0 reasoning tokens, $1.47, longest shard 2,306 s. One failed prediction: a single-agent reply hit the output limit.
+
+| Method | Macro-F1 (T27 before) | Accuracy | False accusations | Missed attacks |
+|---|---:|---:|---:|---:|
+| random_forest | 0.9116 (0.9116) | 920/1000 | 12/501 | 36/334 |
+| collaborative (API) | 0.5627 (0.4526) | 574/1000 | 4/501 | 199/334 |
+| verifier_off (API) | 0.5608 (0.4559) | 574/1000 | 0/501 | 204/334 |
+| threshold | 0.4810 (0.4810) | 681/1000 | 12/501 | 142/334 |
+| single_agent (API) | 0.3158 (0.3155) | 316/1000 | 2/501 | 178/334 |
+
+The rule fired on 164 collaborative cases: 154 with benign truth, 10 with insufficient-evidence truth, none malicious. Honest-normal windows went from 0/178 to 145/178 correct. Collaborative vs threshold is now 261 vs 154 discordant (exact McNemar p = 2e-7); random forest vs collaborative 375 vs 29. Attack detection is unchanged.
+
+**Status of these numbers:** second, validation-informed pass; optimistic development estimates, not held-out performance.
+
+**Affected runs:** every protocol signature on this branch now differs from the T13 v2 preparation, so that preparation and its matching local validation runs do not verify against a revision containing this change. `main` is untouched. The T27 pass is kept as the before measurement.
+
+**Next step:** none required for T28. The remaining gap to the random forest is attack detection under the two-witness gate and the separation of selective forwarding from link loss.
+
+## T28 withdrawn and T29 second-model screen, 24 November 2026
+
+**Instruction:** the user asked to go back to the original rules and try a different model that may be better. Claude Code assisting the user did both on the `api` branch (uncommitted).
+
+**T28 withdrawn:** the no-shortfall change was saved as artifacts/openrouter/T28_no_shortfall.patch (re-applies cleanly) with its tests as artifacts/openrouter/T28_test_no_shortfall.py, then `iov_diagnosis/decision.py` and `configs/decision_policy.json` were restored from `main`. The policy hash again equals the one in the T27 declaration, `git diff --stat main` over the package, prompts, scripts, policy and lock is empty, and all 152 tests pass. T28's measured results stay on record.
+
+**Model choice (declared before the run in artifacts/openrouter/T29_declaration.json):** `qwen/qwen4-max` on its only endpoint, Alibaba. Reason: flagship of the local model's family and the newest large model that keeps temperature 0, seed 42, reasoning off and schema output. Checked in OpenRouter's listings: Claude Sonnet/Opus 5.5, Gemini 4 and GPT-6.2 have mandatory reasoning; Claude Haiku 5.5 and GPT-6.1 Terra endpoints accept no temperature. Those cannot run under `validate_config`'s contract. Preflight: ready, all 12 checks, strict schemas accepted, 0 reasoning tokens, `data_collection: deny` in force, $0.017.
+
+**Screen (medium_train, 61 cases: first 10 per detailed label in file order plus MEDIUM_08149; threshold, random_forest, single_agent, collaborative; one pass; six shards per model; both models on the same cases):** run IDs in artifacts/openrouter/screen_t29/*/merge_manifest.json. All 863 calls HTTP 200, 0 reasoning tokens. DeepSeek: collaborative 0.511 (30/61, FA 0/30, missed 10/21), single agent 0.290 (18/61), $0.12. Qwen4 Max: collaborative 0.276 (20/61, FA 0/30, missed 21/21), single agent 0.207 (8/61, 46 output_limit failures), $2.47.
+
+**Why:** 46 of 61 Qwen4 Max single-agent replies ended at the 1,024-token limit. In the collaborative runs its witness specialist typically reported score 0.72 and confidence 0.68, giving malicious support 0.49 against theta_high 0.5, so 11 attacks with a passing gate were not accused. Replaying its saved training reports at theta_high 0.45 gives 30/61 with no false accusation, identical to DeepSeek. No rule or threshold was changed.
+
+**Decision:** no validation pass for Qwen4 Max. It was estimated at $40–65 and the screen shows no advantage. Training-split screen only; labels were used to stratify the case list.
+
+**Artifacts:** [results section 5](OPENROUTER_RESULTS.md), artifacts/openrouter/screen_t29/, [verification](artifacts/openrouter/verification.json); raw traces under ignored artifacts/local/T29-screen.
+
+## T30 reasoning switched on, 24–25 November 2026
+
+**Instruction:** the user asked to try DeepSeek with reasoning at effort medium, to measure whether reasoning does better or worse. Claude Code assisting the user ran it on the `api` branch (uncommitted) under the original rules.
+
+**Implementation (R47):** `iov_openrouter/transport.py` and `check.py` accept an explicit reasoning-on routing file with a separate reasoning token allowance; the visible answer keeps the 1,024-token bound; reasoning text is excluded and never stored. `iov_diagnosis`, the default routing file and the policy are unchanged. 153 tests pass with a symlink-free temp directory.
+
+**Setting actually run:** `deepseek/deepseek-v4.1-flash-1017` on deepinfra/fp8, `reasoning.effort: medium`, allowance 8,192, temperature 0, seed 42. The model lists max, high, low and none, so OpenRouter maps medium to the nearest supported level without reporting which. Preflights at medium, low and high were all ready; reasoning tokens on the same two prompts were 459/2,561, 700/4,705 and 580/2,836, so the levels could not be told apart.
+
+**Declared before the runs:** artifacts/openrouter/T30_declaration.json, with the validation addendum written after the screen and before the validation launch.
+
+**Training screen (medium_train, the 61 T29 cases, one pass):** collaborative 0.511 to 0.565 (30 to 34 of 61; false accusations 0 to 1 of 30; missed attacks 10 to 6 of 21); single agent 0.290 to 0.379 (18 to 25; false accusations 0 to 8; 7 failures). 413 calls all HTTP 200, 348,011 reasoning tokens, $0.23, slowest shard 848 s.
+
+**Validation (medium_validation, same 1,000 cases as T27; threshold, random_forest, single_agent, collaborative; one pass; 20 shards):** run IDs in artifacts/openrouter/validation_t30_reasoning_medium/merge_manifest.json. 4,000/4,000 terminal predictions, 6,594 calls all HTTP 200 from DeepInfra, 5,626,553 reasoning tokens, $3.72, slowest shard 3,475 s.
+
+| Method | Macro-F1 off → on | Accuracy off → on | False accusations off → on | Missed attacks off → on | Failures on |
+|---|---:|---:|---:|---:|---:|
+| collaborative | 0.4526 → 0.4683 | 432 → 462 | 3/501 → 43/501 | 199/334 → 143/334 | 0 |
+| single_agent | 0.3155 → 0.4061 | 315 → 435 | 1/501 → 166/501 | 178/334 → 51/334 | 77 (73 output_limit, 4 token_limit) |
+| random_forest | 0.9116 → 0.9116 | 920 → 920 | 12/501 → 12/501 | 36/334 → 36/334 | 0 |
+
+Paired against the T27 reasoning-off pass: collaborative 81 newly correct, 51 newly wrong (exact McNemar p = 0.011); single agent 226 and 106 (p < 1e-10). Collaborative selective-forwarding detections rose from 19 to 74 of 167, while 43 honest link-degradation relays were accused and correct uncertain verdicts fell from 149 to 101.
+
+**Reading:** reasoning makes both methods more decisive. Accuracy rises, and false accusations rise past the 5% cap used for the baselines (collaborative 8.6%, single agent 33%). The random forest is unaffected and still far ahead.
+
+**Status of these numbers:** a further validation pass with no setting selected from it; development estimates, outside the thinking-off contract and never pooled with thinking-off runs.
+
+**Artifacts:** [results section 6](OPENROUTER_RESULTS.md), artifacts/openrouter/validation_t30_reasoning_medium/, artifacts/openrouter/screen_t30_reasoning_medium/, [verification](artifacts/openrouter/verification.json); raw traces under ignored artifacts/local/T30-validation and artifacts/local/T29-screen/deepseek_reasoning_medium.

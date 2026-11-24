@@ -1,0 +1,278 @@
+{
+  "task": "T27",
+  "created_at_utc": "2026-11-23T20:18:33.384743+00:00",
+  "split": "medium_train",
+  "cases": 13,
+  "case_ids_sha256": "3da2f8deb01c0c0cc2b3ce629d868373caf9845d1a769518d201f6e69b89ad1a",
+  "common_protocol": {
+    "version": 1,
+    "split": "medium_train",
+    "methods": [
+      "threshold",
+      "random_forest",
+      "single_agent",
+      "collaborative",
+      "verifier_off"
+    ],
+    "repeats": 2,
+    "origin": "live",
+    "inputs_sha256": {
+      "registry": "d353116b2d3b8fd347ac9c3b6d713fc4aea03a42e480df79f121887ee2cadbfe",
+      "archive": "9728d56ba5da6558a3ae7f92cc14b1b2367e2233b966a39e9cb18911dd44bddd",
+      "workflow": "69facd77afae62f0cdda3b16b2eac5bbb920df9b977f1debf12bb8982f67a089",
+      "policy": "9054a789d4eae716c63a719895024ca4c203fc175ffdead02b1c88fee87fba7e",
+      "threshold": "039b89144e4686da8f010d34f943ee7b6cb325c13f13a0fe3894b008d6e87daf",
+      "rf_config": "7e0eb7cebe363636c6a3557c08af6b78193e64feaddf4cc2117596506532d3a2",
+      "rf_model": "58244d775bcf8abd5eda65f68d573648b7e605e58ee0fe1e0ee784c5260a1f23",
+      "model": "086c41f8a1a4d540860280a831e244c00a5967546c4ca338ef845a74320c72a0",
+      "routing": "4424ed5f7963a92b8df6445809b05a10a2888965714e049c167b585e317686dd",
+      "environment": "60f290c2799d4117390d8e4dcdbd94704d3ec173b739fa75bff25b0349e86ca8"
+    },
+    "contract_sha256": "2b47526cb84102823e76fbdc61bbdc21e69afb6a9046951b13036ba366d887e3",
+    "dependency_lock_sha256": "2ae6ac78ef562502f5125c10dd5d53d83ed86c900b277817b144a541c05eecc0",
+    "runtime": {
+      "python": "3.11.18",
+      "numpy": "2.4.6",
+      "scikit-learn": "1.9.1",
+      "pydantic": "2.14.3",
+      "langgraph": "1.2.21"
+    },
+    "source_sha256": {
+      "__init__.py": "ecb0382fa88adb5012f00c343ae09eaf13833fad9f4534d433d1225f894eb17c",
+      "__main__.py": "0d97943790bfee12e591d1221d0510ff95cc1fc94c87a0003832816454b318d8",
+      "artifacts.py": "f65ef227ed8f4c31bcc120f4131fa5be29fb6b53a2495c37b39dd5438838f855",
+      "baseline.py": "3f71d2c7a86b49f6ab62395669aab811395d239a203807fa367042cdc760fad3",
+      "batch.py": "28e2bb8bc35876fb428f2824f944be2d137c1d086ff23db1094a821ae275e4a4",
+      "batch_score.py": "8dca2c66d69d57d1376018bc93ebd06f8933cc3e7b2f588d199fecd3e285b83f",
+      "collaborate.py": "5820424f481d48f93f32f4719536ea850739fd9b6b3ab71aff07386fe728a4a3",
+      "data.py": "22794247467a3364b3d3b81d4dd3c980e714a1ff2777be9996830a4f82a4b670",
+      "decision.py": "24063e3e426c3e910a25bfba6e6900821333b4bd9dfcefe815b94f9ea227ac53",
+      "diagnose.py": "0381f1f0c4a61d214de0d0415245148784f8e76fa63931f41a3eb7019898459a",
+      "evidence.py": "db78632131102f7248db503153b020d489f49837b289607df3b7574ebbafe59c",
+      "feature_study.py": "36da3d6b7fc2ccd1d46aeaa89b2eb60f2d74fa990fa9c7dd6a76f41faa3fd509",
+      "ledger.py": "920016090b87ed755090266586bcc23f3bcfd897f735b0b27ec0dbb8fc8fe0b0",
+      "ollama.py": "a67d479c6eea290d4622993c26d79008cb8ad6801a7bd1dfa714065f7b61e5cb",
+      "random_forest.py": "8c75aa2f9fcbba9490e270398f5dd625599d7711e11ce072aabd72304e94232c",
+      "review.py": "0bf0db18d9644ba458043e102d2fb8bdca55720539c6a5ea2f461b46968a1416",
+      "rf_baseline.py": "f35975b0d87892f5ada3dc872923d619df64022ec752dd6b97418ea36e1ead9e",
+      "rf_regularization.py": "4ff7d140012d25c3a6344e840bb4b2040f16624b34bf356254a7ba81b22e9d11",
+      "scoring.py": "8b21a0e02234682ebf08758334c875453cd355253138a784c7f3a3c5fcfa4c86",
+      "single.py": "9806d4f29864584fd2a01061353007e366d4a819909bf7e76e93917fd1c165c2",
+      "specialists.py": "104e9f79a4e84e86b0e81f46e9c7bc8a0add855acb57a599f3ec9ea01d5a9d65",
+      "threshold.py": "b8be1a91a0c7b8de374aeb6534e28985fe501b3b65ed82c3312a682b607c7c28",
+      "validation.py": "2863e588e9f17edef00f6de1d224e7dd1e4dd75145cc5549e71916cf267097a0",
+      "workflow.py": "84351ef2ef4430fc6f51ad91efae87c85a58f0d8d0528e2decfa9b4ceba0aae0"
+    },
+    "prompt_sha256": {
+      "correction_v1.txt": "43d71703efc0ae2fd955304a36a119d4714b7749a3dc331e394cfdff7eb7cabb",
+      "correction_v2.txt": "50948568e5e47b66619cf9eb0559aeab3d29c97f4d06793a441d2540fc0ef6c5",
+      "debate_v1.txt": "d62bb5a94b7e161b80a38254da69f686f8d31cb492e719a66a7ef9b3e35fefe1",
+      "single_agent_v1.txt": "06ae6d09e806e3dfad4bac9c28c81b188ff6ec5ea804782a3d20f2e836dcd930",
+      "specialist_v1.txt": "deb93f59b3e02e0d32c081342fe7e3828024c65c2753b756a8a8196fd80de67f",
+      "specialist_v2.txt": "c710fdb1997461fac80015ad8c46d809dab735d15854e2ab79e65394772adf05"
+    },
+    "provider": {
+      "name": "openrouter",
+      "endpoint": "deepinfra/fp8",
+      "source_sha256": {
+        "transport.py": "dc60bc0bf9ba3c09a49b2abe23b48441663d2aedb4622f2f6e679faadf2f49d0",
+        "batch.py": "0ac200649766204933aea80bbc9ef480bb86229907c41321c768fb20c2811370",
+        "check.py": "ebf71ba03d42d9a6ef7308efcc6c88ba7338a3e765bf5101fe43b17112715f57"
+      }
+    }
+  },
+  "shards": [
+    {
+      "directory": "shard_0",
+      "run_id": "T10-20261123T201252350903Z",
+      "protocol_sha256": "da42b3fac5407540a802e451720fe391c9d37af619552c9ca75c8e6469fc8107",
+      "cases": 4,
+      "run_manifest_sha256": "0f9f7dd6f9aa8ba735dcc4a4eeec7840387d2c65949d9afce2943c991369c9db",
+      "terminal_set_sha256": "f022f81968653e489cdfe25d3a56c25a1e5e3647ab9bcb3b76ebb8160ae6b7a8",
+      "elapsed_s": 329.0098118750029,
+      "api_usage": {
+        "entries": 88,
+        "http_attempts": 88,
+        "statuses": {
+          "ok": 88
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 241724,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 29140,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 180352,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.015111850879999998,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_1",
+      "run_id": "T10-20261123T201252374699Z",
+      "protocol_sha256": "b5d4f6a7f3a427767a00212851204b324071585530e38db198128e53b344bc5c",
+      "cases": 3,
+      "run_manifest_sha256": "023aa318901be8653e6f410fb80992b243acb58a426b0816405ac8cf6bf5f8b5",
+      "terminal_set_sha256": "2cff3bdc198a0350cf7db94bda8d8ee112303cb386c60b49de548ef18fecb8a5",
+      "elapsed_s": 315.8278672500164,
+      "api_usage": {
+        "entries": 86,
+        "http_attempts": 86,
+        "statuses": {
+          "ok": 86
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 252078,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 28715,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 210688,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.013117852720000005,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_2",
+      "run_id": "T10-20261123T201252365053Z",
+      "protocol_sha256": "d9999d64a117c7174add97f0ff528e07bd12c77809a4a9893ce2102f4989df36",
+      "cases": 3,
+      "run_manifest_sha256": "05a4d1d28ca9768af96f5cdb95db3e11edc47bb3c2b09ee2e09cc321e715967a",
+      "terminal_set_sha256": "4db3b6958aa1d98c992efb1ab08cded1f52b86dce2d297d0e9d4237ba354ae8d",
+      "elapsed_s": 270.4260957920342,
+      "api_usage": {
+        "entries": 70,
+        "http_attempts": 70,
+        "statuses": {
+          "ok": 70
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 207774,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 23651,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 158080,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.0122881612,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_3",
+      "run_id": "T10-20261123T201252342257Z",
+      "protocol_sha256": "c345b8d455fff4c91e266504d91202494abad433a2d1b1a7181c00ba8ebb9333",
+      "cases": 3,
+      "run_manifest_sha256": "b8f69e7db5acd81866e38934bff3240373441db07b07647504660b2b6bfd235f",
+      "terminal_set_sha256": "b43bdd997ddae6b088b47f24606979ab874ad15ea4711ddd03f22ee16340cc4f",
+      "elapsed_s": 285.1495209169807,
+      "api_usage": {
+        "entries": 74,
+        "http_attempts": 74,
+        "statuses": {
+          "ok": 74
+        },
+        "providers": [
+          "DeepInfra"
+        ],
+        "returned_models": [
+          "deepseek/deepseek-v4.1-flash-1017"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 215572,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 25296,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 158208,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.013523827519999998,
+          "unmeasured_calls": 0
+        }
+      }
+    }
+  ],
+  "expected_predictions": 104,
+  "archive_sha256": "9728d56ba5da6558a3ae7f92cc14b1b2367e2233b966a39e9cb18911dd44bddd",
+  "scorer_sha256": "8b21a0e02234682ebf08758334c875453cd355253138a784c7f3a3c5fcfa4c86",
+  "tool_sha256": "cbdbef3b96cac20847d8e6df8dc70f39772bdc5885a001d6a165404b59bdc9a5",
+  "artifacts_sha256": {
+    "collaborative/rep_000/metrics.json": "2b52ed62022f06821df53833bfd5cf9035d664d35529f2fc8ce9b480b58d255c",
+    "collaborative/rep_000/scored_cases.jsonl": "f50cb2f008459f4a901a5e6c217403601ef4b19f439a786700dc4108af477a83",
+    "collaborative/rep_001/metrics.json": "b4243b7b13b758deba41b5d061d7688f0d26fc1b775f4990e9ceeb91e85e0aa5",
+    "collaborative/rep_001/scored_cases.jsonl": "437e5655035daaee77b70f743214d494c721a9537bcd8effcb7fc62479034967",
+    "predictions.jsonl": "6f9ac8f99aadac9315cec98ff7a093a5e50c134aebee733234bbc2b972ed9462",
+    "random_forest/rep_000/metrics.json": "569cdbff4dd243992c16c45095f99ec176c90ba56b25b7d3de5f7cd886056940",
+    "random_forest/rep_000/scored_cases.jsonl": "3a2504fee08c0b8dd02074504cbf4fcf7a3d4c8d9abab843ebab0d6db8c0881b",
+    "single_agent/rep_000/metrics.json": "95971fe55403aa426ca3254541184ed8d58282ae954e79477208ee633b2394ca",
+    "single_agent/rep_000/scored_cases.jsonl": "bda9f2ba413971b5d1515f9211fc24b6ef4a15d2822755226b1e0ddd6fdbac4d",
+    "single_agent/rep_001/metrics.json": "35d9dfb2295cc1a92ea754de41eb4f5d6ef69677c5ef552febf3632f5d11564e",
+    "single_agent/rep_001/scored_cases.jsonl": "3d1c5528c958896dfdedf782ddc648c88ec89596b66be2210dd9ba1c0675a8f2",
+    "summary.json": "a9549c0af1e421f4a8d028846286b8e3f48c31c17639d7b797f9896ac8a04111",
+    "threshold/rep_000/metrics.json": "64f61cfa35cbaa611dccdfac508defd6bf85f0ba954783fa0a12803a93b3a08b",
+    "threshold/rep_000/scored_cases.jsonl": "b920df3791ac0e8884f8ff33868d56e3a480ce5d7aa7c8d4f0e5946e80fdd751",
+    "verifier_off/rep_000/metrics.json": "e5d41c8a2af9d745979770b61a86e3b49bda9dde2aba3d0f4687b8efb542ad77",
+    "verifier_off/rep_000/scored_cases.jsonl": "437e5655035daaee77b70f743214d494c721a9537bcd8effcb7fc62479034967",
+    "verifier_off/rep_001/metrics.json": "858d3effb0b3bb3d827396e5fc161f13fd146fe337d7fda19ba48d77028ad8ba",
+    "verifier_off/rep_001/scored_cases.jsonl": "437e5655035daaee77b70f743214d494c721a9537bcd8effcb7fc62479034967"
+  }
+}

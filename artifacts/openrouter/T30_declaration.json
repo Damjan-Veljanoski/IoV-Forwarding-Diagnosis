@@ -1,0 +1,64 @@
+{
+  "task": "T30",
+  "declared_at_utc": "2026-11-23T22:28:28.600830+00:00",
+  "declared_before_run": true,
+  "authorization": "The user's instruction of 24 November: try DeepSeek with reasoning, effort medium, to measure whether reasoning does better or worse.",
+  "question": "Does switching reasoning on change the results of the unchanged pipeline with deepseek/deepseek-v4.1-flash-1017 on deepinfra/fp8?",
+  "single_change": "reasoning effort 'medium' instead of 'none' (reasoning text excluded from responses and never stored), with an output budget of num_predict + 8192 tokens so reasoning does not consume the 1,024-token visible answer limit. Rules, prompts, model, endpoint, temperature 0, seed 42 and cases are unchanged.",
+  "known_limits": [
+    "The model lists the efforts max, high, low and none. OpenRouter maps 'medium' to the nearest supported level without reporting which.",
+    "In the preflights, reasoning token counts for medium, low and high overlapped (459/2561, 700/4705, 580/2836 on the same two prompts), so the levels could not be told apart.",
+    "The pipeline's request field think stays false because the request builders in iov_diagnosis are unchanged; the actual setting is in the routing file and each call-log line.",
+    "Token budgets count the visible answer only; reasoning tokens and cost are reported from the call log."
+  ],
+  "contract_deviation": "The project's adapter contract is thinking disabled (validate_config). This run is an explicit experiment outside that contract and its results are never pooled with thinking-off runs.",
+  "screen": {
+    "split": "medium_train",
+    "cases": 61,
+    "case_list": "artifacts/openrouter/screen_t29/cases.json (the T29 screen cases)",
+    "methods": [
+      "threshold",
+      "random_forest",
+      "single_agent",
+      "collaborative"
+    ],
+    "repetitions": 1,
+    "comparator": "the T29 DeepSeek run on the same 61 cases with reasoning off (collaborative 30/61, single agent 18/61)"
+  },
+  "reported": [
+    "macro-F1, accuracy, false accusations, missed attacks, insufficient-evidence outcomes, failures with reasons",
+    "paired changed verdicts against the reasoning-off run",
+    "reasoning tokens, time and cost per case"
+  ],
+  "inputs_sha256": {
+    "configs/openrouter_diagnosis.json": "086c41f8a1a4d540860280a831e244c00a5967546c4ca338ef845a74320c72a0",
+    "configs/openrouter_deepseek_reasoning_medium_routing.json": "b15207eaf5b685a68c1d73d3fddc8d172b710e6383fed22b6318e1e4e817b4e5",
+    "configs/decision_policy.json": "9054a789d4eae716c63a719895024ca4c203fc175ffdead02b1c88fee87fba7e",
+    "iov_openrouter/transport.py": "bb488ad89d4234c14d6793fba57283289b1e8d426afaf5a0b0a613fc9ebeeaaf",
+    "iov_openrouter/check.py": "24c71ea505352ea00bc17b6d7ddabe47d3af9c06d0366c7782ffde7d6d66355f",
+    "artifacts/local/openrouter-environment-deepseek-reasoning-medium.json": "cd5368e4870ea49ca2256d3b0e500fa033a303f20c853cae77f28327e365b99e"
+  },
+  "status_of_results": "Training-split development screen; not validation and not held-out performance.",
+  "validation_addendum": {
+    "declared_at_utc": "2026-11-23T22:43:26.146191+00:00",
+    "declared_before_run": true,
+    "reason": "The training screen moved in favour of reasoning (collaborative 30 to 34 of 61, single agent 18 to 25 of 61 with 8 false accusations and 7 failures) but 61 cases cannot settle it: paired changes were 5 vs 1 and 13 vs 6.",
+    "run": {
+      "split": "medium_validation",
+      "cases": 1000,
+      "case_list": "artifacts/openrouter/validation/cases.json (same cases and order as T27)",
+      "methods": [
+        "threshold",
+        "random_forest",
+        "single_agent",
+        "collaborative"
+      ],
+      "repetitions": 1,
+      "shards": 20,
+      "verifier_off": "omitted to limit cost and time"
+    },
+    "comparator": "the T27 pass on the same 1,000 cases with reasoning off (collaborative 0.4526, single agent 0.3155), paired case by case with an exact McNemar test",
+    "estimated_cost_usd": 4,
+    "status_of_results": "A further validation pass with no parameter selected from it; development estimates, not held-out performance."
+  }
+}

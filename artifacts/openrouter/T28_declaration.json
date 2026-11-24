@@ -1,0 +1,47 @@
+{
+  "task": "T28",
+  "declared_at_utc": "2026-11-23T21:12:50.560620+00:00",
+  "declared_before_implementation_and_rerun": true,
+  "authorization": "The user's instruction of 24 November: add the no-shortfall rule and rerun validation.",
+  "rule": "The arbiter returns benign, with no debate request, when at least one monitor (local watchdog or neighbour report) has a defined observed shortfall fraction and every defined one is below no_shortfall_below. Otherwise the existing rules apply unchanged. With no defined shortfall the rule does not apply.",
+  "parameter": {
+    "name": "no_shortfall_below",
+    "value": 0.2,
+    "policy_version": 3,
+    "chosen_from": "medium_train only, deterministic profile with no model output (artifacts/openrouter/diagnosis.json)",
+    "reason": "At 0.2 the rule covers 1,042 honest-normal and 67 honest-link-degradation training windows, 74 uncertain windows and no attack. At 0.3 it covers more benign windows but also 22 selective-forwarding attacks and 165 uncertain windows. 0.2 is the largest profiled value that labels no training attack benign."
+  },
+  "not_changed": [
+    "prompts",
+    "specialist reports and citation checks",
+    "witness gate",
+    "theta_high, theta_benign, kappa_min, K_min",
+    "single-agent baseline",
+    "random forest and threshold baselines"
+  ],
+  "deviation_from_proposal": "Assignment 2 section 5.5 returns benign only when a benign loss cause reaches theta_benign. This adds a benign outcome for windows with no observed forwarding shortfall. Recorded as refinement R46.",
+  "rerun": {
+    "split": "medium_validation",
+    "cases": 1000,
+    "case_list": "artifacts/openrouter/validation/cases.json (same cases and order as the T27 pass)",
+    "methods": [
+      "threshold",
+      "random_forest",
+      "single_agent",
+      "collaborative",
+      "verifier_off"
+    ],
+    "repetitions": 1,
+    "shards": 20,
+    "model_and_routing": "unchanged from T27 (deepseek/deepseek-v4.1-flash-1017, deepinfra/fp8)"
+  },
+  "prediction_from_offline_replay": {
+    "collaborative_macro_f1": 0.566,
+    "accuracy": "577/1000",
+    "false_accusations": "3/501",
+    "missed_attacks": "199/334",
+    "note": "A replay of saved reports. The live rerun makes new model calls, so small differences are expected."
+  },
+  "status_of_results": "Second validation pass and validation-informed: development estimates, optimistic, not held-out performance. No further parameter is selected from this pass.",
+  "affected_existing_runs": "Editing iov_diagnosis/decision.py and configs/decision_policy.json changes every protocol signature on this branch. The T13 v2 preparation and its matching local validation runs do not verify against a revision containing this change. The T27 pass remains the before measurement."
+}

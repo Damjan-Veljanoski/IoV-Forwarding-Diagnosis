@@ -1,0 +1,478 @@
+{
+  "split": "medium_validation",
+  "cases": 1000,
+  "repetition": 0,
+  "methods": [
+    "threshold",
+    "random_forest",
+    "single_agent",
+    "collaborative",
+    "verifier_off"
+  ],
+  "per_detailed_label": {
+    "threshold": {
+      "honest_congestion_full_queue": {
+        "correct": 144,
+        "total": 156,
+        "outcomes": {
+          "benign": 144,
+          "malicious": 12,
+          "insufficient_evidence": 0,
+          "failure": 0
+        }
+      },
+      "honest_link_degradation": {
+        "correct": 167,
+        "total": 167,
+        "outcomes": {
+          "benign": 167,
+          "malicious": 0,
+          "insufficient_evidence": 0,
+          "failure": 0
+        }
+      },
+      "honest_normal": {
+        "correct": 178,
+        "total": 178,
+        "outcomes": {
+          "benign": 178,
+          "malicious": 0,
+          "insufficient_evidence": 0,
+          "failure": 0
+        }
+      },
+      "malicious_blackhole": {
+        "correct": 167,
+        "total": 167,
+        "outcomes": {
+          "benign": 0,
+          "malicious": 167,
+          "insufficient_evidence": 0,
+          "failure": 0
+        }
+      },
+      "malicious_selective_forwarding": {
+        "correct": 25,
+        "total": 167,
+        "outcomes": {
+          "benign": 142,
+          "malicious": 25,
+          "insufficient_evidence": 0,
+          "failure": 0
+        }
+      },
+      "uncertain_needs_more_evidence": {
+        "correct": 0,
+        "total": 165,
+        "outcomes": {
+          "benign": 126,
+          "malicious": 39,
+          "insufficient_evidence": 0,
+          "failure": 0
+        }
+      }
+    },
+    "random_forest": {
+      "honest_congestion_full_queue": {
+        "correct": 156,
+        "total": 156,
+        "outcomes": {
+          "benign": 156,
+          "malicious": 0,
+          "insufficient_evidence": 0,
+          "failure": 0
+        }
+      },
+      "honest_link_degradation": {
+        "correct": 152,
+        "total": 167,
+        "outcomes": {
+          "benign": 152,
+          "malicious": 12,
+          "insufficient_evidence": 3,
+          "failure": 0
+        }
+      },
+      "honest_normal": {
+        "correct": 178,
+        "total": 178,
+        "outcomes": {
+          "benign": 178,
+          "malicious": 0,
+          "insufficient_evidence": 0,
+          "failure": 0
+        }
+      },
+      "malicious_blackhole": {
+        "correct": 167,
+        "total": 167,
+        "outcomes": {
+          "benign": 0,
+          "malicious": 167,
+          "insufficient_evidence": 0,
+          "failure": 0
+        }
+      },
+      "malicious_selective_forwarding": {
+        "correct": 131,
+        "total": 167,
+        "outcomes": {
+          "benign": 35,
+          "malicious": 131,
+          "insufficient_evidence": 1,
+          "failure": 0
+        }
+      },
+      "uncertain_needs_more_evidence": {
+        "correct": 136,
+        "total": 165,
+        "outcomes": {
+          "benign": 15,
+          "malicious": 14,
+          "insufficient_evidence": 136,
+          "failure": 0
+        }
+      }
+    },
+    "single_agent": {
+      "honest_congestion_full_queue": {
+        "correct": 0,
+        "total": 156,
+        "outcomes": {
+          "benign": 0,
+          "malicious": 1,
+          "insufficient_evidence": 155,
+          "failure": 0
+        }
+      },
+      "honest_link_degradation": {
+        "correct": 0,
+        "total": 167,
+        "outcomes": {
+          "benign": 0,
+          "malicious": 1,
+          "insufficient_evidence": 166,
+          "failure": 0
+        }
+      },
+      "honest_normal": {
+        "correct": 0,
+        "total": 178,
+        "outcomes": {
+          "benign": 0,
+          "malicious": 0,
+          "insufficient_evidence": 178,
+          "failure": 0
+        }
+      },
+      "malicious_blackhole": {
+        "correct": 139,
+        "total": 167,
+        "outcomes": {
+          "benign": 0,
+          "malicious": 139,
+          "insufficient_evidence": 27,
+          "failure": 1
+        }
+      },
+      "malicious_selective_forwarding": {
+        "correct": 17,
+        "total": 167,
+        "outcomes": {
+          "benign": 0,
+          "malicious": 17,
+          "insufficient_evidence": 150,
+          "failure": 0
+        }
+      },
+      "uncertain_needs_more_evidence": {
+        "correct": 160,
+        "total": 165,
+        "outcomes": {
+          "benign": 0,
+          "malicious": 5,
+          "insufficient_evidence": 160,
+          "failure": 0
+        }
+      }
+    },
+    "collaborative": {
+      "honest_congestion_full_queue": {
+        "correct": 143,
+        "total": 156,
+        "outcomes": {
+          "benign": 143,
+          "malicious": 2,
+          "insufficient_evidence": 11,
+          "failure": 0
+        }
+      },
+      "honest_link_degradation": {
+        "correct": 14,
+        "total": 167,
+        "outcomes": {
+          "benign": 14,
+          "malicious": 2,
+          "insufficient_evidence": 151,
+          "failure": 0
+        }
+      },
+      "honest_normal": {
+        "correct": 145,
+        "total": 178,
+        "outcomes": {
+          "benign": 145,
+          "malicious": 0,
+          "insufficient_evidence": 33,
+          "failure": 0
+        }
+      },
+      "malicious_blackhole": {
+        "correct": 116,
+        "total": 167,
+        "outcomes": {
+          "benign": 0,
+          "malicious": 116,
+          "insufficient_evidence": 51,
+          "failure": 0
+        }
+      },
+      "malicious_selective_forwarding": {
+        "correct": 19,
+        "total": 167,
+        "outcomes": {
+          "benign": 1,
+          "malicious": 19,
+          "insufficient_evidence": 147,
+          "failure": 0
+        }
+      },
+      "uncertain_needs_more_evidence": {
+        "correct": 137,
+        "total": 165,
+        "outcomes": {
+          "benign": 18,
+          "malicious": 10,
+          "insufficient_evidence": 137,
+          "failure": 0
+        }
+      }
+    },
+    "verifier_off": {
+      "honest_congestion_full_queue": {
+        "correct": 149,
+        "total": 156,
+        "outcomes": {
+          "benign": 149,
+          "malicious": 0,
+          "insufficient_evidence": 7,
+          "failure": 0
+        }
+      },
+      "honest_link_degradation": {
+        "correct": 13,
+        "total": 167,
+        "outcomes": {
+          "benign": 13,
+          "malicious": 0,
+          "insufficient_evidence": 154,
+          "failure": 0
+        }
+      },
+      "honest_normal": {
+        "correct": 145,
+        "total": 178,
+        "outcomes": {
+          "benign": 145,
+          "malicious": 0,
+          "insufficient_evidence": 33,
+          "failure": 0
+        }
+      },
+      "malicious_blackhole": {
+        "correct": 111,
+        "total": 167,
+        "outcomes": {
+          "benign": 1,
+          "malicious": 111,
+          "insufficient_evidence": 55,
+          "failure": 0
+        }
+      },
+      "malicious_selective_forwarding": {
+        "correct": 19,
+        "total": 167,
+        "outcomes": {
+          "benign": 1,
+          "malicious": 19,
+          "insufficient_evidence": 147,
+          "failure": 0
+        }
+      },
+      "uncertain_needs_more_evidence": {
+        "correct": 137,
+        "total": 165,
+        "outcomes": {
+          "benign": 17,
+          "malicious": 11,
+          "insufficient_evidence": 137,
+          "failure": 0
+        }
+      }
+    }
+  },
+  "paired_correctness": {
+    "threshold vs random_forest": {
+      "both_correct": 666,
+      "only_first": 15,
+      "only_second": 254,
+      "neither": 65,
+      "same_outcome": 721,
+      "exact_mcnemar_p": 3.2159240238253253e-57
+    },
+    "threshold vs single_agent": {
+      "both_correct": 153,
+      "only_first": 528,
+      "only_second": 163,
+      "neither": 156,
+      "same_outcome": 158,
+      "exact_mcnemar_p": 8.782870021424993e-46
+    },
+    "threshold vs collaborative": {
+      "both_correct": 420,
+      "only_first": 261,
+      "only_second": 154,
+      "neither": 165,
+      "same_outcome": 445,
+      "exact_mcnemar_p": 1.6837345282557733e-07
+    },
+    "threshold vs verifier_off": {
+      "both_correct": 421,
+      "only_first": 260,
+      "only_second": 153,
+      "neither": 166,
+      "same_outcome": 444,
+      "exact_mcnemar_p": 1.5698031167227023e-07
+    },
+    "random_forest vs single_agent": {
+      "both_correct": 288,
+      "only_first": 632,
+      "only_second": 28,
+      "neither": 52,
+      "same_outcome": 293,
+      "exact_mcnemar_p": 7.106820602449769e-150
+    },
+    "random_forest vs collaborative": {
+      "both_correct": 545,
+      "only_first": 375,
+      "only_second": 29,
+      "neither": 51,
+      "same_outcome": 551,
+      "exact_mcnemar_p": 8.148806217340749e-78
+    },
+    "random_forest vs verifier_off": {
+      "both_correct": 546,
+      "only_first": 374,
+      "only_second": 28,
+      "neither": 52,
+      "same_outcome": 552,
+      "exact_mcnemar_p": 2.171422566664719e-78
+    },
+    "single_agent vs collaborative": {
+      "both_correct": 253,
+      "only_first": 63,
+      "only_second": 321,
+      "neither": 363,
+      "same_outcome": 611,
+      "exact_mcnemar_p": 9.457319861470835e-43
+    },
+    "single_agent vs verifier_off": {
+      "both_correct": 246,
+      "only_first": 70,
+      "only_second": 328,
+      "neither": 356,
+      "same_outcome": 601,
+      "exact_mcnemar_p": 5.061227181101238e-41
+    },
+    "collaborative vs verifier_off": {
+      "both_correct": 558,
+      "only_first": 16,
+      "only_second": 16,
+      "neither": 410,
+      "same_outcome": 963,
+      "exact_mcnemar_p": 1.0
+    }
+  },
+  "macro_f1_bootstrap_95": {
+    "threshold": [
+      0.46155148502368476,
+      0.5002186899640684
+    ],
+    "random_forest": [
+      0.891856315224032,
+      0.9306466795169368
+    ],
+    "single_agent": [
+      0.2931999326152647,
+      0.33819110791236295
+    ],
+    "collaborative": [
+      0.5319610334508095,
+      0.5917227668712951
+    ],
+    "verifier_off": [
+      0.5305929457988536,
+      0.5899950799865419
+    ]
+  },
+  "macro_f1_difference_bootstrap_95": {
+    "threshold minus random_forest": [
+      -0.4566954661652307,
+      -0.40675347174307835
+    ],
+    "threshold minus single_agent": [
+      0.14233360863730748,
+      0.18909179974867968
+    ],
+    "threshold minus collaborative": [
+      -0.11293577975832975,
+      -0.05165527017216248
+    ],
+    "threshold minus verifier_off": [
+      -0.11069304369306948,
+      -0.048599216725719874
+    ],
+    "random_forest minus single_agent": [
+      0.5663771974463642,
+      0.6254731531953568
+    ],
+    "random_forest minus collaborative": [
+      0.3153796066744894,
+      0.38466294134165724
+    ],
+    "random_forest minus verifier_off": [
+      0.31666026311481876,
+      0.38627657991121866
+    ],
+    "single_agent minus collaborative": [
+      -0.2711112556720498,
+      -0.22375138689122714
+    ],
+    "single_agent minus verifier_off": [
+      -0.2699331814735158,
+      -0.2204531074408575
+    ],
+    "collaborative minus verifier_off": [
+      -0.009418139786231738,
+      0.013792725640820458
+    ]
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "unit": "case",
+    "note": "Percentile intervals over cases; development estimates, not held-out performance."
+  },
+  "merge_manifest_sha256": "10e2efb004661d43bd61cad7140b86a95dbc9a29de865d0d03fe7372a39fe2b1",
+  "tool_sha256": "c8ae776bf25e5bfaf6f7eae1d463a2349be83956d475ea9a8bf3181c8217fd14"
+}

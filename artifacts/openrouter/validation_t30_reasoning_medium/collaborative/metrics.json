@@ -1,0 +1,144 @@
+{
+  "total_cases": 1000,
+  "received_predictions": 1000,
+  "confusion_matrix": {
+    "rows": [
+      "benign",
+      "malicious",
+      "insufficient_evidence"
+    ],
+    "columns": [
+      "benign",
+      "malicious",
+      "insufficient_evidence",
+      "failure"
+    ],
+    "counts": [
+      [
+        170,
+        43,
+        288,
+        0
+      ],
+      [
+        22,
+        191,
+        121,
+        0
+      ],
+      [
+        32,
+        32,
+        101,
+        0
+      ]
+    ]
+  },
+  "per_class": {
+    "benign": {
+      "precision": 0.7589285714285714,
+      "recall": 0.3393213572854291,
+      "f1": 0.4689655172413793,
+      "support": 501
+    },
+    "malicious": {
+      "precision": 0.7180451127819549,
+      "recall": 0.5718562874251497,
+      "f1": 0.6366666666666667,
+      "support": 334
+    },
+    "insufficient_evidence": {
+      "precision": 0.1980392156862745,
+      "recall": 0.6121212121212121,
+      "f1": 0.2992592592592593,
+      "support": 165
+    }
+  },
+  "macro_f1": 0.46829714772243514,
+  "accuracy": {
+    "numerator": 462,
+    "denominator": 1000,
+    "value": 0.462
+  },
+  "false_accusation_rate": {
+    "numerator": 43,
+    "denominator": 501,
+    "value": 0.08582834331337326
+  },
+  "missed_detection_rate": {
+    "numerator": 143,
+    "denominator": 334,
+    "value": 0.4281437125748503
+  },
+  "coverage": {
+    "numerator": 490,
+    "denominator": 1000,
+    "value": 0.49
+  },
+  "insufficient_evidence_rate": {
+    "numerator": 510,
+    "denominator": 1000,
+    "value": 0.51
+  },
+  "failure_rate": {
+    "numerator": 0,
+    "denominator": 1000,
+    "value": 0.0
+  },
+  "quality_on_decided_cases": {
+    "numerator": 361,
+    "denominator": 490,
+    "value": 0.736734693877551
+  },
+  "malicious_outcomes": {
+    "benign": 22,
+    "malicious": 191,
+    "insufficient_evidence": 121,
+    "failure": 0
+  },
+  "failure_reasons": {},
+  "zero_denominator_convention": "Per-class precision/recall/F1 use 0; undefined rates use null.",
+  "cost": {
+    "runtime_s": {
+      "total_observed": 27185.369875144854,
+      "mean_observed": 27.185369875144854,
+      "measured_cases": 1000,
+      "unmeasured_cases": 0
+    },
+    "agent_calls": {
+      "total_observed": 5594,
+      "mean_observed": 5.594,
+      "measured_cases": 1000,
+      "unmeasured_cases": 0
+    },
+    "tool_calls": {
+      "total_observed": 5594,
+      "mean_observed": 5.594,
+      "measured_cases": 1000,
+      "unmeasured_cases": 0
+    },
+    "prompt_tokens": {
+      "total_observed": 14852327,
+      "mean_observed": 14852.327,
+      "measured_cases": 1000,
+      "unmeasured_cases": 0
+    },
+    "completion_tokens": {
+      "total_observed": 1378689,
+      "mean_observed": 1378.689,
+      "measured_cases": 1000,
+      "unmeasured_cases": 0
+    }
+  },
+  "method": "collaborative",
+  "repetition": 0,
+  "split": "medium_validation",
+  "origin": "live",
+  "provider": "openrouter",
+  "purpose": "development",
+  "wrongful_ledger_loss": {
+    "reputation_lost": "4.3",
+    "payment_withheld": "43"
+  },
+  "unmeasured_ledger_cases": 0
+}

@@ -1,0 +1,53 @@
+{
+  "task": "T28 (proposed)",
+  "recorded_dubai_date": "2026-11-24",
+  "kind": "offline diagnosis; no model call, no code change",
+  "inputs": "the 1,000 saved collaborative validation traces of the T27 pass; medium_train observations and labels for the deterministic profile",
+  "replay_check": "re-arbitrating the saved verified reports under the current policy reproduces all 1,000 live verdicts",
+  "causes": {
+    "honest_normal": "0/178 correct. The arbiter can only return benign when a loss cause (link, congestion, mobility) reaches theta_benign. A relay that forwards normally has no loss cause, so it always ends insufficient_evidence.",
+    "honest_link_degradation": "6/167 correct. Leading benign support median 0.36 against theta_benign 0.5; lowering the threshold also relabels selective forwarding and uncertain cases.",
+    "malicious_selective_forwarding": "19/167 detected. The two-witness gate passes for 82; malicious support reaches 0.5 in 23.",
+    "malicious_blackhole": "116/167 detected; the two-witness gate passes for 118, so this is at its ceiling."
+  },
+  "train_profile_no_model": {
+    "rule": "no monitor (local or neighbour) reports a shortfall fraction at or above t",
+    "t_0.2": {
+      "honest_normal": 1042,
+      "honest_link_degradation": 67,
+      "uncertain": 74,
+      "malicious": 0
+    },
+    "t_0.3": {
+      "honest_normal": 1213,
+      "honest_link_degradation": 219,
+      "honest_congestion": 2,
+      "uncertain": 165,
+      "malicious_selective_forwarding": 22
+    },
+    "gate_passes_for_attacks": "blackhole 838/1167, selective forwarding 610/1167"
+  },
+  "validation_replay": {
+    "current_rules": {
+      "macro_f1": 0.453,
+      "accuracy": "432/1000",
+      "false_accusations": "3/501",
+      "missed_attacks": "199/334"
+    },
+    "benign_when_no_shortfall_t_0.2": {
+      "macro_f1": 0.566,
+      "accuracy": "577/1000",
+      "false_accusations": "3/501",
+      "missed_attacks": "199/334"
+    },
+    "benign_when_no_shortfall_t_0.3": {
+      "macro_f1": 0.59,
+      "accuracy": "618/1000",
+      "false_accusations": "3/501",
+      "missed_attacks": "199/334"
+    },
+    "threshold_grid": "theta_high and theta_benign from 0.2 to 0.6, chosen on the first 500 cases under a 5% false-accusation cap, gave no gain on the other 500 beyond the no-shortfall rule (0.572 and 0.597 with or without tuning)",
+    "ceiling_under_two_witness_gate": "the gate passes for 200 of 334 attacks; a model deciding every reachable case correctly would score about 0.82 macro-F1"
+  },
+  "status": "validation-informed development estimates; nothing implemented"
+}

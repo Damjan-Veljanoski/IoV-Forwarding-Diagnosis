@@ -1,0 +1,72 @@
+{
+  "task": "T27",
+  "declared_at_utc": "2026-11-23T20:18:54.702618+00:00",
+  "declared_before_run": true,
+  "purpose": "Single development pass of the unchanged pipeline with the OpenRouter-hosted model, to compare with the random forest and threshold baselines on the same cases. No tuning, selection or configuration change is made from this pass.",
+  "authorization": "The user's goal instruction of 24 November: run the whole pipeline and report how the API model compares with the local model and the random forest.",
+  "split": "medium_validation",
+  "cases": 1000,
+  "case_order": "file order",
+  "case_ids_sha256": "c666633bf3f163aa455dcb3cc3497a255ea87dceee4aa646d51f492a80872b23",
+  "methods": [
+    "threshold",
+    "random_forest",
+    "single_agent",
+    "collaborative",
+    "verifier_off"
+  ],
+  "repetitions": 1,
+  "execution": {
+    "shards": 20,
+    "cases_per_shard": 50,
+    "shard_rule": "contiguous file-order blocks",
+    "retries": 0,
+    "stop_rule": "a shard stops before its next case after auth_error, insufficient_credits or rate_limited; the case in flight stays a failure; resume continues"
+  },
+  "fixed_inputs_sha256": {
+    "configs/openrouter_diagnosis.json": "086c41f8a1a4d540860280a831e244c00a5967546c4ca338ef845a74320c72a0",
+    "configs/openrouter_routing.json": "4424ed5f7963a92b8df6445809b05a10a2888965714e049c167b585e317686dd",
+    "configs/orchestration.json": "69facd77afae62f0cdda3b16b2eac5bbb920df9b977f1debf12bb8982f67a089",
+    "configs/decision_policy.json": "9054a789d4eae716c63a719895024ca4c203fc175ffdead02b1c88fee87fba7e",
+    "configs/batch.json": "d353116b2d3b8fd347ac9c3b6d713fc4aea03a42e480df79f121887ee2cadbfe",
+    "artifacts/baseline/validation/threshold_config.json": "039b89144e4686da8f010d34f943ee7b6cb325c13f13a0fe3894b008d6e87daf",
+    "artifacts/random_forest/regularization/model.joblib": "58244d775bcf8abd5eda65f68d573648b7e605e58ee0fe1e0ee784c5260a1f23",
+    "artifacts/random_forest/regularization/rf_config.json": "7e0eb7cebe363636c6a3557c08af6b78193e64feaddf4cc2117596506532d3a2",
+    "artifacts/local/openrouter-environment-20261124a.json": "60f290c2799d4117390d8e4dcdbd94704d3ec173b739fa75bff25b0349e86ca8",
+    "artifacts/local/Monitoring-Dataset-rezipped.zip": "9728d56ba5da6558a3ae7f92cc14b1b2367e2233b966a39e9cb18911dd44bddd",
+    "iov_openrouter/transport.py": "dc60bc0bf9ba3c09a49b2abe23b48441663d2aedb4622f2f6e679faadf2f49d0",
+    "iov_openrouter/batch.py": "0ac200649766204933aea80bbc9ef480bb86229907c41321c768fb20c2811370",
+    "iov_openrouter/check.py": "ebf71ba03d42d9a6ef7308efcc6c88ba7338a3e765bf5101fe43b17112715f57",
+    "iov_openrouter/merge.py": "cbdbef3b96cac20847d8e6df8dc70f39772bdc5885a001d6a165404b59bdc9a5",
+    "iov_openrouter/compare.py": "c8ae776bf25e5bfaf6f7eae1d463a2349be83956d475ea9a8bf3181c8217fd14"
+  },
+  "reported": [
+    "three-class macro-F1",
+    "accuracy",
+    "false-accusation rate",
+    "missed-detection rate",
+    "coverage",
+    "insufficient-evidence rate",
+    "failure rate with reasons (failures stay in every denominator)",
+    "calls, tokens, runtime and API cost",
+    "paired correctness counts and exact McNemar test for every method pair",
+    "per-detailed-label outcomes",
+    "case-bootstrap 95% intervals for macro-F1 (2,000 resamples, seed 42)"
+  ],
+  "integrity_check": "The re-run random forest and threshold must reproduce the repository's recorded validation metrics (macro-F1 0.911633 and 0.480979).",
+  "limits": [
+    "Validation results are development estimates, not held-out performance.",
+    "No test partition is loaded.",
+    "The local model has no committed result on these 1,000 cases; the matched local comparison is the 13-case training pilot."
+  ],
+  "pilot_basis": {
+    "cases": 13,
+    "repetitions": 2,
+    "calls": 318,
+    "failures": 0,
+    "max_prompt_tokens": 7167,
+    "prompt_bound": 8192,
+    "max_completion_tokens": 838,
+    "completion_bound": 1024
+  }
+}

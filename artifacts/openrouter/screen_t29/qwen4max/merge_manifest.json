@@ -1,0 +1,353 @@
+{
+  "task": "T27",
+  "created_at_utc": "2026-11-23T22:19:55.333944+00:00",
+  "split": "medium_train",
+  "cases": 61,
+  "case_ids_sha256": "212dc4ba0d26055909ebd85fd5421a1bd5fe89b28c3881d7b09855af2976f744",
+  "common_protocol": {
+    "version": 1,
+    "split": "medium_train",
+    "methods": [
+      "threshold",
+      "random_forest",
+      "single_agent",
+      "collaborative"
+    ],
+    "repeats": 1,
+    "origin": "live",
+    "inputs_sha256": {
+      "registry": "d353116b2d3b8fd347ac9c3b6d713fc4aea03a42e480df79f121887ee2cadbfe",
+      "archive": "9728d56ba5da6558a3ae7f92cc14b1b2367e2233b966a39e9cb18911dd44bddd",
+      "workflow": "69facd77afae62f0cdda3b16b2eac5bbb920df9b977f1debf12bb8982f67a089",
+      "policy": "9054a789d4eae716c63a719895024ca4c203fc175ffdead02b1c88fee87fba7e",
+      "threshold": "039b89144e4686da8f010d34f943ee7b6cb325c13f13a0fe3894b008d6e87daf",
+      "rf_config": "7e0eb7cebe363636c6a3557c08af6b78193e64feaddf4cc2117596506532d3a2",
+      "rf_model": "58244d775bcf8abd5eda65f68d573648b7e605e58ee0fe1e0ee784c5260a1f23",
+      "model": "99f32a3f59776730d0ede4c5ccac6115dd5f3f7ee0a7714bd81c004f72b88214",
+      "routing": "76df1be36166892f20f140fa283fb60a6dea26ae26a0689192563a38db440b7b",
+      "environment": "116ae8143e5c21101295d5cd153edfa6b68632eb1268ac3f7441453cd594b441"
+    },
+    "contract_sha256": "2b47526cb84102823e76fbdc61bbdc21e69afb6a9046951b13036ba366d887e3",
+    "dependency_lock_sha256": "2ae6ac78ef562502f5125c10dd5d53d83ed86c900b277817b144a541c05eecc0",
+    "runtime": {
+      "python": "3.11.18",
+      "numpy": "2.4.6",
+      "scikit-learn": "1.9.1",
+      "pydantic": "2.14.3",
+      "langgraph": "1.2.21"
+    },
+    "source_sha256": {
+      "__init__.py": "ecb0382fa88adb5012f00c343ae09eaf13833fad9f4534d433d1225f894eb17c",
+      "__main__.py": "0d97943790bfee12e591d1221d0510ff95cc1fc94c87a0003832816454b318d8",
+      "artifacts.py": "f65ef227ed8f4c31bcc120f4131fa5be29fb6b53a2495c37b39dd5438838f855",
+      "baseline.py": "3f71d2c7a86b49f6ab62395669aab811395d239a203807fa367042cdc760fad3",
+      "batch.py": "28e2bb8bc35876fb428f2824f944be2d137c1d086ff23db1094a821ae275e4a4",
+      "batch_score.py": "8dca2c66d69d57d1376018bc93ebd06f8933cc3e7b2f588d199fecd3e285b83f",
+      "collaborate.py": "5820424f481d48f93f32f4719536ea850739fd9b6b3ab71aff07386fe728a4a3",
+      "data.py": "22794247467a3364b3d3b81d4dd3c980e714a1ff2777be9996830a4f82a4b670",
+      "decision.py": "24063e3e426c3e910a25bfba6e6900821333b4bd9dfcefe815b94f9ea227ac53",
+      "diagnose.py": "0381f1f0c4a61d214de0d0415245148784f8e76fa63931f41a3eb7019898459a",
+      "evidence.py": "db78632131102f7248db503153b020d489f49837b289607df3b7574ebbafe59c",
+      "feature_study.py": "36da3d6b7fc2ccd1d46aeaa89b2eb60f2d74fa990fa9c7dd6a76f41faa3fd509",
+      "ledger.py": "920016090b87ed755090266586bcc23f3bcfd897f735b0b27ec0dbb8fc8fe0b0",
+      "ollama.py": "a67d479c6eea290d4622993c26d79008cb8ad6801a7bd1dfa714065f7b61e5cb",
+      "random_forest.py": "8c75aa2f9fcbba9490e270398f5dd625599d7711e11ce072aabd72304e94232c",
+      "review.py": "0bf0db18d9644ba458043e102d2fb8bdca55720539c6a5ea2f461b46968a1416",
+      "rf_baseline.py": "f35975b0d87892f5ada3dc872923d619df64022ec752dd6b97418ea36e1ead9e",
+      "rf_regularization.py": "4ff7d140012d25c3a6344e840bb4b2040f16624b34bf356254a7ba81b22e9d11",
+      "scoring.py": "8b21a0e02234682ebf08758334c875453cd355253138a784c7f3a3c5fcfa4c86",
+      "single.py": "9806d4f29864584fd2a01061353007e366d4a819909bf7e76e93917fd1c165c2",
+      "specialists.py": "104e9f79a4e84e86b0e81f46e9c7bc8a0add855acb57a599f3ec9ea01d5a9d65",
+      "threshold.py": "b8be1a91a0c7b8de374aeb6534e28985fe501b3b65ed82c3312a682b607c7c28",
+      "validation.py": "2863e588e9f17edef00f6de1d224e7dd1e4dd75145cc5549e71916cf267097a0",
+      "workflow.py": "84351ef2ef4430fc6f51ad91efae87c85a58f0d8d0528e2decfa9b4ceba0aae0"
+    },
+    "prompt_sha256": {
+      "correction_v1.txt": "43d71703efc0ae2fd955304a36a119d4714b7749a3dc331e394cfdff7eb7cabb",
+      "correction_v2.txt": "50948568e5e47b66619cf9eb0559aeab3d29c97f4d06793a441d2540fc0ef6c5",
+      "debate_v1.txt": "d62bb5a94b7e161b80a38254da69f686f8d31cb492e719a66a7ef9b3e35fefe1",
+      "single_agent_v1.txt": "06ae6d09e806e3dfad4bac9c28c81b188ff6ec5ea804782a3d20f2e836dcd930",
+      "specialist_v1.txt": "deb93f59b3e02e0d32c081342fe7e3828024c65c2753b756a8a8196fd80de67f",
+      "specialist_v2.txt": "c710fdb1997461fac80015ad8c46d809dab735d15854e2ab79e65394772adf05"
+    },
+    "provider": {
+      "name": "openrouter",
+      "endpoint": "alibaba",
+      "source_sha256": {
+        "transport.py": "dc60bc0bf9ba3c09a49b2abe23b48441663d2aedb4622f2f6e679faadf2f49d0",
+        "batch.py": "0ac200649766204933aea80bbc9ef480bb86229907c41321c768fb20c2811370",
+        "check.py": "ebf71ba03d42d9a6ef7308efcc6c88ba7338a3e765bf5101fe43b17112715f57"
+      }
+    }
+  },
+  "shards": [
+    {
+      "directory": "shard_0",
+      "run_id": "T10-20261123T221147199044Z",
+      "protocol_sha256": "cb474175a8e8619500a7f1e8002165b9ac466c8998aceecb68746b341a14f64a",
+      "cases": 11,
+      "run_manifest_sha256": "76904ecd05fda35a2942e4e4558816b2af3b743b29c456cf669a38a4eef87b23",
+      "terminal_set_sha256": "761f0360eb9686611a74606f856339d531e2310ea83cb53462c91f58d1e17515",
+      "elapsed_s": 411.85061620903434,
+      "api_usage": {
+        "entries": 67,
+        "http_attempts": 67,
+        "statuses": {
+          "ok": 67
+        },
+        "providers": [
+          "Alibaba"
+        ],
+        "returned_models": [
+          "qwen/qwen4-max"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 240551,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 37292,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 82688,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.390269595,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_1",
+      "run_id": "T10-20261123T221147207855Z",
+      "protocol_sha256": "eebbfd3f0476805e19c62f0b52e228b4e4e65bb2006e5e4b7354394534fd92bf",
+      "cases": 10,
+      "run_manifest_sha256": "dd96edc9303454c29b3bcb4445f5b8f01100867d3edb61296396a0e06b9e7f30",
+      "terminal_set_sha256": "4dd707abb614ae39183487bcc6fe3a8804374802694a22adf65677cce5339e7e",
+      "elapsed_s": 411.1637495410396,
+      "api_usage": {
+        "entries": 70,
+        "http_attempts": 70,
+        "statuses": {
+          "ok": 70
+        },
+        "providers": [
+          "Alibaba"
+        ],
+        "returned_models": [
+          "qwen/qwen4-max"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 248795,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 37246,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 89856,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.39211696500000015,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_2",
+      "run_id": "T10-20261123T221147223624Z",
+      "protocol_sha256": "9811415a1d717e3a7d0ca85cd29f259540d1c344b12d790744e1680343d2e8a3",
+      "cases": 10,
+      "run_manifest_sha256": "9c17eb39bd01aea66084d6456fc61fc9b094c01d593ab31174faeaf3af2fb970",
+      "terminal_set_sha256": "3b4db39ef995c27dba583d3c69389ce7fa3f246363b3a7cf528fb5e995d3bf73",
+      "elapsed_s": 478.6908563749748,
+      "api_usage": {
+        "entries": 82,
+        "http_attempts": 82,
+        "statuses": {
+          "ok": 82
+        },
+        "providers": [
+          "Alibaba"
+        ],
+        "returned_models": [
+          "qwen/qwen4-max"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 297720,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 43088,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 108288,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.4618573199999999,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_3",
+      "run_id": "T10-20261123T221147232885Z",
+      "protocol_sha256": "f45c58937264903f34348f399b4291fa40a22ba3e2f8942472594c24788a6e3c",
+      "cases": 10,
+      "run_manifest_sha256": "6a3e28714dc8744e5ea9b0c8705ba79be3a1299f27465b3e8147e4001e6e9b58",
+      "terminal_set_sha256": "2cb1bdcfdb32848f7687ba3ea63ab7c51c731e233e1736b4ca914682aabde6b7",
+      "elapsed_s": 439.20213699998567,
+      "api_usage": {
+        "entries": 74,
+        "http_attempts": 74,
+        "statuses": {
+          "ok": 74
+        },
+        "providers": [
+          "Alibaba"
+        ],
+        "returned_models": [
+          "qwen/qwen4-max"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 270737,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 39988,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 88832,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.436492605,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_4",
+      "run_id": "T10-20261123T221147416945Z",
+      "protocol_sha256": "7db22a24eb99e92c0f4bcf83e64e395210c6358c3f89d5cf73ae222a0fe0a970",
+      "cases": 10,
+      "run_manifest_sha256": "3334242c996f94e7308220c92e0e63ef5d24cf8479299b870a52f1d56d7454fa",
+      "terminal_set_sha256": "7b214a6e792a4e36359effb6d43fd5deca7fea1f533e7c3d490b27193e6bc86f",
+      "elapsed_s": 414.6118253330351,
+      "api_usage": {
+        "entries": 70,
+        "http_attempts": 70,
+        "statuses": {
+          "ok": 70
+        },
+        "providers": [
+          "Alibaba"
+        ],
+        "returned_models": [
+          "qwen/qwen4-max"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 249613,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 36848,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 88320,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.393660525,
+          "unmeasured_calls": 0
+        }
+      }
+    },
+    {
+      "directory": "shard_5",
+      "run_id": "T10-20261123T221147100836Z",
+      "protocol_sha256": "8c98416b67d9b0fa42ac83d3387d185b60f104e8078d2155394f57ea24eddfc0",
+      "cases": 10,
+      "run_manifest_sha256": "193283e67bd46033c7459bb0133fca705de4c885a401da0b3d50a89560a4887d",
+      "terminal_set_sha256": "393a6bc627cafaf4a4a853580728edda61c715649535d1d73a6eb5743f4170be",
+      "elapsed_s": 421.0697603340377,
+      "api_usage": {
+        "entries": 70,
+        "http_attempts": 70,
+        "statuses": {
+          "ok": 70
+        },
+        "providers": [
+          "Alibaba"
+        ],
+        "returned_models": [
+          "qwen/qwen4-max"
+        ],
+        "prompt_tokens": {
+          "known_subtotal": 251493,
+          "unmeasured_calls": 0
+        },
+        "completion_tokens": {
+          "known_subtotal": 37800,
+          "unmeasured_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_subtotal": 0,
+          "unmeasured_calls": 0
+        },
+        "cached_tokens": {
+          "known_subtotal": 89856,
+          "unmeasured_calls": 0
+        },
+        "cost_usd": {
+          "known_subtotal": 0.39832996499999995,
+          "unmeasured_calls": 0
+        }
+      }
+    }
+  ],
+  "expected_predictions": 244,
+  "archive_sha256": "9728d56ba5da6558a3ae7f92cc14b1b2367e2233b966a39e9cb18911dd44bddd",
+  "scorer_sha256": "8b21a0e02234682ebf08758334c875453cd355253138a784c7f3a3c5fcfa4c86",
+  "tool_sha256": "cbdbef3b96cac20847d8e6df8dc70f39772bdc5885a001d6a165404b59bdc9a5",
+  "artifacts_sha256": {
+    "collaborative/rep_000/metrics.json": "75404256a1f75506bbd3540bd206c3615cee4f3f4c853099e064202c85782d81",
+    "collaborative/rep_000/scored_cases.jsonl": "5c70bef1412f44060f598d1bd3b2b1681a7a9866fd6aec5d2c4b27c38cecc03d",
+    "predictions.jsonl": "eab4e497808b2e03816acd5d5c283c581e6dcd5f9be3b5e8af4c4d00ec95811d",
+    "random_forest/rep_000/metrics.json": "36026472f09fccc46f9ae120ea60c899e55bc2ac4b7a10e64090dd76d88af42e",
+    "random_forest/rep_000/scored_cases.jsonl": "25db0d9c277566d4d825e0f6f33dcca131f135fb6c5198d8585da357d97cbefa",
+    "single_agent/rep_000/metrics.json": "f7627ca40e172a5e68f39966810b15d5682ecbcec6c64ad15b988108e5fcc737",
+    "single_agent/rep_000/scored_cases.jsonl": "31101be51656bd01e3149162011a953c75d041edc4139cc68804433d10008ebd",
+    "summary.json": "737eba5f06d5a3d640180043dde2aa9cfd30464006f9e48ce04a504113ab87bb",
+    "threshold/rep_000/metrics.json": "e4f8d477c4c0570df1385aeb22d8040560e8a75870d3733519144daf026bbf16",
+    "threshold/rep_000/scored_cases.jsonl": "d912786df1755b22ca91483c84874f7f856a03469805dd056e189d355c7f6091"
+  }
+}
