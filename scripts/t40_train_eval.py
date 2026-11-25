@@ -368,10 +368,7 @@ def make_lora_model(model_id, rank, alpha, dropout):
     base = AutoModelForCausalLM.from_pretrained(
         model_id, dtype=torch.bfloat16, device_map={"": 0}, attn_implementation="sdpa"
     )
-    if hasattr(base, "activation_checkpointing_enable"):
-        base.activation_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-    else:
-        base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     base.enable_input_require_grads()
     lora_cfg = LoraConfig(
         r=rank,
