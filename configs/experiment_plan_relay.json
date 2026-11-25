@@ -187,6 +187,29 @@
    "candidate_commit": "93fcb21",
    "purpose": "declared selection (validation.selection above)",
    "status": "complete, 3966/3966 predictions, 0 failures; selection recorded, not adopted (amendment_1)"
+  },
+  {
+   "pass": 2,
+   "date": "2026-11-25",
+   "task": "T41",
+   "status": "declared_before_training_and_validation_pass_2",
+   "candidate_fixed_in_advance": "T41_MA_R1 (4 strictly role-isolated Qwen/Qwen3.5-9B bf16 LoRA specialists trained on 142 Train_R relays + StandardScaler + LogisticRegression(C=0.5) cross-role arbiter fitted on 35 untouched Cal_R relays using the exact final 4-epoch specialists; no Round-2 adjudicator; role-scoped rationale templates and max_new_tokens=300, making T41 a new candidate relative to T40).",
+   "data_boundary": "Fit all base models strictly on 142 Train_R relays (~5,050 relay_train windows, seed 630 class-balanced relay split) and fit recalibration/arbiter layers strictly on 35 completely disjoint Cal_R relays (~1,250 relay_train windows). Zero relay_validation labels enter any model weight or logistic arbiter fit. Because all 177 relay_train relays are used for fitting or calibration, no held-out relay_train estimate remains; relay_validation (1,322 windows) serves as both threshold selection and an optimistic development estimate per Amendment 1. All 4 test partitions (relay_test, easy_test, hard_stress_test, case_heldout_test) stay untouched until T13 freeze.",
+   "matched_comparators_142_35": [
+    "B1_threshold (cutoff searched on relay_validation under FAR <= 0.05)",
+    "B2_RF_142 (43 base features, archive order, fitted on 142 Train_R; plus B2_RF_177 fitted on all 177 relay_train relays for proposal continuity)",
+    "B2_RF_summary_matched_142 (104 features: 43 base + 61 within-window summary stats strictly from the 18 allowlisted paths, archive order, fitted on 142 Train_R; plus 177-relay version; noting LLMs also see raw vals=[...] and per-neighbor rows)",
+    "T41_B3_single_agent (1 Qwen/Qwen3.5-9B bf16 LoRA union-view model trained on the exact same 142 Train_R relays, given the IDENTICAL StandardScaler + LogisticRegression(C=0.5) 6-prob + 6-logprob recalibration layer fitted on the exact same 35 Cal_R relays)"
+   ],
+   "selection_rule_on_relay_validation": {
+    "tuned_parameter_only": "scalar t_mal in [0.25, 0.85] step 0.01 applied to recalibrated P3(benign, insufficient_evidence, malicious)",
+    "objective": "maximize 3-class macro-F1 on all 1,322 relay_validation windows subject to benign FAR <= 0.05 (tie-breaks: lower benign FAR, higher malicious recall, higher t_mal; fallback if infeasible: lowest FAR then same tie-breaks, marked cap_unmet)",
+    "comparator_parity": "Apply the identical t_mal selection grid on relay_validation to T41_MA_R1, T41_B3, B2_RF_142, B2_RF_summary_matched_142, and 177-relay RF baselines (also report Cal_R-selected t_mal and argmax for shift transparency).",
+    "no_candidate_switching": "T41_MA_R1 is fixed as the declared collaborative candidate to freeze for T13 and evaluate on the 4 test partitions regardless of whether a comparator scores higher on relay_validation; all matched comparators are carried into the frozen test suite unchanged. No post-hoc switching on validation.",
+    "provenance_framing": "Live greedy 1e-6 own-view citations (max_new_tokens=300, >= 57/60 per role) measure exact provenance copying fidelity from CITABLE_EXACT, separating observed facts from inferred token-0 class explanations (not proof of causal reasoning)."
+   },
+   "optional_multi_seed": "A second training seed (seed 42 alongside seed 41) for both T41_MA_R1 and T41_B3 may be run if GPU budget allows, reported as seed-variation alongside the primary seed-41 candidate (never selected post-hoc on validation).",
+   "separate_extensions": "Cross-family model comparison (E7, T42) is kept strictly outside Validation Pass 2 candidate selection."
   }
  ]
 }
