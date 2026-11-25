@@ -46,8 +46,14 @@ from scripts.t40_score import (  # noqa: E402
     select_r2_policy,
     stack_features,
 )
-from scripts.t40_views import CLASS_CODES  # noqa: E402
+from scripts.t40_views import (  # noqa: E402
+    CLASS_CODES,
+    build_r2_judge_messages,
+    build_single_agent_messages,
+    build_specialist_messages,
+)
 from scripts.train_analysis import scoring_side  # noqa: E402
+from transformers import AutoTokenizer  # noqa: E402
 
 
 def mean_entropy(p):
@@ -60,17 +66,26 @@ def mean_margin(p):
     return round(float((sp[:, -1] - sp[:, -2]).mean()), 5)
 
 
-def parse_med_tokens_from_log(log_path):
-    """Extract med_tok and max_tok logged at startup by t40_train_eval.py; fail loudly if missing."""
-    p = Path(log_path)
-    if not p.exists():
-        raise FileNotFoundError(f"Expected task log missing for prompt-token accounting: {p}")
-    for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
-        line = line.strip()
-        if line.startswith("{") and '"med_tok"' in line:
-            obj = json.loads(line)
-            return int(obj["med_tok"]), int(obj["max_tok"])
-    raise RuntimeError(f"No med_tok header JSON found in {p}")
+def compute_exact_prompt_tokens(cases_list, role_oof, model_id="Qwen/Qwen3.5-9B"):
+    """Deterministically compute exact median and max prompt tokens via the model tokenizer (no log-file dependency)."""
+    tok = AutoTokenizer.from_pretrained(model_id)
+
+    def enc_len(msgs):
+        txt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        return len(tok.encode(txt, add_special_tokens=False))
+
+    out = {}
+    for r in ROLES:
+        lens = [enc_len(build_specialist_messages(c, r)[1]) for c in cases_list]
+        out[r] = {"med_tok": int(np.median(lens)), "max_tok": int(max(lens))}
+    sa_lens = [enc_len(build_single_agent_messages(c)[1]) for c in cases_list]
+    out["full_single_agent"] = {"med_tok": int(np.median(sa_lens)), "max_tok": int(max(sa_lens))}
+    r2_lens = []
+    for c in cases_list:
+        r1p = {r: role_oof[r][c.case_id]["probs"] for r in ROLES}
+        r2_lens.append(enc_len(build_r2_judge_messages(c, r1_probs_by_role=r1p)[1]))
+    out["full_r2_judge"] = {"med_tok": int(np.median(r2_lens)), "max_tok": int(max(r2_lens))}
+    return out
 
 
 def main():
@@ -209,8 +224,9 @@ def main():
         pc = np.array([[role_chk[r][c]["probs"][k] for k in CLASS_CODES] for c in chk_ids])
         cal_shift["per_role_entropy_oof_fit_vs_full_check"][r] = [mean_entropy(po), mean_entropy(pc)]
 
-    # 4. Full cost accounting (pure train vs total train+eval, post-train eval+60gen s/window, median prompt tokens)
-    cost = {"tasks": {}, "median_prompt_tokens": {}}
+    # 4. Full cost accounting (pure train vs total train+eval, post-train eval+60gen s/window, exact prompt tokens)
+    fit_case_objs = [cases_map[c] for c in fit_ids]
+    cost = {"tasks": {}, "median_prompt_tokens": compute_exact_prompt_tokens(fit_case_objs, role_oof)}
     oof_train_s, oof_tot_s, full_r1_train_s, full_r1_tot_s, full_r1_ev_s = 0.0, 0.0, 0.0, 0.0, 0.0
     n_chk = len(chk_ids)
 
@@ -227,8 +243,6 @@ def main():
         full_r1_train_s += tr_f
         full_r1_tot_s += tot_f
         full_r1_ev_s += ev_f
-        med_t, max_t = parse_med_tokens_from_log(args.t40_run_dir / f"full_{r}.log")
-        cost["median_prompt_tokens"][r] = {"med_tok": med_t, "max_tok": max_t}
         cost["tasks"][f"oof_{r}"] = {"pure_train_s": round(tr_o, 1), "total_train_plus_eval_s": round(tot_o, 1)}
         cost["tasks"][f"full_{r}"] = {
             "pure_train_s": round(tr_f, 1),
@@ -237,18 +251,16 @@ def main():
             "total_train_plus_eval_s": round(tot_f, 1),
         }
 
-    for key, sp, lp in [
-        ("b3_cal", args.t40_run_dir / "b3_cal" / "summary.json", args.t40_run_dir / "b3_cal.log"),
-        ("r2_cal", args.t40_run_dir / "r2_cal" / "summary.json", args.t40_run_dir / "r2_cal.log"),
-        ("full_r2_judge", full_dir / "r2_judge" / "summary.json", args.t40_run_dir / "full_r2_judge.log"),
-        ("full_single_agent", full_dir / "single_agent" / "summary.json", args.t40_run_dir / "full_single_agent.log"),
+    for key, sp in [
+        ("b3_cal", args.t40_run_dir / "b3_cal" / "summary.json"),
+        ("r2_cal", args.t40_run_dir / "r2_cal" / "summary.json"),
+        ("full_r2_judge", full_dir / "r2_judge" / "summary.json"),
+        ("full_single_agent", full_dir / "single_agent" / "summary.json"),
     ]:
         s = json.loads(sp.read_text(encoding="utf-8"))
         tr_s = float(s["history"][-1]["elapsed_s"]) if s.get("history") else float(s["total_seconds"])
         tot_s = float(s["total_seconds"])
         ev_s = max(0.0, tot_s - tr_s)
-        med_t, max_t = parse_med_tokens_from_log(lp)
-        cost["median_prompt_tokens"][key] = {"med_tok": med_t, "max_tok": max_t}
         cost["tasks"][key] = {
             "pure_train_s": round(tr_s, 1),
             "post_train_eval_or_check_plus_60gen_s": round(ev_s, 1),
