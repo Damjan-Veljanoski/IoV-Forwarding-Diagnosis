@@ -192,6 +192,7 @@
    "pass": 2,
    "date": "2026-11-25",
    "task": "T41",
+   "candidate_commit": "4e1c999",
    "status": "candidate_committed_before_training_and_validation_pass_2",
    "candidate_fixed_in_advance": "T41_MA_R1 (4 strictly role-isolated Qwen/Qwen3.5-9B bf16 LoRA specialists trained on 142 Train_R relays + StandardScaler + LogisticRegression(C=0.5) cross-role arbiter fitted on 35 untouched Cal_R relays using the exact final 4-epoch specialists' outputs; no Round-2 adjudicator; role-scoped rationale templates and max_new_tokens=300, making T41 a new candidate relative to T40).",
    "candidate_scripts": [
