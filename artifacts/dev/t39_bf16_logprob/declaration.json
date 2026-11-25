@@ -1,0 +1,34 @@
+{
+  "task": "T39",
+  "date": "2026-11-25",
+  "declared": "before any T39 GPU training or inference on the KU H100 cluster",
+  "question": "Can pure bf16 LoRA fine-tuned Qwen3.5-9B models using compact rich within-window series views (exact 18 allowlisted paths), LS-LLaMA decision-first 6-way logprob supervision, and a calibrated cross-role arbiter beat B2 Random Forest on held-out relay_train check-half relays while meeting the 5% benign false-accusation cap?",
+  "proposal_deviations_disclosed": [
+    "Replaces discrete 1-digit sampled scores and binary univariate verifier direction rules with exact 6-class first-token softmax probabilities (LS-LLaMA style) while retaining strict own-view observation provenance/value citation verification.",
+    "Replaces the fixed max()/witness-gate arbiter with a calibrated cross-role arbiter fitted on disjoint fit-calibration relays with an explicit <= 5% benign FAR cap.",
+    "Adds rich within-window summary statistics (std, quantiles, slope, max_step, RSSI asymmetries, per-report watchdog pairs) strictly derived from the existing 18 allowlisted paths."
+  ],
+  "data_boundary": {
+    "source": "relay_train only (artifacts/local/relay-data-v1/relay-split-v1.zip). Zero relay_validation or test windows loaded.",
+    "fit_train_relays": "70 of 88 fit-half relays (seed 39, deterministic relay-grouped split inside artifacts/dev/train_analysis_v1/relay_halves.json fit half) for bf16 LoRA training.",
+    "fit_cal_relays": "18 of 88 fit-half relays (disjoint from fit_train and check-half) for checkpoint epoch selection, calibrated cross-role arbiter fitting, and FAR-capped threshold selection.",
+    "eval_check_half": "All 3,247 relay_train check-half windows (89 disjoint relays) evaluated ONCE, plus the 300 check-half subset (artifacts/dev/rule_candidates/baseline_check300/cases.json) for direct comparison with T30/T32/T35."
+  },
+  "evidence_contract": "Exact 18 allowlisted paths in configs/evidence_contract.json only; no blockchain_read or willingness_samples; strict role isolation for all four specialists.",
+  "models_and_training": {
+    "base_model": "Qwen/Qwen3.5-9B in pure bfloat16 (no 4-bit NF4, no GGUF conversion, zero train/serve quantization drift)",
+    "hardware": "1x NVIDIA H100 NVL (100 GB VRAM) on KU Slurm cluster",
+    "lora": "r=16, alpha=32, dropout=0.05 on q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj",
+    "loss": "1.0 * restricted_6way_CE(pos0 over {N,L,C,B,S,U}) + 0.1 * mean_CE(citation/rationale tokens)",
+    "arms": [
+      "B2_RF: reference B2 Random Forest fitted on all 88 fit-half relays (comparator: 0.9104 check-half, 0.9275 check-300)",
+      "T39_MA_log: 4 strictly role-isolated bf16 Qwen3.5-9B specialists -> Logistic calibrated cross-role arbiter (fitted on 18 cal relays, FAR <= 5%)",
+      "T39_MA_hgb: 4 strictly role-isolated bf16 Qwen3.5-9B specialists -> HistGBDT calibrated cross-role arbiter (fitted on 18 cal relays, FAR <= 5%)",
+      "T39_B3: 1 matched bf16 Qwen3.5-9B single agent receiving the union of all 4 compact views (FAR <= 5% threshold calibrated on 18 cal relays)"
+    ]
+  },
+  "acceptance_criteria": {
+    "primary": "Macro-F1 on all 3,247 check-half windows > B2_RF (0.9104) with benign FA <= 5%, and 95% relay-clustered bootstrap CI (2,000 resamples, seed 630) for (arm - B2_RF) reported.",
+    "secondary": "Also report check-300 vs C0 (0.9275), per-class F1, malicious recall, uncertain accusations, E3 single-role-removal ablations, and live own-view citation verification accuracy."
+  }
+}
