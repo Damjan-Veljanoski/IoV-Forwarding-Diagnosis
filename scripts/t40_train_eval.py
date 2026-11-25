@@ -32,6 +32,7 @@ if str(ROOT) not in sys.path:
 from iov_diagnosis.data import DEFAULT_ARCHIVE, TRAIN_SPLIT, iter_cases  # noqa: E402
 from iov_diagnosis.evidence import ROLES  # noqa: E402
 from iov_diagnosis.scoring import load_truth  # noqa: E402
+from scripts.train_analysis import scoring_side  # noqa: E402
 from scripts.t40_views import (  # noqa: E402
     CLASS_CODES,
     CODE_TO_DIAGNOSIS,
@@ -56,23 +57,22 @@ SHORT_RATIONALE = {
 }
 
 
-def assign_fit_folds(fit_cases, truth, n_folds=3, seed=630):
+def assign_fit_folds(fit_cases, relays, truth, n_folds=3, seed=630):
     """Deterministic greedy class-balanced relay-grouped fold assignment over all 88 fit-half relays."""
     by_relay = defaultdict(list)
     for c in fit_cases:
-        by_relay[c.monitored_node].append(truth[c.case_id]["detailed_label"])
+        by_relay[relays[c.case_id]].append(truth[c.case_id]["detailed_label"])
     rng = random.Random(seed)
-    relays = sorted(by_relay)
-    rng.shuffle(relays)
+    relay_list = sorted(by_relay)
+    rng.shuffle(relay_list)
     # Sort descending by relay window count so large relays balance cleanly across folds
-    relays.sort(key=lambda r: (-len(by_relay[r]), r))
+    relay_list.sort(key=lambda r: (-len(by_relay[r]), r))
 
     fold_counts = [Counter() for _ in range(n_folds)]
     fold_totals = [0] * n_folds
     relay_fold = {}
-    for r in relays:
+    for r in relay_list:
         rc = Counter(by_relay[r])
-        # Pick fold minimizing sum of squared label imbalances + total count
         best_f = min(
             range(n_folds),
             key=lambda f: (
@@ -108,7 +108,7 @@ def encode_prompt(tokenizer, msgs):
     return tokenizer.encode(text, add_special_tokens=False)
 
 
-def build_example(case, truth_row, task, tokenizer, class_ids, r1_probs=None, include_no_r1=False):
+def build_example(case, relay_id, truth_row, task, tokenizer, class_ids, r1_probs=None, include_no_r1=False):
     lbl = truth_row["detailed_label"]
     code = LABEL_TO_CODE[lbl]
     cls_idx = CLASS_CODES.index(code)
@@ -138,7 +138,7 @@ def build_example(case, truth_row, task, tokenizer, class_ids, r1_probs=None, in
 
     return {
         "case_id": case.case_id,
-        "relay": case.monitored_node,
+        "relay": relay_id,
         "detailed_label": lbl,
         "diagnosis": truth_row["diagnosis"],
         "code": code,
@@ -152,6 +152,7 @@ def build_example(case, truth_row, task, tokenizer, class_ids, r1_probs=None, in
 
 def load_partition_cases(archive, halves_path):
     halves = json.loads(Path(halves_path).read_text(encoding="utf-8"))["case_half"]
+    _, relays, _ = scoring_side(archive)
     truth = {t["case_id"]: t for t in load_truth(archive, TRAIN_SPLIT)}
     fit_cases, check_cases = [], []
     for case in iter_cases(archive, TRAIN_SPLIT):
@@ -163,33 +164,38 @@ def load_partition_cases(archive, halves_path):
             check_cases.append(case)
     fit_cases.sort(key=lambda c: c.case_id)
     check_cases.sort(key=lambda c: c.case_id)
-    return fit_cases, check_cases, truth
+    return fit_cases, check_cases, relays, truth
 
 
 def collate_train(batch, pad_id, r1_dropout=0.0, rng=None):
+    """Pure left-padding so every completion sits at the right edge (clean for Qwen3.5 GatedDeltaNet)."""
     chosen_p = []
     for x in batch:
         if r1_dropout > 0.0 and x["p_ids_no_r1"] is not None and rng is not None and rng.random() < r1_dropout:
             chosen_p.append(x["p_ids_no_r1"])
         else:
             chosen_p.append(x["p_ids"])
-    max_p = max(len(p) for p in chosen_p)
-    max_a = max(len(x["ans_ids"]) for x in batch)
-    total_len = max_p + max_a
+    seqs = [p + x["ans_ids"] for p, x in zip(chosen_p, batch)]
+    max_len = max(len(s) for s in seqs)
+    max_comp = max(len(x["ans_ids"]) for x in batch)
+    keep = max_comp + 1
     B = len(batch)
-    input_ids = torch.full((B, total_len), pad_id, dtype=torch.long)
-    attn_mask = torch.zeros((B, total_len), dtype=torch.long)
-    labels = torch.full((B, total_len), -100, dtype=torch.long)
-    cls_targets = torch.tensor([x["cls_idx"] for x in batch], dtype=torch.long)
-    for i, (p, x) in enumerate(zip(chosen_p, batch)):
-        a = x["ans_ids"]
-        p_start = max_p - len(p)
-        input_ids[i, p_start:max_p] = torch.tensor(p, dtype=torch.long)
-        attn_mask[i, p_start:max_p] = 1
-        input_ids[i, max_p:max_p + len(a)] = torch.tensor(a, dtype=torch.long)
-        attn_mask[i, max_p:max_p + len(a)] = 1
-        labels[i, max_p:max_p + len(a)] = torch.tensor(a, dtype=torch.long)
-    return input_ids, attn_mask, labels, cls_targets, max_p, max_a
+    input_ids = torch.full((B, max_len), pad_id, dtype=torch.long)
+    attn_mask = torch.zeros((B, max_len), dtype=torch.long)
+    lm_targets = torch.full((B, keep), -100, dtype=torch.long)
+    pos0 = torch.zeros(B, dtype=torch.long)
+    cls_targets = torch.zeros(B, dtype=torch.long)
+    for i, (seq, x) in enumerate(zip(seqs, batch)):
+        c = x["ans_ids"]
+        L = len(seq)
+        offset = max_len - L
+        input_ids[i, offset:] = torch.tensor(seq, dtype=torch.long)
+        attn_mask[i, offset:] = 1
+        pos0[i] = keep - len(c) - 1
+        cls_targets[i] = x["cls_idx"]
+        if len(c) > 1:
+            lm_targets[i, keep - len(c) + 1 : keep] = torch.tensor(c[1:], dtype=torch.long)
+    return input_ids, attn_mask, pos0, cls_targets, lm_targets, keep
 
 
 def collate_eval(batch, pad_id):
@@ -412,41 +418,47 @@ def train_one_model(
 
     for epoch in range(1, epochs + 1):
         model.train()
+        # Length-bucketed mini-batches shuffled each epoch for speed + randomness
         order = list(range(len(train_examples)))
         rng.shuffle(order)
-        batches = [order[i:i + micro_batch] for i in range(0, len(order), micro_batch)]
+        batches = []
+        for c0 in range(0, len(order), 64):
+            chunk = sorted(order[c0:c0 + 64], key=lambda i: len(train_examples[i]["p_ids"]) + len(train_examples[i]["ans_ids"]))
+            for j in range(0, len(chunk), micro_batch):
+                batches.append(chunk[j:j + micro_batch])
+        rng.shuffle(batches)
+
         optimizer.zero_grad(set_to_none=True)
         ep_cls_sum, ep_lm_sum, ep_n = 0.0, 0.0, 0
 
         for b_idx, idxs in enumerate(batches):
             batch = [train_examples[i] for i in idxs]
-            inp, am, lbls, cls_t, max_p, max_a = collate_train(batch, pad_id, r1_dropout=r1_dropout, rng=rng)
+            inp, am, pos0, cls_t, lm_targets, keep = collate_train(batch, pad_id, r1_dropout=r1_dropout, rng=rng)
             inp = inp.cuda(non_blocking=True)
             am = am.cuda(non_blocking=True)
-            lbls = lbls.cuda(non_blocking=True)
+            pos0 = pos0.cuda(non_blocking=True)
             cls_t = cls_t.cuda(non_blocking=True)
+            lm_targets = lm_targets.cuda(non_blocking=True)
 
-            keep = max_a + 1
             out = model(input_ids=inp, attention_mask=am, use_cache=False, logits_to_keep=keep)
             logits = out.logits
-            pos0_logits = logits[:, 0, :].index_select(-1, class_ids_t).float()
+            B = inp.size(0)
+            pos0_logits = logits[torch.arange(B, device=inp.device), pos0, :].index_select(-1, class_ids_t).float()
             loss_cls = F.cross_entropy(pos0_logits, cls_t)
 
-            if max_a > 1 and aux_weight > 0:
-                tail_logits = logits[:, 1:-1, :].contiguous()
-                tail_targets = lbls[:, max_p + 1:].contiguous()
-                loss_lm = F.cross_entropy(
-                    tail_logits.view(-1, tail_logits.size(-1)).float(),
-                    tail_targets.view(-1),
-                    ignore_index=-100,
-                )
+            if aux_weight > 0:
+                shift_targets = lm_targets[:, 1:]
+                valid_mask = shift_targets != -100
+                if valid_mask.any():
+                    loss_lm = F.cross_entropy(logits[:, :-1, :][valid_mask].float(), shift_targets[valid_mask])
+                else:
+                    loss_lm = torch.tensor(0.0, device=inp.device)
                 loss = loss_cls + aux_weight * loss_lm
             else:
                 loss_lm = torch.tensor(0.0, device=inp.device)
                 loss = loss_cls
 
             (loss / accum).backward()
-            B = len(batch)
             ep_cls_sum += loss_cls.detach().item() * B
             ep_lm_sum += loss_lm.detach().item() * B
             ep_n += B
@@ -508,8 +520,8 @@ def main():
         class_ids.append(toks[0])
     class_ids_t = torch.tensor(class_ids, dtype=torch.long, device="cuda")
 
-    fit_cases, check_cases, truth = load_partition_cases(args.archive, args.halves)
-    relay_fold = assign_fit_folds(fit_cases, truth, n_folds=args.folds, seed=630)
+    fit_cases, check_cases, relays, truth = load_partition_cases(args.archive, args.halves)
+    relay_fold = assign_fit_folds(fit_cases, relays, truth, n_folds=args.folds, seed=630)
     (args.output_dir / "fit_folds.json").write_text(json.dumps(relay_fold, indent=1) + "\n", encoding="utf-8")
 
     # ------------------------------------------------------------------
@@ -520,7 +532,7 @@ def main():
         if oof_path.exists() and len(oof_path.read_text(encoding="utf-8").splitlines()) == len(fit_cases):
             print(f"SKIP {args.task} oof: already complete ({len(fit_cases)} rows)", flush=True)
             return
-        fit_examples = [build_example(c, truth[c.case_id], args.task, tokenizer, class_ids) for c in fit_cases]
+        fit_examples = [build_example(c, relays[c.case_id], truth[c.case_id], args.task, tokenizer, class_ids) for c in fit_cases]
         print(json.dumps({
             "mode": "oof", "task": args.task, "fit_n": len(fit_examples),
             "med_tok": int(np.median([len(x["p_ids"]) for x in fit_examples])),
@@ -572,21 +584,21 @@ def main():
     # ------------------------------------------------------------------
     if args.mode in ("b3_cal", "r2_cal"):
         cal_path = args.output_dir / "cal_probs.jsonl"
-        val_cases = [c for c in fit_cases if relay_fold[c.monitored_node] == args.cal_fold]
-        tr_cases = [c for c in fit_cases if relay_fold[c.monitored_node] != args.cal_fold]
+        val_cases = [c for c in fit_cases if relay_fold[relays[c.case_id]] == args.cal_fold]
+        tr_cases = [c for c in fit_cases if relay_fold[relays[c.case_id]] != args.cal_fold]
         if cal_path.exists() and len(cal_path.read_text(encoding="utf-8").splitlines()) == len(val_cases):
             print(f"SKIP {args.mode}: already complete ({len(val_cases)} rows)", flush=True)
             return
 
         r1_oof = load_r1_probs_dir(args.r1_oof_dir, "oof_probs.jsonl") if args.mode == "r2_cal" else None
         tr_ex = [
-            build_example(c, truth[c.case_id], args.task, tokenizer, class_ids,
+            build_example(c, relays[c.case_id], truth[c.case_id], args.task, tokenizer, class_ids,
                           r1_probs=(r1_oof[c.case_id] if r1_oof else None),
                           include_no_r1=(args.mode == "r2_cal"))
             for c in tr_cases
         ]
         val_ex = [
-            build_example(c, truth[c.case_id], args.task, tokenizer, class_ids,
+            build_example(c, relays[c.case_id], truth[c.case_id], args.task, tokenizer, class_ids,
                           r1_probs=(r1_oof[c.case_id] if r1_oof else None),
                           include_no_r1=False)
             for c in val_cases
@@ -625,7 +637,7 @@ def main():
 
     r1_oof = load_r1_probs_dir(args.r1_oof_dir, "oof_probs.jsonl") if args.mode == "r2_full" else None
     tr_ex = [
-        build_example(c, truth[c.case_id], args.task, tokenizer, class_ids,
+        build_example(c, relays[c.case_id], truth[c.case_id], args.task, tokenizer, class_ids,
                       r1_probs=(r1_oof[c.case_id] if r1_oof else None),
                       include_no_r1=(args.mode == "r2_full"))
         for c in fit_cases
@@ -660,7 +672,7 @@ def main():
         r1_chk = load_r1_probs_dir(args.r1_check_dir, "check_probs.jsonl")
 
     chk_ex = [
-        build_example(c, truth[c.case_id], args.task, tokenizer, class_ids,
+        build_example(c, relays[c.case_id], truth[c.case_id], args.task, tokenizer, class_ids,
                       r1_probs=(r1_chk[c.case_id] if r1_chk else None),
                       include_no_r1=False)
         for c in check_cases
