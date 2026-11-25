@@ -1,0 +1,63 @@
+{
+  "experiment_id": "T40",
+  "date": "2026-11-25",
+  "title": "Precision-Verified Multi-Agent Specialists + Round-2 Collaborative Debate Judge on Full relay_train Fit-Half",
+  "status": "declared_before_run",
+  "motivation": "T39 proved pure bf16 LoRA Qwen3.5-9B beats B2 Random Forest on all 3,247 check-half windows (T39_MA_logistic 0.9209 argmax / 0.9162 FAR-cal vs B2 0.9088; T39_B3 0.9234 argmax / 0.9188 FAR-cal, 95% CI [+0.0007, +0.0191]). T39 left three fixable gaps: (1) 2-decimal card formatting vs 6-decimal targets caused 13-49/60 citation verification; (2) T39 trained on only 70 relays and calibrated FAR on only 18 relays (330 benign) vs B2's 88 relays; (3) Round-1 linear fusion had no Round-2 collaborative debate/judge to resolve cross-role conflicts (link vs witness), despite strong complementarity (76 MA-only and 89 B3-only correct; margin < 0.60 covers 12.7% of windows and 66.5% of MA errors).",
+  "data_boundaries": {
+    "allowed_partition": "relay_train_only",
+    "forbidden_partitions": ["relay_validation", "relay_test", "easy_test", "hard_stress_test", "case_heldout_test"],
+    "fit_relays": 88,
+    "fit_windows": 3061,
+    "check_relays": 89,
+    "check_windows": 3247,
+    "oof_folds_within_fit": 3,
+    "oof_fold_seed": 630,
+    "calibration_fold_for_r2_and_b3": "fold_2 (29 disjoint fit relays, ~1020 windows, ~510 benign)",
+    "evidence_contract": "configs/evidence_contract.json (exact 18 allowlisted paths; blockchain_read and willingness_samples excluded)",
+    "strict_role_isolation_round1": true
+  },
+  "model_and_training": {
+    "base_model": "Qwen/Qwen3.5-9B",
+    "dtype": "bfloat16",
+    "lora": {"r": 16, "alpha": 32, "dropout": 0.05, "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]},
+    "loss": "1.0 * exact_6way_CE(token0 over {N,L,C,B,S,U}) + 0.2 * mean_CE(citation_json_rationale_tokens)",
+    "lr": 0.0002,
+    "schedule": "cosine_with_10pct_warmup",
+    "oof_epochs": 3,
+    "full_epochs": 4,
+    "r2_judge_r1_dropout": 0.25,
+    "citation_tolerance": 1e-06
+  },
+  "selection_rules_strictly_on_fit_half": {
+    "far_cap": 0.05,
+    "r1_arbiter": "StandardScaler + LogisticRegression(C=0.5) fitted on all 3,061 OOF fit windows; t_mal_R1 selected via nested 3-fold relay CV over the 88 fit relays maximizing 3-class macro-F1 subject to benign FAR <= 0.05",
+    "r2_collaborative_debate": "Selected on held-out calibration fold F2 (~29 relays) using R2_judge_cal (trained on F0+F1 only): grid debate_margin in {0.25, 0.40, 0.60} x w_r2 in {0.5, 0.7, 1.0} x t_mal in [0.25, 0.85] step 0.01; maximize F2 macro-F1 subject to F2 benign FAR <= 0.05 (ties: lower FAR, smaller debate_margin / lower cost, higher t_mal).",
+    "b3_single_agent": "t_mal_B3 selected on held-out calibration fold F2 using b3_cal (trained on F0+F1 only), maximizing F2 macro-F1 subject to F2 benign FAR <= 0.05."
+  },
+  "arms_compared_once_on_check_half": [
+    "B2_RF (reference random forest fitted on all 88 fit relays)",
+    "T40_MA_R1 (4 role-isolated specialists + linear arbiter, Debate OFF - E6 comparator)",
+    "T40_MA_R1_R2 (4 role-isolated specialists + Round-2 Collaborative Debate Judge on margin < debate_margin - flagship)",
+    "T40_B3 (single-agent union view fitted on all 88 fit relays - matched comparator)"
+  ],
+  "acceptance_criteria": {
+    "beat_B2_check_all": "T40_MA_R1_R2 FAR-calibrated macro-F1 > B2_RF on all 3,247 check-half windows with 89-relay paired bootstrap 95% CI > 0 and benign FAR <= 0.05",
+    "beat_or_match_B3": "T40_MA_R1_R2 macro-F1 > T40_B3 on all 3,247 check-half windows at FAR <= 0.05",
+    "e6_debate_gain": "T40_MA_R1_R2 improves macro-F1 over T40_MA_R1 (Debate OFF) while triggering Round-2 on <= 20% of check windows",
+    "e4_exact_citations": ">= 95% (57/60) live greedy own-view citations verify at exact citation_tolerance = 1e-6 for each specialist and R2 judge"
+  },
+  "reported_metrics": [
+    "three_class_macro_f1",
+    "per_class_f1_benign_insufficient_malicious",
+    "benign_false_accusation_rate",
+    "malicious_recall",
+    "uncertain_window_accusations",
+    "insufficient_evidence_outputs",
+    "wrongful_ledger_reputation_loss_at_0.1",
+    "e3_single_role_removal_ablations",
+    "e4_exact_1e-6_citation_verification",
+    "e6_debate_trigger_rate_repaired_spoiled_and_bootstrap_ci",
+    "paired_89_relay_bootstrap_95ci_2000_resamples_seed_630"
+  ]
+}
