@@ -1,5 +1,5 @@
 {
- "note": "Supplemental T39 audit controls: exact archive-order B2_RF (43 feats), summary-statistic-matched B2_RF_summary_matched (104 feats; LLMs also see raw sample arrays vals=[...] and individual neighbor rows), FA@matched-recall operating-point curves, paired bootstraps, complementarity sweep, and labeled train+eval cost.",
+ "note": "Supplemental T39 audit controls: exact archive-order B2_RF (43 feats), summary-statistic-matched B2_RF_summary_matched_18paths (104 feats; LLMs also see raw vals=[...] and individual neighbor rows), FA@matched-recall curves + 5-seed RF curves + 2,000-resample relay-clustered bootstrap of FA differences (re-selecting t_mal per resample), paired F1 bootstraps, complementarity sweep, and labeled train+eval cost.",
  "B2_RF_archive_order": {
   "n_features": 43,
   "argmax_all": {
@@ -180,11 +180,40 @@
     "macro_f1": 0.905
    },
    "rec>=90%": {
-    "t_mal": 0.41,
+    "t_mal": 0.42,
     "achieved_recall": "1011/1123 (90.03%)",
     "benign_fa": "50/1591 (3.14%)",
     "far_value": 0.03143,
     "macro_f1": 0.9106
+   },
+   "rec>=91%": null,
+   "rec>=92%": null
+  },
+  "five_seed_fa_at_matched_recall_all": {
+   "rec>=88%": {
+    "feasible_seeds": "5/5",
+    "mean_far": 0.02916,
+    "min_far": 0.02703,
+    "max_far": 0.03143,
+    "values": [
+     0.02703,
+     0.02828,
+     0.03143,
+     0.0308,
+     0.02828
+    ]
+   },
+   "rec>=90%": {
+    "feasible_seeds": "4/5",
+    "mean_far": 0.03442,
+    "min_far": 0.03017,
+    "max_far": 0.03646,
+    "values": [
+     0.03646,
+     0.03457,
+     0.03646,
+     0.03017
+    ]
    },
    "rec>=91%": null,
    "rec>=92%": null
@@ -413,6 +442,56 @@
     "macro_f1": 0.9171
    }
   },
+  "five_seed_fa_at_matched_recall_all": {
+   "rec>=88%": {
+    "feasible_seeds": "5/5",
+    "mean_far": 0.02426,
+    "min_far": 0.02388,
+    "max_far": 0.02514,
+    "values": [
+     0.02451,
+     0.02388,
+     0.02388,
+     0.02388,
+     0.02514
+    ]
+   },
+   "rec>=90%": {
+    "feasible_seeds": "5/5",
+    "mean_far": 0.02929,
+    "min_far": 0.02828,
+    "max_far": 0.03143,
+    "values": [
+     0.02954,
+     0.03143,
+     0.02828,
+     0.02891,
+     0.02828
+    ]
+   },
+   "rec>=91%": {
+    "feasible_seeds": "5/5",
+    "mean_far": 0.03118,
+    "min_far": 0.02954,
+    "max_far": 0.03206,
+    "values": [
+     0.03143,
+     0.03143,
+     0.03206,
+     0.03143,
+     0.02954
+    ]
+   },
+   "rec>=92%": {
+    "feasible_seeds": "1/5",
+    "mean_far": 0.03457,
+    "min_far": 0.03457,
+    "max_far": 0.03457,
+    "values": [
+     0.03457
+    ]
+   }
+  },
   "five_seed_argmax_all": {
    "mean": 0.9149,
    "std": 0.0014,
@@ -446,7 +525,7 @@
     "macro_f1": 0.905
    },
    "rec>=90%": {
-    "t_mal": 0.41,
+    "t_mal": 0.42,
     "achieved_recall": "1011/1123 (90.03%)",
     "benign_fa": "50/1591 (3.14%)",
     "far_value": 0.03143,
@@ -508,7 +587,7 @@
     "macro_f1": 0.9189
    },
    "rec>=92%": {
-    "t_mal": 0.41,
+    "t_mal": 0.435,
     "achieved_recall": "1034/1123 (92.07%)",
     "benign_fa": "46/1591 (2.89%)",
     "far_value": 0.02891,
@@ -531,11 +610,155 @@
     "macro_f1": 0.9223
    },
    "rec>=91%": {
-    "t_mal": 0.05,
+    "t_mal": 0.42,
     "achieved_recall": "1025/1123 (91.27%)",
     "benign_fa": "38/1591 (2.39%)",
     "far_value": 0.02388,
     "macro_f1": 0.9234
+   },
+   "rec>=92%": null
+  }
+ },
+ "fa_diff_bootstrap_at_matched_recall_89relays": {
+  "T39_MA_minus_B2_archive": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.01571,
+    "ci95": [
+     -0.02323,
+     -0.00463
+    ],
+    "p_boot_a_lower_fa": 0.999,
+    "feasible_resamples": "1995/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.01069,
+    "ci95": [
+     -0.02055,
+     -0.00063
+    ],
+    "p_boot_a_lower_fa": 0.9775,
+    "feasible_resamples": "1332/2000"
+   },
+   "rec>=91%": null,
+   "rec>=92%": null
+  },
+  "T39_MA_minus_B2_summary_matched": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.0088,
+    "ci95": [
+     -0.01727,
+     0.00187
+    ],
+    "p_boot_a_lower_fa": 0.935,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.00754,
+    "ci95": [
+     -0.01777,
+     0.00387
+    ],
+    "p_boot_a_lower_fa": 0.8983,
+    "feasible_resamples": "1977/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": -0.00503,
+    "ci95": [
+     -0.01773,
+     0.00448
+    ],
+    "p_boot_a_lower_fa": 0.8728,
+    "feasible_resamples": "1730/2000"
+   },
+   "rec>=92%": {
+    "far_diff_a_minus_b": -0.00503,
+    "ci95": [
+     -0.01722,
+     0.00386
+    ],
+    "p_boot_a_lower_fa": 0.8802,
+    "feasible_resamples": "893/2000"
+   }
+  },
+  "T39_B3_minus_B2_archive": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.01634,
+    "ci95": [
+     -0.02323,
+     -0.00809
+    ],
+    "p_boot_a_lower_fa": 0.9995,
+    "feasible_resamples": "1995/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.01194,
+    "ci95": [
+     -0.02097,
+     -0.00446
+    ],
+    "p_boot_a_lower_fa": 0.9985,
+    "feasible_resamples": "1306/2000"
+   },
+   "rec>=91%": null,
+   "rec>=92%": null
+  },
+  "T39_B3_minus_B2_summary_matched": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.00943,
+    "ci95": [
+     -0.01785,
+     -0.00126
+    ],
+    "p_boot_a_lower_fa": 0.9845,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.0088,
+    "ci95": [
+     -0.01941,
+     0.00128
+    ],
+    "p_boot_a_lower_fa": 0.948,
+    "feasible_resamples": "1806/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": -0.00629,
+    "ci95": [
+     -0.01839,
+     0.00126
+    ],
+    "p_boot_a_lower_fa": 0.9625,
+    "feasible_resamples": "1199/2000"
+   },
+   "rec>=92%": null
+  },
+  "T39_MA_minus_T39_B3": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": 0.00063,
+    "ci95": [
+     -0.00562,
+     0.00824
+    ],
+    "p_boot_a_lower_fa": 0.307,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": 0.00126,
+    "ci95": [
+     -0.00677,
+     0.00976
+    ],
+    "p_boot_a_lower_fa": 0.3287,
+    "feasible_resamples": "1798/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": 0.00126,
+    "ci95": [
+     -0.00639,
+     0.00986
+    ],
+    "p_boot_a_lower_fa": 0.323,
+    "feasible_resamples": "1189/2000"
    },
    "rec>=92%": null
   }

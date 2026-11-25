@@ -32,7 +32,7 @@ from iov_diagnosis.evidence import ROLES  # noqa: E402
 from iov_diagnosis.random_forest import extract_features  # noqa: E402
 from iov_diagnosis.scoring import load_truth  # noqa: E402
 from scripts.rich_rf_control import extract_rich_18path_features  # noqa: E402
-from scripts.t39_complementarity_diag import eval_rf_control, fa_at_matched_recall  # noqa: E402
+from scripts.t39_complementarity_diag import bootstrap_fa_diff_at_matched_recall, eval_rf_control, fa_at_matched_recall  # noqa: E402
 from scripts.t40_score import (  # noqa: E402
     CLS_TO_INT,
     apply_far_threshold_int,
@@ -61,18 +61,16 @@ def mean_margin(p):
 
 
 def parse_med_tokens_from_log(log_path):
-    """Extract med_tok and max_tok logged at startup by t40_train_eval.py."""
-    if not Path(log_path).exists():
-        return None, None
-    for line in Path(log_path).read_text(encoding="utf-8", errors="ignore").splitlines():
+    """Extract med_tok and max_tok logged at startup by t40_train_eval.py; fail loudly if missing."""
+    p = Path(log_path)
+    if not p.exists():
+        raise FileNotFoundError(f"Expected task log missing for prompt-token accounting: {p}")
+    for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
         line = line.strip()
         if line.startswith("{") and '"med_tok"' in line:
-            try:
-                obj = json.loads(line)
-                return int(obj["med_tok"]), int(obj["max_tok"])
-            except Exception:
-                pass
-    return None, None
+            obj = json.loads(line)
+            return int(obj["med_tok"]), int(obj["max_tok"])
+    raise RuntimeError(f"No med_tok header JSON found in {p}")
 
 
 def main():
@@ -252,9 +250,9 @@ def main():
         }
 
     trig_rate = float(trig_chk.mean())
-    r1_med_sum = sum((cost["median_prompt_tokens"][r]["med_tok"] or 0) for r in ROLES)
-    r2_med = cost["median_prompt_tokens"]["full_r2_judge"]["med_tok"] or 0
-    b3_med = cost["median_prompt_tokens"]["full_single_agent"]["med_tok"] or 0
+    r1_med_sum = sum(cost["median_prompt_tokens"][r]["med_tok"] for r in ROLES)
+    r2_med = cost["median_prompt_tokens"]["full_r2_judge"]["med_tok"]
+    b3_med = cost["median_prompt_tokens"]["full_single_agent"]["med_tok"]
     r2_ev_s = cost["tasks"]["full_r2_judge"]["post_train_eval_or_check_plus_60gen_s"]
     b3_ev_s = cost["tasks"]["full_single_agent"]["post_train_eval_or_check_plus_60gen_s"]
 
@@ -299,6 +297,15 @@ def main():
             "T40_MA_R1_R2_adjudicator": fa_at_matched_recall(p3_collab_chk, y_chk),
             "T40_R2_solo_adjudicator": fa_at_matched_recall(p3_r2_chk, y_chk),
             "T40_B3_single_agent": fa_at_matched_recall(p3_b3_chk, y_chk),
+        },
+        "fa_diff_bootstrap_at_matched_recall_89relays": {
+            "MA_R1_minus_B2_archive": bootstrap_fa_diff_at_matched_recall(p3_r1_chk, b2_base["_p3_chk"], y_chk, g_chk),
+            "MA_R1_minus_B2_summary_matched": bootstrap_fa_diff_at_matched_recall(p3_r1_chk, b2_rich["_p3_chk"], y_chk, g_chk),
+            "MA_R1_R2_minus_B2_archive": bootstrap_fa_diff_at_matched_recall(p3_collab_chk, b2_base["_p3_chk"], y_chk, g_chk),
+            "MA_R1_R2_minus_B2_summary_matched": bootstrap_fa_diff_at_matched_recall(p3_collab_chk, b2_rich["_p3_chk"], y_chk, g_chk),
+            "B3_minus_B2_archive": bootstrap_fa_diff_at_matched_recall(p3_b3_chk, b2_base["_p3_chk"], y_chk, g_chk),
+            "B3_minus_B2_summary_matched": bootstrap_fa_diff_at_matched_recall(p3_b3_chk, b2_rich["_p3_chk"], y_chk, g_chk),
+            "MA_R1_R2_minus_B3": bootstrap_fa_diff_at_matched_recall(p3_collab_chk, p3_b3_chk, y_chk, g_chk),
         },
         "paired_bootstraps_check_all_3247": {
             "MA_R1_far_cal_vs_B2_archive_argmax": paired_bootstrap(y_chk, pred_r1_cal, b2_base["_pred_arg"], g_chk),

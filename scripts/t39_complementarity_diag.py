@@ -1,12 +1,13 @@
-"""Reproducible T39 audit controls, summary-statistic-matched RF comparator, FA@matched-recall curves, cost table & complementarity.
+"""Reproducible T39 audit controls, summary-statistic-matched RF comparator, FA@matched-recall curves + relay-clustered bootstrap, cost table & complementarity.
 
-Addresses post-T39 audit findings without mutating T39's original report.json:
+Addresses all post-T39 audit findings without mutating T39's original report.json:
 1. Exact archive-order B2_RF (0.9104 check-all / 0.9275 check-300) + 5-seed mean/std + FAR-calibrated B2_RF.
-2. Summary-statistic-matched B2_RF_summary_matched (104 features: 43 base + 61 within-window summary stats
+2. Summary-statistic-matched B2_RF_summary_matched_18paths (104 features: 43 base + 61 within-window summary stats
    from the 18 allowlisted paths; note LLMs also receive raw sample arrays vals=[...] and individual neighbor rows).
-3. Matched-recall FA curve comparison (Benign FA at >=88%, >=90%, >=91%, >=92% malicious recall) so operating
-   points are compared on the same recall footing rather than different threshold trade-offs.
-4. Paired 89-relay bootstraps + reproducible complementarity & margin sweep + labeled cost accounting.
+3. Matched-recall FA curves (Benign FA at >=88%, >=90%, >=91%, >=92% malicious recall) for all arms + 5-seed RF
+   curves + vectorized 2,000-resample 89-relay cluster bootstrap of FA differences re-selecting t_mal inside every
+   resample (accounting for relay clustering of link-degradation false accusations).
+4. Paired 89-relay F1 bootstraps + reproducible complementarity & margin sweep + labeled train/eval cost accounting.
 """
 
 import argparse
@@ -45,6 +46,8 @@ from scripts.t40_score import (  # noqa: E402
 from scripts.t39_views import CLASS_CODES  # noqa: E402
 from scripts.train_analysis import scoring_side  # noqa: E402
 
+T_GRID = np.round(np.arange(0.05, 0.991, 0.005), 4)
+
 
 def fa_at_matched_recall(p3, y_int, recall_targets=(0.88, 0.90, 0.91, 0.92)):
     """Sweep t_mal in [0.05, 0.99] step 0.005; report lowest benign FA achievable at each malicious recall target."""
@@ -53,7 +56,7 @@ def fa_at_matched_recall(p3, y_int, recall_targets=(0.88, 0.90, 0.91, 0.92)):
     ben_n = max(int(ben.sum()), 1)
     mal_n = max(int(mal.sum()), 1)
     pts = []
-    for t in np.round(np.arange(0.05, 0.991, 0.005), 4):
+    for t in T_GRID:
         pred = apply_far_threshold_int(p3, t)
         fa = int(((pred == 2) & ben).sum())
         md = int(((pred == 2) & mal).sum())
@@ -65,20 +68,103 @@ def fa_at_matched_recall(p3, y_int, recall_targets=(0.88, 0.90, 0.91, 0.92)):
         if not feas:
             out[f"rec>={int(round(100*target))}%"] = None
             continue
-        # Lowest FA, then highest F1, then highest recall
-        best = min(feas, key=lambda x: (x[2], -x[5], -x[1]))
-        out[f"rec>={int(round(100*target))}%"] = {
+        # Lowest FA, then highest F1, then highest recall, then highest t_mal
+        best = min(feas, key=lambda x: (x[2], -x[5], -x[1], -x[0]))
+        entry = {
             "t_mal": best[0],
             "achieved_recall": f"{best[4]}/{mal_n} ({100*best[1]:.2f}%)",
             "benign_fa": f"{best[3]}/{ben_n} ({100*best[2]:.2f}%)",
             "far_value": round(best[2], 5),
             "macro_f1": round(best[5], 4),
         }
+        if best[0] <= 0.05 + 1e-9:
+            entry["operating_point_note"] = "argmax_ceiling_only (t_mal=0.05; rule requires P(mal)>=P(ben),P(unc))"
+        out[f"rec>={int(round(100*target))}%"] = entry
+    return out
+
+
+def bootstrap_fa_diff_at_matched_recall(p3_a, p3_b, y_int, groups, recall_targets=(0.88, 0.90, 0.91, 0.92), n_boot=2000, seed=630):
+    """Relay-clustered bootstrap of (FAR_A - FAR_B) at each recall target, re-selecting t_mal inside every resample."""
+    unique = np.unique(groups)
+    idx_map = [np.flatnonzero(groups == g) for g in unique]
+    n_rel = len(unique)
+    n_t = len(T_GRID)
+
+    ben_rel = np.array([int((y_int[idx] == 0).sum()) for idx in idx_map], dtype=np.int64)
+    mal_rel = np.array([int((y_int[idx] == 2).sum()) for idx in idx_map], dtype=np.int64)
+
+    def precompute_rel_grid(p3):
+        fa_rt = np.zeros((n_rel, n_t), dtype=np.int64)
+        md_rt = np.zeros((n_rel, n_t), dtype=np.int64)
+        for ti, t in enumerate(T_GRID):
+            pred = apply_far_threshold_int(p3, t)
+            is_mal = (pred == 2)
+            for ri, idx in enumerate(idx_map):
+                yi = y_int[idx]
+                mi = is_mal[idx]
+                fa_rt[ri, ti] = int((mi & (yi == 0)).sum())
+                md_rt[ri, ti] = int((mi & (yi == 2)).sum())
+        return fa_rt, md_rt
+
+    fa_a, md_a = precompute_rel_grid(p3_a)
+    fa_b, md_b = precompute_rel_grid(p3_b)
+
+    # Full-sample point estimates
+    tot_ben = int(ben_rel.sum())
+    tot_mal = int(mal_rel.sum())
+    fa_a_tot, md_a_tot = fa_a.sum(axis=0), md_a.sum(axis=0)
+    fa_b_tot, md_b_tot = fa_b.sum(axis=0), md_b.sum(axis=0)
+
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, n_rel, size=(n_boot, n_rel))
+    weights = np.zeros((n_boot, n_rel), dtype=np.float64)
+    for b in range(n_boot):
+        weights[b] = np.bincount(draws[b], minlength=n_rel)
+
+    # Matrix multiplies: (n_boot, n_t)
+    ben_b = weights @ ben_rel  # (n_boot,)
+    mal_b = weights @ mal_rel  # (n_boot,)
+    fa_a_b = weights @ fa_a    # (n_boot, n_t)
+    md_a_b = weights @ md_a
+    fa_b_b = weights @ fa_b
+    md_b_b = weights @ md_b
+
+    rec_a_b = md_a_b / np.maximum(mal_b[:, None], 1.0)
+    far_a_b = fa_a_b / np.maximum(ben_b[:, None], 1.0)
+    rec_b_b = md_b_b / np.maximum(mal_b[:, None], 1.0)
+    far_b_b = fa_b_b / np.maximum(ben_b[:, None], 1.0)
+
+    out = {}
+    for target in recall_targets:
+        key = f"rec>={int(round(100*target))}%"
+        mask_a_pt = (md_a_tot / max(tot_mal, 1)) >= target - 1e-12
+        mask_b_pt = (md_b_tot / max(tot_mal, 1)) >= target - 1e-12
+        if not (mask_a_pt.any() and mask_b_pt.any()):
+            out[key] = None
+            continue
+        pt_a = float((fa_a_tot[mask_a_pt] / max(tot_ben, 1)).min())
+        pt_b = float((fa_b_tot[mask_b_pt] / max(tot_ben, 1)).min())
+
+        feas_a = rec_a_b >= target - 1e-12
+        feas_b = rec_b_b >= target - 1e-12
+        both_feas = feas_a.any(axis=1) & feas_b.any(axis=1)
+        if not both_feas.any():
+            out[key] = None
+            continue
+        far_a_min = np.where(feas_a, far_a_b, np.inf).min(axis=1)[both_feas]
+        far_b_min = np.where(feas_b, far_b_b, np.inf).min(axis=1)[both_feas]
+        diffs = far_a_min - far_b_min  # negative means A has LOWER FA than B
+        out[key] = {
+            "far_diff_a_minus_b": round(pt_a - pt_b, 5),
+            "ci95": [round(float(np.percentile(diffs, 2.5)), 5), round(float(np.percentile(diffs, 97.5)), 5)],
+            "p_boot_a_lower_fa": round(float((diffs < 0).mean()), 4),
+            "feasible_resamples": f"{int(both_feas.sum())}/{n_boot}",
+        }
     return out
 
 
 def eval_rf_control(X_fit, y_fit_int, g_fit, X_chk, y_chk_int, d_chk, g_chk, idx300, base_params):
-    """Evaluate plain argmax, 5-seed variance, FAR-calibrated RF, and FA@matched-recall curve."""
+    """Evaluate plain argmax, 5-seed variance (including 5-seed FA@matched-recall), and FAR-calibrated RF."""
     y_fit_str = np.array([CLASSES3[i] for i in y_fit_int], dtype=object)
     m = make_model(base_params).fit(X_fit, y_fit_str)
     order = [list(m.classes_).index(c) for c in CLASSES3]
@@ -94,14 +180,32 @@ def eval_rf_control(X_fit, y_fit_int, g_fit, X_chk, y_chk_int, d_chk, g_chk, idx
     pred_cal = apply_far_threshold_int(p3_chk, t_mal)
 
     seed_f1_all, seed_f1_300 = [], []
+    seed_fa_curves = []
     for sd in range(630, 635):
         p = dict(base_params)
         p["random_state"] = sd
         ms = make_model(p).fit(X_fit, y_fit_str)
         os_ = [list(ms.classes_).index(c) for c in CLASSES3]
-        ps = ms.predict_proba(X_chk)[:, os_].argmax(axis=1)
+        p3_s = ms.predict_proba(X_chk)[:, os_]
+        ps = p3_s.argmax(axis=1)
         seed_f1_all.append(metrics_dict(y_chk_int, ps, d_chk)["macro_f1"])
         seed_f1_300.append(metrics_dict(y_chk_int[idx300], ps[idx300], d_chk[idx300])["macro_f1"])
+        seed_fa_curves.append(fa_at_matched_recall(p3_s, y_chk_int))
+
+    # Summarize 5-seed FA@matched-recall curves
+    five_seed_fa_summary = {}
+    for k in ("rec>=88%", "rec>=90%", "rec>=91%", "rec>=92%"):
+        vals = [c[k]["far_value"] for c in seed_fa_curves if c[k] is not None]
+        if vals:
+            five_seed_fa_summary[k] = {
+                "feasible_seeds": f"{len(vals)}/5",
+                "mean_far": round(float(np.mean(vals)), 5),
+                "min_far": round(float(np.min(vals)), 5),
+                "max_far": round(float(np.max(vals)), 5),
+                "values": vals,
+            }
+        else:
+            five_seed_fa_summary[k] = None
 
     return {
         "n_features": int(X_fit.shape[1]),
@@ -113,6 +217,7 @@ def eval_rf_control(X_fit, y_fit_int, g_fit, X_chk, y_chk_int, d_chk, g_chk, idx
         "far_cal_all": metrics_dict(y_chk_int, pred_cal, d_chk),
         "far_cal_300": metrics_dict(y_chk_int[idx300], pred_cal[idx300], d_chk[idx300]),
         "fa_at_matched_recall_all": fa_at_matched_recall(p3_chk, y_chk_int),
+        "five_seed_fa_at_matched_recall_all": five_seed_fa_summary,
         "five_seed_argmax_all": {"mean": round(float(np.mean(seed_f1_all)), 4), "std": round(float(np.std(seed_f1_all)), 4), "values": seed_f1_all},
         "five_seed_argmax_300": {"mean": round(float(np.mean(seed_f1_300)), 4), "std": round(float(np.std(seed_f1_300)), 4), "values": seed_f1_300},
         "_pred_arg": pred_arg,
@@ -209,7 +314,6 @@ def main():
             "proxy_blend_mal_rec": mb["malicious_detected"],
         })
 
-    # Cost accounting (distinguishing pure training time vs post-train eval+60gen time)
     cost = {"tasks": {}}
     ma_train_s, ma_total_s = 0.0, 0.0
     for task in (*ROLES, "single_agent"):
@@ -239,8 +343,16 @@ def main():
         "total_train_plus_eval_gpu_hours": cost["tasks"].get("single_agent", {}).get("total_train_plus_eval_gpu_hours", 0.0),
     }
 
+    fa_boot = {
+        "T39_MA_minus_B2_archive": bootstrap_fa_diff_at_matched_recall(p3_ma_chk, b2_base["_p3_chk"], y_chk, g_chk),
+        "T39_MA_minus_B2_summary_matched": bootstrap_fa_diff_at_matched_recall(p3_ma_chk, b2_rich["_p3_chk"], y_chk, g_chk),
+        "T39_B3_minus_B2_archive": bootstrap_fa_diff_at_matched_recall(p3_b3_chk, b2_base["_p3_chk"], y_chk, g_chk),
+        "T39_B3_minus_B2_summary_matched": bootstrap_fa_diff_at_matched_recall(p3_b3_chk, b2_rich["_p3_chk"], y_chk, g_chk),
+        "T39_MA_minus_T39_B3": bootstrap_fa_diff_at_matched_recall(p3_ma_chk, p3_b3_chk, y_chk, g_chk),
+    }
+
     report = {
-        "note": "Supplemental T39 audit controls: exact archive-order B2_RF (43 feats), summary-statistic-matched B2_RF_summary_matched (104 feats; LLMs also see raw sample arrays vals=[...] and individual neighbor rows), FA@matched-recall operating-point curves, paired bootstraps, complementarity sweep, and labeled train+eval cost.",
+        "note": "Supplemental T39 audit controls: exact archive-order B2_RF (43 feats), summary-statistic-matched B2_RF_summary_matched_18paths (104 feats; LLMs also see raw vals=[...] and individual neighbor rows), FA@matched-recall curves + 5-seed RF curves + 2,000-resample relay-clustered bootstrap of FA differences (re-selecting t_mal per resample), paired F1 bootstraps, complementarity sweep, and labeled train+eval cost.",
         "B2_RF_archive_order": {k: v for k, v in b2_base.items() if not k.startswith("_")},
         "B2_RF_summary_matched_18paths": {k: v for k, v in b2_rich.items() if not k.startswith("_")},
         "fa_at_matched_recall_check_all_3247": {
@@ -249,6 +361,7 @@ def main():
             "T39_MA_logistic": fa_at_matched_recall(p3_ma_chk, y_chk),
             "T39_B3_single_agent": fa_at_matched_recall(p3_b3_chk, y_chk),
         },
+        "fa_diff_bootstrap_at_matched_recall_89relays": fa_boot,
         "paired_bootstraps_check_all_3247": {
             "T39_MA_far_cal_vs_B2_archive_argmax": paired_bootstrap(y_chk, pred_ma_cal, b2_base["_pred_arg"], g_chk),
             "T39_MA_argmax_vs_B2_archive_argmax": paired_bootstrap(y_chk, pred_ma_arg, b2_base["_pred_arg"], g_chk),
@@ -274,10 +387,12 @@ def main():
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
-    print("=== FA AT MATCHED MALICIOUS RECALL (check_all=3,247) ===")
-    for arm, tbl in report["fa_at_matched_recall_check_all_3247"].items():
-        row = " | ".join(f"{k}: FA={v['benign_fa']} (F1={v['macro_f1']})" if v else f"{k}: N/A" for k, v in tbl.items())
-        print(f"  {arm:30s}: {row}")
+    print("=== 5-SEED RF FA@MATCHED-RECALL ===")
+    print("  B2_archive        :", json.dumps(b2_base["five_seed_fa_at_matched_recall_all"]))
+    print("  B2_summary_matched:", json.dumps(b2_rich["five_seed_fa_at_matched_recall_all"]))
+    print("=== 89-RELAY BOOTSTRAP OF FA DIFF (A - B, negative = A lower FA; t_mal re-selected per resample) ===")
+    for k, v in fa_boot.items():
+        print(f"  {k:34s}: {json.dumps(v)}")
 
 
 if __name__ == "__main__":
