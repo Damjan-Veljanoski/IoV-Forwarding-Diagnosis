@@ -1,0 +1,245 @@
+"""Reproducible T39 audit controls, feature-matched RF comparator, cost table, and complementarity diagnostic.
+
+Addresses post-T39 audit findings cleanly without mutating T39's original report.json:
+1. Recomputes exact archive-order B2_RF (matching T30/T32/T35: 0.9104 check-all / 0.9275 check-300)
+   plus 5-seed RF variance and FAR-calibrated B2_RF (threshold tuned on fit-half relay-grouped OOF).
+2. Evaluates B2_RF_rich_18paths (Random Forest on the exact same rich within-window stats rendered
+   into T39's LLM prompts, strictly from the 18 allowlisted paths) to separate feature vs LLM gain.
+3. Recomputes paired 89-relay bootstrap 95% CIs of T39_MA_logistic and T39_B3 against archive-order
+   B2_RF, B2_RF_rich_18paths, and against each other (T39_MA_logistic vs T39_B3).
+4. Saves reproducible complementarity and narrow-margin proxy diagnostics backing PROJECT_LOG.md.
+5. Summarizes measured training GPU-seconds, model calls/window, and prompt lengths (AGENTS.md cost rule).
+"""
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import GroupKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from iov_diagnosis.data import DEFAULT_ARCHIVE, TRAIN_SPLIT, iter_cases  # noqa: E402
+from iov_diagnosis.evidence import ROLES  # noqa: E402
+from iov_diagnosis.feature_study import make_model  # noqa: E402
+from iov_diagnosis.random_forest import extract_features  # noqa: E402
+from iov_diagnosis.scoring import load_truth  # noqa: E402
+from scripts.rich_rf_control import extract_rich_18path_features  # noqa: E402
+from scripts.t40_score import (  # noqa: E402
+    CLASSES3,
+    CLS_TO_INT,
+    apply_far_threshold_int,
+    load_jsonl,
+    metrics_dict,
+    p6_to_p3,
+    paired_bootstrap,
+    select_far_threshold,
+    stack_features,
+)
+from scripts.t39_views import CLASS_CODES  # noqa: E402
+from scripts.train_analysis import scoring_side  # noqa: E402
+
+
+def eval_rf_control(X_fit, y_fit_int, g_fit, X_chk, y_chk_int, d_chk, g_chk, idx300, base_params):
+    """Evaluate plain argmax, 5-seed variance, and 5-fold fit-OOF FAR-calibrated RF."""
+    y_fit_str = np.array([CLASSES3[i] for i in y_fit_int], dtype=object)
+    m = make_model(base_params).fit(X_fit, y_fit_str)
+    order = [list(m.classes_).index(c) for c in CLASSES3]
+    p3_chk = m.predict_proba(X_chk)[:, order]
+    pred_arg = p3_chk.argmax(axis=1)
+
+    # 5-fold relay-grouped OOF on fit-half for FAR <= 5% threshold calibration
+    oof_p3 = np.zeros((len(y_fit_int), 3), dtype=np.float64)
+    for tr, te in GroupKFold(5).split(X_fit, y_fit_int, g_fit):
+        mf = make_model(base_params).fit(X_fit[tr], y_fit_str[tr])
+        ord_f = [list(mf.classes_).index(c) for c in CLASSES3]
+        oof_p3[te] = mf.predict_proba(X_fit[te])[:, ord_f]
+    t_mal, oof_f1, oof_far = select_far_threshold(oof_p3, y_fit_int, cap=0.05)
+    pred_cal = apply_far_threshold_int(p3_chk, t_mal)
+
+    # 5-seed variance check (same archive order, seeds 630..634)
+    seed_f1_all, seed_f1_300 = [], []
+    for sd in range(630, 635):
+        p = dict(base_params)
+        p["random_state"] = sd
+        ms = make_model(p).fit(X_fit, y_fit_str)
+        os_ = [list(ms.classes_).index(c) for c in CLASSES3]
+        ps = ms.predict_proba(X_chk)[:, os_].argmax(axis=1)
+        seed_f1_all.append(metrics_dict(y_chk_int, ps, d_chk)["macro_f1"])
+        seed_f1_300.append(metrics_dict(y_chk_int[idx300], ps[idx300], d_chk[idx300])["macro_f1"])
+
+    return {
+        "n_features": int(X_fit.shape[1]),
+        "argmax_all": metrics_dict(y_chk_int, pred_arg, d_chk),
+        "argmax_300": metrics_dict(y_chk_int[idx300], pred_arg[idx300], d_chk[idx300]),
+        "far_cal_selected_t_mal": t_mal,
+        "far_cal_fit_oof_f1": oof_f1,
+        "far_cal_fit_oof_far": oof_far,
+        "far_cal_all": metrics_dict(y_chk_int, pred_cal, d_chk),
+        "far_cal_300": metrics_dict(y_chk_int[idx300], pred_cal[idx300], d_chk[idx300]),
+        "five_seed_argmax_all": {"mean": round(float(np.mean(seed_f1_all)), 4), "std": round(float(np.std(seed_f1_all)), 4), "values": seed_f1_all},
+        "five_seed_argmax_300": {"mean": round(float(np.mean(seed_f1_300)), 4), "std": round(float(np.std(seed_f1_300)), 4), "values": seed_f1_300},
+        "_pred_arg": pred_arg,
+        "_pred_cal": pred_cal,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--t39-run-dir", type=Path, required=True)
+    ap.add_argument("--t39-summaries-dir", type=Path, default=ROOT / "artifacts/dev/t39_bf16_logprob/summaries")
+    ap.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
+    ap.add_argument("--halves", type=Path, default=ROOT / "artifacts/dev/train_analysis_v1/relay_halves.json")
+    ap.add_argument("--check300", type=Path, default=ROOT / "artifacts/dev/rule_candidates/baseline_check300/cases.json")
+    ap.add_argument("--output", type=Path, required=True)
+    args = ap.parse_args()
+
+    halves = json.loads(args.halves.read_text(encoding="utf-8"))["case_half"]
+    _, relays, _ = scoring_side(args.archive)
+    truth = {t["case_id"]: t for t in load_truth(args.archive, TRAIN_SPLIT)}
+    cases_archive = [c for c in iter_cases(args.archive, TRAIN_SPLIT) if c.status != "invalid_input"]
+    cases_map = {c.case_id: c for c in cases_archive}
+    fit_archive_ids = [c.case_id for c in cases_archive if halves.get(c.case_id) == "fit"]
+
+    role_cal = {r: load_jsonl(args.t39_run_dir / r / "cal_probs.jsonl") for r in ROLES}
+    role_chk = {r: load_jsonl(args.t39_run_dir / r / "check_probs.jsonl") for r in ROLES}
+    s_cal = load_jsonl(args.t39_run_dir / "single_agent" / "cal_probs.jsonl")
+    s_chk = load_jsonl(args.t39_run_dir / "single_agent" / "check_probs.jsonl")
+
+    cal_ids = sorted(role_cal["link"])
+    chk_ids = sorted(role_chk["link"])
+    check300_set = set(json.loads(args.check300.read_text(encoding="utf-8")))
+    idx300 = np.array([cid in check300_set for cid in chk_ids])
+
+    y_fit = np.array([CLS_TO_INT[truth[c]["diagnosis"]] for c in fit_archive_ids], dtype=np.int64)
+    g_fit = np.array([relays[c] for c in fit_archive_ids])
+    y_cal = np.array([CLS_TO_INT[role_cal["link"][c]["diagnosis"]] for c in cal_ids], dtype=np.int64)
+    g_cal = np.array([role_cal["link"][c]["relay"] for c in cal_ids])
+    y_chk = np.array([CLS_TO_INT[role_chk["link"][c]["diagnosis"]] for c in chk_ids], dtype=np.int64)
+    d_chk = np.array([role_chk["link"][c]["detailed_label"] for c in chk_ids])
+    g_chk = np.array([role_chk["link"][c]["relay"] for c in chk_ids])
+
+    rf_params = json.loads((ROOT / "configs/rf_regularization.json").read_text(encoding="utf-8"))["base_parameters"]
+
+    # 1. Exact archive-order B2 RF (43 base features) and feature-matched B2_RF_rich_18paths
+    X_fit_base = np.vstack([extract_features(cases_map[c]) for c in fit_archive_ids])
+    X_chk_base = np.vstack([extract_features(cases_map[c]) for c in chk_ids])
+    b2_base = eval_rf_control(X_fit_base, y_fit, g_fit, X_chk_base, y_chk, d_chk, g_chk, idx300, rf_params)
+
+    X_fit_rich = np.vstack([extract_rich_18path_features(cases_map[c]) for c in fit_archive_ids])
+    X_chk_rich = np.vstack([extract_rich_18path_features(cases_map[c]) for c in chk_ids])
+    b2_rich = eval_rf_control(X_fit_rich, y_fit, g_fit, X_chk_rich, y_chk, d_chk, g_chk, idx300, rf_params)
+
+    # 2. Reconstruct exact T39_MA_logistic and T39_B3 predictions
+    X_cal_ma = stack_features(role_cal, cal_ids, ROLES)
+    X_chk_ma = stack_features(role_chk, chk_ids, ROLES)
+    oof_p3_ma = np.zeros((len(cal_ids), 3), dtype=np.float64)
+    for tr, te in GroupKFold(5).split(X_cal_ma, y_cal, g_cal):
+        m = make_pipeline(StandardScaler(), LogisticRegression(C=0.5, max_iter=2000)).fit(X_cal_ma[tr], y_cal[tr])
+        oof_p3_ma[te] = m.predict_proba(X_cal_ma[te])
+    t_ma, _, _ = select_far_threshold(oof_p3_ma, y_cal, cap=0.05)
+    m_ma = make_pipeline(StandardScaler(), LogisticRegression(C=0.5, max_iter=2000)).fit(X_cal_ma, y_cal)
+    p3_ma_chk = m_ma.predict_proba(X_chk_ma)
+    pred_ma_arg = p3_ma_chk.argmax(axis=1)
+    pred_ma_cal = apply_far_threshold_int(p3_ma_chk, t_ma)
+
+    p3_b3_cal = p6_to_p3(np.array([[s_cal[c]["probs"][k] for k in CLASS_CODES] for c in cal_ids]))
+    p3_b3_chk = p6_to_p3(np.array([[s_chk[c]["probs"][k] for k in CLASS_CODES] for c in chk_ids]))
+    t_b3, _, _ = select_far_threshold(p3_b3_cal, y_cal, cap=0.05)
+    pred_b3_arg = p3_b3_chk.argmax(axis=1)
+    pred_b3_cal = apply_far_threshold_int(p3_b3_chk, t_b3)
+
+    # 3. Complementarity & narrow-margin proxy diagnostics (reproducing inline check saved in PROJECT_LOG)
+    both_ok = int(((pred_ma_arg == y_chk) & (pred_b3_arg == y_chk)).sum())
+    ma_only = int(((pred_ma_arg == y_chk) & (pred_b3_arg != y_chk)).sum())
+    b3_only = int(((pred_ma_arg != y_chk) & (pred_b3_arg == y_chk)).sum())
+    both_err = int(((pred_ma_arg != y_chk) & (pred_b3_arg != y_chk)).sum())
+
+    sorted_p = np.sort(p3_ma_chk, axis=1)
+    margin = sorted_p[:, -1] - sorted_p[:, -2]
+    tot_errs = int((pred_ma_arg != y_chk).sum())
+    margin_sweep = []
+    for thr in (0.15, 0.25, 0.40, 0.60, 0.80):
+        disp = margin < thr
+        errs_caught = int(((pred_ma_arg != y_chk) & disp).sum())
+        p_blend = p3_ma_chk.copy()
+        p_blend[disp] = 0.5 * p3_ma_chk[disp] + 0.5 * p3_b3_chk[disp]
+        mb = metrics_dict(y_chk, p_blend.argmax(axis=1), d_chk)
+        margin_sweep.append({
+            "margin_lt": thr,
+            "disputed_count": int(disp.sum()),
+            "disputed_rate": round(float(disp.mean()), 4),
+            "ma_errors_caught": f"{errs_caught}/{tot_errs} ({100*errs_caught/max(tot_errs,1):.1f}%)",
+            "proxy_blend_argmax_f1": mb["macro_f1"],
+            "proxy_blend_benign_fa": mb["benign_fa"],
+            "proxy_blend_mal_rec": mb["malicious_detected"],
+        })
+
+    # 4. Cost summary from T39 per-task summaries
+    cost = {}
+    total_ma_sec = 0.0
+    for task in (*ROLES, "single_agent"):
+        sp = args.t39_summaries_dir / f"{task}_summary.json"
+        if sp.exists():
+            s = json.loads(sp.read_text(encoding="utf-8"))
+            sec = float(s.get("total_seconds", 0.0))
+            cost[task] = {"total_train_eval_seconds": round(sec, 1), "gpu_hours": round(sec / 3600.0, 3)}
+            if task in ROLES:
+                total_ma_sec += sec
+    cost["T39_MA_total_4_roles"] = {
+        "calls_per_window": 4.0,
+        "total_gpu_seconds": round(total_ma_sec, 1),
+        "total_gpu_hours": round(total_ma_sec / 3600.0, 3),
+    }
+    cost["T39_B3_single_agent"] = {
+        "calls_per_window": 1.0,
+        "total_gpu_seconds": cost.get("single_agent", {}).get("total_train_eval_seconds", 0.0),
+        "total_gpu_hours": cost.get("single_agent", {}).get("gpu_hours", 0.0),
+    }
+
+    report = {
+        "note": "Supplemental T39 audit controls: exact archive-order B2_RF (0.9104/0.9275), feature-matched B2_RF_rich_18paths, paired bootstraps, complementarity diagnostic, and cost accounting.",
+        "B2_RF_archive_order": {k: v for k, v in b2_base.items() if not k.startswith("_")},
+        "B2_RF_rich_18paths": {k: v for k, v in b2_rich.items() if not k.startswith("_")},
+        "paired_bootstraps_check_all_3247": {
+            "T39_MA_far_cal_vs_B2_archive_argmax": paired_bootstrap(y_chk, pred_ma_cal, b2_base["_pred_arg"], g_chk),
+            "T39_MA_argmax_vs_B2_archive_argmax": paired_bootstrap(y_chk, pred_ma_arg, b2_base["_pred_arg"], g_chk),
+            "T39_MA_far_cal_vs_B2_archive_far_cal": paired_bootstrap(y_chk, pred_ma_cal, b2_base["_pred_cal"], g_chk),
+            "T39_MA_far_cal_vs_B2_rich_argmax": paired_bootstrap(y_chk, pred_ma_cal, b2_rich["_pred_arg"], g_chk),
+            "T39_MA_argmax_vs_B2_rich_argmax": paired_bootstrap(y_chk, pred_ma_arg, b2_rich["_pred_arg"], g_chk),
+            "T39_B3_far_cal_vs_B2_archive_argmax": paired_bootstrap(y_chk, pred_b3_cal, b2_base["_pred_arg"], g_chk),
+            "T39_B3_argmax_vs_B2_archive_argmax": paired_bootstrap(y_chk, pred_b3_arg, b2_base["_pred_arg"], g_chk),
+            "T39_B3_far_cal_vs_B2_rich_argmax": paired_bootstrap(y_chk, pred_b3_cal, b2_rich["_pred_arg"], g_chk),
+            "T39_B3_argmax_vs_B2_rich_argmax": paired_bootstrap(y_chk, pred_b3_arg, b2_rich["_pred_arg"], g_chk),
+            "T39_MA_far_cal_vs_T39_B3_far_cal": paired_bootstrap(y_chk, pred_ma_cal, pred_b3_cal, g_chk),
+            "T39_MA_argmax_vs_T39_B3_argmax": paired_bootstrap(y_chk, pred_ma_arg, pred_b3_arg, g_chk),
+        },
+        "complementarity_argmax_3247": {
+            "both_correct": both_ok,
+            "ma_only_correct": ma_only,
+            "b3_only_correct": b3_only,
+            "both_incorrect": both_err,
+            "margin_proxy_sweep": margin_sweep,
+        },
+        "cost_accounting": cost,
+    }
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    print("B2_archive argmax :", report["B2_RF_archive_order"]["argmax_all"]["macro_f1"], "check300:", report["B2_RF_archive_order"]["argmax_300"]["macro_f1"])
+    print("B2_archive FAR-cal:", report["B2_RF_archive_order"]["far_cal_all"]["macro_f1"], "t=", report["B2_RF_archive_order"]["far_cal_selected_t_mal"], "FA=", report["B2_RF_archive_order"]["far_cal_all"]["benign_fa"])
+    print("B2_rich    argmax :", report["B2_RF_rich_18paths"]["argmax_all"]["macro_f1"], "check300:", report["B2_RF_rich_18paths"]["argmax_300"]["macro_f1"], "FA=", report["B2_RF_rich_18paths"]["argmax_all"]["benign_fa"])
+    print("B2_rich    FAR-cal:", report["B2_RF_rich_18paths"]["far_cal_all"]["macro_f1"], "t=", report["B2_RF_rich_18paths"]["far_cal_selected_t_mal"], "FA=", report["B2_RF_rich_18paths"]["far_cal_all"]["benign_fa"])
+    for k, v in report["paired_bootstraps_check_all_3247"].items():
+        print(f"  {k:40s}: {v}")
+
+
+if __name__ == "__main__":
+    main()
