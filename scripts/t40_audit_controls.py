@@ -101,6 +101,13 @@ def main():
 
     fit_ids = sorted(role_oof["link"])
     chk_ids = sorted(role_chk["link"])
+    # Verify Stage 1 relay-grouping integrity against scoring_side relay IDs (every fit relay in exactly 1 fold, disjoint from check)
+    fit_relays_ss = {relays[c] for c in fit_ids}
+    chk_relays_ss = {relays[c] for c in chk_ids}
+    assert fit_relays_ss.isdisjoint(chk_relays_ss), "Relay overlap between fit and check!"
+    assert set(relay_fold.keys()) == fit_relays_ss, "fit_folds.json keys do not match scoring_side fit relays!"
+    for c in fit_ids:
+        assert role_oof["link"][c]["relay"] == relays[c], f"OOF relay mismatch for {c}"
     check300_set = set(json.loads(args.check300.read_text(encoding="utf-8")))
     idx300 = np.array([cid in check300_set for cid in chk_ids])
 
