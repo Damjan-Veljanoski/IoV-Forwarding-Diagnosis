@@ -21,6 +21,8 @@ from scripts.t41_eval_split import (
     wilson_ci95,
 )
 from scripts.strong_rf_control import SeedAveragedRF, extract_full_parity_220_features
+from scripts.t41_e2_masking import UNIT_NAMES, mask_case, select_masked_units
+from scripts.t41_e5_e8_verdict import assign_scenarios_s1_s6, e5_predictions_from_role_probs, evaluate_3tier_rule
 from scripts.t41_fit_arbiters import hash_directory, sha256_file, sha256_lines
 from scripts.t41_views import (
     CLASS_CODES,
@@ -202,6 +204,73 @@ class T41PipelineTests(unittest.TestCase):
         self.assertEqual(len(pb["f1_ci95"]), 2)
         fb = bootstrap_fa_diff_at_matched_recall(p3, p3, y, g, n_boot=40)
         self.assertIn("rec>=88%", fb)
+
+    def test_e2_paired_masking_and_feature_compatibility(self):
+        from iov_diagnosis.random_forest import extract_features
+        from iov_diagnosis.threshold import predict_threshold
+        from scripts.rich_rf_control import extract_rich_18path_features
+
+        self.assertEqual(len(UNIT_NAMES), 12)
+        cases = [c for _, c in zip(range(12), iter_cases(DEFAULT_ARCHIVE, TRAIN_SPLIT)) if c.status != "invalid_input"]
+        for pct, exp_k in ((0, 0), (25, 3), (50, 6)):
+            for c in cases:
+                u1 = select_masked_units(c.case_id, pct)
+                u2 = select_masked_units(c.case_id, pct)
+                self.assertEqual(u1, u2)
+                self.assertEqual(len(u1), exp_k)
+                mc, _ = mask_case(c, pct)
+                # Every baseline extractor, threshold rule, and LLM view renderer must succeed on masked cases
+                f43 = extract_features(mc)
+                f104 = extract_rich_18path_features(mc)
+                f220 = extract_full_parity_220_features(mc)
+                self.assertEqual(len(f43), 43)
+                self.assertEqual(len(f104), 104)
+                self.assertEqual(len(f220), 220)
+                self.assertIn(predict_threshold(mc, 0.73)["diagnosis"], ("benign", "malicious", "insufficient_evidence"))
+                for role in ROLES:
+                    _, msgs = build_specialist_messages(mc, role)
+                    self.assertIn("ROLE:", msgs[1]["content"])
+                _, sm = build_single_agent_messages(mc)
+                self.assertIn("CITABLE_EXACT:", sm[1]["content"])
+
+    def test_e5_e8_and_3tier_verdict_logic(self):
+        cfg = json.loads((ROOT / "configs/scenarios_s1_s6.json").read_text(encoding="utf-8"))
+        self.assertEqual(cfg["source_partition_for_thresholds"], TRAIN_SPLIT)
+        cases = [c for _, c in zip(range(20), iter_cases(DEFAULT_ARCHIVE, TRAIN_SPLIT)) if c.status != "invalid_input"]
+        seen_tags = set()
+        for c in cases:
+            tags = assign_scenarios_s1_s6(c, "malicious_selective_forwarding", cfg)
+            self.assertGreater(len(tags), 0)
+            seen_tags.update(tags)
+        self.assertTrue(len(seen_tags) >= 2)
+
+        # Synthetic E5 arbiter check
+        cids = [f"c{i}" for i in range(12)]
+        probs = {
+            r: {cid: {"probs": {k: (0.85 if k == ("B" if i % 2 == 0 else "N") else 0.03) for k in CLASS_CODES}} for i, cid in enumerate(cids)}
+            for r in ROLES
+        }
+        e5 = e5_predictions_from_role_probs(probs, cids, t_mal_mean_prob=0.5)
+        self.assertEqual(set(e5.keys()), {"E5_equal_mean_prob_far_cal", "E5_equal_mean_prob_argmax", "E5_majority_vote", "E5_asymmetric_veto"})
+        self.assertTrue(np.array_equal(e5["E5_majority_vote"], np.array([2 if i % 2 == 0 else 0 for i in range(12)])))
+
+        # Synthetic 3-tier verdict check (clear win -> Established; tie -> Not_supported)
+        def make_rows(err_b):
+            rows = []
+            for i in range(60):
+                y = i % 3
+                pa = y
+                pb = (y + 1) % 3 if i < err_b else y
+                rows.append({"case_id": f"x{i}", "relay": f"R{i % 10}", "y_int": y, "preds": {"A": pa, "B": pb}})
+            return rows
+
+        all_win = {sd: {sp: make_rows(15) for sp in ("relay_validation", "relay_test", "easy_test", "hard_stress_test", "case_heldout_test")} for sd in (41, 42, 43)}
+        v_est = evaluate_3tier_rule("test_win", "A", "B", all_win)
+        self.assertEqual(v_est["final_verdict"], "Established")
+
+        s41_tie = {sd: {sp: make_rows(0 if (sd == 41 and sp == "relay_validation") else 15) for sp in ("relay_validation", "relay_test", "easy_test", "hard_stress_test", "case_heldout_test")} for sd in (41, 42, 43)}
+        v_ns = evaluate_3tier_rule("test_tie", "A", "B", s41_tie)
+        self.assertEqual(v_ns["final_verdict"], "Not_supported")
 
 
 if __name__ == "__main__":

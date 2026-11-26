@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "source_partition_for_thresholds": "relay_train",
+ "proposal_reference": "Assignment 2 Sections 6.2-6.3 (scenario thresholds fixed strictly from relay_train observables; never tuned on validation or test)",
+ "train_quantiles_measured_on_6308_windows": {
+  "queue_mean_p75": 73.9,
+  "delay_ms_p75": 74.78,
+  "min_rssi_p25": -79.16,
+  "speed_mps_p75": 13.98,
+  "route_changes_p75": 4.0,
+  "heading_change_p75": 59.86,
+  "fresh_neighbors_p10": 0.0,
+  "witness_coverage_p10": 0.56
+ },
+ "thresholds": {
+  "S2_congested_queue_mean_ge": 75.0,
+  "S2_congested_delay_ms_ge": 75.0,
+  "S3_highway_speed_mps_ge": 14.0,
+  "S3_highway_route_changes_ge": 4,
+  "S3_highway_heading_change_deg_ge": 60.0,
+  "S4_obstructed_min_rssi_dbm_le": -79.2,
+  "S5_sparse_fresh_neighbors_le": 0,
+  "S5_sparse_witness_coverage_lt": 1.0
+ },
+ "scenario_definitions": {
+  "S1_normal_urban": "None of S2, S3, S4, S5 hold (healthy link, low queue/delay, moderate mobility, full witness coverage with >=1 fresh neighbor)",
+  "S2_congested_intersection": "queue_mean >= 75.0 OR avg_forwarding_delay_ms >= 75.0",
+  "S3_high_speed_highway": "speed_mean >= 14.0 OR observed_route_change_count >= 4 OR observed_total_heading_change_deg >= 60.0",
+  "S4_obstructed_channel": "min(available link RSSI means) <= -79.2 dBm",
+  "S5_sparse_monitoring": "fresh_neighbor_reports == 0 OR witness_coverage < 1.0",
+  "S6_camouflaged_attacker": "Evaluation-side subgroup: true malicious_selective_forwarding (plus all-malicious variant) where S2 or S4 holds"
+ }
+}
