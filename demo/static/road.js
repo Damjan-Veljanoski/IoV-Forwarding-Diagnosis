@@ -224,8 +224,9 @@ class RoadScene {
     ctx.beginPath(); ctx.ellipse(G.rx, G.base - G.carH * 0.55, G.carW * 0.8, G.carH * 1.25, 0, 0, Math.PI * 2); ctx.fill();
     this.car(G.rx, G.base + bob(1), G.carW, C.inspect, "#b9770e", true);
 
-    // queue stack
+    // queue stack (right of relay) & speed readout (left of relay)
     this.queue(G);
+    this.speedBadge(G, compact);
 
     // packets
     for (const k of this.packets) {
@@ -249,7 +250,7 @@ class RoadScene {
     // labels
     const fs = G.fs, ly = G.base + G.carH * 0.2 + fs + 4;
     this.text("Sender", G.sx, ly, fs, C.ink2, "center", 600);
-    this.text(`Under inspection${s.speed_mean != null ? ` · speed ${Math.round(s.speed_mean)} m/s` : ""}`, G.rx, ly, fs + 1, C.ink, "center", 700);
+    this.text("Under inspection", G.rx, ly, fs + 1, C.ink, "center", 700);
     this.text("Receiver", G.dx, ly, fs, C.ink2, "center", 600);
     const io = s.received == null ? "Watchdog packet counts hidden"
       : compact
@@ -291,6 +292,22 @@ class RoadScene {
     ctx.globalAlpha = 1;
     this.text(`queue ${Math.round(s.queue_mean)}% full`, lx, lyq - 2, G.fs - 1, bad ? C.attack : C.ink2, "left", 700);
     this.text("vehicle's own claim", lx, lyq + G.fs - 1, G.fs - 3, C.ink3, "left", 500);
+  }
+
+  speedBadge(G, compact) {
+    const C = this.C, s = this.s;
+    const rx = G.rx - G.carW * 0.68;
+    const ly = G.base - G.carH * 0.55;
+    if (s.speed_mean == null) {
+      this.text("speed hidden", rx, ly, G.fs - 1, C.ink3, "right", 600);
+      return;
+    }
+    const kmh = Math.round(s.speed_mean * 3.6);
+    const ms = Math.round(s.speed_mean);
+    const fast = this.th.S3_high_speed_mean_mps_ge != null && s.speed_mean >= this.th.S3_high_speed_mean_mps_ge;
+    const col = fast ? C.unsure : C.ink2;
+    this.text(compact ? `${kmh} km/h` : `${kmh} km/h (${ms} m/s)`, rx, ly - 2, G.fs - 1, col, "right", 700);
+    if (!compact) this.text(fast ? "high-speed · advertised" : "advertised speed", rx, ly + G.fs - 1, G.fs - 3, C.ink3, "right", 500);
   }
 
   car(x, base, w, fill, stroke, accent) {

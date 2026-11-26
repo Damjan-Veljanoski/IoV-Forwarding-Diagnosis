@@ -133,7 +133,7 @@ async function switchSplit(split) {
   renderSplitSwitcher();
   renderIntegrity();
   renderStories();
-  $("mask").innerHTML = S.status.masks.map((m) => `<option value="${m}">${MASK_LABEL[m] || `${m}%`}</option>`).join("");
+  syncMaskControl();
   if (S.view === "player") show("home");
   else if (S.view === "live") startLive();
   else if (S.view === "explore") loadList();
@@ -171,6 +171,13 @@ function setLiveMode(on) {
   else if (S.view === "player" && S.detail) fetchDetail();
 }
 
+function syncMaskControl() {
+  const masks = (S.status && S.status.masks) || [0];
+  $("mask").innerHTML = masks.map((m) => `<option value="${m}">${MASK_LABEL[m] || `${m}%`}</option>`).join("");
+  const wrap = $("mask-wrap");
+  if (wrap) wrap.hidden = masks.length <= 1;
+}
+
 function syncLiveEyebrow() {
   const eb = $("live-eyebrow");
   if (!eb) return;
@@ -178,7 +185,7 @@ function syncLiveEyebrow() {
     const gpu = (S.liveH100.health && S.liveH100.health.gpu) || "H100 GPU";
     eb.innerHTML = `<span class="live-dot"></span>Live GPU inference · Qwen3.5-9B + 4 LoRA adapters (${esc(gpu)})`;
   } else {
-    eb.textContent = "Window replay · frozen test run";
+    eb.textContent = "Window replay · saved test run";
   }
 }
 
@@ -188,13 +195,13 @@ function renderLiveH100Chip() {
   if (lh.connected) {
     const gpu = (lh.health && lh.health.gpu) || "H100";
     host.innerHTML = `<div class="mode-pill" role="group" aria-label="Inference mode">
-      <button type="button" id="mode-offline-btn" aria-pressed="${!S.liveMode}" title="Replay frozen test outputs locally on CPU">Offline replay</button>
+      <button type="button" id="mode-offline-btn" aria-pressed="${!S.liveMode}" title="Replay saved test outputs locally on CPU">Offline replay</button>
       <button type="button" id="mode-live-btn" class="live-on" aria-pressed="${S.liveMode}" title="Run Qwen3.5-9B + 4 LoRA adapters live on ${esc(gpu)}"><span class="live-dot"></span>Live H100</button>
     </div>`;
     $("mode-offline-btn").addEventListener("click", () => setLiveMode(false));
     $("mode-live-btn").addEventListener("click", () => setLiveMode(true));
   } else {
-    host.innerHTML = `<button class="chip plain" type="button" id="live-h100-status-btn" title="Running offline frozen replay (click for H100 live setup)"><span class="dot"></span>Offline replay</button>`;
+    host.innerHTML = `<button class="chip plain" type="button" id="live-h100-status-btn" title="Running offline replay (click for H100 live setup)"><span class="dot"></span>Offline replay</button>`;
     $("live-h100-status-btn").addEventListener("click", openLiveH100StatusDialog);
   }
   const btn = $("live-infer-btn");
@@ -244,7 +251,7 @@ function applyLiveOverlay(d, res) {
 function openLiveH100StatusDialog() {
   const lh = S.liveH100;
   $("live-h100-title").textContent = lh.connected ? "Live H100 Server Connected" : "Live H100 Mode (Optional Bonus)";
-  $("live-h100-sub").textContent = lh.connected ? "1-GPU Slurm inference backend reachable over SSH tunnel" : "Currently running 100% offline from hash-verified frozen bundles";
+  $("live-h100-sub").textContent = lh.connected ? "1-GPU Slurm inference backend reachable over SSH tunnel" : "Currently running 100% offline from saved test outputs";
   if (lh.connected && lh.health) {
     const h = lh.health;
     $("live-h100-body").innerHTML = `
@@ -256,7 +263,7 @@ function openLiveH100StatusDialog() {
       </dl>`;
   } else {
     $("live-h100-body").innerHTML = `
-      <div class="repro-banner info">Running in Offline Frozen Mode — all tabs, stories, ablations, E2 masking, and verifier tamper tests work locally with zero GPU/network risk.</div>
+      <div class="repro-banner info">Running in Offline Mode — all tabs, stories, ablations, E2 masking, and verifier tamper tests work locally with zero GPU/network risk.</div>
       <p class="io-sum">To enable optional <b>Live H100 inference</b> on university Wi-Fi (runs strictly inside a 1-GPU Slurm allocation):</p>
       <h4>1. Start the 1-GPU Slurm worker on the cluster</h4>
       <pre class="io-pre">sbatch scripts/slurm_demo_live_h100.sh</pre>
@@ -460,7 +467,7 @@ function roleReadings(role, s, lane) {
   const dbm = (v) => (v == null ? null : `${fmt(v, 0)} dBm`);
   if (role === "link") return [reading("Signal into the vehicle", dbm(s.rssi_upstream), "rep", 0, lane), reading("Signal out of the vehicle", dbm(s.rssi_downstream), "rep", 1, lane), reading("Watchdog hears it at", dbm(s.rssi_watchdog), "measured", 2, lane)];
   if (role === "congestion") return [reading("Queue", s.queue_mean == null ? null : `${fmt(s.queue_mean, 0)}% full`, "claim", 0, lane), reading("Queue drops", s.queue_drop == null ? null : `${fmt(s.queue_drop, 0)}%`, "claim", 1, lane), reading("Forwarding delay", s.delay_ms == null ? null : `${fmt(s.delay_ms, 0)} ms`, "measured", 2, lane)];
-  if (role === "mobility") return [reading("Speed", s.speed_mean == null ? null : `${fmt(s.speed_mean, 0)} m/s`, "adv", 0, lane), reading("Heading change", s.heading_change == null ? null : `${fmt(s.heading_change, 0)}°`, "adv", 1, lane), reading("Route changes seen", s.route_changes == null ? null : String(s.route_changes), "measured", 2, lane)];
+  if (role === "mobility") return [reading("Speed", s.speed_mean == null ? null : `${Math.round(s.speed_mean * 3.6)} km/h (${fmt(s.speed_mean, 0)} m/s)`, "adv", 0, lane), reading("Heading change", s.heading_change == null ? null : `${fmt(s.heading_change, 0)}°`, "adv", 1, lane), reading("Route changes seen", s.route_changes == null ? null : String(s.route_changes), "measured", 2, lane)];
   return [reading("Packets in → out", s.received == null ? null : `${s.received} → ${s.forwarded}`, "measured", 0, lane), reading("Packets lost", s.shortfall == null ? null : pct(s.shortfall), "measured", 1, lane), reading("Other watchdogs", s.neighbors_total ? `${s.neighbors_fresh} of ${s.neighbors_total} recent` : null, "neigh", 2, lane)];
 }
 
@@ -553,21 +560,22 @@ function sceneDecision(d) {
   else why = `Attack probability ${pct(pm, 1)} is under the ${pct(a.t_mal)} bar, so it does not accuse. It then picks the likelier of honest (${pct(a.p3[0])}) and needs-more-evidence (${pct(a.p3[1])}).`;
   const dropNote = a.dropped_role ? `<p class="footnote">What-if: the ${esc(ROLE[a.dropped_role].name)} specialist is removed; this uses the arbiter refitted without it.</p>` : "";
   const match = a.mode === "learned"
-    ? (a.learned_pred === a.frozen_pred ? '<span class="small-ok">✓ Recomputed live; matches the frozen run</span>' : '<span class="small-bad">✗ Differs from the frozen run</span>')
+    ? (a.learned_pred === a.frozen_pred ? '<span class="small-ok">✓ Recomputed live; matches saved decision</span>' : '<span class="small-bad">✗ Differs from saved decision</span>')
     : "";
   const inputs = d.roles.map((r, i) => `<div class="input${r.dropped ? " off" : ""}" style="--i:${i}" title="${esc(ROLE[r.role].name)} specialist: ${pct(r.p3[2])} chance of attack"><span class="iname">${esc(ROLE[r.role].name)}</span>
       <span class="imeter"><span style="width:${100 * r.p3[2]}%"></span></span><span class="ival num">${pct(r.p3[2])}</span></div>`).join("");
   return `<div class="scene">
-    ${title("Decision", "The arbiter weighs the four specialists", "It combines their probabilities with weights learned on separate data. It only accuses when the attack probability clears a bar fixed before testing.")}
+    ${title("Decision", "The weighted arbiter combines the four specialists", "A logistic model combines all four specialists' full probability outputs (not a simple majority vote). To prevent false accusations, it accuses only when combined Attack probability reaches the bar and is the highest outcome.")}
     <div class="decision">
-      <div class="inputs"><span class="lab">Each specialist's chance of attack</span>${inputs}</div>
+      <div class="inputs"><span class="lab">Each specialist's attack prob</span>${inputs}</div>
       <svg class="flow" viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 30 C 35 30, 25 100, 60 100"/><path d="M0 80 C 35 80, 25 100, 60 100"/><path d="M0 125 C 35 125, 25 100, 60 100"/><path d="M0 170 C 35 170, 25 100, 60 100"/>
       </svg>
       <div class="gauge-wrap">
-        <div class="gauge-label"><span>Chance of attack after combining</span><span class="num" id="pm">0%</span></div>
-        <div class="gauge"><div class="line" style="left:${100 * a.t_mal}%"><span>accuses above ${pct(a.t_mal)}</span></div><div class="needle" id="needle" style="left:0%"></div></div>
-        <div class="gauge-scale"><span>0% chance</span><span>100% chance</span></div>
+        <div class="meter-legend"><span>Combined: honest <b>${pct(a.p3[0])}</b></span><span>unsure <b>${pct(a.p3[1])}</b></span><span>attack <b>${pct(a.p3[2])}</b></span></div>
+        <div class="gauge-label"><span>Attack probability vs. ${pct(a.t_mal)} accusation bar</span><span class="num" id="pm">0%</span></div>
+        <div class="gauge"><div class="line" style="left:${100 * a.t_mal}%"><span>accuses ≥ ${pct(a.t_mal)}</span></div><div class="needle" id="needle" style="left:0%"></div></div>
+        <div class="gauge-scale"><span>0% (safe)</span><span>100% (attack)</span></div>
         <p class="why fade-late">${esc(why)}</p>
         ${dropNote}
       </div>
@@ -725,10 +733,10 @@ function finishLive() {
   if (st) {
     const lm = cur.d.liveMeta;
     if (lm) {
-      const mTxt = lm.decision_matches ? "matches frozen verdict" : "differs from frozen verdict";
+      const mTxt = lm.decision_matches ? "matches saved verdict" : "differs from saved verdict";
       st.textContent = `Live on ${lm.gpu} in ${lm.elapsed_s.toFixed(2)} s · ${mTxt} (max |Δp| ${lm.max_abs_dp_arbiter.toFixed(3)})`;
     } else if (cur.d.liveError) {
-      st.textContent = `Live H100 unavailable (${cur.d.liveError}) · showing frozen replay`;
+      st.textContent = `Live H100 unavailable (${cur.d.liveError}) · showing saved replay`;
     } else {
       st.textContent = `Diagnosed ${cur.d.case_id} · measured H100 forward time 0.19 s`;
     }
@@ -776,9 +784,9 @@ function refreshLiveTruthBox() {
 function renderLiveNow(d, awaitingGpu = false) {
   const a = d.arbiter, pm = a.p3[2], v = VERDICT[CLASS[a.final_pred]];
   let why;
-  if (a.final_pred === 2) why = `Combined attack probability (${pct(pm, 1)}) clears the ${pct(a.t_mal)} bar and is highest → accuses.`;
-  else if (pm >= a.t_mal) why = `Attack (${pct(pm, 1)}) passes the bar, but another outcome is higher → does not accuse.`;
-  else why = `Attack (${pct(pm, 1)}) is below the ${pct(a.t_mal)} bar → picks likelier of honest (${pct(a.p3[0])}) and unsure (${pct(a.p3[1])}).`;
+  if (a.final_pred === 2) why = `${pct(pm, 1)} ≥ ${pct(a.t_mal)} bar and top class → Accuses.`;
+  else if (pm >= a.t_mal) why = `${pct(pm, 1)} ≥ ${pct(a.t_mal)} bar, but another class is higher → Does not accuse.`;
+  else why = `${pct(pm, 1)} < ${pct(a.t_mal)} bar → Safe; picks top of Honest (${pct(a.p3[0])}) / Unsure (${pct(a.p3[1])}).`;
   const gpuName = (S.liveH100.health && S.liveH100.health.gpu) || "H100 GPU";
   const statusMsg = awaitingGpu ? `Running 4 specialists live on ${gpuName}…` : `Replaying window ${d.case_id}`;
   const rows = d.roles.map((r) => {
@@ -797,14 +805,15 @@ function renderLiveNow(d, awaitingGpu = false) {
       <path d="M0 30 C 35 30, 25 100, 60 100"/><path d="M0 80 C 35 80, 25 100, 60 100"/><path d="M0 125 C 35 125, 25 100, 60 100"/><path d="M0 170 C 35 170, 25 100, 60 100"/>
     </svg>
     <div class="now-combine">
-      <span class="lab">Learned arbiter · combining 4 specialists</span>
+      <span class="lab">Weighted Arbiter</span>
+      <span class="comb-sub">Combines all 4 specialists using learned weights (not majority vote)</span>
       <div class="meter" id="live-comb-meter" title="Combined: honest ${pct(a.p3[0], 1)} · unsure ${pct(a.p3[1], 1)} · attack ${pct(a.p3[2], 1)}">
         <span class="h" data-w="${100 * a.p3[0]}" style="width:0"></span><span class="u" data-w="${100 * a.p3[1]}" style="width:0"></span><span class="a" data-w="${100 * a.p3[2]}" style="width:0"></span>
       </div>
       <div class="meter-legend"><span>honest <b>${pct(a.p3[0])}</b></span><span>unsure <b>${pct(a.p3[1])}</b></span><span>attack <b>${pct(a.p3[2])}</b></span></div>
-      <div class="gauge-label"><span>Combined attack prob</span><span class="num" id="live-pm">0%</span></div>
-      <div class="gauge"><div class="line" style="left:${100 * a.t_mal}%"><span>accuses above ${pct(a.t_mal)}</span></div><div class="needle" id="live-needle" style="left:0%"></div></div>
-      <p class="comb-why fade-late" id="live-comb-why">${esc(why)}</p>
+      <div class="gauge-label"><span>Attack prob vs. ${pct(a.t_mal)} bar</span><span class="num" id="live-pm">0%</span></div>
+      <div class="gauge"><div class="line" style="left:${100 * a.t_mal}%"><span>accuses ≥ ${pct(a.t_mal)}</span></div><div class="needle" id="live-needle" style="left:0%"></div></div>
+      <p class="comb-why fade-late${a.final_pred === 2 ? " accuse" : ""}" id="live-comb-why">${esc(why)}</p>
     </div>
     <div class="now-right">
       <div class="now-block">
@@ -977,7 +986,7 @@ function renderDrawer() {
     const a = d.arbiter;
     h = `<div><h4>Arbiter</h4><dl class="facts"><dt>Model</dt><dd>${esc(a.system)}</dd><dt>Mode</dt><dd>${esc(a.mode)}</dd>
       <dt>P(honest, unsure, attack)</dt><dd class="num">${a.p3.map((x) => (100 * x).toFixed(2) + "%").join(", ")}</dd><dt>Bar</dt><dd>${a.t_mal}</dd>
-      <dt>Learned decision</dt><dd>${esc(CLASS[a.learned_pred])}</dd><dt>Frozen decision</dt><dd>${esc(CLASS[a.frozen_pred])}</dd>
+      <dt>Learned decision</dt><dd>${esc(CLASS[a.learned_pred])}</dd><dt>Saved decision</dt><dd>${esc(CLASS[a.frozen_pred])}</dd>
       ${a.e5 ? `<dt>Simple average</dt><dd>${esc(CLASS[a.e5.equal_mean])} (bar ${a.e5.equal_mean_t_mal})</dd><dt>Majority vote</dt><dd>${esc(CLASS[a.e5.majority_vote])}</dd><dt>Veto rule</dt><dd>${esc(CLASS[a.e5.asymmetric_veto])}</dd>` : ""}</dl>
       <p class="muted">Rule: accuse only if P(attack) is at least the bar and is the largest; otherwise the larger of honest and needs-more-evidence. The per-specialist bars on the left show each specialist's own attack probability; the arbiter's weights are not a simple average.</p></div>`;
   } else {
@@ -1066,7 +1075,7 @@ async function init() {
   pills($("filters"), FILTERS, "all", (v) => { S.filter = v; loadList(); });
   pills($("scen-filters"), SCEN_FILTERS, "", (v) => { S.scen = v; loadList(); });
 
-  $("mask").innerHTML = S.status.masks.map((m) => `<option value="${m}">${MASK_LABEL[m] || `${m}%`}</option>`).join("");
+  syncMaskControl();
   $("mask").addEventListener("change", () => { S.mask = Number($("mask").value); syncWhatIf(); fetchDetail(); });
   $("drop").addEventListener("change", () => {
     S.drop = $("drop").value;

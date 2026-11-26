@@ -30,7 +30,7 @@
     <div class="live-main">
       <div class="live-head">
         <div>
-          <span class="eyebrow" id="live-eyebrow">Window replay · frozen test run</span>
+          <span class="eyebrow" id="live-eyebrow">Window replay · saved test run</span>
           <h2 id="live-title">Vehicle replay</h2>
         </div>
         <div class="live-controls">
@@ -87,7 +87,7 @@
     <div class="stage" id="stage"><div class="scene" id="scene"></div></div>
     <div class="controls">
       <div class="whatif" id="whatif">
-        <label>Hide evidence <select id="mask"></select></label>
+        <label id="mask-wrap">Hide evidence <select id="mask"></select></label>
         <label>Remove specialist
           <select id="drop">
             <option value="">None</option><option value="link">Signal</option><option value="congestion">Congestion</option>
@@ -100,7 +100,7 @@
           </select></label>
       </div>
       <span class="spacer"></span>
-      <button class="btn live-h100-btn" type="button" id="live-infer-btn" title="Run Qwen3.5-9B + 4 LoRA adapters live on H100 and compare against frozen run">Run Live on H100</button>
+      <button class="btn live-h100-btn" type="button" id="live-infer-btn" title="Run Qwen3.5-9B + 4 LoRA adapters live on H100">Run Live on H100</button>
       <button class="btn" type="button" id="data-btn">Show the data</button>
       <button class="btn" type="button" id="prev">Back</button>
       <button class="btn primary" type="button" id="next">Next</button>
