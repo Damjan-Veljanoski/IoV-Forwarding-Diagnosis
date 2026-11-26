@@ -42,7 +42,7 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const S = { status: null, stories: null, view: "live", id: null, story: null, detail: null, scene: 0, revealed: false,
   mask: 0, drop: "", arbiter: "learned", list: [], filter: "all", scen: "", timers: [],
   liveH100: { configured: false, connected: false, health: null, error: null },
-  live: { ids: [], i: 0, current: null, timers: [], tally: { n: 0, benign: 0, insufficient_evidence: 0, malicious: 0 }, next: null } };
+  live: { ids: [], i: 0, current: null, timers: [], next: null, showTruth: true, revealThis: false } };
 let playerRoad = null, liveRoad = null;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -128,8 +128,7 @@ async function switchSplit(split) {
   });
   S.stories = await api("/api/stories");
   S.list = [];
-  S.live = { ids: [], i: 0, current: null, timers: [], tally: { n: 0, benign: 0, insufficient_evidence: 0, malicious: 0 }, next: null, started: false };
-  $("feed").innerHTML = "";
+  S.live = { ids: [], i: 0, current: null, timers: [], next: null, started: false, showTruth: S.live.showTruth, revealThis: false };
   renderSplitSwitcher();
   renderIntegrity();
   renderStories();
@@ -285,7 +284,7 @@ function renderStories() {
 async function openWindow(id, story = null) {
   S.id = id; S.story = story; S.scene = 0; S.revealed = false; S.mask = 0; S.drop = ""; S.arbiter = "learned";
   $("mask").value = "0"; $("drop").value = ""; $("arbiter").value = "learned";
-  $("back").textContent = story ? "← Stories" : S.view === "live" ? "← Live" : "← Explore";
+  $("back").textContent = story ? "← Stories" : S.view === "live" ? "← Replay" : "← Explore";
   S.backTo = story ? "home" : S.view === "live" ? "live" : "explore";
   syncWhatIf();
   show("player");
@@ -567,7 +566,7 @@ function animateReveal() {
   if (b) b.addEventListener("click", () => { S.revealed = true; renderScene(); });
 }
 
-/* ================================================================ live monitor */
+/* ================================================================ window replay */
 function liveLater(ms, fn) { const t = setTimeout(fn, REDUCED ? 0 : ms); S.live.timers.push(t); return t; }
 function clearLive() { S.live.timers.forEach(clearTimeout); S.live.timers = []; }
 
@@ -576,31 +575,40 @@ async function startLive() {
   const rows = await api("/api/cases?filter=all");
   S.live.ids = rows.map((r) => r.case_id);
   S.live.i = 0;
-  renderTally();
   showLive();
 }
 
 async function fetchLive(i) {
-  const id = S.live.ids[i % S.live.ids.length];
-  return api(`/api/case?id=${encodeURIComponent(id)}&mask=0`);
+  const n = S.live.ids.length;
+  const idx = ((i % n) + n) % n;
+  const id = S.live.ids[idx];
+  const sp = S.status && S.status.split ? `&split=${encodeURIComponent(S.status.split)}` : "";
+  return api(`/api/case?id=${encodeURIComponent(id)}&mask=0${sp}`);
 }
 
-/* Diagnose one window on screen, then wait: the presenter moves on with "Next window". */
+/* Replay one recorded window on screen, then wait for Next/Prev. */
 async function showLive() {
   clearLive();
-  const myI = S.live.i;
+  const n = S.live.ids.length;
+  if (!n) return;
+  const myI = ((S.live.i % n) + n) % n;
+  S.live.i = myI;
+  S.live.revealThis = false;
+  const sp = S.status && S.status.split;
   let d;
-  try { d = S.live.next && S.live.next.i === myI ? await S.live.next.p : await fetchLive(myI); }
+  try { d = (S.live.next && S.live.next.i === myI && S.live.next.sp === sp ? await S.live.next.p : null) || await fetchLive(myI); }
   catch (e) { $("live-now").innerHTML = `<p class="footnote">${esc(e.message)}</p>`; return; }
-  if (myI !== S.live.i) return;
-  S.live.next = { i: myI + 1, p: fetchLive(myI + 1) };
-  S.live.current = { i: myI, d, logged: false };
-  $("live-pos").textContent = `${(myI % S.live.ids.length) + 1} / ${S.live.ids.length.toLocaleString()}`;
-  $("live-title").textContent = `Vehicle ${d.relay}`;
+  if (!d || myI !== S.live.i || (S.status && S.status.split !== sp)) return;
+  const nextI = (myI + 1) % n;
+  S.live.next = { i: nextI, sp, p: fetchLive(nextI).catch(() => null) };
+  S.live.current = { i: myI, d };
+  $("live-pos").textContent = `${myI + 1} / ${n.toLocaleString()}`;
+  $("live-title").textContent = `Vehicle ${d.relay} · ${d.case_id}`;
   liveRoad.setWindow(d.schematic, th());
   renderLiveNow(d);
-  d.roles.forEach((r, k) => liveLater(180 + k * 150, () => fillRow(r.role)));
-  liveLater(850, finishLive);
+  d.roles.forEach((r, k) => liveLater(140 + k * 120, () => fillRow(r.role)));
+  liveLater(580, fillCombine);
+  liveLater(880, finishLive);
 }
 
 function fillRow(role) {
@@ -610,72 +618,114 @@ function fillRow(role) {
   row.classList.add("decided");
 }
 
+function fillCombine() {
+  const cur = S.live.current;
+  if (!cur) return;
+  const a = cur.d.arbiter;
+  const cm = $("live-comb-meter");
+  if (cm) cm.querySelectorAll("span").forEach((sp) => { sp.style.width = `${sp.dataset.w}%`; });
+  const needle = $("live-needle");
+  if (needle) needle.style.left = `${100 * a.p3[2]}%`;
+  const pm = $("live-pm");
+  if (pm) pm.textContent = pct(a.p3[2], 1);
+}
+
 function finishLive() {
   const cur = S.live.current;
   if (!cur) return;
   clearLive();
   ROLES.forEach(fillRow);
+  fillCombine();
   const v = $("live-verdict");
   if (v) v.classList.add("show");
-  const note = $("live-verdict-note");
-  if (note) note.classList.add("show");
+  const tb = $("live-truth-box");
+  if (tb) tb.classList.add("show");
+  const why = $("live-comb-why");
+  if (why) why.classList.add("show");
   const bar = document.querySelector(".now-status");
   if (bar) bar.classList.add("done");
   const st = $("live-status");
   if (st) st.textContent = `Diagnosed ${cur.d.case_id} · measured H100 forward time 0.19 s`;
-  if (!cur.logged) { cur.logged = true; addFeed(cur.d); }
 }
 
 function nextLive() {
-  if (!S.live.current) return;
-  finishLive();
-  S.live.i += 1;
+  if (!S.live.ids.length) return;
+  S.live.i = (S.live.i + 1) % S.live.ids.length;
   showLive();
 }
 
+function prevLive() {
+  if (!S.live.ids.length) return;
+  S.live.i = (S.live.i - 1 + S.live.ids.length) % S.live.ids.length;
+  showLive();
+}
+
+function renderLiveTruthHtml(d) {
+  const a = d.arbiter;
+  const predCls = CLASS[a.final_pred];
+  const truth = d.answer.diagnosis;
+  const tv = VERDICT[truth];
+  const right = predCls === truth;
+  if (!S.live.showTruth && !S.live.revealThis) {
+    return `<span class="lab">True label</span><button class="btn" type="button" id="live-reveal-one">Reveal true label</button>`;
+  }
+  return `<span class="lab">True label</span>
+    <div class="truth-row">
+      <span class="truth-pill ${tv.cls}">${esc(tv.word)}</span>
+      <span class="truth-match ${right ? "ok" : "no"}">${right ? "✓ Correct" : "✗ Wrong"}</span>
+    </div>
+    <span class="truth-detail">${esc(d.answer.detailed_label.replaceAll("_", " "))}</span>`;
+}
+
+function refreshLiveTruthBox() {
+  const cur = S.live.current;
+  const box = $("live-truth-box");
+  if (!cur || !box) return;
+  box.innerHTML = renderLiveTruthHtml(cur.d);
+  const btn = $("live-reveal-one");
+  if (btn) btn.addEventListener("click", () => { S.live.revealThis = true; refreshLiveTruthBox(); });
+}
+
 function renderLiveNow(d) {
-  const a = d.arbiter, v = VERDICT[CLASS[a.final_pred]];
+  const a = d.arbiter, pm = a.p3[2], v = VERDICT[CLASS[a.final_pred]];
+  let why;
+  if (a.final_pred === 2) why = `Combined attack probability (${pct(pm, 1)}) clears the ${pct(a.t_mal)} bar and is highest → accuses.`;
+  else if (pm >= a.t_mal) why = `Attack (${pct(pm, 1)}) passes the bar, but another outcome is higher → does not accuse.`;
+  else why = `Attack (${pct(pm, 1)}) is below the ${pct(a.t_mal)} bar → picks likelier of honest (${pct(a.p3[0])}) and unsure (${pct(a.p3[1])}).`;
   const rows = d.roles.map((r) => {
     const code = CODE[r.top_code];
     return `<div class="lrow" data-role="${r.role}"><span class="icon sm">${ICON[r.role]}</span><span class="lname">${esc(ROLE[r.role].name)}</span>
       <div class="meter" title="honest ${pct(r.p3[0])} · not enough evidence ${pct(r.p3[1])} · attack ${pct(r.p3[2])}"><span class="h" data-w="${100 * r.p3[0]}" style="width:0"></span><span class="u" data-w="${100 * r.p3[1]}" style="width:0"></span><span class="a" data-w="${100 * r.p3[2]}" style="width:0"></span></div>
-      <span class="lword ${code.cls}">${esc(code.word)}<small>${pct(r.p6[r.top_code])} sure · ${pct(r.p3[2])} chance of attack</small></span>
+      <span class="lword ${code.cls}">${esc(code.word)}<small>${pct(r.p6[r.top_code])} sure · ${pct(r.p3[2])} attack</small></span>
       <button class="io-chip sm" type="button" data-io="${r.role}" data-src="live" data-tab="output">Input &amp; output<span>›</span></button></div>`;
   }).join("");
   $("live-now").innerHTML = `<div class="now-left">
-      <div class="now-status"><span class="spinner" aria-hidden="true"></span><span class="check-ok" aria-hidden="true">✓</span><span id="live-status">Diagnosing window ${esc(d.case_id)}</span></div>
-      <div class="legend"><span>What each specialist thinks:</span><span><i class="sw h"></i>honest</span><span><i class="sw u"></i>not enough evidence</span><span><i class="sw a"></i>attack</span></div>
+      <div class="now-status"><span class="spinner" aria-hidden="true"></span><span class="check-ok" aria-hidden="true">✓</span><span id="live-status">Replaying window ${esc(d.case_id)}</span></div>
+      <div class="legend"><span>4 isolated specialists:</span><span><i class="sw h"></i>honest</span><span><i class="sw u"></i>not enough evidence</span><span><i class="sw a"></i>attack</span></div>
       <div class="lrows">${rows}</div>
     </div>
-    <div class="now-right"><span class="lab">Verdict</span><span class="word ${v.cls} stamp" id="live-verdict">${esc(v.word)}</span>
-      <span class="footnote fade-late" id="live-verdict-note">Chance of attack after combining: ${pct(a.p3[2], 1)} · it accuses only above ${pct(a.t_mal)}</span></div>`;
-}
-
-function addFeed(d) {
-  const a = d.arbiter, c = CLASS[a.final_pred], v = VERDICT[c];
-  const t = S.live.tally;
-  t.n++; t[c]++;
-  renderTally();
-  const votes = d.roles.map((r) => CODE[r.top_code].cls);
-  const nH = votes.filter((x) => x === "c-honest").length, nA = votes.filter((x) => x === "c-attack").length, nU = votes.filter((x) => x === "c-unsure").length;
-  const reason = `Specialists: ${nH} see an honest cause, ${nA} an attack, ${nU} unclear`;
-  const li = document.createElement("li");
-  li.className = `feed-item ${v.cls}`;
-  li.innerHTML = `<span class="ftime num">${esc(d.case_id)}</span><span class="fwho">Vehicle ${esc(d.relay)}<small>${esc(reason)}</small></span><span class="fv ${v.c}">${esc(v.word)}</span>`;
-  li.tabIndex = 0;
-  li.addEventListener("click", () => openWindow(d.case_id));
-  li.addEventListener("keydown", (e) => { if (e.key === "Enter") openWindow(d.case_id); });
-  const feed = $("feed");
-  feed.prepend(li);
-  while (feed.children.length > 60) feed.lastChild.remove();
-}
-
-function renderTally() {
-  const t = S.live.tally;
-  $("live-tally").innerHTML = `<div><span class="tn num">${t.n}</span><span class="tl">windows checked</span></div>
-    <div class="c-honest"><span class="tn num">${t.benign}</span><span class="tl">judged honest</span></div>
-    <div class="c-unsure"><span class="tn num">${t.insufficient_evidence}</span><span class="tl">need more evidence</span></div>
-    <div class="c-attack"><span class="tn num">${t.malicious}</span><span class="tl">judged attack</span></div>`;
+    <svg class="flow" viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30 C 35 30, 25 100, 60 100"/><path d="M0 80 C 35 80, 25 100, 60 100"/><path d="M0 125 C 35 125, 25 100, 60 100"/><path d="M0 170 C 35 170, 25 100, 60 100"/>
+    </svg>
+    <div class="now-combine">
+      <span class="lab">Learned arbiter · combining 4 specialists</span>
+      <div class="meter" id="live-comb-meter" title="Combined: honest ${pct(a.p3[0], 1)} · unsure ${pct(a.p3[1], 1)} · attack ${pct(a.p3[2], 1)}">
+        <span class="h" data-w="${100 * a.p3[0]}" style="width:0"></span><span class="u" data-w="${100 * a.p3[1]}" style="width:0"></span><span class="a" data-w="${100 * a.p3[2]}" style="width:0"></span>
+      </div>
+      <div class="meter-legend"><span>honest <b>${pct(a.p3[0])}</b></span><span>unsure <b>${pct(a.p3[1])}</b></span><span>attack <b>${pct(a.p3[2])}</b></span></div>
+      <div class="gauge-label"><span>Combined attack prob</span><span class="num" id="live-pm">0%</span></div>
+      <div class="gauge"><div class="line" style="left:${100 * a.t_mal}%"><span>accuses above ${pct(a.t_mal)}</span></div><div class="needle" id="live-needle" style="left:0%"></div></div>
+      <p class="comb-why fade-late" id="live-comb-why">${esc(why)}</p>
+    </div>
+    <div class="now-right">
+      <div class="now-block">
+        <span class="lab">Model verdict</span>
+        <span class="word ${v.cls} stamp" id="live-verdict">${esc(v.word)}</span>
+      </div>
+      <div class="now-block fade-late" id="live-truth-box">${renderLiveTruthHtml(d)}</div>
+    </div>`;
+  const btn = $("live-reveal-one");
+  if (btn) btn.addEventListener("click", () => { S.live.revealThis = true; refreshLiveTruthBox(); });
 }
 
 /* ================================================================ model input / output */
@@ -911,12 +961,22 @@ async function init() {
   });
 
   $("live-next").addEventListener("click", nextLive);
+  $("live-prev").addEventListener("click", prevLive);
+  $("live-open-player").addEventListener("click", () => { if (S.live.current) openWindow(S.live.current.d.case_id); });
+  $("live-truth-toggle").addEventListener("click", () => {
+    S.live.showTruth = !S.live.showTruth;
+    const btn = $("live-truth-toggle");
+    btn.setAttribute("aria-pressed", String(S.live.showTruth));
+    btn.textContent = S.live.showTruth ? "Truth: Shown" : "Truth: Hidden";
+    refreshLiveTruthBox();
+  });
 
   document.addEventListener("keydown", (e) => {
     if (document.querySelector("dialog[open]")) return;
     if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
     if (S.view === "live") {
       if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); nextLive(); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prevLive(); }
       return;
     }
     if (S.view !== "player") return;

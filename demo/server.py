@@ -78,10 +78,10 @@ class DemoAppState:
         st["live_url_configured"] = bool(self.live_url)
         return st
 
-    def stories(self):
-        sp = self.active_split
+    def stories(self, split=None):
+        sp = split or self.active_split
         if sp not in self._stories_cache:
-            self._stories_cache[sp] = self.engine.stories()
+            self._stories_cache[sp] = self.engines[sp].stories()
         return self._stories_cache[sp]
 
     def fleet(self, mask=0, split=None):
@@ -290,14 +290,17 @@ def make_handler(engine_or_state):
                 if url.path == "/api/splits":
                     return self._send(200, {"active": state.active_split, "splits": state.splits_summary()})
                 if url.path == "/api/cases":
-                    return self._send(200, state.engine.list_cases(q.get("filter", "all"), q.get("scenario") or None))
+                    eng = state.engines[q["split"]] if q.get("split") else state.engine
+                    return self._send(200, eng.list_cases(q.get("filter", "all"), q.get("scenario") or None))
                 if url.path == "/api/random":
-                    return self._send(200, {"case_id": state.engine.random_case(q.get("filter", "all"), q.get("scenario") or None)})
+                    eng = state.engines[q["split"]] if q.get("split") else state.engine
+                    return self._send(200, {"case_id": eng.random_case(q.get("filter", "all"), q.get("scenario") or None)})
                 if url.path == "/api/case":
+                    eng = state.engines[q["split"]] if q.get("split") else state.engine
                     drop = q.get("drop") or None
-                    return self._send(200, state.engine.case_detail(q["id"], int(q.get("mask", 0)), drop, q.get("arbiter", "learned")))
+                    return self._send(200, eng.case_detail(q["id"], int(q.get("mask", 0)), drop, q.get("arbiter", "learned")))
                 if url.path == "/api/stories":
-                    return self._send(200, state.stories())
+                    return self._send(200, state.stories(q.get("split") or None))
                 if url.path == "/api/fleet":
                     return self._send(200, state.fleet(int(q.get("mask", 0)), q.get("split") or None))
                 if url.path == "/api/curve":

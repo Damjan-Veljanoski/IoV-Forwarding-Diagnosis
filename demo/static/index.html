@@ -14,7 +14,7 @@
     <span class="split" id="split-line"></span>
   </div>
   <nav class="nav" aria-label="Views">
-    <button type="button" data-view="live" aria-current="page">Live</button>
+    <button type="button" data-view="live" aria-current="page">Replay</button>
     <button type="button" data-view="home">Stories</button>
     <button type="button" data-view="explore">Explore</button>
   </nav>
@@ -26,27 +26,26 @@
 </header>
 
 <main>
-  <!-- Live -->
+  <!-- Replay -->
   <section class="live" id="view-live">
     <div class="live-main">
       <div class="live-head">
         <div>
-          <span class="eyebrow"><span class="rec" id="live-rec"></span>Live monitor · replay of recorded windows</span>
-          <h2 id="live-title">Watching the road</h2>
+          <span class="eyebrow">Window replay · frozen test run</span>
+          <h2 id="live-title">Vehicle replay</h2>
         </div>
         <div class="live-controls">
           <span class="clock-wrap"><span class="clock-lab">Window</span><span class="clock num" id="live-pos">1 / —</span></span>
+          <button class="btn" type="button" id="live-truth-toggle" aria-pressed="true" title="Show or hide ground-truth labels on Replay">Truth: Shown</button>
+          <button class="btn" type="button" id="live-open-player" title="Open this window in the 6-step walkthrough with What-If controls">Walkthrough ›</button>
+          <button class="btn" type="button" id="live-prev" title="Previous window (←)">Prev</button>
           <button class="btn primary" type="button" id="live-next">Next window</button>
-          <span class="footnote"><span class="kbd">→</span></span>
+          <span class="footnote"><span class="kbd">←</span> <span class="kbd">→</span></span>
         </div>
       </div>
       <div class="live-road"><canvas id="live-canvas" aria-label="Animated schematic of the current window"></canvas></div>
       <div class="live-now" id="live-now"></div>
     </div>
-    <aside class="feed">
-      <div class="tally" id="live-tally"></div>
-      <ol class="feed-list" id="feed"></ol>
-    </aside>
   </section>
 
   <!-- Stories -->

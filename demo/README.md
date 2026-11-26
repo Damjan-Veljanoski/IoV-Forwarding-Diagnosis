@@ -51,7 +51,7 @@ Copy the bundle folder to the same path on the laptop (`artifacts/local/` is git
 
 It opens `http://127.0.0.1:8000/` with:
 - **Multi-split switcher** in the header (`relay_test`, `easy_test`, `hard_stress_test`, `case_heldout_test`)
-- **3 views:** `Live` monitor, `Stories` (5 locked `demo_case_rules.json` presets with 6-scene animated walkthrough & `E2`/`E3`/`E5` what-if controls), and `Explore`
+- **3 views:** `Replay` (window-by-window schematic, 4 isolated specialists → learned arbiter combining gauge → model verdict & toggleable ground-truth label), `Stories` (5 locked `demo_case_rules.json` presets with 6-scene animated walkthrough & `E2`/`E3`/`E5` what-if controls), and `Explore`
 - **Light / Dark theme toggle** (Light default for classroom projectors)
 - **Optional Step-2 Live H100 Mode (1-GPU Slurm allocation + SSH tunnel on uni Wi-Fi):**
   ```bash
@@ -76,9 +76,10 @@ python scripts/run_demo.py --bundle artifacts/local/demo_bundle/dev_synthetic
 
 The app is built for a projector (fits 1280×720 without scrolling, light theme).
 
-- **Live** (opens first): one window at a time, labelled as a replay of recorded windows. The window
-  is diagnosed on screen (specialist bars fill, verdict stamps in) and added to a running feed, then
-  it waits: press **Next window** (or → / Space) to move on. Click a feed row to walk through it.
+- **Replay** (opens first): one recorded test window at a time, showing the road schematic, the four
+  isolated specialists, the learned arbiter combining gauge with its locked attack threshold, the
+  final verdict, and the ground-truth label (toggleable with **Truth: Shown / Hidden**). Use **Prev**
+  / **Next window** (or ← / → / Space) to step, or **Walkthrough ›** to inspect any window in full.
 - **Living road**: an animated schematic driven by the window's own values (packets lost at the
   measured rate, hold time from the forwarding delay, queue stack from the claimed queue, weak or
   hidden links, watchdog pings). It runs above every scene. It has no positions; it is not a map.
