@@ -13,7 +13,7 @@ import zipfile
 from .artifacts import write_json
 from .data import DEFAULT_ARCHIVE, DEFAULT_TRAIN_SPLIT, DEFAULT_POLICY, ROOT, load_case
 from .decision import load_policy
-from .diagnose import PROMPT, digest
+from .diagnose import PROMPT, _git_revision, digest
 from .ollama import ModelError, http_chat, strict_json, validate_config
 from .specialists import ROLES
 from .workflow import CORRECTION_PROMPT, DEBATE_PROMPT, run_workflow, validate_workflow
@@ -87,7 +87,7 @@ def main():
         metadata = {"run_id": run_id, "task": "T09", "purpose": "mock integration" if origin == "mock" else "training collaborative smoke",
                     "recorded_at_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
                     "command": [sys.executable, "-m", "iov_diagnosis.collaborate", *sys.argv[1:]],
-                    "git_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                    "git_revision": _git_revision(),
                     "config_sha256": digest(args.config), "workflow_sha256": digest(args.workflow),
                     "policy_sha256": digest(args.policy), "archive_sha256": digest(args.archive),
                     "contract_sha256": digest(ROOT / "configs/evidence_contract.json"),

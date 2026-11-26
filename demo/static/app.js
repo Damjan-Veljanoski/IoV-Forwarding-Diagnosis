@@ -274,7 +274,7 @@ function openLiveH100StatusDialog() {
       <h4>1. Start the 1-GPU Slurm worker on the cluster</h4>
       <pre class="io-pre">sbatch scripts/slurm_demo_live_h100.sh</pre>
       <h4>2. Open SSH port-forward from your laptop (use the compute node printed in the job log)</h4>
-      <pre class="io-pre">ssh -N -L 8001:&lt;COMPUTE_NODE&gt;:8001 acn_group1@&lt;CLUSTER_LOGIN&gt;</pre>
+      <pre class="io-pre">ssh -N -L 8001:&lt;COMPUTE_NODE&gt;:8001 &lt;USER&gt;@&lt;CLUSTER_LOGIN&gt;</pre>
       <p class="io-note">Then click <b>Recheck H100 connection</b> below. Last probe: ${esc(lh.error || "not connected")}.</p>`;
   }
   $("live-h100-dlg").showModal();

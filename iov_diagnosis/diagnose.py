@@ -32,6 +32,13 @@ def digest(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
+def _git_revision():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "release-archive"
+
+
 def build_request(view, role, config, policy=None):
     if role not in CAUSE_BY_ROLE or view["role"] != role:
         raise ValueError("Dispatched role/view mismatch")
@@ -173,7 +180,7 @@ def main():
         provenance = {"run_id": run_id, "task": "T05", "purpose": "mock integration" if origin == "mock" else "training smoke",
                       "recorded_at_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
                       "command": [sys.executable, "-m", "iov_diagnosis.diagnose", *sys.argv[1:]],
-                      "git_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                      "git_revision": _git_revision(),
                       "config_sha256": digest(args.config), "policy_sha256": digest(args.policy),
                       "prompt_sha256": digest(PROMPT), "contract_sha256": digest(ROOT / "configs/evidence_contract.json"),
                       "archive_sha256": digest(args.archive), "schema": AgentReport.model_json_schema(),

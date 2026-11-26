@@ -19,7 +19,7 @@ from iov_diagnosis.artifacts import write_json  # noqa: E402
 from iov_diagnosis.data import DEFAULT_POLICY, DEFAULT_RF_DIR, DEFAULT_THRESHOLD  # noqa: E402
 from iov_diagnosis.batch import CPU, METHODS, expected_keys, hashed, protocol_for, read, validate_record
 from iov_diagnosis.data import SPLITS, check_study_archive
-from iov_diagnosis.diagnose import digest
+from iov_diagnosis.diagnose import _git_revision, digest
 
 
 DEFAULTS = {
@@ -175,7 +175,7 @@ def prepare(folder, archive, audit_path=RELAY_AUDIT, plan_path=RELAY_PLAN, input
         write_json(folder / job["protocol_file"], job.pop("protocol"))
     manifest = {"version": 1, "status": "prepared_not_frozen", "purpose": "T13 laptop preparation; ID metadata only, no predictions",
                 "created_at_utc": datetime.now(timezone.utc).isoformat(),
-                "git_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                "git_revision": _git_revision(),
                 "configuration_sha256": config_id, "archive": display(archive),
                 "inputs": {k: display(v) for k, v in inputs.items()},
                 "audit_sha256": digest(audit_path), "original_plan_sha256": digest(plan_path),

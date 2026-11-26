@@ -14,7 +14,7 @@ import zipfile
 from .artifacts import write_json
 from .data import DEFAULT_ARCHIVE, DEFAULT_TRAIN_SPLIT, DEFAULT_POLICY, ROOT, load_case
 from .decision import load_policy
-from .diagnose import PROMPT, digest, run_case
+from .diagnose import PROMPT, _git_revision, digest, run_case
 from .evidence import CAUSE_BY_ROLE
 from .ollama import http_chat, strict_json, validate_config
 
@@ -136,7 +136,7 @@ def main():
         provenance = {"run_id": run_id, "task": "T07", "purpose": "mock integration" if origin == "mock" else "training first-round smoke",
                       "recorded_at_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
                       "command": [sys.executable, "-m", "iov_diagnosis.specialists", *sys.argv[1:]],
-                      "git_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                      "git_revision": _git_revision(),
                       "config_sha256": digest(args.config), "workflow_sha256": digest(args.workflow),
                       "policy_sha256": digest(args.policy), "prompt_sha256": digest(PROMPT),
                       "contract_sha256": digest(ROOT / "configs/evidence_contract.json"), "archive_sha256": digest(args.archive),

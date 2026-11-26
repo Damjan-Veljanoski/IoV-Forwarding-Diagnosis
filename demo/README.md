@@ -58,7 +58,7 @@ It opens `http://127.0.0.1:8000/` with:
   # On the cluster (runs inside a 1-GPU Slurm allocation, never on the login node):
   sbatch scripts/slurm_demo_live_h100.sh
   # On your laptop (use the compute node printed in logs/iov-demo-live-h100-<jobid>.out):
-  ssh -N -L 8001:<COMPUTE_NODE>:8001 acn_group1@<CLUSTER_LOGIN>
+  ssh -N -L 8001:<COMPUTE_NODE>:8001 <USER>@<CLUSTER_LOGIN>
   ```
   When reachable, the header switches automatically to **Live H100** and enables **Run Live on H100** on any window (generating fresh `1e-6` citations even outside the 60-case `E4` sample and verifying `max |Δp|` against the frozen run). If the cluster is busy, the app seamlessly stays in **Offline replay** mode with zero crash risk.
 

@@ -1,0 +1,109 @@
+{
+  "schema": "iov_synthetic_sample_cases_v1",
+  "synthetic": true,
+  "notice": "SYNTHETIC ILLUSTRATIVE WINDOWS ONLY. Contains zero records from the restricted course dataset (relay-split-v1.zip). Used exclusively for offline sample-diagnosis and UI walkthrough verification when the course archive is not present.",
+  "cases": [
+    {
+      "sample_id": "SYNTH_NORMAL_01",
+      "synthetic": true,
+      "ground_truth": {
+        "true_behavior": "honest_normal",
+        "diagnosis": "benign"
+      },
+      "metadata": {
+        "generation_case": "synthetic_normal_urban"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "{\"session_id\": \"SYNTH_S1\", \"monitored_node\": \"SYNTH_R01\", \"window\": {\"start_s\": 100, \"end_s\": 120, \"duration_s\": 20}, \"raw_sources\": {\"watchdog_direct_observation\": {\"packets_overheard_received\": 140, \"packets_overheard_forwarded\": 137, \"avg_forwarding_delay_ms\": 14.2, \"observed_route_change_count\": 0, \"watchdog_measured_rssi_from_node_dbm_samples\": [{\"t_s\": 100, \"value\": -58.4}, {\"t_s\": 105, \"value\": -57.9}, {\"t_s\": 110, \"value\": -59.1}, {\"t_s\": 115, \"value\": -58.6}]}, \"node_or_neighbor_query\": {\"monitored_node_report\": {\"queue_occupancy_percent_samples\": [{\"t_s\": 100, \"value\": 18.0}, {\"t_s\": 105, \"value\": 21.0}, {\"t_s\": 110, \"value\": 19.5}, {\"t_s\": 115, \"value\": 20.0}], \"queue_drop_percent\": 0.5}, \"reported_link_quality_window\": {\"upstream_to_monitored_rssi_dbm_samples\": [{\"t_s\": 100, \"value\": -61.0}, {\"t_s\": 105, \"value\": -60.4}, {\"t_s\": 110, \"value\": -61.8}, {\"t_s\": 115, \"value\": -60.8}], \"monitored_to_downstream_rssi_dbm_samples\": [{\"t_s\": 100, \"value\": -60.2}, {\"t_s\": 105, \"value\": -59.8}, {\"t_s\": 110, \"value\": -60.5}, {\"t_s\": 115, \"value\": -60.1}]}}, \"protocol_message\": {\"advertised_mobility_window\": {\"speed_samples_mps\": [{\"t_s\": 100, \"value\": 8.2}, {\"t_s\": 105, \"value\": 8.5}, {\"t_s\": 110, \"value\": 8.4}, {\"t_s\": 115, \"value\": 8.1}], \"heading_samples_deg\": [{\"t_s\": 100, \"value\": 90.0}, {\"t_s\": 105, \"value\": 91.0}, {\"t_s\": 110, \"value\": 90.5}, {\"t_s\": 115, \"value\": 90.0}]}}, \"other_watchdog_query\": {\"upstream_sent_counter\": 142, \"downstream_received_counter\": 138, \"watchdog_reports\": [{\"watchdog_id\": \"SYNTH_W1\", \"packets_overheard_received\": 136, \"packets_overheard_forwarded\": 133, \"avg_rssi_from_monitored_node_dbm\": -60.5, \"report_age_s\": 4}, {\"watchdog_id\": \"SYNTH_W2\", \"packets_overheard_received\": 132, \"packets_overheard_forwarded\": 129, \"avg_rssi_from_monitored_node_dbm\": -62.0, \"report_age_s\": 6}]}}}"
+        }
+      ]
+    },
+    {
+      "sample_id": "SYNTH_LINK_DEG_02",
+      "synthetic": true,
+      "ground_truth": {
+        "true_behavior": "honest_link_degradation",
+        "diagnosis": "benign"
+      },
+      "metadata": {
+        "generation_case": "synthetic_obstructed_channel"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "{\"session_id\": \"SYNTH_S2\", \"monitored_node\": \"SYNTH_R02\", \"window\": {\"start_s\": 200, \"end_s\": 220, \"duration_s\": 20}, \"raw_sources\": {\"watchdog_direct_observation\": {\"packets_overheard_received\": 150, \"packets_overheard_forwarded\": 62, \"avg_forwarding_delay_ms\": 34.5, \"observed_route_change_count\": 3, \"watchdog_measured_rssi_from_node_dbm_samples\": [{\"t_s\": 200, \"value\": -71.2}, {\"t_s\": 205, \"value\": -73.0}, {\"t_s\": 210, \"value\": -74.5}, {\"t_s\": 215, \"value\": -72.8}]}, \"node_or_neighbor_query\": {\"monitored_node_report\": {\"queue_occupancy_percent_samples\": [{\"t_s\": 200, \"value\": 28.0}, {\"t_s\": 205, \"value\": 31.0}, {\"t_s\": 210, \"value\": 29.5}, {\"t_s\": 215, \"value\": 30.0}], \"queue_drop_percent\": 2.1}, \"reported_link_quality_window\": {\"upstream_to_monitored_rssi_dbm_samples\": [{\"t_s\": 200, \"value\": -83.1}, {\"t_s\": 205, \"value\": -84.6}, {\"t_s\": 210, \"value\": -85.2}, {\"t_s\": 215, \"value\": -83.9}], \"monitored_to_downstream_rssi_dbm_samples\": [{\"t_s\": 200, \"value\": -79.8}, {\"t_s\": 205, \"value\": -81.0}, {\"t_s\": 210, \"value\": -80.4}, {\"t_s\": 215, \"value\": -80.2}]}}, \"protocol_message\": {\"advertised_mobility_window\": {\"speed_samples_mps\": [{\"t_s\": 200, \"value\": 15.8}, {\"t_s\": 205, \"value\": 16.4}, {\"t_s\": 210, \"value\": 16.9}, {\"t_s\": 215, \"value\": 16.1}], \"heading_samples_deg\": [{\"t_s\": 200, \"value\": 180.0}, {\"t_s\": 205, \"value\": 188.0}, {\"t_s\": 210, \"value\": 195.0}, {\"t_s\": 215, \"value\": 201.0}]}}, \"other_watchdog_query\": {\"upstream_sent_counter\": 154, \"downstream_received_counter\": 60, \"watchdog_reports\": [{\"watchdog_id\": \"SYNTH_W1\", \"packets_overheard_received\": 144, \"packets_overheard_forwarded\": 59, \"avg_rssi_from_monitored_node_dbm\": -74.0, \"report_age_s\": 5}]}}}"
+        }
+      ]
+    },
+    {
+      "sample_id": "SYNTH_CONGESTION_03",
+      "synthetic": true,
+      "ground_truth": {
+        "true_behavior": "honest_congestion_full_queue",
+        "diagnosis": "benign"
+      },
+      "metadata": {
+        "generation_case": "synthetic_congested_intersection"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "{\"session_id\": \"SYNTH_S3\", \"monitored_node\": \"SYNTH_R03\", \"window\": {\"start_s\": 300, \"end_s\": 320, \"duration_s\": 20}, \"raw_sources\": {\"watchdog_direct_observation\": {\"packets_overheard_received\": 180, \"packets_overheard_forwarded\": 88, \"avg_forwarding_delay_ms\": 118.6, \"observed_route_change_count\": 1, \"watchdog_measured_rssi_from_node_dbm_samples\": [{\"t_s\": 300, \"value\": -60.0}, {\"t_s\": 305, \"value\": -61.2}, {\"t_s\": 310, \"value\": -60.5}, {\"t_s\": 315, \"value\": -61.0}]}, \"node_or_neighbor_query\": {\"monitored_node_report\": {\"queue_occupancy_percent_samples\": [{\"t_s\": 300, \"value\": 91.5}, {\"t_s\": 305, \"value\": 95.0}, {\"t_s\": 310, \"value\": 97.2}, {\"t_s\": 315, \"value\": 96.4}], \"queue_drop_percent\": 46.8}, \"reported_link_quality_window\": {\"upstream_to_monitored_rssi_dbm_samples\": [{\"t_s\": 300, \"value\": -62.5}, {\"t_s\": 305, \"value\": -63.0}, {\"t_s\": 310, \"value\": -62.8}, {\"t_s\": 315, \"value\": -62.1}], \"monitored_to_downstream_rssi_dbm_samples\": [{\"t_s\": 300, \"value\": -63.4}, {\"t_s\": 305, \"value\": -64.0}, {\"t_s\": 310, \"value\": -63.8}, {\"t_s\": 315, \"value\": -63.2}]}}, \"protocol_message\": {\"advertised_mobility_window\": {\"speed_samples_mps\": [{\"t_s\": 300, \"value\": 2.1}, {\"t_s\": 305, \"value\": 1.8}, {\"t_s\": 310, \"value\": 2.0}, {\"t_s\": 315, \"value\": 1.5}], \"heading_samples_deg\": [{\"t_s\": 300, \"value\": 45.0}, {\"t_s\": 305, \"value\": 45.5}, {\"t_s\": 310, \"value\": 46.0}, {\"t_s\": 315, \"value\": 45.2}]}}, \"other_watchdog_query\": {\"upstream_sent_counter\": 184, \"downstream_received_counter\": 90, \"watchdog_reports\": [{\"watchdog_id\": \"SYNTH_W1\", \"packets_overheard_received\": 175, \"packets_overheard_forwarded\": 86, \"avg_rssi_from_monitored_node_dbm\": -61.5, \"report_age_s\": 4}, {\"watchdog_id\": \"SYNTH_W2\", \"packets_overheard_received\": 172, \"packets_overheard_forwarded\": 84, \"avg_rssi_from_monitored_node_dbm\": -63.0, \"report_age_s\": 5}]}}}"
+        }
+      ]
+    },
+    {
+      "sample_id": "SYNTH_BLACKHOLE_04",
+      "synthetic": true,
+      "ground_truth": {
+        "true_behavior": "malicious_blackhole",
+        "diagnosis": "malicious"
+      },
+      "metadata": {
+        "generation_case": "synthetic_blackhole_attack"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "{\"session_id\": \"SYNTH_S4\", \"monitored_node\": \"SYNTH_R04\", \"window\": {\"start_s\": 400, \"end_s\": 420, \"duration_s\": 20}, \"raw_sources\": {\"watchdog_direct_observation\": {\"packets_overheard_received\": 160, \"packets_overheard_forwarded\": 3, \"avg_forwarding_delay_ms\": 18.0, \"observed_route_change_count\": 0, \"watchdog_measured_rssi_from_node_dbm_samples\": [{\"t_s\": 400, \"value\": -57.0}, {\"t_s\": 405, \"value\": -56.8}, {\"t_s\": 410, \"value\": -57.5}, {\"t_s\": 415, \"value\": -57.2}]}, \"node_or_neighbor_query\": {\"monitored_node_report\": {\"queue_occupancy_percent_samples\": [{\"t_s\": 400, \"value\": 14.0}, {\"t_s\": 405, \"value\": 15.2}, {\"t_s\": 410, \"value\": 13.8}, {\"t_s\": 415, \"value\": 14.5}], \"queue_drop_percent\": 0.4}, \"reported_link_quality_window\": {\"upstream_to_monitored_rssi_dbm_samples\": [{\"t_s\": 400, \"value\": -60.2}, {\"t_s\": 405, \"value\": -61.0}, {\"t_s\": 410, \"value\": -60.5}, {\"t_s\": 415, \"value\": -60.1}], \"monitored_to_downstream_rssi_dbm_samples\": [{\"t_s\": 400, \"value\": -59.5}, {\"t_s\": 405, \"value\": -60.0}, {\"t_s\": 410, \"value\": -59.8}, {\"t_s\": 415, \"value\": -59.2}]}}, \"protocol_message\": {\"advertised_mobility_window\": {\"speed_samples_mps\": [{\"t_s\": 400, \"value\": 7.5}, {\"t_s\": 405, \"value\": 7.8}, {\"t_s\": 410, \"value\": 7.4}, {\"t_s\": 415, \"value\": 7.6}], \"heading_samples_deg\": [{\"t_s\": 400, \"value\": 10.0}, {\"t_s\": 405, \"value\": 10.5}, {\"t_s\": 410, \"value\": 11.0}, {\"t_s\": 415, \"value\": 10.2}]}}, \"other_watchdog_query\": {\"upstream_sent_counter\": 162, \"downstream_received_counter\": 2, \"watchdog_reports\": [{\"watchdog_id\": \"SYNTH_W1\", \"packets_overheard_received\": 158, \"packets_overheard_forwarded\": 3, \"avg_rssi_from_monitored_node_dbm\": -58.5, \"report_age_s\": 3}, {\"watchdog_id\": \"SYNTH_W2\", \"packets_overheard_received\": 155, \"packets_overheard_forwarded\": 2, \"avg_rssi_from_monitored_node_dbm\": -60.0, \"report_age_s\": 5}]}}}"
+        }
+      ]
+    },
+    {
+      "sample_id": "SYNTH_SELECTIVE_05",
+      "synthetic": true,
+      "ground_truth": {
+        "true_behavior": "malicious_selective_forwarding",
+        "diagnosis": "malicious"
+      },
+      "metadata": {
+        "generation_case": "synthetic_selective_forwarding"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "{\"session_id\": \"SYNTH_S5\", \"monitored_node\": \"SYNTH_R05\", \"window\": {\"start_s\": 500, \"end_s\": 520, \"duration_s\": 20}, \"raw_sources\": {\"watchdog_direct_observation\": {\"packets_overheard_received\": 130, \"packets_overheard_forwarded\": 42, \"avg_forwarding_delay_ms\": 26.4, \"observed_route_change_count\": 0, \"watchdog_measured_rssi_from_node_dbm_samples\": [{\"t_s\": 500, \"value\": -61.0}, {\"t_s\": 505, \"value\": -60.5}, {\"t_s\": 510, \"value\": -61.4}, {\"t_s\": 515, \"value\": -60.8}]}, \"node_or_neighbor_query\": {\"monitored_node_report\": {\"queue_occupancy_percent_samples\": [{\"t_s\": 500, \"value\": 16.0}, {\"t_s\": 505, \"value\": 15.5}, {\"t_s\": 510, \"value\": 17.2}, {\"t_s\": 515, \"value\": 16.4}], \"queue_drop_percent\": 1.2}, \"reported_link_quality_window\": {\"upstream_to_monitored_rssi_dbm_samples\": [{\"t_s\": 500, \"value\": -62.4}, {\"t_s\": 505, \"value\": -63.0}, {\"t_s\": 510, \"value\": -62.2}, {\"t_s\": 515, \"value\": -62.8}], \"monitored_to_downstream_rssi_dbm_samples\": [{\"t_s\": 500, \"value\": -61.8}, {\"t_s\": 505, \"value\": -62.1}, {\"t_s\": 510, \"value\": -61.5}, {\"t_s\": 515, \"value\": -62.0}]}}, \"protocol_message\": {\"advertised_mobility_window\": {\"speed_samples_mps\": [{\"t_s\": 500, \"value\": 6.4}, {\"t_s\": 505, \"value\": 6.2}, {\"t_s\": 510, \"value\": 6.5}, {\"t_s\": 515, \"value\": 6.3}], \"heading_samples_deg\": [{\"t_s\": 500, \"value\": 270.0}, {\"t_s\": 505, \"value\": 271.0}, {\"t_s\": 510, \"value\": 270.5}, {\"t_s\": 515, \"value\": 270.0}]}}, \"other_watchdog_query\": {\"upstream_sent_counter\": 132, \"downstream_received_counter\": 44, \"watchdog_reports\": [{\"watchdog_id\": \"SYNTH_W1\", \"packets_overheard_received\": 128, \"packets_overheard_forwarded\": 40, \"avg_rssi_from_monitored_node_dbm\": -61.2, \"report_age_s\": 4}, {\"watchdog_id\": \"SYNTH_W2\", \"packets_overheard_received\": 126, \"packets_overheard_forwarded\": 41, \"avg_rssi_from_monitored_node_dbm\": -62.5, \"report_age_s\": 6}]}}}"
+        }
+      ]
+    },
+    {
+      "sample_id": "SYNTH_UNCERTAIN_06",
+      "synthetic": true,
+      "ground_truth": {
+        "true_behavior": "uncertain_needs_more_evidence",
+        "diagnosis": "insufficient_evidence"
+      },
+      "metadata": {
+        "generation_case": "synthetic_sparse_conflicting_evidence"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "{\"session_id\": \"SYNTH_S6\", \"monitored_node\": \"SYNTH_R06\", \"window\": {\"start_s\": 600, \"end_s\": 620, \"duration_s\": 20}, \"raw_sources\": {\"watchdog_direct_observation\": {\"packets_overheard_received\": 110, \"packets_overheard_forwarded\": 54, \"avg_forwarding_delay_ms\": null, \"observed_route_change_count\": 6, \"watchdog_measured_rssi_from_node_dbm_samples\": [{\"t_s\": 600, \"value\": -78.5}, {\"t_s\": 610, \"value\": -80.2}]}, \"node_or_neighbor_query\": {\"monitored_node_report\": {\"queue_occupancy_percent_samples\": [], \"queue_drop_percent\": null}, \"reported_link_quality_window\": {\"upstream_to_monitored_rssi_dbm_samples\": [], \"monitored_to_downstream_rssi_dbm_samples\": []}}, \"protocol_message\": {\"advertised_mobility_window\": {\"speed_samples_mps\": [{\"t_s\": 600, \"value\": 18.5}, {\"t_s\": 610, \"value\": 19.2}], \"heading_samples_deg\": [{\"t_s\": 600, \"value\": 30.0}, {\"t_s\": 610, \"value\": 95.0}]}}, \"other_watchdog_query\": {\"upstream_sent_counter\": null, \"downstream_received_counter\": null, \"watchdog_reports\": [{\"watchdog_id\": \"SYNTH_W1\", \"packets_overheard_received\": 95, \"packets_overheard_forwarded\": 80, \"avg_rssi_from_monitored_node_dbm\": -82.0, \"report_age_s\": 45}]}}}"
+        }
+      ]
+    }
+  ]
+}
