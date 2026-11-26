@@ -55,6 +55,7 @@ class T41PipelineTests(unittest.TestCase):
         self.assertTrue(set(m["train_relays"]).isdisjoint(set(m["cal_relays"])))
         self.assertTrue(set(m["train_case_ids_archive"]).isdisjoint(set(m["cal_case_ids_archive"])))
 
+    @unittest.skipUnless(DEFAULT_ARCHIVE.exists(), "Requires local course archive relay-split-v1.zip")
     def test_views_role_scoped_rationales_and_exact_1e6_citations(self):
         cases = [c for _, c in zip(range(24), iter_cases(DEFAULT_ARCHIVE, TRAIN_SPLIT)) if c.status != "invalid_input"]
         self.assertGreater(len(cases), 0)
@@ -90,9 +91,10 @@ class T41PipelineTests(unittest.TestCase):
         self.assertIn("no_switching", b3_rule)
 
     def test_strong_rf_220_features_and_seed_averaged_wrapper(self):
-        cases = [c for _, c in zip(range(12), iter_cases(DEFAULT_ARCHIVE, TRAIN_SPLIT)) if c.status != "invalid_input"]
-        X = np.vstack([extract_full_parity_220_features(c) for c in cases])
-        self.assertEqual(X.shape, (len(cases), 220))
+        if DEFAULT_ARCHIVE.exists():
+            cases = [c for _, c in zip(range(12), iter_cases(DEFAULT_ARCHIVE, TRAIN_SPLIT)) if c.status != "invalid_input"]
+            X = np.vstack([extract_full_parity_220_features(c) for c in cases])
+            self.assertEqual(X.shape, (len(cases), 220))
 
         # Synthetic fit/predict/pickle smoke test (does NOT evaluate real Cal_R)
         import joblib
@@ -205,6 +207,7 @@ class T41PipelineTests(unittest.TestCase):
         fb = bootstrap_fa_diff_at_matched_recall(p3, p3, y, g, n_boot=40)
         self.assertIn("rec>=88%", fb)
 
+    @unittest.skipUnless(DEFAULT_ARCHIVE.exists(), "Requires local course archive relay-split-v1.zip")
     def test_e2_paired_masking_and_feature_compatibility(self):
         from iov_diagnosis.random_forest import extract_features
         from iov_diagnosis.threshold import predict_threshold
@@ -236,13 +239,14 @@ class T41PipelineTests(unittest.TestCase):
     def test_e5_e8_and_3tier_verdict_logic(self):
         cfg = json.loads((ROOT / "configs/scenarios_s1_s6.json").read_text(encoding="utf-8"))
         self.assertEqual(cfg["source_partition_for_thresholds"], TRAIN_SPLIT)
-        cases = [c for _, c in zip(range(20), iter_cases(DEFAULT_ARCHIVE, TRAIN_SPLIT)) if c.status != "invalid_input"]
-        seen_tags = set()
-        for c in cases:
-            tags = assign_scenarios_s1_s6(c, "malicious_selective_forwarding", cfg)
-            self.assertGreater(len(tags), 0)
-            seen_tags.update(tags)
-        self.assertTrue(len(seen_tags) >= 2)
+        if DEFAULT_ARCHIVE.exists():
+            cases = [c for _, c in zip(range(20), iter_cases(DEFAULT_ARCHIVE, TRAIN_SPLIT)) if c.status != "invalid_input"]
+            seen_tags = set()
+            for c in cases:
+                tags = assign_scenarios_s1_s6(c, "malicious_selective_forwarding", cfg)
+                self.assertGreater(len(tags), 0)
+                seen_tags.update(tags)
+            self.assertTrue(len(seen_tags) >= 2)
 
         # Synthetic E5 arbiter check
         cids = [f"c{i}" for i in range(12)]

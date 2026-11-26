@@ -50,8 +50,12 @@ class ProtocolTests(unittest.TestCase):
         self.policy = self.root / "policy.json"
         write_json(self.policy, read(self.inputs["policy"]))
         self.inputs["policy"] = self.policy
+        plan_fixture = read(tool.RELAY_PLAN)
+        plan_fixture["status"] = "development_candidate_not_frozen"
+        self.plan_path = self.root / "plan.json"
+        write_json(self.plan_path, plan_fixture)
         with patch.object(tool, "SPLITS", self.counts):
-            self.manifest = tool.prepare(self.bundle, self.archive, self.audit, inputs=self.inputs)
+            self.manifest = tool.prepare(self.bundle, self.archive, self.audit, plan_path=self.plan_path, inputs=self.inputs)
         self.receipt_path = self.root / "readiness.json"
         self.receipt = read(self.bundle / "readiness.template.json")
         write_json(self.receipt_path, self.receipt)
@@ -132,7 +136,7 @@ class ProtocolTests(unittest.TestCase):
         write_json(self.audit, audit)
         output = self.root / "invalid"
         with patch.object(tool, "SPLITS", self.counts), self.assertRaisesRegex(ValueError, "order/content"):
-            tool.prepare(output, self.archive, self.audit, inputs=self.inputs)
+            tool.prepare(output, self.archive, self.audit, plan_path=self.plan_path, inputs=self.inputs)
         self.assertFalse(output.exists())
 
     def test_pending_evidence_refuses_freeze_without_creating_output(self):
@@ -228,7 +232,7 @@ class ProtocolTests(unittest.TestCase):
         self.assertTrue(any("do not bind" in p for p in report["problems"]))
 
     def test_declared_case_sampling_is_seeded_ordered_and_label_free(self):
-        plan = read(tool.RELAY_PLAN); plan["case_sampling"] = {"seed": 7, "sizes": {"relay_test": 1, "relay_validation": 1}}
+        plan = read(self.plan_path); plan["case_sampling"] = {"seed": 7, "sizes": {"relay_test": 1, "relay_validation": 1}}
         plan_path = self.root / "plan_sampled.json"; write_json(plan_path, plan)
         outputs = []
         for name in ("sampled_a", "sampled_b"):
