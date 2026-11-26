@@ -258,7 +258,7 @@
    "primary_decision_rule": {
     "single_primary_comparison": "T41_MA_R1 (primary seed 41, plus 3-seed consistency across seeds 41, 42, 43) vs B2_RF_strong_142 (220-feature, Cal_R-tuned, 20-seed averaged Random Forest on the exact same 142 Train_R relays).",
     "single_primary_metric": "3-class macro-F1 at each system's declared FAR <= 0.05 operating point (validation-selected scalar t_mal frozen unchanged for all 4 test partitions).",
-    "primary_bootstrap_interval": "Relay-clustered percentile bootstrap 95% CI (2,000 resamples, seed 630) of macro_F1(T41_MA_R1 seed 41) - macro_F1(B2_RF_strong_142), reported on every individual split AND computed on the pooled 4 held-out test splits (relay_test + easy_test + hard_stress_test + case_heldout_test, clustered by unique (split, relay) unit).",
+    "primary_bootstrap_interval": "Relay-clustered percentile bootstrap 95% CI (2,000 resamples, seed 630) of macro_F1(T41_MA_R1 seed 41) - macro_F1(B2_RF_strong_142), reported on every individual split AND computed on the pooled non-saturated held-out test splits (relay_test + hard_stress_test + case_heldout_test, clustered by unique (split, relay) unit; all-4-test pooled CI also reported as supplemental).",
     "tie_band": "|delta_F1| <= 0.002 is a tie (neither win nor loss); a win requires delta_F1 > +0.002; a loss is delta_F1 < -0.002.",
     "consistency_splits": [
      "relay_validation",
@@ -266,14 +266,37 @@
      "hard_stress_test",
      "case_heldout_test"
     ],
-    "easy_test_handling_declared_in_advance": "easy_test is excluded from the consistency win count upfront due to likely ceiling saturation; it is still reported in full on its own and included in the pooled 4 held-out test splits bootstrap interval.",
+    "easy_test_handling_declared_in_advance": "easy_test is excluded from the consistency rule and primary pooled interval upfront due to likely ceiling saturation; it is still reported in full on its own.",
     "consistency_rule": "Met iff (1) primary seed 41 achieves a win (delta_F1 > +0.002) over B2_RF_strong_142 on at least 3 of the 4 consistency splits, AND (2) on both relay_validation and relay_test, all 3 seeds (41, 42, 43) individually achieve a win (delta_F1 > +0.002) over B2_RF_strong_142.",
     "combined_verdict_tiers": {
-     "Established": "The consistency rule is met AND the 95% relay-clustered bootstrap CI for seed 41 minus B2_RF_strong_142 on the pooled 4 held-out test splits lies strictly above zero (CI_low > 0).",
-     "Consistent_but_not_established": "The consistency rule is met, BUT the 95% relay-clustered bootstrap CI on the pooled 4 held-out test splits crosses zero (CI_low <= 0). Reported honestly as consistent with a small advantage, not statistically established.",
+     "Established": "The consistency rule is met AND the 95% relay-clustered bootstrap CI for seed 41 minus B2_RF_strong_142 on the pooled non-saturated held-out test splits (relay_test + hard_stress_test + case_heldout_test) lies strictly above zero (CI_low > 0).",
+     "Consistent_but_not_established": "The consistency rule is met, BUT the 95% relay-clustered bootstrap CI on the pooled non-saturated held-out test splits crosses zero (CI_low <= 0). Reported honestly as consistent with a small advantage, not statistically established.",
      "Not_supported": "The consistency rule fails."
     },
     "if_strong_forest_wins_on_validation": "Even if B2_RF_strong_142 (or any other comparator) beats T41_MA_R1 on relay_validation, T41_MA_R1 (seeds 41, 42, 43, primary seed 41) is STILL frozen as-is and evaluated unchanged on all 4 test partitions alongside every comparator. No weights, prompts, arbiters, features, RF tuning, or thresholds may be adjusted after seeing relay_validation."
+   },
+   "secondary_declared_rule_MA_vs_B3": {
+    "comparison": "T41_MA_R1 vs T41_B3_recalibrated, seed-matched pairs (41-41, 42-42, 43-43)",
+    "parity": "Same 142 Train_R relays, same 35 Cal_R relays, identical logistic calibration layer, identical t_mal grid selected on relay_validation; test thresholds fixed from validation for both",
+    "metric": "3-class macro-F1",
+    "tie_band": "|dF1| <= 0.002 counts as a tie, not a win",
+    "interval": "Relay-clustered paired bootstrap, 2,000 resamples, seed 630, on the pooled non-saturated held-out test splits (relay_test + hard_stress_test + case_heldout_test, clustered by unique (split, relay) unit), seed 41 pair",
+    "consistency": [
+     "Seed 41 pair: MA wins (dF1 > +0.002) on >= 3 of 4 splits (relay_validation, relay_test, hard_stress_test, case_heldout_test)",
+     "All 3 seed pairs (41-41, 42-42, 43-43): MA wins (dF1 > +0.002) on relay_validation and relay_test"
+    ],
+    "verdict": {
+     "Established": "Both consistency conditions met AND pooled interval lower bound > 0",
+     "Consistent_but_not_established": "Both consistency conditions met, pooled interval includes 0",
+     "Not_supported": "Either consistency condition fails"
+    },
+    "easy_test": "Reported in full, excluded from the rule (expected saturation)",
+    "reported_without_decision": [
+     "Benign false-accusation rate at matched malicious recall (88/90/91/92%)",
+     "Cost per window: model calls, prompt tokens, inference GPU-seconds",
+     "Citation verification at 1e-6"
+    ],
+    "no_switching": "T41_MA_R1 seed 41 remains the frozen candidate whatever this rule shows"
    },
    "selection_rule_on_relay_validation": {
     "tuned_parameter_only": "scalar t_mal in [0.25, 0.85] step 0.01 applied to recalibrated P3(benign, insufficient_evidence, malicious)",

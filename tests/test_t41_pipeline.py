@@ -83,6 +83,9 @@ class T41PipelineTests(unittest.TestCase):
         tiers = p2["primary_decision_rule"]["combined_verdict_tiers"]
         self.assertEqual(set(tiers.keys()), {"Established", "Consistent_but_not_established", "Not_supported"})
         self.assertIn("if_strong_forest_wins_on_validation", p2["primary_decision_rule"])
+        b3_rule = p2["secondary_declared_rule_MA_vs_B3"]
+        self.assertEqual(set(b3_rule["verdict"].keys()), {"Established", "Consistent_but_not_established", "Not_supported"})
+        self.assertIn("no_switching", b3_rule)
 
     def test_strong_rf_220_features_and_seed_averaged_wrapper(self):
         cases = [c for _, c in zip(range(12), iter_cases(DEFAULT_ARCHIVE, TRAIN_SPLIT)) if c.status != "invalid_input"]
