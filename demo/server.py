@@ -19,7 +19,8 @@ from urllib.request import Request, urlopen
 
 import numpy as np
 
-from iov_diagnosis.evidence import EVIDENCE_TOOLS, ROLES
+from iov_diagnosis.data import EvidenceCase, ROOT
+from iov_diagnosis.evidence import EVIDENCE_TOOLS, ROLES, project_evidence
 from scripts.t41_e2_masking import mask_case
 from scripts.t41_eval_split import apply_far_threshold_int, p6_to_p3, stack_prob_logprob
 from scripts.t41_views import (
@@ -260,6 +261,236 @@ class DemoAppState:
             },
         }
 
+    def _build_custom_case(self, spec):
+        """Construct a contract-validated EvidenceCase from user-provided observable inputs."""
+        contract = json.loads((ROOT / "configs/evidence_contract.json").read_text(encoding="utf-8"))
+        dur = max(1, int(spec.get("duration_s", 30)))
+        times = [0, max(1, dur // 3), max(2, (2 * dur) // 3), dur]
+
+        def series(val, step=0.0, lo=None, hi=None):
+            if val is None:
+                return None
+            out = []
+            for idx, t in enumerate(times):
+                v = float(val) + step * (idx - 1.5)
+                if lo is not None:
+                    v = max(lo, v)
+                if hi is not None:
+                    v = min(hi, v)
+                out.append({"t_s": int(t), "value": round(v, 3)})
+            return out
+
+        def heading_series(total_deg):
+            if total_deg is None:
+                return None
+            step = float(total_deg) / max(1, len(times) - 1)
+            return [{"t_s": int(t), "value": round((90.0 + idx * step) % 360.0, 2)} for idx, t in enumerate(times)]
+
+        recv = None if spec.get("received") is None else max(0, int(spec["received"]))
+        fwd = None if spec.get("forwarded") is None else max(0, int(spec["forwarded"]))
+        if recv is not None and fwd is not None:
+            fwd = min(fwd, recv)
+
+        w_obs = {
+            "packets_overheard_received": recv,
+            "packets_overheard_forwarded": fwd,
+            "avg_forwarding_delay_ms": None if spec.get("delay_ms") is None else max(0.0, float(spec["delay_ms"])),
+            "observed_route_change_count": None if spec.get("route_changes") is None else max(0, int(spec["route_changes"])),
+            "watchdog_measured_rssi_from_node_dbm_samples": series(spec.get("rssi_watchdog")),
+        }
+
+        q_occ = spec.get("queue_mean")
+        q_drop = spec.get("queue_drop")
+        node_q = {
+            "monitored_node_report": {
+                "queue_occupancy_percent_samples": series(q_occ, lo=0.0, hi=100.0),
+                "queue_drop_percent": None if q_drop is None else max(0.0, min(100.0, float(q_drop))),
+            },
+            "reported_link_quality_window": {
+                "upstream_to_monitored_rssi_dbm_samples": series(spec.get("rssi_upstream")),
+                "monitored_to_downstream_rssi_dbm_samples": series(spec.get("rssi_downstream")),
+            },
+        }
+
+        speed_mps = None if spec.get("speed_kmh") is None else max(0.0, float(spec["speed_kmh"]) / 3.6)
+        proto_msg = {
+            "advertised_mobility_window": {
+                "speed_samples_mps": series(speed_mps, lo=0.0),
+                "heading_samples_deg": heading_series(spec.get("heading_change")),
+            }
+        }
+
+        n_nb = max(0, min(5, int(spec.get("neighbors_total", 0) or 0)))
+        n_fresh = max(0, min(n_nb, int(spec.get("neighbors_fresh", n_nb) or 0)))
+        nb_loss = max(0.0, min(100.0, float(spec.get("neighbor_loss_pct", 0.0) if spec.get("neighbor_loss_pct") is not None else 0.0)))
+        nb_rssi = float(spec.get("rssi_watchdog")) if spec.get("rssi_watchdog") is not None else -68.0
+        reports = []
+        nb_recv = recv if recv is not None and recv > 0 else 80
+        nb_fwd = max(0, min(nb_recv, int(round(nb_recv * (1.0 - nb_loss / 100.0)))))
+        for i in range(n_nb):
+            age = 8 if i < n_fresh else dur + 25
+            reports.append({
+                "watchdog_id": f"custom_w{i + 1}",
+                "packets_overheard_received": nb_recv,
+                "packets_overheard_forwarded": nb_fwd,
+                "avg_rssi_from_monitored_node_dbm": round(nb_rssi, 2),
+                "report_age_s": age,
+            })
+
+        other_q = {
+            "upstream_sent_counter": recv,
+            "downstream_received_counter": fwd,
+            "watchdog_reports": reports,
+        }
+
+        payload = {
+            "window": {"start_s": 0, "end_s": dur, "duration_s": dur},
+            "raw_sources": {
+                "watchdog_direct_observation": w_obs,
+                "node_or_neighbor_query": node_q,
+                "protocol_message": proto_msg,
+                "other_watchdog_query": other_q,
+            },
+        }
+        observations, monitor_summary = project_evidence(payload, contract)
+        status = "ready" if all(
+            item["status"] == "available" for items in observations.values() for item in items
+        ) else "partial"
+        cid = str(spec.get("case_id") or "CUSTOM_001")
+        return EvidenceCase(cid, "custom", 0, status, observations, monitor_summary)
+
+    def custom_infer(self, spec, generate=False, tasks=None):
+        """Run a brand-new user-defined window live on the H100 and combine via the logistic arbiter."""
+        if not self.live_url:
+            raise ValueError("Live H100 server URL is not configured")
+        from demo.engine import CLASSES3, _field_rows, _parse_generation, logistic_p3, short_name
+
+        eng = self.engine
+        case = self._build_custom_case(spec)
+        cid = case.case_id
+        req_tasks = tuple(tasks) if tasks else tuple(ROLES)
+        views = {}
+        task_msgs = {}
+        for r in ROLES:
+            v, msgs = build_specialist_messages(case, r)
+            views[r] = v
+            if r in req_tasks:
+                task_msgs[r] = msgs
+        if "single_agent" in req_tasks:
+            _, sa_msgs = build_single_agent_messages(case)
+            task_msgs["single_agent"] = sa_msgs
+
+        req = Request(
+            f"{self.live_url}/infer",
+            method="POST",
+            data=json.dumps({"case_id": cid, "tasks": task_msgs, "generate": bool(generate), "max_new_tokens": 300}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urlopen(req, timeout=90) as resp:
+                live = json.loads(resp.read().decode("utf-8"))
+        except (URLError, TimeoutError, OSError) as err:
+            raise ValueError(f"Live H100 server unreachable: {err}") from err
+
+        live_tasks = live["tasks"]
+        roles_out = []
+        for r in ROLES:
+            t_out = live_tasks.get(r)
+            lp = t_out["probs"] if t_out else {k: 1.0 / 6.0 for k in CLASS_CODES}
+            p3_t = p6_to_p3(np.array([[float(lp[k]) for k in CLASS_CODES]], dtype=np.float64))[0]
+            top_code = max(CLASS_CODES, key=lambda k: float(lp[k]))
+            msgs_r = task_msgs.get(r) or build_specialist_messages(case, r)[1]
+            cite_check = None
+            gen_obj = None
+            if t_out and t_out.get("raw_text") is not None:
+                first, cites, rationale, valid_json = _parse_generation(t_out["raw_text"])
+                per = [verify_provenance_citations(views[r], [c], tol=1e-6)["all_valid"] if isinstance(c, dict) else False for c in cites]
+                cite_check = {
+                    "sampled": True,
+                    "live_generated": True,
+                    "first_line": first,
+                    "valid_json": valid_json,
+                    "truncated": bool(t_out.get("truncated")),
+                    "completion_tokens": t_out.get("completion_tokens"),
+                    "raw_text": t_out["raw_text"],
+                    "citations": [
+                        {"field": c.get("field") if isinstance(c, dict) else None,
+                         "name": short_name(c.get("field", "")) if isinstance(c, dict) else None,
+                         "value": c.get("value") if isinstance(c, dict) else None,
+                         "verified": ok}
+                        for c, ok in zip(cites, per)
+                    ],
+                    "all_verified": bool(valid_json and cites and all(per)),
+                    "template_text": rationale,
+                }
+                gen_obj = {
+                    "raw_text": t_out["raw_text"],
+                    "first_line": first,
+                    "valid_json": valid_json,
+                    "truncated": bool(t_out.get("truncated")),
+                    "completion_tokens": t_out.get("completion_tokens"),
+                }
+            roles_out.append({
+                "role": r,
+                "status": views[r]["status"],
+                "coverage": views[r]["coverage"],
+                "fields": _field_rows(views[r]),
+                "p6": lp,
+                "p3": [float(x) for x in p3_t],
+                "top_code": top_code,
+                "citations": cite_check,
+                "io": {
+                    "system": msgs_r[0]["content"],
+                    "user": msgs_r[1]["content"],
+                    "user_lines": len(msgs_r[1]["content"].splitlines()),
+                    "prompt_tokens": t_out.get("prompt_tokens") if t_out else None,
+                    "class_probs": lp,
+                    "live": True,
+                    "generation": gen_obj,
+                    "liveGeneration": gen_obj,
+                    "liveCitations": cite_check,
+                    "liveGenSec": f"{live.get('elapsed_s', 0):.1f}" if gen_obj else None,
+                },
+            })
+
+        arb_out = None
+        if all(r in live_tasks for r in ROLES):
+            live_table = {r: {cid: {"probs": live_tasks[r]["probs"]}} for r in ROLES}
+            p3_ma = logistic_p3(eng.bundle.arbiters["T41_MA_R1_arbiter"], stack_prob_logprob(live_table, [cid], ROLES))[0]
+            t_ma = float(eng.thr["T41_MA_R1"]["t_mal"])
+            pred_ma = int(apply_far_threshold_int(np.atleast_2d(p3_ma), t_ma)[0])
+            arb_out = {
+                "mode": "learned",
+                "system": "T41_MA_R1",
+                "dropped_role": None,
+                "p3": [float(x) for x in p3_ma],
+                "t_mal": t_ma,
+                "learned_pred": pred_ma,
+                "final_pred": pred_ma,
+                "frozen_pred": pred_ma,
+            }
+
+        return {
+            "case_id": cid,
+            "relay": "CUSTOM",
+            "split": "custom",
+            "custom": True,
+            "custom_spec": spec,
+            "mask": 0,
+            "masked_units": [],
+            "in_e4_sample": False,
+            "scenarios": [],
+            "schematic": eng._schematic(views),
+            "roles": roles_out,
+            "arbiter": arb_out,
+            "answer": None,
+            "liveMeta": {
+                "gpu": live.get("gpu"),
+                "elapsed_s": live.get("elapsed_s"),
+                "custom": True,
+            },
+        }
+
 
 def make_handler(engine_or_state):
     state = engine_or_state if isinstance(engine_or_state, DemoAppState) else DemoAppState(engine_or_state)
@@ -340,6 +571,13 @@ def make_handler(engine_or_state):
                         int(body.get("mask", 0)),
                         bool(body.get("generate", False)),
                         body.get("split") or None,
+                        body.get("tasks") or None,
+                    )
+                    return self._send(200, result)
+                if url.path == "/api/custom_infer":
+                    result = state.custom_infer(
+                        body.get("spec") or {},
+                        bool(body.get("generate", False)),
                         body.get("tasks") or None,
                     )
                     return self._send(200, result)

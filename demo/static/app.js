@@ -212,6 +212,12 @@ function renderLiveH100Chip() {
       ? "Run Qwen3.5-9B + LoRA adapters live on H100 (~0.4s) and update this window"
       : "Live H100 server not connected (click 'Offline replay' in the top bar for tunnel command)";
   }
+  const newBtn = $("new-window-btn");
+  if (newBtn) {
+    newBtn.title = lh.connected
+      ? "Build a brand-new custom window and diagnose it live on H100 (~0.3 s)"
+      : "Requires Live H100 connection to diagnose brand-new custom windows";
+  }
 }
 
 function applyLiveOverlay(d, res) {
@@ -565,7 +571,7 @@ function sceneDecision(d) {
   const inputs = d.roles.map((r, i) => `<div class="input${r.dropped ? " off" : ""}" style="--i:${i}" title="${esc(ROLE[r.role].name)} specialist: ${pct(r.p3[2])} chance of attack"><span class="iname">${esc(ROLE[r.role].name)}</span>
       <span class="imeter"><span style="width:${100 * r.p3[2]}%"></span></span><span class="ival num">${pct(r.p3[2])}</span></div>`).join("");
   return `<div class="scene">
-    ${title("Decision", "The weighted arbiter combines the four specialists", "A logistic model combines all four specialists' full probability outputs (not a simple majority vote). To prevent false accusations, it accuses only when combined Attack probability reaches the bar and is the highest outcome.")}
+    ${title("Decision", "The logistic arbiter combines the four specialists", "A multinomial logistic regression classifier (trained on held-out calibration relays) weighs all four specialists' probabilities — not a simple majority vote. It accuses only when combined Attack probability reaches the bar and is the highest outcome.")}
     <div class="decision">
       <div class="inputs"><span class="lab">Each specialist's attack prob</span>${inputs}</div>
       <svg class="flow" viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true">
@@ -733,8 +739,12 @@ function finishLive() {
   if (st) {
     const lm = cur.d.liveMeta;
     if (lm) {
-      const mTxt = lm.decision_matches ? "matches saved verdict" : "differs from saved verdict";
-      st.textContent = `Live on ${lm.gpu} in ${lm.elapsed_s.toFixed(2)} s · ${mTxt} (max |Δp| ${lm.max_abs_dp_arbiter.toFixed(3)})`;
+      if (lm.custom) {
+        st.textContent = `Custom window · Live on ${lm.gpu} in ${lm.elapsed_s.toFixed(2)} s`;
+      } else {
+        const mTxt = lm.decision_matches ? "matches saved verdict" : "differs from saved verdict";
+        st.textContent = `Live on ${lm.gpu} in ${lm.elapsed_s.toFixed(2)} s · ${mTxt} (max |Δp| ${lm.max_abs_dp_arbiter.toFixed(3)})`;
+      }
     } else if (cur.d.liveError) {
       st.textContent = `Live H100 unavailable (${cur.d.liveError}) · showing saved replay`;
     } else {
@@ -756,6 +766,9 @@ function prevLive() {
 }
 
 function renderLiveTruthHtml(d) {
+  if (d.custom || !d.answer) {
+    return `<span class="lab">Ground truth</span><span class="truth-detail">Brand-new custom window (unlabeled)</span><button class="btn" type="button" id="live-edit-custom">Edit inputs</button>`;
+  }
   const a = d.arbiter;
   const predCls = CLASS[a.final_pred];
   const truth = d.answer.diagnosis;
@@ -779,6 +792,8 @@ function refreshLiveTruthBox() {
   box.innerHTML = renderLiveTruthHtml(cur.d);
   const btn = $("live-reveal-one");
   if (btn) btn.addEventListener("click", () => { S.live.revealThis = true; refreshLiveTruthBox(); });
+  const editBtn = $("live-edit-custom");
+  if (editBtn) editBtn.addEventListener("click", openCustomDialog);
 }
 
 function renderLiveNow(d, awaitingGpu = false) {
@@ -801,12 +816,12 @@ function renderLiveNow(d, awaitingGpu = false) {
       <div class="legend"><span>4 isolated specialists:</span><span><i class="sw h"></i>honest</span><span><i class="sw u"></i>not enough evidence</span><span><i class="sw a"></i>attack</span></div>
       <div class="lrows">${rows}</div>
     </div>
-    <svg class="flow" viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 30 C 35 30, 25 100, 60 100"/><path d="M0 80 C 35 80, 25 100, 60 100"/><path d="M0 125 C 35 125, 25 100, 60 100"/><path d="M0 170 C 35 170, 25 100, 60 100"/>
+    <svg class="flow" viewBox="0 0 60 158" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 17 C 34 17, 26 79, 60 79"/><path d="M0 58 C 34 58, 26 79, 60 79"/><path d="M0 99 C 34 99, 26 79, 60 79"/><path d="M0 141 C 34 141, 26 79, 60 79"/>
     </svg>
     <div class="now-combine">
-      <span class="lab">Weighted Arbiter</span>
-      <span class="comb-sub">Combines all 4 specialists using learned weights (not majority vote)</span>
+      <span class="lab">Logistic Arbiter</span>
+      <span class="comb-sub">Multinomial logistic regression combining all 4 specialists (not majority vote)</span>
       <div class="meter" id="live-comb-meter" title="Combined: honest ${pct(a.p3[0], 1)} · unsure ${pct(a.p3[1], 1)} · attack ${pct(a.p3[2], 1)}">
         <span class="h" data-w="${100 * a.p3[0]}" style="width:0"></span><span class="u" data-w="${100 * a.p3[1]}" style="width:0"></span><span class="a" data-w="${100 * a.p3[2]}" style="width:0"></span>
       </div>
@@ -824,6 +839,135 @@ function renderLiveNow(d, awaitingGpu = false) {
     </div>`;
   const btn = $("live-reveal-one");
   if (btn) btn.addEventListener("click", () => { S.live.revealThis = true; refreshLiveTruthBox(); });
+  const editBtn = $("live-edit-custom");
+  if (editBtn) editBtn.addEventListener("click", openCustomDialog);
+}
+
+/* ================================================================ custom new window */
+const CUSTOM_PRESETS = [
+  { name: "Weak signal (honest)", spec: { received: 100, forwarded: 45, rssi_upstream: -95, rssi_downstream: -93, rssi_watchdog: -92, queue_mean: 20, queue_drop: 1, delay_ms: 40, speed_kmh: 45, heading_change: 10, route_changes: 0, neighbors_total: 3, neighbors_fresh: 3, neighbor_loss_pct: 55 } },
+  { name: "Congested queue (honest)", spec: { received: 100, forwarded: 38, rssi_upstream: -64, rssi_downstream: -62, rssi_watchdog: -65, queue_mean: 96, queue_drop: 58, delay_ms: 220, speed_kmh: 18, heading_change: 8, route_changes: 0, neighbors_total: 3, neighbors_fresh: 3, neighbor_loss_pct: 60 } },
+  { name: "Selective drop (attack)", spec: { received: 100, forwarded: 55, rssi_upstream: -61, rssi_downstream: -63, rssi_watchdog: -62, queue_mean: 15, queue_drop: 1, delay_ms: 32, speed_kmh: 50, heading_change: 12, route_changes: 0, neighbors_total: 3, neighbors_fresh: 3, neighbor_loss_pct: 45 } },
+  { name: "Blackhole (attack)", spec: { received: 100, forwarded: 2, rssi_upstream: -60, rssi_downstream: -61, rssi_watchdog: -60, queue_mean: 12, queue_drop: 0, delay_ms: 28, speed_kmh: 45, heading_change: 10, route_changes: 0, neighbors_total: 3, neighbors_fresh: 3, neighbor_loss_pct: 98 } },
+  { name: "Sparse / unclear", spec: { received: 60, forwarded: 30, rssi_upstream: -77, rssi_downstream: -76, rssi_watchdog: -78, queue_mean: null, queue_drop: null, delay_ms: null, speed_kmh: 60, heading_change: 25, route_changes: 1, neighbors_total: 0, neighbors_fresh: 0, neighbor_loss_pct: 0 } },
+];
+let customSeq = 1;
+
+function fillCustomForm(sp) {
+  $("cw-recv").value = sp.received ?? 100;
+  $("cw-fwd").value = sp.forwarded ?? 45;
+  $("cw-nb").value = sp.neighbors_total ?? 3;
+  $("cw-nbf").value = sp.neighbors_fresh ?? sp.neighbors_total ?? 3;
+  $("cw-nbl").value = sp.neighbor_loss_pct ?? (sp.received ? Math.round(100 * (1 - (sp.forwarded ?? 0) / sp.received)) : 0);
+  const linkMiss = sp.rssi_upstream == null && sp.rssi_downstream == null && sp.rssi_watchdog == null;
+  $("cw-link-miss").checked = linkMiss;
+  $("cw-ru").value = sp.rssi_upstream ?? -65;
+  $("cw-rd").value = sp.rssi_downstream ?? -65;
+  $("cw-rw").value = sp.rssi_watchdog ?? -65;
+  const congMiss = sp.queue_mean == null && sp.queue_drop == null && sp.delay_ms == null;
+  $("cw-cong-miss").checked = congMiss;
+  $("cw-q").value = sp.queue_mean ?? 20;
+  $("cw-qd").value = sp.queue_drop ?? 2;
+  $("cw-del").value = sp.delay_ms ?? 35;
+  const mobMiss = sp.speed_kmh == null && sp.heading_change == null && sp.route_changes == null;
+  $("cw-mob-miss").checked = mobMiss;
+  $("cw-spd").value = sp.speed_kmh ?? 45;
+  $("cw-hdg").value = sp.heading_change ?? 12;
+  $("cw-rc").value = sp.route_changes ?? 0;
+}
+
+function readCustomForm() {
+  const num = (id) => { const v = Number($(id).value); return Number.isFinite(v) ? v : null; };
+  const linkMiss = $("cw-link-miss").checked;
+  const congMiss = $("cw-cong-miss").checked;
+  const mobMiss = $("cw-mob-miss").checked;
+  return {
+    case_id: `CUSTOM_${String(customSeq).padStart(3, "0")}`,
+    duration_s: 30,
+    received: num("cw-recv"),
+    forwarded: num("cw-fwd"),
+    neighbors_total: num("cw-nb"),
+    neighbors_fresh: num("cw-nbf"),
+    neighbor_loss_pct: num("cw-nbl"),
+    rssi_upstream: linkMiss ? null : num("cw-ru"),
+    rssi_downstream: linkMiss ? null : num("cw-rd"),
+    rssi_watchdog: linkMiss ? null : num("cw-rw"),
+    queue_mean: congMiss ? null : num("cw-q"),
+    queue_drop: congMiss ? null : num("cw-qd"),
+    delay_ms: congMiss ? null : num("cw-del"),
+    speed_kmh: mobMiss ? null : num("cw-spd"),
+    heading_change: mobMiss ? null : num("cw-hdg"),
+    route_changes: mobMiss ? null : num("cw-rc"),
+  };
+}
+
+function openCustomDialog() {
+  $("custom-presets").innerHTML = CUSTOM_PRESETS.map((p, i) => `<button class="pillbtn" type="button" data-cp="${i}">${esc(p.name)}</button>`).join("");
+  $("custom-presets").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => fillCustomForm(CUSTOM_PRESETS[Number(b.dataset.cp)].spec)));
+  const connected = Boolean(S.liveH100 && S.liveH100.connected);
+  $("custom-run").disabled = !connected;
+  $("custom-note").textContent = connected
+    ? "Live H100 connected — builds a contract-validated window, splits it across the 4 isolated specialists, and runs Qwen3.5-9B + LoRA + the logistic arbiter live."
+    : "Connect Live H100 to diagnose brand-new custom windows (pre-saved test splits have no cached outputs for custom inputs).";
+  if (S.live.current && S.live.current.d && S.live.current.d.custom_spec) {
+    fillCustomForm(S.live.current.d.custom_spec);
+  }
+  $("custom-dlg").showModal();
+}
+
+function copyCurrentToCustomForm() {
+  const cur = S.live.current && S.live.current.d;
+  if (!cur) return;
+  const s = cur.schematic;
+  fillCustomForm({
+    received: s.received,
+    forwarded: s.forwarded,
+    rssi_upstream: s.rssi_upstream != null ? Math.round(s.rssi_upstream) : null,
+    rssi_downstream: s.rssi_downstream != null ? Math.round(s.rssi_downstream) : null,
+    rssi_watchdog: s.rssi_watchdog != null ? Math.round(s.rssi_watchdog) : null,
+    queue_mean: s.queue_mean != null ? Math.round(s.queue_mean) : null,
+    queue_drop: s.queue_drop != null ? Math.round(s.queue_drop) : null,
+    delay_ms: s.delay_ms != null ? Math.round(s.delay_ms) : null,
+    speed_kmh: s.speed_mean != null ? Math.round(s.speed_mean * 3.6) : null,
+    heading_change: s.heading_change != null ? Math.round(s.heading_change) : null,
+    route_changes: s.route_changes,
+    neighbors_total: s.neighbors_total ?? 0,
+    neighbors_fresh: s.neighbors_fresh ?? 0,
+    neighbor_loss_pct: s.shortfall != null ? Math.round(100 * s.shortfall) : 0,
+  });
+}
+
+async function runCustomWindow() {
+  if (!S.liveH100.connected) return;
+  const spec = readCustomForm();
+  const btn = $("custom-run");
+  btn.disabled = true;
+  btn.textContent = "Running on H100…";
+  try {
+    const d = await api("/api/custom_infer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ spec, generate: false, tasks: ROLES }),
+    });
+    customSeq += 1;
+    $("custom-dlg").close();
+    clearLive();
+    S.live.reqSeq = (S.live.reqSeq || 0) + 1;
+    S.live.current = { i: S.live.i, d };
+    $("live-pos").textContent = "Custom";
+    $("live-title").textContent = `Custom vehicle · ${d.case_id}`;
+    liveRoad.setWindow(d.schematic, th());
+    syncLiveEyebrow();
+    renderLiveNow(d, false);
+    liveLater(40, () => ROLES.forEach(fillRow));
+    liveLater(160, fillCombine);
+    liveLater(340, finishLive);
+  } catch (e) {
+    $("custom-note").textContent = `Live H100 error: ${e.message}`;
+  } finally {
+    btn.disabled = !S.liveH100.connected;
+    btn.textContent = "Diagnose live on H100 (~0.3 s)";
+  }
 }
 
 /* ================================================================ model input / output */
@@ -916,12 +1060,25 @@ async function generateLiveForIO() {
   const btn = $("io-live-gen-btn");
   if (btn) { btn.disabled = true; btn.textContent = "Generating on H100…"; }
   try {
-    const res = await api("/api/live_infer", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ case_id: d.case_id, mask: d.mask || 0, split: S.status && S.status.split, generate: true, tasks: [task] }),
-    });
-    const t = res.tasks[task];
+    let t = null, elapsed = 0;
+    if (d.custom && d.custom_spec) {
+      const res = await api("/api/custom_infer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ spec: d.custom_spec, generate: true, tasks: [task] }),
+      });
+      const rObj = res.roles.find((x) => x.role === task);
+      elapsed = (res.liveMeta && res.liveMeta.elapsed_s) || 0;
+      if (rObj) t = { probs: rObj.p6, citations: rObj.citations };
+    } else {
+      const res = await api("/api/live_infer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ case_id: d.case_id, mask: d.mask || 0, split: S.status && S.status.split, generate: true, tasks: [task] }),
+      });
+      t = res.tasks[task];
+      elapsed = res.elapsed_s || 0;
+    }
     if (t) {
       io.class_probs = t.probs;
       io.live = true;
@@ -934,7 +1091,7 @@ async function generateLiveForIO() {
           completion_tokens: t.citations.completion_tokens,
         };
         io.liveCitations = t.citations;
-        io.liveGenSec = res.elapsed_s.toFixed(1);
+        io.liveGenSec = Number(elapsed).toFixed(1);
       }
     }
     renderIO("output");
@@ -1104,7 +1261,16 @@ async function init() {
 
   $("live-next").addEventListener("click", nextLive);
   $("live-prev").addEventListener("click", prevLive);
-  $("live-open-player").addEventListener("click", () => { if (S.live.current) openWindow(S.live.current.d.case_id); });
+  $("live-open-player").addEventListener("click", () => {
+    if (!S.live.current) return;
+    if (S.live.current.d.custom) openCustomDialog();
+    else openWindow(S.live.current.d.case_id);
+  });
+  $("new-window-btn").addEventListener("click", openCustomDialog);
+  $("custom-close").addEventListener("click", () => $("custom-dlg").close());
+  $("custom-cancel").addEventListener("click", () => $("custom-dlg").close());
+  $("custom-from-cur").addEventListener("click", copyCurrentToCustomForm);
+  $("custom-run").addEventListener("click", runCustomWindow);
   $("live-truth-toggle").addEventListener("click", () => {
     S.live.showTruth = !S.live.showTruth;
     const btn = $("live-truth-toggle");

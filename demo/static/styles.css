@@ -282,7 +282,8 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: 
 .seg button { border: 0; background: transparent; border-radius: 7px; padding: 6px 12px; font-size: var(--s1); font-weight: 600; color: var(--ink-2); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .live-road { flex: 1; min-height: 185px; }
-.live-now { display: grid; grid-template-columns: minmax(0, 1.55fr) 48px minmax(230px, 1fr) minmax(220px, 0.9fr); gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 16px 20px; overflow: hidden; }
+.live-now { display: grid; grid-template-columns: minmax(0, 1.48fr) 52px minmax(260px, 1.05fr) minmax(200px, 0.72fr); gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 16px 20px; overflow: hidden; }
+.live-now .flow { width: 52px; height: 158px; align-self: end; margin-bottom: 4px; }
 @media (max-width: 1120px) { .live { overflow-y: auto; } .live-now { grid-template-columns: 1fr; overflow: visible; } .live-now .flow { display: none; } }
 .now-status { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink-2); margin-bottom: 10px; font-size: var(--s1); }
 .now-status.done #live-status { color: var(--honest); }
@@ -292,7 +293,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: 
 .spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--rule); border-top-color: var(--signal); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .lrows { display: flex; flex-direction: column; gap: 8px; }
-.lrow { display: grid; grid-template-columns: 26px 88px minmax(72px, 1fr) 184px auto; gap: 10px; align-items: center; font-size: var(--s1); }
+.lrow { display: grid; grid-template-columns: 26px 88px minmax(72px, 1fr) minmax(150px, 184px) auto; gap: 10px; align-items: center; font-size: var(--s1); min-height: 34px; }
 .now-combine { display: flex; flex-direction: column; gap: 7px; border-left: 1px solid var(--rule); padding-left: 16px; }
 @media (max-width: 1120px) { .now-combine { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 14px; } }
 .comb-sub { font-size: 12px; color: var(--ink-3); line-height: 1.3; margin-top: -3px; }
@@ -442,6 +443,13 @@ dialog::backdrop { background: rgba(16, 24, 40, .35); }
 .cite-list { width: 100%; border-collapse: collapse; font-size: var(--s1); }
 .cite-list th, .cite-list td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
 .cite-list th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); }
+.custom-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .custom-grid { grid-template-columns: 1fr; } }
+.cbox { margin: 0; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 7px; background: var(--paper); }
+.cbox legend { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); padding: 0 6px; display: inline-flex; align-items: center; gap: 8px; }
+.cbox label { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: var(--s1); color: var(--ink); }
+.cbox input[type="number"] { width: 90px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 7px; padding: 4px 8px; font-family: var(--mono); text-align: right; }
+.cbox .cmiss { font-size: 11px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--ink-3); gap: 4px; cursor: pointer; }
 
 .repro-banner { padding: 12px 14px; border-radius: 10px; font-weight: 600; font-size: var(--s1); }
 .repro-banner.ok { background: var(--honest-soft); color: var(--honest); }

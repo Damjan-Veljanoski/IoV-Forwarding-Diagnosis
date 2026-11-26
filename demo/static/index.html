@@ -35,6 +35,7 @@
         </div>
         <div class="live-controls">
           <span class="clock-wrap"><span class="clock-lab">Window</span><span class="clock num" id="live-pos">1 / —</span></span>
+          <button class="btn" type="button" id="new-window-btn" title="Build a brand-new custom window and diagnose it live on H100">+ New window</button>
           <button class="btn" type="button" id="live-truth-toggle" aria-pressed="true" title="Show or hide ground-truth labels on Replay">Truth: Shown</button>
           <button class="btn" type="button" id="live-open-player" title="Open this window in the 6-step walkthrough with What-If controls">Walkthrough ›</button>
           <button class="btn" type="button" id="live-prev" title="Previous window (←)">Prev</button>
@@ -144,6 +145,50 @@
     <h3>How this replay is checked</h3>
     <dl class="facts" id="integrity-facts"></dl>
     <div class="row"><button class="btn" type="button" id="integrity-close">Close</button></div>
+  </div>
+</dialog>
+
+<dialog id="custom-dlg" class="io-dlg">
+  <div class="dlg">
+    <div class="io-head">
+      <div><h3>New custom window (Live H100)</h3><p>Enter any observable sensor readings and run all 4 isolated specialists + the logistic arbiter live on the H100.</p></div>
+      <button class="x" type="button" id="custom-close">Close</button>
+    </div>
+    <div class="filters" id="custom-presets"></div>
+    <div class="custom-grid">
+      <fieldset class="cbox">
+        <legend>Watchdog &amp; witnesses</legend>
+        <label>Packets received <input type="number" id="cw-recv" min="0" max="500" value="100"></label>
+        <label>Packets forwarded <input type="number" id="cw-fwd" min="0" max="500" value="45"></label>
+        <label>Other watchdogs (0–5) <input type="number" id="cw-nb" min="0" max="5" value="3"></label>
+        <label>Recent watchdogs <input type="number" id="cw-nbf" min="0" max="5" value="3"></label>
+        <label>Watchdogs' seen loss (%) <input type="number" id="cw-nbl" min="0" max="100" value="55"></label>
+      </fieldset>
+      <fieldset class="cbox">
+        <legend>Radio signal (RSSI dBm) <label class="cmiss"><input type="checkbox" id="cw-link-miss"> hide</label></legend>
+        <label>Signal into vehicle <input type="number" id="cw-ru" min="-120" max="-30" value="-62"></label>
+        <label>Signal out of vehicle <input type="number" id="cw-rd" min="-120" max="-30" value="-64"></label>
+        <label>Watchdog signal <input type="number" id="cw-rw" min="-120" max="-30" value="-63"></label>
+      </fieldset>
+      <fieldset class="cbox">
+        <legend>Queue &amp; delay <label class="cmiss"><input type="checkbox" id="cw-cong-miss"> hide</label></legend>
+        <label>Claimed queue full (%) <input type="number" id="cw-q" min="0" max="100" value="15"></label>
+        <label>Claimed queue drops (%) <input type="number" id="cw-qd" min="0" max="100" value="2"></label>
+        <label>Forwarding delay (ms) <input type="number" id="cw-del" min="0" max="2000" value="35"></label>
+      </fieldset>
+      <fieldset class="cbox">
+        <legend>Movement <label class="cmiss"><input type="checkbox" id="cw-mob-miss"> hide</label></legend>
+        <label>Advertised speed (km/h) <input type="number" id="cw-spd" min="0" max="180" value="45"></label>
+        <label>Heading change (°) <input type="number" id="cw-hdg" min="0" max="360" value="12"></label>
+        <label>Route changes seen <input type="number" id="cw-rc" min="0" max="20" value="0"></label>
+      </fieldset>
+    </div>
+    <p class="io-note" id="custom-note"></p>
+    <div class="row">
+      <button class="btn primary" type="button" id="custom-run">Diagnose live on H100 (~0.3 s)</button>
+      <button class="btn" type="button" id="custom-from-cur">Copy current window</button>
+      <button class="btn" type="button" id="custom-cancel">Cancel</button>
+    </div>
   </div>
 </dialog>
 
