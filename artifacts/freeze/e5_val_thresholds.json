@@ -1,0 +1,23 @@
+{
+ "seed_41": {
+  "t_mal": 0.39,
+  "macro_f1": 0.8715,
+  "far": 0.01324,
+  "mal_rec": 0.83886,
+  "cap_unmet": false
+ },
+ "seed_42": {
+  "t_mal": 0.42,
+  "macro_f1": 0.8851,
+  "far": 0.01471,
+  "mal_rec": 0.85545,
+  "cap_unmet": false
+ },
+ "seed_43": {
+  "t_mal": 0.43,
+  "macro_f1": 0.8675,
+  "far": 0.00735,
+  "mal_rec": 0.81991,
+  "cap_unmet": false
+ }
+}

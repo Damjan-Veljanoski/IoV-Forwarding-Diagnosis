@@ -1,0 +1,114 @@
+{
+ "schema": "t13_freeze_record_v1",
+ "status": "frozen",
+ "created_utc": "2026-11-26T14:52:52Z",
+ "git_commit": "6c00424d148b10d465a0bdb33cca253e9898a20e",
+ "seed": 42,
+ "is_primary_seed": false,
+ "allowed_splits": [
+  "relay_test",
+  "easy_test",
+  "hard_stress_test",
+  "case_heldout_test"
+ ],
+ "frozen_candidate_manifest_sha256": "6721ad5d86ba8cecb2d1d63baa6e798d1abf470261b537778a4425dbdab11011",
+ "selected_thresholds_relay_validation_sha256": "52ae1d5d584010ccfc8617785faa7dcc9b343b48bcd80689de20b27a7a334337",
+ "val_pass2_report_sha256": "952652b5dca6bdc8d49edf83ecb44072a441aba52e0d7c73b6c1b30eb5be3656",
+ "fixed_thresholds": {
+  "split": "relay_validation",
+  "B1_threshold_cutoff": 0.73,
+  "systems": {
+   "T41_MA_R1": {
+    "t_mal": 0.41,
+    "macro_f1": 0.939,
+    "far": 0.01912,
+    "mal_rec": 0.93128,
+    "cap_unmet": false
+   },
+   "T41_B3_recalibrated": {
+    "t_mal": 0.49,
+    "macro_f1": 0.9308,
+    "far": 0.02647,
+    "mal_rec": 0.93128,
+    "cap_unmet": false
+   },
+   "T41_B3_raw": {
+    "t_mal": 0.53,
+    "macro_f1": 0.9311,
+    "far": 0.03088,
+    "mal_rec": 0.93602,
+    "cap_unmet": false
+   },
+   "B2_RF_142": {
+    "t_mal": 0.43,
+    "macro_f1": 0.9227,
+    "far": 0.025,
+    "mal_rec": 0.92417,
+    "cap_unmet": false
+   },
+   "B2_RF_summary_matched_142": {
+    "t_mal": 0.46,
+    "macro_f1": 0.9222,
+    "far": 0.03529,
+    "mal_rec": 0.9218,
+    "cap_unmet": false
+   },
+   "B2_RF_strong_142": {
+    "t_mal": 0.4,
+    "macro_f1": 0.9154,
+    "far": 0.02794,
+    "mal_rec": 0.91706,
+    "cap_unmet": false
+   },
+   "B2_RF_177": {
+    "t_mal": 0.46,
+    "macro_f1": 0.9254,
+    "far": 0.02059,
+    "mal_rec": 0.90995,
+    "cap_unmet": false
+   },
+   "B2_RF_summary_matched_177": {
+    "t_mal": 0.35,
+    "macro_f1": 0.9258,
+    "far": 0.03382,
+    "mal_rec": 0.9455,
+    "cap_unmet": false
+   },
+   "B2_RF_strong_177": {
+    "t_mal": 0.44,
+    "macro_f1": 0.9223,
+    "far": 0.02941,
+    "mal_rec": 0.9218,
+    "cap_unmet": false
+   },
+   "E3_drop_link": {
+    "t_mal": 0.53,
+    "macro_f1": 0.9267,
+    "far": 0.01765,
+    "mal_rec": 0.88389,
+    "cap_unmet": false
+   },
+   "E3_drop_congestion": {
+    "t_mal": 0.47,
+    "macro_f1": 0.8163,
+    "far": 0.04265,
+    "mal_rec": 0.82938,
+    "cap_unmet": false
+   },
+   "E3_drop_mobility": {
+    "t_mal": 0.54,
+    "macro_f1": 0.9139,
+    "far": 0.00882,
+    "mal_rec": 0.88152,
+    "cap_unmet": false
+   },
+   "E3_drop_witness": {
+    "t_mal": 0.45,
+    "macro_f1": 0.9286,
+    "far": 0.02941,
+    "mal_rec": 0.92891,
+    "cap_unmet": false
+   }
+  }
+ }
+}

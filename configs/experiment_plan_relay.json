@@ -1,6 +1,7 @@
 {
  "version": 1,
- "status": "development_candidate_not_frozen",
+ "status": "frozen",
+ "t13_freeze_manifest": "artifacts/freeze/t13_freeze_manifest.json",
  "core_experiments": [
   "E1",
   "E4"

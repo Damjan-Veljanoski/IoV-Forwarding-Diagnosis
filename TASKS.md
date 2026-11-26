@@ -16,10 +16,10 @@ Status values: **Ready**, **Active**, **Waiting** (a required artifact or check 
 | T10 | Operator | Done | T05, T06, T09, T11 | Five-method matched batch runner with resume, failure accounting, verifier-off and shared first round, and separate scoring; mock unit tests pass. Live acceptance: pilot v2 on relay_train, 90/90 terminal predictions, 0 failures (run T10-20261117T084639578317Z). |
 | T11 | Operator | Done | T04 | B2 random forest pipeline and declared-configuration search; unit tests pass. Fit and selection pending relay_validation. |
 | T12 | Operator | Done | T10, T24 | Measure timing on at least ten fixed relay_train cases per LLM method and forecast validation and test compute. Evidence: pilot v2 (30 windows per LLM method), artifacts/dev/pilot_v2/forecast.json: 38.4 GPU hours for full partitions with a 25% allowance. |
-| T13 | Operator | Waiting | T12, T25, T26, T27, T28 | Complete readiness, prepare protocols and case manifests, and freeze the configuration. |
-| T14 | Operator | Waiting | T13 | Run E1/E4 on relay_test under the frozen protocol. |
-| T15 | Operator | Waiting | T13 | Run the three challenge sets under the frozen protocol and report each separately. |
-| T16 | Operator | Waiting | T13 | Define, freeze and run any extensions (E2, E3, E5, E6 with debate-off, E7). |
+| T13 | Operator | Done | T12, T25, T26, T27, T28 | Complete readiness, prepare protocols and case manifests, and freeze the configuration. Evidence (26 Nov): committed `artifacts/freeze/{t13_freeze_manifest.json, freeze_seed_41.json, freeze_seed_42.json, freeze_seed_43.json, e5_val_thresholds.json}`, `configs/scenarios_s1_s6.json`, `configs/experiment_plan_relay.json` (`status=frozen`), `scripts/{t41_e2_masking.py, t41_e5_e8_verdict.py, t41_make_freeze.py, slurm_t41_frozen_test_suite.sh}`; verified all 6 archive split SHA-256 hashes locally and on H100 cluster (`ARCHIVE_ALL_6_SPLITS_SHA_VERIFIED_OK`); 8/8 `test_t41_pipeline.py` tests pass; PROJECT_LOG 26 Nov T13. |
+| T14 | Operator | Active | T13 | Run E1/E4 on relay_test under the frozen protocol. |
+| T15 | Operator | Active | T13 | Run the three challenge sets under the frozen protocol and report each separately. |
+| T16 | Operator | Active | T13 | Define, freeze and run any extensions (E2, E3, E5, E6 with debate-off, E7). |
 | T17 | Operator | Waiting | T14, T15 | Produce metric tables with denominators, variation, timing, wrongful ledger loss and scenario breakdowns; select three illustrative cases. |
 | T18 | Operator | Waiting | T17 | Reproducibility package: exact commands, versions, hardware records and limitations; reproduce one table from a fresh checkout. |
 | T19 | Operator | Waiting | T14 | Demo and replay of the full pipeline, including uncertain and failure behaviour. |
