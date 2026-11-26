@@ -62,8 +62,9 @@ def compute_e5_val_thresholds(val_infer_roots):
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--val-infer-root", type=Path, default=None, help="Optional root containing seed_{41,42,43}/eval_relay_validation/infer for E5 threshold selection")
+    ap.add_argument("--val-infer-root", type=Path, default=None, help="Root containing seed_{41,42,43}/eval_relay_validation/infer for E5 threshold selection")
     ap.add_argument("--e5-thresholds-json", type=Path, default=None, help="Precomputed E5 val thresholds JSON (if val infer probs live on cluster)")
+    ap.add_argument("--compute-e5-only-out", type=Path, default=None, help="If set, verify archive member hashes + write E5 relay_validation thresholds JSON and exit")
     args = ap.parse_args()
 
     audit = json.loads(AUDIT_PATH.read_text(encoding="utf-8"))
@@ -81,6 +82,18 @@ def main():
                 "sha256": sha,
                 "ordered_sample_ids_sha256": info["ordered_sample_ids_sha256"],
             }
+
+    if args.compute_e5_only_out is not None:
+        assert args.val_infer_root is not None
+        e5_val_thr = compute_e5_val_thresholds({
+            sd: args.val_infer_root / f"seed_{sd}" / "eval_relay_validation" / "infer"
+            for sd in (41, 42, 43)
+        })
+        args.compute_e5_only_out.parent.mkdir(parents=True, exist_ok=True)
+        args.compute_e5_only_out.write_text(json.dumps(e5_val_thr, indent=1) + "\n", encoding="utf-8")
+        print("ARCHIVE_ALL_6_SPLITS_SHA_VERIFIED_OK")
+        print("E5_VAL_THRESHOLDS:", json.dumps(e5_val_thr))
+        return
 
     code_files = [
         "configs/evidence_contract.json",

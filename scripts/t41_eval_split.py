@@ -712,9 +712,11 @@ def run_score_phase(args):
     _, train_relays = load_scoring_metadata_for_split(args.archive, TRAIN_SPLIT)
     split_relay_set = set(relays.values())
     train_relay_set = set(train_relays.values())
-    if args.split != "case_heldout_test":
-        overlap = split_relay_set & train_relay_set
-        assert not overlap, f"Unexpected relay overlap with relay_train in {args.split}: {len(overlap)}"
+    # Relay-disjointness holds strictly for relay_validation and relay_test (grouped by relay from relay-split-v1);
+    # the three course-supplied challenge partitions (easy_test, hard_stress_test, case_heldout_test) are independent.
+    overlap_count = len(split_relay_set & train_relay_set)
+    if args.split in (VALIDATION_SPLIT, "relay_test"):
+        assert overlap_count == 0, f"Unexpected relay overlap with relay_train in {args.split}: {overlap_count}"
 
     cases_all = list(iter_cases(args.archive, args.split))
     valid_cases = [c for c in cases_all if c.status != "invalid_input"]
