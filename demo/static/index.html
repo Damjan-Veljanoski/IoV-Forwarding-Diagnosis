@@ -30,12 +30,11 @@
     <div class="live-main">
       <div class="live-head">
         <div>
-          <span class="eyebrow">Window replay · frozen test run</span>
+          <span class="eyebrow" id="live-eyebrow">Window replay · frozen test run</span>
           <h2 id="live-title">Vehicle replay</h2>
         </div>
         <div class="live-controls">
           <span class="clock-wrap"><span class="clock-lab">Window</span><span class="clock num" id="live-pos">1 / —</span></span>
-          <button class="btn live-h100-btn" type="button" id="live-replay-infer-btn" title="Run Qwen3.5-9B + 4 LoRA adapters live on H100 and compare against frozen run">Run Live on H100</button>
           <button class="btn" type="button" id="live-truth-toggle" aria-pressed="true" title="Show or hide ground-truth labels on Replay">Truth: Shown</button>
           <button class="btn" type="button" id="live-open-player" title="Open this window in the 6-step walkthrough with What-If controls">Walkthrough ›</button>
           <button class="btn" type="button" id="live-prev" title="Previous window (←)">Prev</button>

@@ -42,7 +42,8 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const S = { status: null, stories: null, view: "live", id: null, story: null, detail: null, scene: 0, revealed: false,
   mask: 0, drop: "", arbiter: "learned", list: [], filter: "all", scen: "", timers: [],
   liveH100: { configured: false, connected: false, health: null, error: null },
-  live: { ids: [], i: 0, current: null, timers: [], next: null, showTruth: true, revealThis: false } };
+  liveMode: false,
+  live: { ids: [], i: 0, current: null, timers: [], next: null, showTruth: true, revealThis: false, reqSeq: 0 } };
 let playerRoad = null, liveRoad = null;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -128,7 +129,7 @@ async function switchSplit(split) {
   });
   S.stories = await api("/api/stories");
   S.list = [];
-  S.live = { ids: [], i: 0, current: null, timers: [], next: null, started: false, showTruth: S.live.showTruth, revealThis: false };
+  S.live = { ids: [], i: 0, current: null, timers: [], next: null, started: false, showTruth: S.live.showTruth, revealThis: false, reqSeq: (S.live.reqSeq || 0) + 1 };
   renderSplitSwitcher();
   renderIntegrity();
   renderStories();
@@ -140,29 +141,104 @@ async function switchSplit(split) {
 
 /* ================================================================ live H100 status & inference */
 async function probeLiveH100() {
+  const wasConnected = Boolean(S.liveH100 && S.liveH100.connected);
   try {
     S.liveH100 = await api("/api/live_status");
   } catch (e) {
     S.liveH100 = { configured: false, connected: false, health: null, error: e.message };
   }
+  if (S.liveH100.connected && !wasConnected) {
+    S.liveMode = true;
+  } else if (!S.liveH100.connected) {
+    S.liveMode = false;
+  }
   renderLiveH100Chip();
+  syncLiveEyebrow();
+  if (S.liveMode && S.view === "live" && S.live.current && !S.live.current.d.liveMeta) {
+    showLive();
+  }
+}
+
+function setLiveMode(on) {
+  if (on && !S.liveH100.connected) {
+    openLiveH100StatusDialog();
+    return;
+  }
+  S.liveMode = Boolean(on);
+  renderLiveH100Chip();
+  syncLiveEyebrow();
+  if (S.view === "live" && S.live.started) showLive();
+  else if (S.view === "player" && S.detail) fetchDetail();
+}
+
+function syncLiveEyebrow() {
+  const eb = $("live-eyebrow");
+  if (!eb) return;
+  if (S.liveMode && S.liveH100.connected) {
+    const gpu = (S.liveH100.health && S.liveH100.health.gpu) || "H100 GPU";
+    eb.innerHTML = `<span class="live-dot"></span>Live GPU inference · Qwen3.5-9B + 4 LoRA adapters (${esc(gpu)})`;
+  } else {
+    eb.textContent = "Window replay · frozen test run";
+  }
 }
 
 function renderLiveH100Chip() {
   const lh = S.liveH100;
   const host = $("live-h100-chip");
-  const cls = lh.connected ? "ok" : "plain";
-  const label = lh.connected ? `Live H100` : `Offline replay`;
-  host.innerHTML = `<button class="chip ${cls}" type="button" id="live-h100-status-btn" title="${esc(lh.connected ? "1-GPU Slurm H100 server connected" : "Running offline frozen replay (click for H100 live setup)")}"><span class="dot"></span>${esc(label)}</button>`;
-  $("live-h100-status-btn").addEventListener("click", openLiveH100StatusDialog);
-  for (const id of ["live-infer-btn", "live-replay-infer-btn"]) {
-    const btn = $(id);
-    if (!btn) continue;
+  if (lh.connected) {
+    const gpu = (lh.health && lh.health.gpu) || "H100";
+    host.innerHTML = `<div class="mode-pill" role="group" aria-label="Inference mode">
+      <button type="button" id="mode-offline-btn" aria-pressed="${!S.liveMode}" title="Replay frozen test outputs locally on CPU">Offline replay</button>
+      <button type="button" id="mode-live-btn" class="live-on" aria-pressed="${S.liveMode}" title="Run Qwen3.5-9B + 4 LoRA adapters live on ${esc(gpu)}"><span class="live-dot"></span>Live H100</button>
+    </div>`;
+    $("mode-offline-btn").addEventListener("click", () => setLiveMode(false));
+    $("mode-live-btn").addEventListener("click", () => setLiveMode(true));
+  } else {
+    host.innerHTML = `<button class="chip plain" type="button" id="live-h100-status-btn" title="Running offline frozen replay (click for H100 live setup)"><span class="dot"></span>Offline replay</button>`;
+    $("live-h100-status-btn").addEventListener("click", openLiveH100StatusDialog);
+  }
+  const btn = $("live-infer-btn");
+  if (btn) {
     btn.disabled = !lh.connected;
+    btn.textContent = S.liveMode ? "Re-run Live on H100" : "Run Live on H100";
     btn.title = lh.connected
-      ? "Run Qwen3.5-9B + 4 LoRA adapters live on H100 and compare against frozen run"
+      ? "Run Qwen3.5-9B + LoRA adapters live on H100 (~0.4s) and update this window"
       : "Live H100 server not connected (click 'Offline replay' in the top bar for tunnel command)";
   }
+}
+
+function applyLiveOverlay(d, res) {
+  for (const r of d.roles) {
+    const t = res.tasks[r.role];
+    if (!t) continue;
+    r.p6 = t.probs;
+    r.p3 = t.p3;
+    r.top_code = Object.entries(t.probs).sort((a, b) => b[1] - a[1])[0][0];
+    r.io.class_probs = t.probs;
+    r.io.live = true;
+    r.live_max_dp = t.max_abs_dp_vs_frozen;
+  }
+  if (res.tasks.single_agent && d.single_agent) {
+    const st = res.tasks.single_agent;
+    d.single_agent.p6 = st.probs;
+    d.single_agent.p3 = st.p3;
+    d.single_agent.io.class_probs = st.probs;
+    d.single_agent.io.live = true;
+  }
+  if (res.arbiter) {
+    d.arbiter.p3 = res.arbiter.p3_live;
+    if (d.arbiter.mode === "learned" && !d.arbiter.dropped_role) {
+      d.arbiter.final_pred = res.arbiter.live_pred;
+      d.arbiter.learned_pred = res.arbiter.live_pred;
+    }
+  }
+  d.liveMeta = {
+    gpu: res.gpu,
+    elapsed_s: res.elapsed_s,
+    matches_frozen: res.reproduction_check.matches_frozen,
+    decision_matches: res.reproduction_check.decision_matches_frozen,
+    max_abs_dp_arbiter: res.reproduction_check.max_abs_dp_arbiter,
+  };
 }
 
 function openLiveH100StatusDialog() {
@@ -176,7 +252,7 @@ function openLiveH100StatusDialog() {
       <dl class="facts">
         <dt>Manifest matches bundle</dt><dd>${lh.manifest_matches_bundle ? "✓ Exact SHA-256 match" : "✗ Manifest differs"}</dd>
         <dt>Adapters resident</dt><dd>${esc((h.tasks || []).join(", "))}</dd>
-        <dt>How to use</dt><dd>Open any window in Stories, Live, or Explore and click <b>Run Live on H100</b> to run fresh neural inference + live 1e-6 citation checking and verify it reproduces the frozen run.</dd>
+        <dt>How to use</dt><dd>Toggle <b>Live H100</b> in the top bar to run every Replay window live on the GPU (~0.3s), or click <b>Generate live on H100</b> inside any specialist's Output tab for live citation verification.</dd>
       </dl>`;
   } else {
     $("live-h100-body").innerHTML = `
@@ -191,45 +267,27 @@ function openLiveH100StatusDialog() {
   $("live-h100-dlg").showModal();
 }
 
-async function runLiveOnWindow(d, mask = 0) {
-  if (!d) return;
-  const cid = d.case_id;
-  const sp = S.status && S.status.split ? S.status.split : undefined;
-  $("live-h100-title").textContent = `Live H100 Inference · ${cid}`;
-  $("live-h100-sub").textContent = `Running Qwen/Qwen3.5-9B + 5 frozen LoRA adapters on H100 (mask ${mask}%) ...`;
-  $("live-h100-body").innerHTML = `<div class="repro-banner info">Running 4 isolated specialists + single agent live on H100 and verifying fresh 1e-6 citations ...</div>`;
-  $("live-h100-dlg").showModal();
+async function runLiveInPlayer() {
+  if (!S.detail || !S.liveH100.connected) return;
+  const btn = $("live-infer-btn");
+  const prevTxt = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Running on H100…";
   try {
     const res = await api("/api/live_infer", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ case_id: cid, mask, split: sp, generate: true }),
+      body: JSON.stringify({ case_id: S.detail.case_id, mask: S.mask, split: S.status && S.status.split, generate: false }),
     });
-    const rc = res.reproduction_check, arb = res.arbiter;
-    const bannerCls = rc.matches_frozen ? "ok" : "bad";
-    const bannerTxt = rc.matches_frozen
-      ? `✓ Live H100 output matches frozen run! (verdict: ${arb.live_verdict}, arbiter max |Δp| = ${rc.max_abs_dp_arbiter.toExponential(2)}, specialists max |Δp| = ${rc.max_abs_dp_specialists.toExponential(2)}, ${res.elapsed_s}s on ${res.gpu})`
-      : `✗ Live output differed from frozen run (live=${arb.live_verdict} vs frozen=${arb.frozen_verdict}, arbiter max |Δp| = ${rc.max_abs_dp_arbiter.toExponential(2)})`;
-    const roleCards = [...ROLES, "single_agent"].map((r) => {
-      const t = res.tasks[r];
-      const c = t.citations;
-      const label = r === "single_agent" ? "Single AI agent" : `${ROLE[r].name} specialist`;
-      const citesHtml = c && c.citations.length
-        ? `<table><tr><th></th><th>Cited field</th><th>Value</th></tr>${c.citations.map((x) => `<tr><td>${x.verified ? "✓" : "✗"}</td><td>${esc(x.name || x.field)}</td><td class="num"><code>${esc(x.value)}</code></td></tr>`).join("")}</table>`
-        : `<p class="io-note">${c && !c.valid_json ? "Invalid/truncated JSON" : "No citations parsed"}</p>`;
-      const rawHtml = c && c.raw_text
-        ? `<details><summary>Raw live generated text (${c.completion_tokens || 0} tokens)</summary><pre class="io-pre">${esc(c.raw_text)}</pre></details>`
-        : "";
-      return `<h4>${esc(label)} · max |Δp| vs frozen = ${t.max_abs_dp_vs_frozen.toExponential(2)} · P(H/U/A) = ${t.p3.map((x) => pct(x)).join(" / ")}</h4>${citesHtml}${rawHtml}`;
-    }).join("");
-    $("live-h100-sub").textContent = `Completed live in ${res.elapsed_s}s on ${res.gpu} · fresh 1e-6 citations verified locally on CPU`;
-    $("live-h100-body").innerHTML = `<div class="repro-banner ${bannerCls}">${esc(bannerTxt)}</div>
-      <dl class="facts">
-        <dt>Arbiter P(H/U/A) live</dt><dd class="num">${arb.p3_live.map((x) => (100 * x).toFixed(2) + "%").join(" / ")}</dd>
-        <dt>Arbiter P(H/U/A) frozen</dt><dd class="num">${arb.p3_frozen.map((x) => (100 * x).toFixed(2) + "%").join(" / ")}</dd>
-      </dl>${roleCards}`;
+    applyLiveOverlay(S.detail, res);
+    renderScene();
+    btn.textContent = `✓ Live ${res.elapsed_s.toFixed(2)}s`;
+    setTimeout(() => { btn.textContent = S.liveMode ? "Re-run Live on H100" : "Run Live on H100"; }, 2500);
   } catch (e) {
-    $("live-h100-body").innerHTML = `<div class="repro-banner bad">Live H100 inference failed: ${esc(e.message)}</div>`;
+    btn.textContent = prevTxt;
+    openLiveH100StatusDialog();
+  } finally {
+    btn.disabled = !S.liveH100.connected;
   }
 }
 
@@ -577,7 +635,7 @@ async function fetchLive(i) {
   return api(`/api/case?id=${encodeURIComponent(id)}&mask=0${sp}`);
 }
 
-/* Replay one recorded window on screen, then wait for Next/Prev. */
+/* Replay one recorded window on screen (live on H100 when Live mode is active). */
 async function showLive() {
   clearLive();
   const n = S.live.ids.length;
@@ -585,18 +643,46 @@ async function showLive() {
   const myI = ((S.live.i % n) + n) % n;
   S.live.i = myI;
   S.live.revealThis = false;
+  const seq = (S.live.reqSeq = (S.live.reqSeq || 0) + 1);
   const sp = S.status && S.status.split;
   let d;
   try { d = (S.live.next && S.live.next.i === myI && S.live.next.sp === sp ? await S.live.next.p : null) || await fetchLive(myI); }
   catch (e) { $("live-now").innerHTML = `<p class="footnote">${esc(e.message)}</p>`; return; }
-  if (!d || myI !== S.live.i || (S.status && S.status.split !== sp)) return;
+  if (!d || seq !== S.live.reqSeq || (S.status && S.status.split !== sp)) return;
   const nextI = (myI + 1) % n;
   S.live.next = { i: nextI, sp, p: fetchLive(nextI).catch(() => null) };
   S.live.current = { i: myI, d };
   $("live-pos").textContent = `${myI + 1} / ${n.toLocaleString()}`;
   $("live-title").textContent = `Vehicle ${d.relay} · ${d.case_id}`;
   liveRoad.setWindow(d.schematic, th());
-  renderLiveNow(d);
+  syncLiveEyebrow();
+
+  if (S.liveMode && S.liveH100.connected) {
+    renderLiveNow(d, true);
+    try {
+      const liveRes = await api("/api/live_infer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ case_id: d.case_id, mask: 0, split: sp, generate: false, tasks: ROLES }),
+      });
+      if (seq !== S.live.reqSeq) return;
+      applyLiveOverlay(d, liveRes);
+      renderLiveNow(d, false);
+      liveLater(40, () => ROLES.forEach(fillRow));
+      liveLater(160, fillCombine);
+      liveLater(340, finishLive);
+    } catch (e) {
+      if (seq !== S.live.reqSeq) return;
+      d.liveError = e.message;
+      renderLiveNow(d, false);
+      d.roles.forEach((r, k) => liveLater(140 + k * 120, () => fillRow(r.role)));
+      liveLater(580, fillCombine);
+      liveLater(880, finishLive);
+    }
+    return;
+  }
+
+  renderLiveNow(d, false);
   d.roles.forEach((r, k) => liveLater(140 + k * 120, () => fillRow(r.role)));
   liveLater(580, fillCombine);
   liveLater(880, finishLive);
@@ -636,7 +722,17 @@ function finishLive() {
   const bar = document.querySelector(".now-status");
   if (bar) bar.classList.add("done");
   const st = $("live-status");
-  if (st) st.textContent = `Diagnosed ${cur.d.case_id} · measured H100 forward time 0.19 s`;
+  if (st) {
+    const lm = cur.d.liveMeta;
+    if (lm) {
+      const mTxt = lm.decision_matches ? "matches frozen verdict" : "differs from frozen verdict";
+      st.textContent = `Live on ${lm.gpu} in ${lm.elapsed_s.toFixed(2)} s · ${mTxt} (max |Δp| ${lm.max_abs_dp_arbiter.toFixed(3)})`;
+    } else if (cur.d.liveError) {
+      st.textContent = `Live H100 unavailable (${cur.d.liveError}) · showing frozen replay`;
+    } else {
+      st.textContent = `Diagnosed ${cur.d.case_id} · measured H100 forward time 0.19 s`;
+    }
+  }
 }
 
 function nextLive() {
@@ -677,12 +773,14 @@ function refreshLiveTruthBox() {
   if (btn) btn.addEventListener("click", () => { S.live.revealThis = true; refreshLiveTruthBox(); });
 }
 
-function renderLiveNow(d) {
+function renderLiveNow(d, awaitingGpu = false) {
   const a = d.arbiter, pm = a.p3[2], v = VERDICT[CLASS[a.final_pred]];
   let why;
   if (a.final_pred === 2) why = `Combined attack probability (${pct(pm, 1)}) clears the ${pct(a.t_mal)} bar and is highest → accuses.`;
   else if (pm >= a.t_mal) why = `Attack (${pct(pm, 1)}) passes the bar, but another outcome is higher → does not accuse.`;
   else why = `Attack (${pct(pm, 1)}) is below the ${pct(a.t_mal)} bar → picks likelier of honest (${pct(a.p3[0])}) and unsure (${pct(a.p3[1])}).`;
+  const gpuName = (S.liveH100.health && S.liveH100.health.gpu) || "H100 GPU";
+  const statusMsg = awaitingGpu ? `Running 4 specialists live on ${gpuName}…` : `Replaying window ${d.case_id}`;
   const rows = d.roles.map((r) => {
     const code = CODE[r.top_code];
     return `<div class="lrow" data-role="${r.role}"><span class="icon sm">${ICON[r.role]}</span><span class="lname">${esc(ROLE[r.role].name)}</span>
@@ -691,7 +789,7 @@ function renderLiveNow(d) {
       <button class="io-chip sm" type="button" data-io="${r.role}" data-src="live" data-tab="output">Input &amp; output<span>›</span></button></div>`;
   }).join("");
   $("live-now").innerHTML = `<div class="now-left">
-      <div class="now-status"><span class="spinner" aria-hidden="true"></span><span class="check-ok" aria-hidden="true">✓</span><span id="live-status">Replaying window ${esc(d.case_id)}</span></div>
+      <div class="now-status"><span class="spinner" aria-hidden="true"></span><span class="check-ok" aria-hidden="true">✓</span><span id="live-status">${esc(statusMsg)}</span></div>
       <div class="legend"><span>4 isolated specialists:</span><span><i class="sw h"></i>honest</span><span><i class="sw u"></i>not enough evidence</span><span><i class="sw a"></i>attack</span></div>
       <div class="lrows">${rows}</div>
     </div>
@@ -779,17 +877,61 @@ function renderIO(tab) {
   } else {
     const rows = Object.entries(io.class_probs).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
       `<tr><td><code>${k}</code></td><td>${esc(CODE_FULL[k])}</td><td class="io-bar"><span style="width:${100 * v}%"></span></td><td class="num">${(100 * v).toFixed(1)}%</td></tr>`).join("");
-    const g = io.generation;
+    const g = io.liveGeneration || io.generation;
+    const lc = io.liveCitations;
+    const liveTag = io.live ? ' <span class="live-badge"><span class="live-dot"></span>Live H100</span>' : "";
+    const genBar = S.liveH100.connected
+      ? `<div class="io-gen-bar"><span class="io-note">${io.liveGeneration ? `Generated live on H100 (${io.liveGenSec}s) · ${lc && lc.all_verified ? "all citations verified to 1e-6" : "checked to 1e-6"}` : "Want to see live greedy text + 1e-6 citation checking for this specialist?"}</span><button class="btn live-h100-btn" type="button" id="io-live-gen-btn">${io.liveGeneration ? "Re-generate live (~6 s)" : "Generate live on H100 (~6 s)"}</button></div>`
+      : "";
+    const citeHtml = lc && lc.citations && lc.citations.length
+      ? `<h4>Live 1e-6 citation verification</h4><table class="cite-list"><tr><th></th><th>Cited field</th><th>Value</th></tr>${lc.citations.map((x) => `<tr><td class="${x.verified ? "c-honest" : "c-attack"}"><b>${x.verified ? "✓" : "✗"}</b></td><td>${esc(x.name || x.field)}</td><td class="num"><code>${esc(x.value)}</code></td></tr>`).join("")}</table>`
+      : "";
     h = `<p class="io-sum">The decision uses the model's probability for each possible <b>first token</b> (the class letter). The generated text after it carries the citations the checker verifies.</p>
-      <h4>First-token probabilities (used for the decision)</h4>
+      <h4>First-token probabilities (used for the decision)${liveTag}</h4>
       <table class="io-table"><tr><th>Token</th><th>Meaning</th><th></th><th>Probability</th></tr>${rows}</table>
       <h4>Generated text (greedy decoding, up to 300 tokens)</h4>
+      ${genBar}
       ${g ? `<pre class="io-pre">${esc(g.raw_text)}</pre>
-        <p class="io-note">${g.truncated ? "Cut off at the token limit. " : ""}${g.valid_json ? "" : "The text after the first line is not valid JSON, so it counts as a failure. "}${g.completion_tokens ? `${g.completion_tokens} tokens generated.` : ""}</p>`
-        : `<p class="io-note">${d.mask ? "Text was only generated for the full evidence, not for masked what-ifs." : "Text was generated and recorded only for the 60-window citation sample; this window is not in it. The first-token probabilities above exist for every window."}</p>`}`;
+        <p class="io-note">${g.truncated ? "Cut off at the token limit. " : ""}${g.valid_json ? "" : "The text after the first line is not valid JSON, so it counts as a failure. "}${g.completion_tokens ? `${g.completion_tokens} tokens generated.` : ""}</p>${citeHtml}`
+        : `<p class="io-note">${d.mask ? "Text was only recorded for the full evidence." : "Text was only pre-recorded for the 60-window citation sample. First-token probabilities above exist for every window."}</p>`}`;
   }
   $("io-body").innerHTML = h;
   $("io-body").scrollTop = 0;
+  const genBtn = $("io-live-gen-btn");
+  if (genBtn) genBtn.addEventListener("click", generateLiveForIO);
+}
+
+async function generateLiveForIO() {
+  if (!ioCtx || !S.liveH100.connected) return;
+  const { io, task, d } = ioCtx;
+  const btn = $("io-live-gen-btn");
+  if (btn) { btn.disabled = true; btn.textContent = "Generating on H100…"; }
+  try {
+    const res = await api("/api/live_infer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ case_id: d.case_id, mask: d.mask || 0, split: S.status && S.status.split, generate: true, tasks: [task] }),
+    });
+    const t = res.tasks[task];
+    if (t) {
+      io.class_probs = t.probs;
+      io.live = true;
+      if (t.citations) {
+        io.liveGeneration = {
+          raw_text: t.citations.raw_text,
+          first_line: t.citations.first_line,
+          valid_json: t.citations.valid_json,
+          truncated: t.citations.truncated,
+          completion_tokens: t.citations.completion_tokens,
+        };
+        io.liveCitations = t.citations;
+        io.liveGenSec = res.elapsed_s.toFixed(1);
+      }
+    }
+    renderIO("output");
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = `Error: ${e.message}`; }
+  }
 }
 
 /* ================================================================ drawer (the raw data) */
@@ -909,8 +1051,7 @@ async function init() {
   $("theme-toggle").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   $("split-select").addEventListener("change", (e) => switchSplit(e.target.value));
 
-  $("live-infer-btn").addEventListener("click", () => runLiveOnWindow(S.detail, S.mask));
-  $("live-replay-infer-btn").addEventListener("click", () => runLiveOnWindow(S.live.current && S.live.current.d, 0));
+  $("live-infer-btn").addEventListener("click", runLiveInPlayer);
   $("live-h100-close").addEventListener("click", () => $("live-h100-dlg").close());
   $("live-h100-ok").addEventListener("click", () => $("live-h100-dlg").close());
   $("live-h100-recheck").addEventListener("click", async () => { await probeLiveH100(); openLiveH100StatusDialog(); });

@@ -125,7 +125,7 @@ class DemoAppState:
         except (URLError, TimeoutError, OSError, ValueError) as err:
             return {"configured": True, "connected": False, "health": None, "error": str(err)}
 
-    def live_infer(self, case_id, mask=0, generate=True, split=None):
+    def live_infer(self, case_id, mask=0, generate=False, split=None, tasks=None):
         if not self.live_url:
             raise ValueError("Live H100 server URL is not configured (pass --live-url http://127.0.0.1:8001)")
         eng = self.engines[split] if split else self.engine
@@ -134,15 +134,23 @@ class DemoAppState:
         if mask not in eng.bundle.masks:
             raise ValueError(f"Mask level {mask}% not available in this bundle")
 
+        all_tasks = (*ROLES, "single_agent")
+        req_tasks = tuple(tasks) if tasks else all_tasks
+        for t in req_tasks:
+            if t not in all_tasks:
+                raise ValueError(f"Unknown task {t!r}")
+
         case, _ = mask_case(eng.cases[case_id], mask)
         task_msgs = {}
         views = {}
         for r in ROLES:
             v, msgs = build_specialist_messages(case, r)
             views[r] = v
-            task_msgs[r] = msgs
-        _, sa_msgs = build_single_agent_messages(case)
-        task_msgs["single_agent"] = sa_msgs
+            if r in req_tasks:
+                task_msgs[r] = msgs
+        if "single_agent" in req_tasks:
+            _, sa_msgs = build_single_agent_messages(case)
+            task_msgs["single_agent"] = sa_msgs
 
         req = Request(
             f"{self.live_url}/infer",
@@ -163,7 +171,7 @@ class DemoAppState:
         frozen_probs_mask = eng.bundle.probs[mask]
         spec_diffs = []
         per_task = {}
-        for task in (*ROLES, "single_agent"):
+        for task in req_tasks:
             t_out = live_tasks[task]
             lp = t_out["probs"]
             fp = frozen_probs_mask[task][case_id]
@@ -206,8 +214,11 @@ class DemoAppState:
                 "citations": cite_check,
             }
 
-        # Recompute MA_R1 and B3 arbiters live from the fresh H100 probabilities
-        live_table = {t: {case_id: {"probs": live_tasks[t]["probs"]}} for t in (*ROLES, "single_agent")}
+        # Recompute MA_R1 and B3 arbiters live (using frozen probs for any task not in req_tasks)
+        live_table = {
+            t: {case_id: {"probs": live_tasks[t]["probs"] if t in live_tasks else frozen_probs_mask[t][case_id]}}
+            for t in all_tasks
+        }
         p3_ma_live = logistic_p3(eng.bundle.arbiters["T41_MA_R1_arbiter"], stack_prob_logprob(live_table, [case_id], ROLES))[0]
         p3_b3_live = logistic_p3(eng.bundle.arbiters["T41_B3_recalibrator"], stack_prob_logprob(live_table, [case_id], ("single_agent",)))[0]
         t_ma = float(eng.thr["T41_MA_R1"]["t_mal"])
@@ -327,8 +338,9 @@ def make_handler(engine_or_state):
                     result = state.live_infer(
                         body["case_id"],
                         int(body.get("mask", 0)),
-                        bool(body.get("generate", True)),
+                        bool(body.get("generate", False)),
                         body.get("split") or None,
+                        body.get("tasks") or None,
                     )
                     return self._send(200, result)
                 return self._send(404, {"error": "not found"})

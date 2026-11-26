@@ -429,6 +429,17 @@ dialog::backdrop { background: rgba(16, 24, 40, .35); }
 .theme-btn { border: 1px solid var(--rule); }
 .live-h100-btn { border-color: var(--signal); color: var(--signal); }
 .live-h100-btn:hover:not(:disabled) { background: var(--signal-soft); }
+.mode-pill { display: inline-flex; align-items: center; gap: 2px; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 2px; }
+.mode-pill button { border: 0; background: transparent; border-radius: 999px; padding: 3px 10px; font-size: var(--s1); font-weight: 600; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.mode-pill button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(16, 24, 40, .08); }
+.mode-pill button.live-on[aria-pressed="true"] { background: var(--honest-soft); color: var(--honest); }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--honest); box-shadow: 0 0 0 3px var(--honest-soft); display: inline-block; }
+.live-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--honest-soft); color: var(--honest); }
+.io-gen-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--rule); }
+.io-gen-bar .io-note { margin: 0; }
+.cite-list { width: 100%; border-collapse: collapse; font-size: var(--s1); }
+.cite-list th, .cite-list td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+.cite-list th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); }
 
 .repro-banner { padding: 12px 14px; border-radius: 10px; font-weight: 600; font-size: var(--s1); }
 .repro-banner.ok { background: var(--honest-soft); color: var(--honest); }
