@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relay Diagnosis Replay</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <h1>Relay Diagnosis Replay</h1>
+    <select id="split-select" class="split-select" aria-label="Test split" hidden></select>
+    <span class="split" id="split-line"></span>
+  </div>
+  <nav class="nav" aria-label="Views">
+    <button type="button" data-view="live" aria-current="page">Live</button>
+    <button type="button" data-view="home">Stories</button>
+    <button type="button" data-view="fleet">Fleet &amp; Trade-offs</button>
+    <button type="button" data-view="explore">Explore</button>
+  </nav>
+  <div class="integrity">
+    <div id="live-h100-chip"></div>
+    <div id="integrity"></div>
+    <button class="chip plain theme-btn" type="button" id="theme-toggle" title="Toggle light/dark theme" aria-label="Toggle light or dark theme">☾ Dark</button>
+  </div>
+</header>
+
+<main>
+  <!-- Live -->
+  <section class="live" id="view-live">
+    <div class="live-main">
+      <div class="live-head">
+        <div>
+          <span class="eyebrow"><span class="rec" id="live-rec"></span>Live monitor · replay of recorded windows</span>
+          <h2 id="live-title">Watching the road</h2>
+        </div>
+        <div class="live-controls">
+          <span class="clock-wrap"><span class="clock-lab">Simulated time</span><span class="clock num" id="live-clock">00:00:00</span></span>
+          <button class="btn primary" type="button" id="live-next">Next window</button>
+          <span class="footnote"><span class="kbd">→</span></span>
+        </div>
+      </div>
+      <div class="live-road"><canvas id="live-canvas" aria-label="Animated schematic of the current window"></canvas></div>
+      <div class="live-now" id="live-now"></div>
+    </div>
+    <aside class="feed">
+      <div class="tally" id="live-tally"></div>
+      <ol class="feed-list" id="feed"></ol>
+    </aside>
+  </section>
+
+  <!-- Stories -->
+  <section class="page" id="view-home" hidden>
+    <div class="wrap">
+      <div class="hero">
+        <h2>Is this vehicle dropping packets on purpose?</h2>
+        <p>Four AI specialists each look at one slice of the evidence. An arbiter weighs them. Pick a story to walk through one real window.</p>
+      </div>
+      <div class="stories" id="stories"></div>
+      <div class="home-actions">
+        <button class="btn" type="button" id="random-any">Random window</button>
+        <span class="footnote" id="stories-note"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet & Trade-offs -->
+  <section class="page" id="view-fleet" hidden>
+    <div class="wrap">
+      <div class="fleet-head">
+        <div>
+          <span class="eyebrow">Simulated Ledger &amp; Trade-Offs</span>
+          <h2 id="fleet-title">Unfiltered comparison across all windows</h2>
+          <p class="footnote" id="fleet-sub">Replays Assignment 2's MockLedger (0.1 reputation penalty &amp; 1.0 payment withheld per accusation) side-by-side across all five systems — showing every win and trade-off.</p>
+        </div>
+        <div class="fleet-controls">
+          <label class="fleet-mask-lbl">Evidence masked <select id="fleet-mask"></select></label>
+          <button class="btn primary" type="button" id="fleet-play">Play 5×</button>
+          <button class="btn" type="button" id="fleet-play-1x">1×</button>
+          <button class="btn" type="button" id="fleet-instant">Instant end</button>
+          <button class="btn" type="button" id="fleet-reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="fleet-scrub-row">
+        <input type="range" id="fleet-scrub" min="1" max="1" value="1" aria-label="Window progress">
+        <span class="num fleet-pos" id="fleet-pos">0 / 0 windows</span>
+      </div>
+
+      <div class="fleet-grid">
+        <div class="card-panel">
+          <div class="panel-head">
+            <h3>Cumulative MockLedger Race (Unfiltered)</h3>
+            <span class="footnote" id="fleet-mask-note"></span>
+          </div>
+          <div id="fleet-table"></div>
+        </div>
+
+        <div class="card-panel">
+          <div class="panel-head">
+            <h3>FAR vs. Attack Recall Operating Curves</h3>
+            <span class="footnote" id="curve-freeze-note">Locked thresholds verified by freeze commit c6fc435</span>
+          </div>
+          <div id="curve-wrap" class="curve-wrap"></div>
+          <div id="curve-legend" class="curve-legend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore -->
+  <section class="page" id="view-explore" hidden>
+    <div class="wrap">
+      <div class="scene-title">
+        <span class="eyebrow">Explore</span>
+        <h2>Pick any window</h2>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="filters" id="scen-filters"></div>
+      <div class="row"><button class="btn" type="button" id="random-filtered">Random from this list</button><span class="footnote" id="list-count"></span></div>
+      <div class="list"><div class="list-scroll"><table><thead><tr><th>Window</th><th>Vehicle</th><th>Situation</th><th>Citations checked</th></tr></thead><tbody id="list-body"></tbody></table></div></div>
+    </div>
+  </section>
+
+  <!-- Player -->
+  <section class="player" id="view-player" hidden>
+    <div class="rail">
+      <button class="back" type="button" id="back">← Stories</button>
+      <ol class="steps" id="steps"></ol>
+      <span class="wid" id="wid"></span>
+    </div>
+    <div class="roadband"><canvas id="road-canvas" aria-label="Animated schematic of this window"></canvas></div>
+    <div class="stage" id="stage"><div class="scene" id="scene"></div></div>
+    <div class="controls">
+      <div class="whatif" id="whatif">
+        <label>Hide evidence <select id="mask"></select></label>
+        <label>Remove specialist
+          <select id="drop">
+            <option value="">None</option><option value="link">Signal</option><option value="congestion">Congestion</option>
+            <option value="mobility">Movement</option><option value="witness">Witnesses</option>
+          </select></label>
+        <label>Arbiter
+          <select id="arbiter">
+            <option value="learned">Learned (ours)</option><option value="equal_mean">Simple average</option>
+            <option value="majority_vote">Majority vote</option><option value="asymmetric_veto">Veto rule</option>
+          </select></label>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn live-h100-btn" type="button" id="live-infer-btn" title="Run Qwen3.5-9B + 4 LoRA adapters live on H100 and compare against frozen run">Run Live on H100</button>
+      <button class="btn" type="button" id="data-btn">Show the data</button>
+      <button class="btn" type="button" id="prev">Back</button>
+      <button class="btn primary" type="button" id="next">Next</button>
+      <span class="footnote"><span class="kbd">←</span> <span class="kbd">→</span></span>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Raw data">
+  <header><h3 id="drawer-title">The data</h3><button class="x" type="button" id="drawer-close">Close</button></header>
+  <div class="body" id="drawer-body"></div>
+</aside>
+
+<dialog id="tamper">
+  <div class="dlg">
+    <h3 id="tamper-title">Tamper test</h3>
+    <p>Change any cited number, then run the checker. This is a made-up edit to show the checker at work, not a model output.</p>
+    <div class="rows" id="tamper-rows"></div>
+    <div class="result" id="tamper-result"></div>
+    <div class="row"><button class="btn primary" type="button" id="tamper-run">Run checker</button><button class="btn" type="button" id="tamper-close">Close</button></div>
+  </div>
+</dialog>
+
+<dialog id="io-dlg" class="io-dlg">
+  <div class="dlg">
+    <div class="io-head">
+      <div><h3 id="io-title">Model input and output</h3><p id="io-sub"></p></div>
+      <button class="x" type="button" id="io-close">Close</button>
+    </div>
+    <div class="seg io-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="input" aria-pressed="true">Input</button>
+      <button type="button" role="tab" data-tab="output" aria-pressed="false">Output</button>
+    </div>
+    <div class="io-body" id="io-body"></div>
+  </div>
+</dialog>
+
+<dialog id="integrity-dlg">
+  <div class="dlg">
+    <h3>How this replay is checked</h3>
+    <dl class="facts" id="integrity-facts"></dl>
+    <div class="row"><button class="btn" type="button" id="integrity-close">Close</button></div>
+  </div>
+</dialog>
+
+<dialog id="live-h100-dlg" class="io-dlg">
+  <div class="dlg">
+    <div class="io-head">
+      <div><h3 id="live-h100-title">Live H100 Inference &amp; Reproduction Check</h3><p id="live-h100-sub"></p></div>
+      <button class="x" type="button" id="live-h100-close">Close</button>
+    </div>
+    <div id="live-h100-body" class="io-body"></div>
+    <div class="row">
+      <button class="btn" type="button" id="live-h100-recheck">Recheck H100 connection</button>
+      <button class="btn primary" type="button" id="live-h100-ok">Done</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="/static/road.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
