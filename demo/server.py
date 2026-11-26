@@ -125,10 +125,10 @@ class DemoAppState:
         except (URLError, TimeoutError, OSError, ValueError) as err:
             return {"configured": True, "connected": False, "health": None, "error": str(err)}
 
-    def live_infer(self, case_id, mask=0, generate=True):
+    def live_infer(self, case_id, mask=0, generate=True, split=None):
         if not self.live_url:
             raise ValueError("Live H100 server URL is not configured (pass --live-url http://127.0.0.1:8001)")
-        eng = self.engine
+        eng = self.engines[split] if split else self.engine
         if case_id not in eng.cases:
             raise KeyError(case_id)
         if mask not in eng.bundle.masks:
@@ -324,7 +324,13 @@ def make_handler(engine_or_state):
                 if url.path == "/api/switch_split":
                     return self._send(200, state.switch_split(body["split"]))
                 if url.path == "/api/live_infer":
-                    return self._send(200, state.live_infer(body["case_id"], int(body.get("mask", 0)), bool(body.get("generate", True))))
+                    result = state.live_infer(
+                        body["case_id"],
+                        int(body.get("mask", 0)),
+                        bool(body.get("generate", True)),
+                        body.get("split") or None,
+                    )
+                    return self._send(200, result)
                 return self._send(404, {"error": "not found"})
             except KeyError as err:
                 return self._send(404, {"error": f"unknown resource {err}"})

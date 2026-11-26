@@ -155,8 +155,9 @@ function renderLiveH100Chip() {
   const label = lh.connected ? `Live H100` : `Offline replay`;
   host.innerHTML = `<button class="chip ${cls}" type="button" id="live-h100-status-btn" title="${esc(lh.connected ? "1-GPU Slurm H100 server connected" : "Running offline frozen replay (click for H100 live setup)")}"><span class="dot"></span>${esc(label)}</button>`;
   $("live-h100-status-btn").addEventListener("click", openLiveH100StatusDialog);
-  const btn = $("live-infer-btn");
-  if (btn) {
+  for (const id of ["live-infer-btn", "live-replay-infer-btn"]) {
+    const btn = $(id);
+    if (!btn) continue;
     btn.disabled = !lh.connected;
     btn.title = lh.connected
       ? "Run Qwen3.5-9B + 4 LoRA adapters live on H100 and compare against frozen run"
@@ -190,18 +191,19 @@ function openLiveH100StatusDialog() {
   $("live-h100-dlg").showModal();
 }
 
-async function runLiveOnCurrentWindow() {
-  if (!S.detail) return;
-  const cid = S.detail.case_id;
+async function runLiveOnWindow(d, mask = 0) {
+  if (!d) return;
+  const cid = d.case_id;
+  const sp = S.status && S.status.split ? S.status.split : undefined;
   $("live-h100-title").textContent = `Live H100 Inference · ${cid}`;
-  $("live-h100-sub").textContent = `Running Qwen/Qwen3.5-9B + 5 frozen LoRA adapters on H100 (mask ${S.mask}%) ...`;
+  $("live-h100-sub").textContent = `Running Qwen/Qwen3.5-9B + 5 frozen LoRA adapters on H100 (mask ${mask}%) ...`;
   $("live-h100-body").innerHTML = `<div class="repro-banner info">Running 4 isolated specialists + single agent live on H100 and verifying fresh 1e-6 citations ...</div>`;
   $("live-h100-dlg").showModal();
   try {
     const res = await api("/api/live_infer", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ case_id: cid, mask: S.mask, generate: true }),
+      body: JSON.stringify({ case_id: cid, mask, split: sp, generate: true }),
     });
     const rc = res.reproduction_check, arb = res.arbiter;
     const bannerCls = rc.matches_frozen ? "ok" : "bad";
@@ -227,28 +229,13 @@ async function runLiveOnCurrentWindow() {
   }
 }
 
-/* ================================================================ header & integrity */
+/* ================================================================ header */
 function renderIntegrity() {
-  const s = S.status, rep = s.reproduction;
+  const s = S.status;
   const multi = (s.available_splits || []).length > 1;
   $("split-line").textContent = multi
     ? `${s.n_relays} vehicles`
     : `${s.split.replace("_", " ")} · ${s.n_windows.toLocaleString()} windows · ${s.n_relays} vehicles`;
-  $("integrity").innerHTML = `<button class="chip ${rep.ok ? "ok" : "bad"}" type="button" data-int><span class="dot"></span>${rep.ok ? "Verified replay" : "Replay check failed"}</button>`;
-  $("integrity").querySelector("[data-int]").addEventListener("click", () => $("integrity-dlg").showModal());
-  const rates = S.stories ? Object.entries(S.stories.e4_citation_pass_rate).map(([t, v]) => `${(ROLE[t] || { name: "Single agent" }).name} ${v.verified}/${v.sampled}`).join(" · ") : "";
-  const f = [
-    ["Data", s.synthetic ? "Development bundle with generated model outputs" : `Frozen run of seed ${s.seed} on ${s.split}`],
-    ["Bundle", `Every file's SHA-256 matched its manifest at start-up (created ${s.bundle_created_utc || "—"})`],
-    ["Live recomputation", `All arbiters recomputed for every window and masking level: largest difference ${rep.max_abs_dp.toExponential(1)}, ${rep.decision_mismatches} decision mismatches`],
-    ["What is replayed", "The language models' probabilities and generated citations, and the forest and rule decisions"],
-    ["What runs live", "Evidence split, citation checker, arbiters, ablations, masking, ledger"],
-    ["Freeze", s.freeze && s.freeze.git_commit ? `T13 freeze manifest at commit ${s.freeze.git_commit.slice(0, 7)}` : "—"],
-    ["Candidate", s.frozen_candidate_manifest_sha256 ? `${s.frozen_candidate_manifest_sha256.slice(0, 16)}…` : "—"],
-    ["Story rules", `${s.rules_status || "—"} (target ${s.rules_target_split || "—"})`],
-    ["Citation sample", rates],
-  ];
-  $("integrity-facts").innerHTML = f.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
 }
 
 /* ================================================================ stories */
@@ -918,7 +905,8 @@ async function init() {
   $("theme-toggle").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   $("split-select").addEventListener("change", (e) => switchSplit(e.target.value));
 
-  $("live-infer-btn").addEventListener("click", runLiveOnCurrentWindow);
+  $("live-infer-btn").addEventListener("click", () => runLiveOnWindow(S.detail, S.mask));
+  $("live-replay-infer-btn").addEventListener("click", () => runLiveOnWindow(S.live.current && S.live.current.d, 0));
   $("live-h100-close").addEventListener("click", () => $("live-h100-dlg").close());
   $("live-h100-ok").addEventListener("click", () => $("live-h100-dlg").close());
   $("live-h100-recheck").addEventListener("click", async () => { await probeLiveH100(); openLiveH100StatusDialog(); });
