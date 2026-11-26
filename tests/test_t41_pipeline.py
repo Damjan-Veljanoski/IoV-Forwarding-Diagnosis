@@ -147,7 +147,23 @@ class T41PipelineTests(unittest.TestCase):
                 self.assertNotEqual(r.returncode, 0)
                 self.assertIn("PROTOCOL VIOLATION", r.stderr)
 
-            # Even with a freeze record, --threshold-mode select_on_split on a test split must fail
+            # Freeze record WITHOUT frozen_candidate_manifest_sha256 must ALSO be rejected!
+            fr_no_hash = run_dir / "freeze_no_hash.json"
+            fr_no_hash.write_text(json.dumps({
+                "status": "frozen",
+                "allowed_splits": ["relay_test"],
+            }), encoding="utf-8")
+            r_no_hash = subprocess.run([
+                sys.executable, str(ROOT / "scripts/t41_eval_split.py"),
+                "--phase", "score", "--split", "relay_test",
+                "--run-dir", str(run_dir), "--frozen-manifest", str(fm_path),
+                "--freeze-record", str(fr_no_hash),
+                "--output-dir", str(run_dir / "out"), "--threshold-mode", "fixed_from_json",
+            ], capture_output=True, text=True)
+            self.assertNotEqual(r_no_hash.returncode, 0)
+            self.assertIn("PROTOCOL VIOLATION", r_no_hash.stderr)
+
+            # Even with a valid freeze record + matching hash, --threshold-mode select_on_split on a test split must fail
             fr_path = run_dir / "freeze.json"
             fr_path.write_text(json.dumps({
                 "status": "frozen",

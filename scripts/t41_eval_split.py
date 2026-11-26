@@ -81,9 +81,10 @@ def verify_test_freeze_guard(split, freeze_record_path, frozen_manifest_path):
         )
     expected_sha = rec.get("frozen_candidate_manifest_sha256")
     actual_sha = sha256_file(frozen_manifest_path)
-    if expected_sha and expected_sha != actual_sha:
+    if not isinstance(expected_sha, str) or not expected_sha or expected_sha != actual_sha:
         raise ValueError(
-            f"PROTOCOL VIOLATION: freeze record manifest sha256 {expected_sha} != actual {actual_sha}!"
+            f"PROTOCOL VIOLATION: freeze record must provide matching frozen_candidate_manifest_sha256 "
+            f"(got {expected_sha!r}, expected {actual_sha!r})!"
         )
 
 
