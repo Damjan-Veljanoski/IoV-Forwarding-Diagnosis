@@ -66,8 +66,26 @@ All commands default to the development archive and relay_train. Use a fresh out
 
 Batch runs are resumable (`--resume`, `--max-new`), fingerprint every source, prompt and config file, and refuse test partitions without a matching frozen protocol.
 
+## Final `T41` System & Verified Reproduction Commands (`osama`)
+
+The final frozen collaborative system (`T41_MA_R1`: four strictly role-isolated `Qwen/Qwen3.5-9B` `bf16` LoRA specialists + `Cal_R` logistic arbiter) and all baselines (`B1`, plain/summary/20-seed `B2_RF_strong`, and symmetrically calibrated `T41_B3_recalibrated`) were locked at freeze commit `c6fc435` ([artifacts/freeze/t13_freeze_manifest.json](artifacts/freeze/t13_freeze_manifest.json)) and evaluated once on all four sealed test partitions (`Slurm Job 1036`, commit `1efe2c6`, [artifacts/test_frozen/](artifacts/test_frozen/)).
+
+```powershell
+# Verified: full unit test suite (archive-free, CPU-only)
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+# Verified: reproduce all 12 final publication tables byte-for-byte from a fresh checkout (archive-free)
+.\.venv\Scripts\python.exe scripts/t17_generate_results.py --tables-only --output-dir artifacts/local/repro_t17
+
+# Verified: regenerate tables + Figures 1-4 (plus Figure 5 & worked traces when course archive and seed-41 models are present)
+.\.venv\Scripts\python.exe scripts/t17_generate_results.py --output-dir artifacts/local/repro_t17
+```
+
+See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the complete hardware/software records (`2x NVIDIA H100 NVL` cluster + local workstation), Slurm job ledger, end-to-end GPU training/validation/test commands, fresh-checkout verification receipt ([artifacts/reproducibility/fresh_checkout_verification.json](artifacts/reproducibility/fresh_checkout_verification.json)), limitations, and course-data distribution terms (course data archives are kept local under `artifacts/local/` and excluded from shared releases).
+
 ## Documentation
 
+- [REPRODUCIBILITY.md](REPRODUCIBILITY.md): verified commands, hardware/software versions, Slurm run ledger, fresh-checkout verification and limitations.
 - [PLAN.md](PLAN.md): research question, components, experiments, metrics and rubric.
 - [ASSIGNMENT2_CHANGES.md](ASSIGNMENT2_CHANGES.md): how the final proposal's design is implemented.
 - [DATA_CONTRACT.md](DATA_CONTRACT.md) and [SPLIT_PROTOCOL.md](SPLIT_PROTOCOL.md): evidence boundary and partitions.

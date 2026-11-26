@@ -1,0 +1,84 @@
+{
+  "schema": "t18_reproducibility_environment_record_v1",
+  "recorded_utc": "2026-11-26T18:06:00Z",
+  "repository_branch": "osama",
+  "base_model": {
+    "huggingface_id": "Qwen/Qwen3.5-9B",
+    "precision": "bfloat16",
+    "adapter_type": "LoRA (PEFT)",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05
+  },
+  "key_commits": {
+    "t41_candidate_and_manifest": "4e1c999",
+    "strong_rf_and_3seed_plan": "040797c",
+    "freeze_gate_hardening": "533f8b6",
+    "validation_pass_2_complete": "f561e6e",
+    "t13_final_freeze_before_test": "c6fc435",
+    "pre_result_demo_and_trace_rules": "2585cde",
+    "t14_t15_t16_sealed_test_results": "1efe2c6",
+    "t17_tables_figures_and_traces": "df676c5"
+  },
+  "slurm_job_ledger": {
+    "stage1_train_seed_41_ma": {"job_id": 984, "state": "COMPLETED", "exit_code": "0:0", "elapsed": "02:35:00", "gpus": "2x NVIDIA H100 NVL"},
+    "stage1_train_seed_41_b3": {"job_id": 985, "state": "COMPLETED", "exit_code": "0:0", "elapsed": "03:26:00", "gpus": "1x NVIDIA H100 NVL"},
+    "stage1_train_seed_42_ma": {"job_id": 1012, "state": "COMPLETED", "exit_code": "0:0", "elapsed": "02:37:00", "gpus": "2x NVIDIA H100 NVL"},
+    "stage1_train_seed_42_b3": {"job_id": 1013, "state": "COMPLETED", "exit_code": "0:0", "elapsed": "03:26:00", "gpus": "1x NVIDIA H100 NVL"},
+    "stage1_train_seed_43_b3": {"job_id": 1014, "state": "COMPLETED", "exit_code": "0:0", "elapsed": "03:26:00", "gpus": "1x NVIDIA H100 NVL"},
+    "stage1_train_seed_43_ma": {"job_id": 1015, "state": "COMPLETED", "exit_code": "0:0", "elapsed": "02:35:00", "gpus": "2x NVIDIA H100 NVL"},
+    "validation_pass2_seed_41": {"job_id": 1022, "state": "COMPLETED", "exit_code": "0:0", "elapsed": "00:21:08", "gpus": "2x NVIDIA H100 NVL"},
+    "validation_pass2_seed_42": {"job_id": 1023, "state": "COMPLETED", "exit_code": "0:0", "elapsed": "00:20:56", "gpus": "2x NVIDIA H100 NVL"},
+    "validation_pass2_seed_43": {"job_id": 1024, "state": "COMPLETED", "exit_code": "0:0", "elapsed": "00:20:46", "gpus": "2x NVIDIA H100 NVL"},
+    "sealed_frozen_test_suite_all_splits_e2_e5_e8": {"job_id": 1036, "state": "COMPLETED", "exit_code": "0:0", "elapsed": "02:08:36", "gpus": "2x NVIDIA H100 NVL"}
+  },
+  "environments": {
+    "gpu_cluster_slurm": {
+      "partition": "gpu-student",
+      "compute_node_specs": "256 CPU cores, 515,615 MiB RAM, 4x NVIDIA H100 NVL (95,830 MiB VRAM each)",
+      "job_allocation": "2x H100 NVL, 16 CPUs, 128 GiB RAM (1x H100 for single-agent training)",
+      "os": "Linux-5.15.0-191-generic-x86_64-with-glibc2.35",
+      "python": "3.11.18",
+      "packages": {
+        "torch": "2.14.1+cu126",
+        "cuda_runtime": "12.6",
+        "transformers": "5.24.1",
+        "peft": "0.22.0",
+        "accelerate": "1.16.0",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "joblib": "1.6.0",
+        "pydantic": "2.14.3"
+      }
+    },
+    "local_workstation": {
+      "os": "Windows-10-10.0.26200-SP0",
+      "cpu_logical_cores": 8,
+      "gpu": "NVIDIA GeForce RTX 3090 (24,576 MiB, driver 621.14; used for T02/T10/T25 Ollama checks only; T41 trained/evaluated on H100 cluster)",
+      "python": "3.11.9",
+      "lockfile": "requirements.txt (60 pinned packages, verified 60/60 exact match with pip freeze)",
+      "key_packages": {
+        "matplotlib": "3.11.2",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.17.1",
+        "numpy": "2.4.6",
+        "joblib": "1.6.0",
+        "pydantic": "2.14.3",
+        "langgraph": "1.2.21",
+        "statsmodels": "0.15.0"
+      }
+    }
+  },
+  "data_and_distribution_terms": {
+    "course_archive_redistribution": "Course-supplied dataset archive (relay-split-v1.zip) and course specification PDF (Final_Project_Specifications.pdf) are excluded from git and public redistribution pending instructor confirmation; exact member SHA-256 hashes are recorded in artifacts/freeze/t13_freeze_manifest.json.",
+    "lora_weights_storage": "15 fine-tuned bf16 LoRA adapters (~30.1 GiB across 3 seeds) are retained on institutional GPU storage and indexed by exact per-file SHA-256 hashes in artifacts/dev/t41_final_142_35/seed_{41,42,43}/frozen_candidate_manifest.json."
+  },
+  "known_limitations": [
+    "Retraining LoRA adapters in bfloat16 on different GPU architectures or CUDA/cuBLAS versions may produce small stochastic weight variations; multi-seed evaluation (seeds 41, 42, 43) quantifies run-to-run variance.",
+    "Reproducing all 12 publication tables (table1-table7b) and Figures 1-4 from committed artifacts/test_frozen/ is deterministic and archive-free; regenerating Figure 5 (continuous operating curves) and full telemetry worked traces requires the local course archive and fitted seed-41 models.",
+    "E4 1e-6 provenance verification evaluates exact numeric copying from CITABLE_EXACT on 60 label-free shuffled windows per split/model rather than free-form causal reasoning.",
+    "E7 cross-family comparison (Gemma 4 12B) was treated as optional and not executed within the frozen compute budget."
+  ]
+}

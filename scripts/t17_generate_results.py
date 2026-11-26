@@ -1074,6 +1074,7 @@ def select_deterministic_worked_traces(out_dir: Path) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output-dir", type=Path, default=OUT_ROOT)
+    ap.add_argument("--tables-only", action="store_true", help="Regenerate all 12 Markdown+CSV tables from committed artifacts/test_frozen/ without requiring the course data archive or local model weights.")
     args = ap.parse_args()
 
     tables_dir = args.output_dir / "tables"
@@ -1087,16 +1088,26 @@ def main() -> None:
     build_table5_e3_e4_e5(tables_dir)
     build_table6_e8_scenarios(tables_dir)
     build_table7_cost_and_matched_recall(tables_dir)
+    if args.tables_only:
+        print("T17_TABLES_ONLY_GENERATION_COMPLETE_OK")
+        print("Tables written:", sorted(p.name for p in tables_dir.glob("*.md")))
+        return
+
     generate_figures(figs_dir, e2_data)
-    traces = select_deterministic_worked_traces(args.output_dir)
+    traces = None
+    if DEFAULT_ARCHIVE.exists():
+        traces = select_deterministic_worked_traces(args.output_dir)
 
     print("T17_GENERATION_COMPLETE_OK")
     print("Tables written:", sorted(p.name for p in tables_dir.glob("*.md")))
     print("Figures written:", sorted(p.name for p in figs_dir.glob("*.png")))
-    print("Deterministic worked traces selected:")
-    for rn, tr in traces["traces"].items():
-        if tr.get("case_id"):
-            print(f"  {rn:38s}: {tr['case_id']} ({tr['detailed_label']}) | tier={tr['matched_tier']} | in_e4={tr['in_e4_60_sample']} | MA={tr['predictions']['T41_MA_R1']} B3={tr['predictions']['T41_B3_recalibrated']} B2s={tr['predictions']['B2_RF_strong_142']} B2={tr['predictions']['B2_RF_142']}")
+    if traces is not None:
+        print("Deterministic worked traces selected:")
+        for rn, tr in traces["traces"].items():
+            if tr.get("case_id"):
+                print(f"  {rn:38s}: {tr['case_id']} ({tr['detailed_label']}) | tier={tr['matched_tier']} | in_e4={tr['in_e4_60_sample']} | MA={tr['predictions']['T41_MA_R1']} B3={tr['predictions']['T41_B3_recalibrated']} B2s={tr['predictions']['B2_RF_strong_142']} B2={tr['predictions']['B2_RF_142']}")
+    else:
+        print("Worked traces skipped (course archive not present at artifacts/local/relay-data-v1/relay-split-v1.zip).")
 
 
 if __name__ == "__main__":
