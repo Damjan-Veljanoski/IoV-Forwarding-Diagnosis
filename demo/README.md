@@ -51,7 +51,7 @@ Copy the bundle folder to the same path on the laptop (`artifacts/local/` is git
 
 It opens `http://127.0.0.1:8000/` with:
 - **Multi-split switcher** in the header (`relay_test`, `easy_test`, `hard_stress_test`, `case_heldout_test`)
-- **4 views:** `Live` monitor, `Stories` (5 locked `demo_case_rules.json` presets), `Fleet & Trade-offs` (playable unfiltered `MockLedger` race at `0% / 25% / 50%` masking + SVG FAR-vs-Recall operating curves), and `Explore`
+- **3 views:** `Live` monitor, `Stories` (5 locked `demo_case_rules.json` presets with 6-scene animated walkthrough & `E2`/`E3`/`E5` what-if controls), and `Explore`
 - **Light / Dark theme toggle** (Light default for classroom projectors)
 - **Optional Step-2 Live H100 Mode (1-GPU Slurm allocation + SSH tunnel on uni Wi-Fi):**
   ```bash

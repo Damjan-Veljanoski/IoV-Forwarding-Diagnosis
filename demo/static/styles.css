@@ -285,7 +285,10 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .live-now { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr); gap: 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 14px 18px; }
 @media (max-width: 900px) { .live-now { grid-template-columns: 1fr; } }
 .now-status { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink-2); margin-bottom: 10px; font-size: var(--s1); }
-#live-status.done { color: var(--honest); }
+.now-status.done #live-status { color: var(--honest); }
+.now-status.done .spinner { display: none; }
+.now-status .check-ok { display: none; color: var(--honest); font-weight: 800; }
+.now-status.done .check-ok { display: inline; }
 .spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--rule); border-top-color: var(--signal); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .lrows { display: flex; flex-direction: column; gap: 8px; }
@@ -330,7 +333,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .tn { font-family: var(--display); font-size: var(--s3); font-weight: 800; }
 .tl { font-size: 11px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
 .feed-list { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; }
-.feed-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--rule); border-left: 4px solid transparent; cursor: pointer; animation: feedin .45s cubic-bezier(.2, .8, .2, 1) both; font-size: var(--s1); }
+.feed-item { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--rule); border-left: 4px solid transparent; cursor: pointer; animation: feedin .35s cubic-bezier(.2, .8, .2, 1) both; font-size: var(--s1); }
 .feed-item:hover { background: var(--signal-soft); }
 .feed-item.honest { border-left-color: var(--honest); } .feed-item.unsure { border-left-color: var(--unsure); } .feed-item.attack { border-left-color: var(--attack); background: var(--attack-soft); }
 @keyframes feedin { from { opacity: 0; transform: translateY(-14px); background: var(--signal-soft); } to { opacity: 1; transform: none; } }

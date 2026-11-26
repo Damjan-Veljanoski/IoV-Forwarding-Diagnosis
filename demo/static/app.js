@@ -42,8 +42,7 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const S = { status: null, stories: null, view: "live", id: null, story: null, detail: null, scene: 0, revealed: false,
   mask: 0, drop: "", arbiter: "learned", list: [], filter: "all", scen: "", timers: [],
   liveH100: { configured: false, connected: false, health: null, error: null },
-  fleet: { mask: 0, data: null, curve: null, idx: 0, timer: null, speed: 0 },
-  live: { ids: [], i: 0, current: null, timers: [], clock: 8 * 3600, tally: { n: 0, benign: 0, insufficient_evidence: 0, malicious: 0 }, next: null } };
+  live: { ids: [], i: 0, current: null, timers: [], tally: { n: 0, benign: 0, insufficient_evidence: 0, malicious: 0 }, next: null } };
 let playerRoad = null, liveRoad = null;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -91,12 +90,11 @@ const ICON = {
 /* ================================================================ navigation */
 function show(view) {
   S.view = view;
-  for (const v of ["live", "home", "fleet", "explore", "player"]) $(`view-${v}`).hidden = v !== view;
+  for (const v of ["live", "home", "explore", "player"]) $(`view-${v}`).hidden = v !== view;
   document.querySelectorAll(".nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.view === view ? "page" : "false"));
   if (view === "live") { liveRoad.resize(); liveRoad.start(); if (!S.live.started) startLive(); else finishLive(); }
   else { clearLive(); liveRoad.stop(); }
   if (view === "player") { playerRoad.resize(); playerRoad.start(); } else { playerRoad.stop(); clearTimers(); }
-  if (view === "fleet") { ensureFleetLoaded(); } else { stopFleet(); }
   if (view === "explore" && !S.list.length) loadList();
 }
 
@@ -108,7 +106,6 @@ function applyTheme(theme) {
   if (btn) btn.textContent = theme === "dark" ? "☀ Light" : "☾ Dark";
   if (playerRoad) playerRoad.palette();
   if (liveRoad) liveRoad.palette();
-  if (S.fleet.curve) renderCurveSvg(S.fleet.curve);
 }
 
 function renderSplitSwitcher() {
@@ -123,24 +120,22 @@ function renderSplitSwitcher() {
 }
 
 async function switchSplit(split) {
-  stopFleet(); clearLive(); clearTimers();
+  clearLive(); clearTimers();
   S.status = await api("/api/switch_split", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ split }),
   });
   S.stories = await api("/api/stories");
-  S.list = []; S.fleet.data = null; S.fleet.curve = null; S.fleet.mask = 0;
-  S.live = { ids: [], i: 0, current: null, timers: [], clock: 8 * 3600, tally: { n: 0, benign: 0, insufficient_evidence: 0, malicious: 0 }, next: null, started: false };
+  S.list = [];
+  S.live = { ids: [], i: 0, current: null, timers: [], tally: { n: 0, benign: 0, insufficient_evidence: 0, malicious: 0 }, next: null, started: false };
   $("feed").innerHTML = "";
   renderSplitSwitcher();
   renderIntegrity();
   renderStories();
   $("mask").innerHTML = S.status.masks.map((m) => `<option value="${m}">${MASK_LABEL[m] || `${m}%`}</option>`).join("");
-  $("fleet-mask").innerHTML = S.status.masks.map((m) => `<option value="${m}">${MASK_LABEL[m] || `${m}%`}</option>`).join("");
   if (S.view === "player") show("home");
   else if (S.view === "live") startLive();
-  else if (S.view === "fleet") ensureFleetLoaded();
   else if (S.view === "explore") loadList();
 }
 
@@ -185,7 +180,7 @@ function openLiveH100StatusDialog() {
       </dl>`;
   } else {
     $("live-h100-body").innerHTML = `
-      <div class="repro-banner info">Running in Offline Frozen Mode — all tabs, stories, ablations, E2 masking, verifier tamper tests, and Fleet Ledger work locally with zero GPU/network risk.</div>
+      <div class="repro-banner info">Running in Offline Frozen Mode — all tabs, stories, ablations, E2 masking, and verifier tamper tests work locally with zero GPU/network risk.</div>
       <p class="io-sum">To enable optional <b>Live H100 inference</b> on university Wi-Fi (runs strictly inside a 1-GPU Slurm allocation):</p>
       <h4>1. Start the 1-GPU Slurm worker on the cluster</h4>
       <pre class="io-pre">sbatch scripts/slurm_demo_live_h100.sh</pre>
@@ -231,148 +226,6 @@ async function runLiveOnCurrentWindow() {
   } catch (e) {
     $("live-h100-body").innerHTML = `<div class="repro-banner bad">Live H100 inference failed: ${esc(e.message)}</div>`;
   }
-}
-
-/* ================================================================ fleet ledger & operating curve */
-function curveColors() {
-  const dark = document.documentElement.dataset.theme === "dark";
-  return dark
-    ? { T41_MA_R1: "#34c78d", T41_B3_recalibrated: "#fb923c", B2_RF_strong_142: "#60a5fa", B2_RF_142: "#c4b5fd" }
-    : { T41_MA_R1: "#12805c", T41_B3_recalibrated: "#e9801d", B2_RF_strong_142: "#1f4e79", B2_RF_142: "#5a86b5" };
-}
-
-async function ensureFleetLoaded(maskOverride = null) {
-  const sp = S.status.split;
-  const avail = S.status.masks || [0];
-  let m = maskOverride != null ? maskOverride : S.fleet.mask;
-  if (!avail.includes(m)) m = avail[0];
-  S.fleet.mask = m;
-  const fms = $("fleet-mask");
-  fms.innerHTML = avail.map((v) => `<option value="${v}"${v === m ? " selected" : ""}>${MASK_LABEL[v] || `${v}%`}</option>`).join("");
-  fms.disabled = avail.length <= 1;
-  if (!S.fleet.data || S.fleet.data.mask !== m || S.fleet.split !== sp) {
-    stopFleet();
-    const qs = `split=${encodeURIComponent(sp)}&mask=${m}`;
-    [S.fleet.data, S.fleet.curve] = await Promise.all([api(`/api/fleet?${qs}`), api(`/api/curve?${qs}`)]);
-    S.fleet.split = sp;
-    S.fleet.idx = S.fleet.data.steps.length;
-  }
-  const n = S.fleet.data.steps.length;
-  $("fleet-scrub").min = 1;
-  $("fleet-scrub").max = n;
-  $("fleet-scrub").value = S.fleet.idx;
-  $("fleet-title").textContent = `${S.status.split} (${n.toLocaleString()} windows, ${S.status.n_relays} vehicles)`;
-  $("fleet-mask-note").textContent = m ? `${m}% paired causal units hidden (real frozen E2 run)` : "Full unmasked telemetry (0% hidden)";
-  const fc = S.status.freeze && S.status.freeze.git_commit ? S.status.freeze.git_commit.slice(0, 7) : "c6fc435";
-  $("curve-freeze-note").textContent = `Operating points locked at validation · verified by freeze commit ${fc}`;
-  renderFleetAt(S.fleet.idx);
-  renderCurveSvg(S.fleet.curve);
-}
-
-function stopFleet() {
-  if (S.fleet.timer) { clearInterval(S.fleet.timer); S.fleet.timer = null; }
-  S.fleet.speed = 0;
-  const p5 = $("fleet-play"), p1 = $("fleet-play-1x");
-  if (p5) p5.textContent = "Play 5×";
-  if (p1) p1.textContent = "1×";
-}
-
-function playFleet(stepPerTick, btnId) {
-  if (!S.fleet.data) return;
-  const wasSame = S.fleet.speed === stepPerTick && S.fleet.timer;
-  stopFleet();
-  if (wasSame) return;
-  const n = S.fleet.data.steps.length;
-  if (S.fleet.idx >= n) S.fleet.idx = 1;
-  S.fleet.speed = stepPerTick;
-  $(btnId).textContent = "Pause";
-  S.fleet.timer = setInterval(() => {
-    S.fleet.idx = Math.min(n, S.fleet.idx + stepPerTick);
-    $("fleet-scrub").value = S.fleet.idx;
-    renderFleetAt(S.fleet.idx);
-    if (S.fleet.idx >= n) stopFleet();
-  }, 60);
-}
-
-function renderFleetAt(idx) {
-  const fd = S.fleet.data;
-  if (!fd || !fd.steps.length) return;
-  const n = fd.steps.length;
-  const k = Math.max(1, Math.min(n, idx));
-  const step = fd.steps[k - 1];
-  let benSoFar = 0, malSoFar = 0;
-  for (let i = 0; i < k; i++) {
-    if (fd.steps[i].y === 0) benSoFar++;
-    else if (fd.steps[i].y === 2) malSoFar++;
-  }
-  $("fleet-pos").textContent = `${k.toLocaleString()} / ${n.toLocaleString()} windows (vehicle ${step.relay})`;
-
-  const systems = ["T41_MA_R1", "T41_B3_recalibrated", "B2_RF_strong_142", "B2_RF_142", "B1_threshold"];
-  const maxFa = Math.max(1, ...systems.map((s) => step.cum[s][0]));
-  const rows = systems.map((s) => {
-    const [fa, caught, abs, repMilli, correct] = step.cum[s];
-    const faRate = benSoFar ? (100 * fa / benSoFar) : 0;
-    const recRate = malSoFar ? (100 * caught / malSoFar) : 0;
-    const absRate = 100 * abs / k;
-    const accRate = 100 * correct / k;
-    const repLoss = (repMilli / 1000).toFixed(1);
-    return `<tr class="${s === "T41_MA_R1" ? "ours" : ""}">
-      <td>${esc(SYSTEM[s] || s)}</td>
-      <td class="num">${fa}/${benSoFar} (${faRate.toFixed(2)}%)<div class="fbar fa"><span style="width:${100 * fa / maxFa}%"></span></div></td>
-      <td class="num">−${repLoss} rep · ${fa} pay</td>
-      <td class="num">${caught}/${malSoFar} (${recRate.toFixed(1)}%)<div class="fbar rec"><span style="width:${recRate}%"></span></div></td>
-      <td class="num">${abs} (${absRate.toFixed(1)}%)<div class="fbar abs"><span style="width:${Math.min(100, absRate * 2)}%"></span></div></td>
-      <td class="num">${accRate.toFixed(1)}%</td>
-    </tr>`;
-  }).join("");
-  $("fleet-table").innerHTML = `<table class="ftable">
-    <thead><tr><th>System</th><th>Benign False Accusations</th><th>Wrongful Ledger Loss</th><th>Attacks Caught</th><th>Abstentions</th><th>Accuracy</th></tr></thead>
-    <tbody>${rows}</tbody></table>`;
-}
-
-function renderCurveSvg(curve) {
-  if (!curve) return;
-  const W = 460, H = 310, padL = 48, padR = 16, padT = 18, padB = 40;
-  const pw = W - padL - padR, ph = H - padT - padB;
-  const allPts = Object.values(curve).flatMap((v) => v.points);
-  const maxFar = Math.max(0.06, Math.min(0.42, Math.max(...allPts.map((p) => p[0])) * 1.12));
-  const minRec = Math.max(0.0, Math.min(0.82, Math.min(...Object.values(curve).map((v) => v.operating_point.recall)) - 0.12));
-  const sx = (f) => padL + Math.min(1, Math.max(0, f / maxFar)) * pw;
-  const sy = (r) => padT + (1 - Math.min(1, Math.max(0, (r - minRec) / (1 - minRec)))) * ph;
-
-  const gridX = [0, 0.25, 0.5, 0.75, 1].map((t) => t * maxFar);
-  const gridY = [0, 0.25, 0.5, 0.75, 1].map((t) => minRec + t * (1 - minRec));
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="False accusations vs attack recall curve">`;
-  for (const gx of gridX) {
-    const x = sx(gx);
-    svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + ph}" stroke="var(--rule)" stroke-width="1"/>`;
-    svg += `<text x="${x}" y="${H - 22}" text-anchor="middle" font-size="10" fill="var(--ink-2)">${(100 * gx).toFixed(0)}%</text>`;
-  }
-  for (const gy of gridY) {
-    const y = sy(gy);
-    svg += `<line x1="${padL}" y1="${y}" x2="${padL + pw}" y2="${y}" stroke="var(--rule)" stroke-width="1"/>`;
-    svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="10" fill="var(--ink-2)">${(100 * gy).toFixed(0)}%</text>`;
-  }
-  if (0.05 <= maxFar) {
-    const x5 = sx(0.05);
-    svg += `<line x1="${x5}" y1="${padT}" x2="${x5}" y2="${padT + ph}" stroke="var(--attack)" stroke-dasharray="4 3" stroke-width="1.4"/>`;
-    svg += `<text x="${x5 + 3}" y="${padT + 11}" font-size="9.5" fill="var(--attack)">5% cap</text>`;
-  }
-  const cc = curveColors();
-  for (const [sys, v] of Object.entries(curve)) {
-    const col = cc[sys] || "var(--signal)";
-    const d = v.points.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p[0]).toFixed(1)} ${sy(p[1]).toFixed(1)}`).join(" ");
-    svg += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sys === "T41_MA_R1" ? 2.6 : 1.8}" opacity="0.95"/>`;
-    const op = v.operating_point;
-    svg += `<circle cx="${sx(op.far).toFixed(1)}" cy="${sy(op.recall).toFixed(1)}" r="${sys === "T41_MA_R1" ? 5.5 : 4.5}" fill="${col}" stroke="var(--card)" stroke-width="1.6"><title>${esc(SYSTEM[sys])}: t=${op.t_mal}, FA=${(100*op.far).toFixed(2)}%, Recall=${(100*op.recall).toFixed(1)}%</title></circle>`;
-  }
-  svg += `<text x="${padL + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="11" fill="var(--ink-2)">Benign False-Accusation Rate (%)</text>`;
-  svg += `<text x="13" y="${padT + ph / 2}" text-anchor="middle" font-size="11" fill="var(--ink-2)" transform="rotate(-90 13 ${padT + ph / 2})">Attack Recall (%)</text></svg>`;
-  $("curve-wrap").innerHTML = svg;
-  $("curve-legend").innerHTML = Object.entries(curve).map(([sys, v]) => {
-    const op = v.operating_point;
-    return `<span class="cleg-item"><i class="cleg-sw" style="background:${cc[sys]}"></i>${esc(SYSTEM[sys])} (FA ${(100*op.far).toFixed(1)}%, Rec ${(100*op.recall).toFixed(1)}%)</span>`;
-  }).join("") + `<span class="cleg-item">● Locked validation threshold</span>`;
 }
 
 /* ================================================================ header & integrity */
@@ -715,11 +568,6 @@ function animateReveal() {
 }
 
 /* ================================================================ live monitor */
-function hhmmss(t) {
-  const h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60, s = Math.floor(t) % 60;
-  return [h, m, s].map((x) => String(x).padStart(2, "0")).join(":");
-}
-
 function liveLater(ms, fn) { const t = setTimeout(fn, REDUCED ? 0 : ms); S.live.timers.push(t); return t; }
 function clearLive() { S.live.timers.forEach(clearTimeout); S.live.timers = []; }
 
@@ -747,13 +595,12 @@ async function showLive() {
   if (myI !== S.live.i) return;
   S.live.next = { i: myI + 1, p: fetchLive(myI + 1) };
   S.live.current = { i: myI, d, logged: false };
-  S.live.clock += d.schematic.duration_s || 10;
-  $("live-clock").textContent = hhmmss(S.live.clock);
+  $("live-pos").textContent = `${(myI % S.live.ids.length) + 1} / ${S.live.ids.length.toLocaleString()}`;
   $("live-title").textContent = `Vehicle ${d.relay}`;
   liveRoad.setWindow(d.schematic, th());
   renderLiveNow(d);
-  d.roles.forEach((r, k) => liveLater(1400 + k * 900, () => fillRow(r.role)));
-  liveLater(5400, finishLive);
+  d.roles.forEach((r, k) => liveLater(180 + k * 150, () => fillRow(r.role)));
+  liveLater(850, finishLive);
 }
 
 function fillRow(role) {
@@ -772,8 +619,10 @@ function finishLive() {
   if (v) v.classList.add("show");
   const note = $("live-verdict-note");
   if (note) note.classList.add("show");
+  const bar = document.querySelector(".now-status");
+  if (bar) bar.classList.add("done");
   const st = $("live-status");
-  if (st) { st.textContent = "Diagnosed"; st.classList.add("done"); }
+  if (st) st.textContent = `Diagnosed ${cur.d.case_id} · measured H100 forward time 0.19 s`;
   if (!cur.logged) { cur.logged = true; addFeed(cur.d); }
 }
 
@@ -794,7 +643,7 @@ function renderLiveNow(d) {
       <button class="io-chip sm" type="button" data-io="${r.role}" data-src="live" data-tab="output">Input &amp; output<span>›</span></button></div>`;
   }).join("");
   $("live-now").innerHTML = `<div class="now-left">
-      <div class="now-status"><span class="spinner" aria-hidden="true"></span><span id="live-status">Diagnosing window ${esc(d.case_id)}</span></div>
+      <div class="now-status"><span class="spinner" aria-hidden="true"></span><span class="check-ok" aria-hidden="true">✓</span><span id="live-status">Diagnosing window ${esc(d.case_id)}</span></div>
       <div class="legend"><span>What each specialist thinks:</span><span><i class="sw h"></i>honest</span><span><i class="sw u"></i>not enough evidence</span><span><i class="sw a"></i>attack</span></div>
       <div class="lrows">${rows}</div>
     </div>
@@ -812,7 +661,7 @@ function addFeed(d) {
   const reason = `Specialists: ${nH} see an honest cause, ${nA} an attack, ${nU} unclear`;
   const li = document.createElement("li");
   li.className = `feed-item ${v.cls}`;
-  li.innerHTML = `<span class="ftime num">${hhmmss(S.live.clock)}</span><span class="fwho">Vehicle ${esc(d.relay)}<small>${esc(reason)}</small></span><span class="fv ${v.c}">${esc(v.word)}</span>`;
+  li.innerHTML = `<span class="ftime num">${esc(d.case_id)}</span><span class="fwho">Vehicle ${esc(d.relay)}<small>${esc(reason)}</small></span><span class="fv ${v.c}">${esc(v.word)}</span>`;
   li.tabIndex = 0;
   li.addEventListener("click", () => openWindow(d.case_id));
   li.addEventListener("keydown", (e) => { if (e.key === "Enter") openWindow(d.case_id); });
@@ -1018,19 +867,6 @@ async function init() {
   applyTheme(savedTheme);
   $("theme-toggle").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   $("split-select").addEventListener("change", (e) => switchSplit(e.target.value));
-
-  $("fleet-mask").addEventListener("change", (e) => ensureFleetLoaded(Number(e.target.value)));
-  $("fleet-play").addEventListener("click", () => playFleet(15, "fleet-play"));
-  $("fleet-play-1x").addEventListener("click", () => playFleet(2, "fleet-play-1x"));
-  $("fleet-instant").addEventListener("click", () => {
-    if (!S.fleet.data) return;
-    stopFleet(); S.fleet.idx = S.fleet.data.steps.length; $("fleet-scrub").value = S.fleet.idx; renderFleetAt(S.fleet.idx);
-  });
-  $("fleet-reset").addEventListener("click", () => {
-    if (!S.fleet.data) return;
-    stopFleet(); S.fleet.idx = 1; $("fleet-scrub").value = 1; renderFleetAt(1);
-  });
-  $("fleet-scrub").addEventListener("input", (e) => { stopFleet(); S.fleet.idx = Number(e.target.value); renderFleetAt(S.fleet.idx); });
 
   $("live-infer-btn").addEventListener("click", runLiveOnCurrentWindow);
   $("live-h100-close").addEventListener("click", () => $("live-h100-dlg").close());

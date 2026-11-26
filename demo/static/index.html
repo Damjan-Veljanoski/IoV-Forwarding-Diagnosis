@@ -16,7 +16,6 @@
   <nav class="nav" aria-label="Views">
     <button type="button" data-view="live" aria-current="page">Live</button>
     <button type="button" data-view="home">Stories</button>
-    <button type="button" data-view="fleet">Fleet &amp; Trade-offs</button>
     <button type="button" data-view="explore">Explore</button>
   </nav>
   <div class="integrity">
@@ -36,7 +35,7 @@
           <h2 id="live-title">Watching the road</h2>
         </div>
         <div class="live-controls">
-          <span class="clock-wrap"><span class="clock-lab">Simulated time</span><span class="clock num" id="live-clock">00:00:00</span></span>
+          <span class="clock-wrap"><span class="clock-lab">Window</span><span class="clock num" id="live-pos">1 / —</span></span>
           <button class="btn primary" type="button" id="live-next">Next window</button>
           <span class="footnote"><span class="kbd">→</span></span>
         </div>
@@ -61,50 +60,6 @@
       <div class="home-actions">
         <button class="btn" type="button" id="random-any">Random window</button>
         <span class="footnote" id="stories-note"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Fleet & Trade-offs -->
-  <section class="page" id="view-fleet" hidden>
-    <div class="wrap">
-      <div class="fleet-head">
-        <div>
-          <span class="eyebrow">Simulated Ledger &amp; Trade-Offs</span>
-          <h2 id="fleet-title">Unfiltered comparison across all windows</h2>
-          <p class="footnote" id="fleet-sub">Replays Assignment 2's MockLedger (0.1 reputation penalty &amp; 1.0 payment withheld per accusation) side-by-side across all five systems — showing every win and trade-off.</p>
-        </div>
-        <div class="fleet-controls">
-          <label class="fleet-mask-lbl">Evidence masked <select id="fleet-mask"></select></label>
-          <button class="btn primary" type="button" id="fleet-play">Play 5×</button>
-          <button class="btn" type="button" id="fleet-play-1x">1×</button>
-          <button class="btn" type="button" id="fleet-instant">Instant end</button>
-          <button class="btn" type="button" id="fleet-reset">Reset</button>
-        </div>
-      </div>
-
-      <div class="fleet-scrub-row">
-        <input type="range" id="fleet-scrub" min="1" max="1" value="1" aria-label="Window progress">
-        <span class="num fleet-pos" id="fleet-pos">0 / 0 windows</span>
-      </div>
-
-      <div class="fleet-grid">
-        <div class="card-panel">
-          <div class="panel-head">
-            <h3>Cumulative MockLedger Race (Unfiltered)</h3>
-            <span class="footnote" id="fleet-mask-note"></span>
-          </div>
-          <div id="fleet-table"></div>
-        </div>
-
-        <div class="card-panel">
-          <div class="panel-head">
-            <h3>FAR vs. Attack Recall Operating Curves</h3>
-            <span class="footnote" id="curve-freeze-note">Locked thresholds verified by freeze commit c6fc435</span>
-          </div>
-          <div id="curve-wrap" class="curve-wrap"></div>
-          <div id="curve-legend" class="curve-legend"></div>
-        </div>
       </div>
     </div>
   </section>
