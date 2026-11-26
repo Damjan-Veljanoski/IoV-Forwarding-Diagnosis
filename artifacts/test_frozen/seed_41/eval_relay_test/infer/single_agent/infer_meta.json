@@ -1,0 +1,27 @@
+{
+ "split": "relay_test",
+ "task": "single_agent",
+ "model_id": "Qwen/Qwen3.5-9B",
+ "adapter_sha256": "3cbf65763c4ee6039d37fbb83867a622d3661f1b03751c9b11b3750577d18454",
+ "probs_sha256": "b6ffe0e40ea0057fa4fc1e7ea734b67468089475bfc0ee02cc67e945334217a3",
+ "n_windows": 1370,
+ "med_prompt_tokens": 2209,
+ "mean_prompt_tokens": 2219.2,
+ "max_prompt_tokens": 2507,
+ "forward_eval_seconds": 207.42,
+ "forward_seconds_per_window": 0.1514,
+ "gen_check_seconds": 307.26,
+ "total_infer_seconds": 527.88,
+ "generation_fidelity_1e6": {
+  "sampled": 60,
+  "sampling_mode": "label_free_deterministic_case_id_shuffle",
+  "max_new_tokens": 300,
+  "tolerance": 1e-06,
+  "truncated": 0,
+  "token0_greedy_matches_forward_argmax": "59/60",
+  "valid_json": "60/60",
+  "all_citations_verified_1e6": "60/60",
+  "all_citations_verified_count": 60,
+  "per_citation_verified_1e6_parsed_context": "240/240"
+ }
+}

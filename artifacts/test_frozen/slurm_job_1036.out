@@ -1,0 +1,230 @@
+Job ID: 1036 | Node: admin | CUDA_VISIBLE_DEVICES=2,3
+index, name, memory.used [MiB], memory.total [MiB]
+0, NVIDIA H100 NVL, 4688 MiB, 95830 MiB
+1, NVIDIA H100 NVL, 4688 MiB, 95830 MiB
+2, NVIDIA H100 NVL, 1 MiB, 95830 MiB
+3, NVIDIA H100 NVL, 1 MiB, 95830 MiB
+============================================================
+[15:23:33] START FROZEN TEST: seed=41 split=relay_test
+============================================================
+=== T41 EVALUATION REPORT (relay_test, 1370 windows, 38 relays) ===
+  B1_threshold               (cut=0.73): F1=0.4765 [0.4568, 0.4949] | FA=33/691 (4.78%) | MalRec=261/445 (58.65%) | UncAcc=46/234 (19.66%)
+  B2_RF_142                  (t=0.43 ): F1=0.9331 [0.9171, 0.9475] | FA=10/691 (1.45%) | MalRec=414/445 (93.03%) | UncAcc=13/234 (5.56%)
+  B2_RF_summary_matched_142  (t=0.46 ): F1=0.9275 [0.9123, 0.9422] | FA=15/691 (2.17%) | MalRec=414/445 (93.03%) | UncAcc=11/234 (4.70%)
+  B2_RF_strong_142           (t=0.4  ): F1=0.9303 [0.9146, 0.9442] | FA=12/691 (1.74%) | MalRec=423/445 (95.06%) | UncAcc=15/234 (6.41%)
+  B2_RF_177                  (t=0.46 ): F1=0.9274 [0.9115, 0.9415] | FA=13/691 (1.88%) | MalRec=410/445 (92.13%) | UncAcc=12/234 (5.13%)
+  B2_RF_summary_matched_177  (t=0.35 ): F1=0.9356 [0.9218, 0.9491] | FA=15/691 (2.17%) | MalRec=425/445 (95.51%) | UncAcc=15/234 (6.41%)
+  B2_RF_strong_177           (t=0.44 ): F1=0.9315 [0.9164, 0.9456] | FA=14/691 (2.03%) | MalRec=420/445 (94.38%) | UncAcc=13/234 (5.56%)
+  T41_B3_raw                 (t=0.54 ): F1=0.9373 [0.9209, 0.9524] | FA=14/691 (2.03%) | MalRec=425/445 (95.51%) | UncAcc=16/234 (6.84%)
+  T41_B3_recalibrated        (t=0.46 ): F1=0.9375 [0.9217, 0.9526] | FA=12/691 (1.74%) | MalRec=425/445 (95.51%) | UncAcc=16/234 (6.84%)
+  T41_MA_R1                  (t=0.4  ): F1=0.9399 [0.9267, 0.9536] | FA=13/691 (1.88%) | MalRec=421/445 (94.61%) | UncAcc=11/234 (4.70%)
+E4 Provenance (1e-6, max_new_tokens=300):
+  link          : 60/60 (trunc=0, parsed=180/180)
+  congestion    : 60/60 (trunc=0, parsed=180/180)
+  mobility      : 60/60 (trunc=0, parsed=180/180)
+  witness       : 59/60 (trunc=1, parsed=180/180)
+  single_agent  : 60/60 (trunc=0, parsed=240/240)
+Paired vs T41_MA_R1:
+  T41_MA_R1_vs_B1_threshold                     : dF1=+0.4634 [0.4427, 0.4863] | McNemar p=0.0 (Holm=0.0)
+  T41_MA_R1_vs_B2_RF_142                        : dF1=+0.0069 [-0.005, 0.0191] | McNemar p=0.252854 (Holm=0.735183)
+  T41_MA_R1_vs_B2_RF_summary_matched_142        : dF1=+0.0124 [0.0006, 0.0255] | McNemar p=0.0498 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_142                 : dF1=+0.0096 [-0.0027, 0.0223] | McNemar p=0.245061 (Holm=0.735183)
+  T41_MA_R1_vs_B2_RF_177                        : dF1=+0.0125 [-0.0006, 0.0262] | McNemar p=0.035583 (Holm=-)
+  T41_MA_R1_vs_B2_RF_summary_matched_177        : dF1=+0.0043 [-0.0092, 0.0177] | McNemar p=0.608921 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_177                 : dF1=+0.0084 [-0.0053, 0.0217] | McNemar p=0.168978 (Holm=-)
+  T41_MA_R1_vs_T41_B3_recalibrated              : dF1=+0.0024 [-0.0104, 0.0161] | McNemar p=0.787706 (Holm=0.787706)
+  T41_MA_R1_vs_T41_B3_raw                       : dF1=+0.0027 [-0.01, 0.0155] | McNemar p=0.677809 (Holm=-)
+[15:44:48] DONE  FROZEN TEST: seed=41 split=relay_test
+============================================================
+[15:44:48] START FROZEN TEST: seed=42 split=relay_test
+============================================================
+=== T41 EVALUATION REPORT (relay_test, 1370 windows, 38 relays) ===
+  B1_threshold               (cut=0.73): F1=0.4765 [0.4568, 0.4949] | FA=33/691 (4.78%) | MalRec=261/445 (58.65%) | UncAcc=46/234 (19.66%)
+  B2_RF_142                  (t=0.43 ): F1=0.9331 [0.9171, 0.9475] | FA=10/691 (1.45%) | MalRec=414/445 (93.03%) | UncAcc=13/234 (5.56%)
+  B2_RF_summary_matched_142  (t=0.46 ): F1=0.9275 [0.9123, 0.9422] | FA=15/691 (2.17%) | MalRec=414/445 (93.03%) | UncAcc=11/234 (4.70%)
+  B2_RF_strong_142           (t=0.4  ): F1=0.9303 [0.9146, 0.9442] | FA=12/691 (1.74%) | MalRec=423/445 (95.06%) | UncAcc=15/234 (6.41%)
+  B2_RF_177                  (t=0.46 ): F1=0.9274 [0.9115, 0.9415] | FA=13/691 (1.88%) | MalRec=410/445 (92.13%) | UncAcc=12/234 (5.13%)
+  B2_RF_summary_matched_177  (t=0.35 ): F1=0.9356 [0.9218, 0.9491] | FA=15/691 (2.17%) | MalRec=425/445 (95.51%) | UncAcc=15/234 (6.41%)
+  B2_RF_strong_177           (t=0.44 ): F1=0.9315 [0.9164, 0.9456] | FA=14/691 (2.03%) | MalRec=420/445 (94.38%) | UncAcc=13/234 (5.56%)
+  T41_B3_raw                 (t=0.53 ): F1=0.9401 [0.9253, 0.9561] | FA=13/691 (1.88%) | MalRec=427/445 (95.96%) | UncAcc=18/234 (7.69%)
+  T41_B3_recalibrated        (t=0.49 ): F1=0.9403 [0.9255, 0.956] | FA=11/691 (1.59%) | MalRec=426/445 (95.73%) | UncAcc=18/234 (7.69%)
+  T41_MA_R1                  (t=0.41 ): F1=0.9371 [0.9226, 0.9513] | FA=14/691 (2.03%) | MalRec=420/445 (94.38%) | UncAcc=13/234 (5.56%)
+E4 Provenance (1e-6, max_new_tokens=300):
+  link          : 60/60 (trunc=0, parsed=180/180)
+  congestion    : 60/60 (trunc=0, parsed=180/180)
+  mobility      : 60/60 (trunc=0, parsed=180/180)
+  witness       : 60/60 (trunc=0, parsed=184/184)
+  single_agent  : 60/60 (trunc=0, parsed=240/240)
+Paired vs T41_MA_R1:
+  T41_MA_R1_vs_B1_threshold                     : dF1=+0.4605 [0.4372, 0.4845] | McNemar p=0.0 (Holm=0.0)
+  T41_MA_R1_vs_B2_RF_142                        : dF1=+0.0040 [-0.0097, 0.0186] | McNemar p=0.532309 (Holm=1.0)
+  T41_MA_R1_vs_B2_RF_summary_matched_142        : dF1=+0.0096 [-0.0024, 0.0217] | McNemar p=0.148032 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_142                 : dF1=+0.0067 [-0.0058, 0.0196] | McNemar p=0.532309 (Holm=1.0)
+  T41_MA_R1_vs_B2_RF_177                        : dF1=+0.0097 [-0.0047, 0.0247] | McNemar p=0.114254 (Holm=-)
+  T41_MA_R1_vs_B2_RF_summary_matched_177        : dF1=+0.0014 [-0.0103, 0.0128] | McNemar p=1.0 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_177                 : dF1=+0.0056 [-0.0063, 0.0171] | McNemar p=0.410103 (Holm=-)
+  T41_MA_R1_vs_T41_B3_recalibrated              : dF1=-0.0032 [-0.0154, 0.0089] | McNemar p=0.429591 (Holm=1.0)
+  T41_MA_R1_vs_T41_B3_raw                       : dF1=-0.0031 [-0.0164, 0.0099] | McNemar p=0.542384 (Holm=-)
+[16:05:59] DONE  FROZEN TEST: seed=42 split=relay_test
+============================================================
+[16:05:59] START FROZEN TEST: seed=43 split=relay_test
+============================================================
+=== T41 EVALUATION REPORT (relay_test, 1370 windows, 38 relays) ===
+  B1_threshold               (cut=0.73): F1=0.4765 [0.4568, 0.4949] | FA=33/691 (4.78%) | MalRec=261/445 (58.65%) | UncAcc=46/234 (19.66%)
+  B2_RF_142                  (t=0.43 ): F1=0.9331 [0.9171, 0.9475] | FA=10/691 (1.45%) | MalRec=414/445 (93.03%) | UncAcc=13/234 (5.56%)
+  B2_RF_summary_matched_142  (t=0.46 ): F1=0.9275 [0.9123, 0.9422] | FA=15/691 (2.17%) | MalRec=414/445 (93.03%) | UncAcc=11/234 (4.70%)
+  B2_RF_strong_142           (t=0.4  ): F1=0.9303 [0.9146, 0.9442] | FA=12/691 (1.74%) | MalRec=423/445 (95.06%) | UncAcc=15/234 (6.41%)
+  B2_RF_177                  (t=0.46 ): F1=0.9274 [0.9115, 0.9415] | FA=13/691 (1.88%) | MalRec=410/445 (92.13%) | UncAcc=12/234 (5.13%)
+  B2_RF_summary_matched_177  (t=0.35 ): F1=0.9356 [0.9218, 0.9491] | FA=15/691 (2.17%) | MalRec=425/445 (95.51%) | UncAcc=15/234 (6.41%)
+  B2_RF_strong_177           (t=0.44 ): F1=0.9315 [0.9164, 0.9456] | FA=14/691 (2.03%) | MalRec=420/445 (94.38%) | UncAcc=13/234 (5.56%)
+  T41_B3_raw                 (t=0.68 ): F1=0.9276 [0.9133, 0.9413] | FA=8/691 (1.16%) | MalRec=411/445 (92.36%) | UncAcc=12/234 (5.13%)
+  T41_B3_recalibrated        (t=0.62 ): F1=0.9346 [0.9201, 0.948] | FA=10/691 (1.45%) | MalRec=419/445 (94.16%) | UncAcc=14/234 (5.98%)
+  T41_MA_R1                  (t=0.5  ): F1=0.945 [0.931, 0.9579] | FA=16/691 (2.32%) | MalRec=424/445 (95.28%) | UncAcc=10/234 (4.27%)
+E4 Provenance (1e-6, max_new_tokens=300):
+  link          : 60/60 (trunc=0, parsed=180/180)
+  congestion    : 60/60 (trunc=0, parsed=180/180)
+  mobility      : 59/60 (trunc=0, parsed=179/180)
+  witness       : 60/60 (trunc=0, parsed=184/184)
+  single_agent  : 60/60 (trunc=0, parsed=240/240)
+Paired vs T41_MA_R1:
+  T41_MA_R1_vs_B1_threshold                     : dF1=+0.4685 [0.4463, 0.4909] | McNemar p=0.0 (Holm=0.0)
+  T41_MA_R1_vs_B2_RF_142                        : dF1=+0.0120 [0.0003, 0.0248] | McNemar p=0.123731 (Holm=0.333483)
+  T41_MA_R1_vs_B2_RF_summary_matched_142        : dF1=+0.0175 [0.0046, 0.0302] | McNemar p=0.020527 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_142                 : dF1=+0.0147 [0.0021, 0.0272] | McNemar p=0.111161 (Holm=0.333483)
+  T41_MA_R1_vs_B2_RF_177                        : dF1=+0.0177 [0.0051, 0.0309] | McNemar p=0.013934 (Holm=-)
+  T41_MA_R1_vs_B2_RF_summary_matched_177        : dF1=+0.0094 [-0.0034, 0.0214] | McNemar p=0.340891 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_177                 : dF1=+0.0135 [0.0015, 0.0257] | McNemar p=0.064909 (Holm=-)
+  T41_MA_R1_vs_T41_B3_recalibrated              : dF1=+0.0104 [0.0008, 0.0211] | McNemar p=0.28061 (Holm=0.333483)
+  T41_MA_R1_vs_T41_B3_raw                       : dF1=+0.0175 [0.0076, 0.0272] | McNemar p=0.016348 (Holm=-)
+[16:27:11] DONE  FROZEN TEST: seed=43 split=relay_test
+============================================================
+[16:27:11] START FROZEN TEST: seed=41 split=easy_test
+============================================================
+=== T41 EVALUATION REPORT (easy_test, 500 windows, 219 relays) ===
+  B1_threshold               (cut=0.73): F1=0.4819 [0.4537, 0.507] | FA=8/250 (3.20%) | MalRec=99/170 (58.24%) | UncAcc=18/80 (22.50%)
+  B2_RF_142                  (t=0.43 ): F1=0.8871 [0.8551, 0.9188] | FA=11/250 (4.40%) | MalRec=147/170 (86.47%) | UncAcc=9/80 (11.25%)
+  B2_RF_summary_matched_142  (t=0.46 ): F1=0.8963 [0.8643, 0.9249] | FA=8/250 (3.20%) | MalRec=144/170 (84.71%) | UncAcc=8/80 (10.00%)
+  B2_RF_strong_142           (t=0.4  ): F1=0.8948 [0.8619, 0.9249] | FA=9/250 (3.60%) | MalRec=149/170 (87.65%) | UncAcc=10/80 (12.50%)
+  B2_RF_177                  (t=0.46 ): F1=0.8875 [0.8531, 0.9178] | FA=11/250 (4.40%) | MalRec=146/170 (85.88%) | UncAcc=8/80 (10.00%)
+  B2_RF_summary_matched_177  (t=0.35 ): F1=0.91 [0.8824, 0.936] | FA=9/250 (3.60%) | MalRec=152/170 (89.41%) | UncAcc=11/80 (13.75%)
+  B2_RF_strong_177           (t=0.44 ): F1=0.8933 [0.8598, 0.9227] | FA=10/250 (4.00%) | MalRec=148/170 (87.06%) | UncAcc=10/80 (12.50%)
+  T41_B3_raw                 (t=0.54 ): F1=0.9224 [0.8934, 0.948] | FA=11/250 (4.40%) | MalRec=159/170 (93.53%) | UncAcc=6/80 (7.50%)
+  T41_B3_recalibrated        (t=0.46 ): F1=0.9191 [0.8916, 0.9454] | FA=11/250 (4.40%) | MalRec=159/170 (93.53%) | UncAcc=7/80 (8.75%)
+  T41_MA_R1                  (t=0.4  ): F1=0.9233 [0.8942, 0.9486] | FA=9/250 (3.60%) | MalRec=157/170 (92.35%) | UncAcc=7/80 (8.75%)
+E4 Provenance (1e-6, max_new_tokens=300):
+  link          : 60/60 (trunc=0, parsed=180/180)
+  congestion    : 60/60 (trunc=0, parsed=180/180)
+  mobility      : 60/60 (trunc=0, parsed=180/180)
+  witness       : 60/60 (trunc=0, parsed=183/183)
+  single_agent  : 60/60 (trunc=0, parsed=240/240)
+Paired vs T41_MA_R1:
+  T41_MA_R1_vs_B1_threshold                     : dF1=+0.4414 [0.4037, 0.477] | McNemar p=0.0 (Holm=0.0)
+  T41_MA_R1_vs_B2_RF_142                        : dF1=+0.0362 [0.0114, 0.0624] | McNemar p=0.010674 (Holm=0.032022)
+  T41_MA_R1_vs_B2_RF_summary_matched_142        : dF1=+0.0270 [0.0029, 0.0525] | McNemar p=0.035082 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_142                 : dF1=+0.0285 [0.0012, 0.0558] | McNemar p=0.057613 (Holm=0.115226)
+  T41_MA_R1_vs_B2_RF_177                        : dF1=+0.0358 [0.0116, 0.0611] | McNemar p=0.013531 (Holm=-)
+  T41_MA_R1_vs_B2_RF_summary_matched_177        : dF1=+0.0133 [-0.0064, 0.0351] | McNemar p=0.32694 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_177                 : dF1=+0.0300 [0.0043, 0.0562] | McNemar p=0.029449 (Holm=-)
+  T41_MA_R1_vs_T41_B3_recalibrated              : dF1=+0.0042 [-0.0149, 0.0226] | McNemar p=1.0 (Holm=1.0)
+  T41_MA_R1_vs_T41_B3_raw                       : dF1=+0.0009 [-0.0171, 0.0184] | McNemar p=1.0 (Holm=-)
+[16:44:25] DONE  FROZEN TEST: seed=41 split=easy_test
+============================================================
+[16:44:25] START FROZEN TEST: seed=41 split=hard_stress_test
+============================================================
+=== T41 EVALUATION REPORT (hard_stress_test, 1000 windows, 245 relays) ===
+  B1_threshold               (cut=0.73): F1=0.4163 [0.3952, 0.4367] | FA=96/450 (21.33%) | MalRec=209/340 (61.47%) | UncAcc=47/210 (22.38%)
+  B2_RF_142                  (t=0.43 ): F1=0.7636 [0.737, 0.7889] | FA=32/450 (7.11%) | MalRec=226/340 (66.47%) | UncAcc=11/210 (5.24%)
+  B2_RF_summary_matched_142  (t=0.46 ): F1=0.796 [0.7701, 0.8203] | FA=30/450 (6.67%) | MalRec=244/340 (71.76%) | UncAcc=9/210 (4.29%)
+  B2_RF_strong_142           (t=0.4  ): F1=0.7972 [0.7723, 0.8211] | FA=29/450 (6.44%) | MalRec=238/340 (70.00%) | UncAcc=7/210 (3.33%)
+  B2_RF_177                  (t=0.46 ): F1=0.7538 [0.7271, 0.7794] | FA=31/450 (6.89%) | MalRec=220/340 (64.71%) | UncAcc=9/210 (4.29%)
+  B2_RF_summary_matched_177  (t=0.35 ): F1=0.8147 [0.7909, 0.8371] | FA=33/450 (7.33%) | MalRec=260/340 (76.47%) | UncAcc=11/210 (5.24%)
+  B2_RF_strong_177           (t=0.44 ): F1=0.7961 [0.7715, 0.82] | FA=27/450 (6.00%) | MalRec=238/340 (70.00%) | UncAcc=6/210 (2.86%)
+  T41_B3_raw                 (t=0.54 ): F1=0.7211 [0.693, 0.7494] | FA=36/450 (8.00%) | MalRec=219/340 (64.41%) | UncAcc=10/210 (4.76%)
+  T41_B3_recalibrated        (t=0.46 ): F1=0.7183 [0.6897, 0.7473] | FA=34/450 (7.56%) | MalRec=217/340 (63.82%) | UncAcc=10/210 (4.76%)
+  T41_MA_R1                  (t=0.4  ): F1=0.6948 [0.6688, 0.72] | FA=29/450 (6.44%) | MalRec=187/340 (55.00%) | UncAcc=7/210 (3.33%)
+E4 Provenance (1e-6, max_new_tokens=300):
+  link          : 60/60 (trunc=0, parsed=180/180)
+  congestion    : 60/60 (trunc=0, parsed=180/180)
+  mobility      : 60/60 (trunc=0, parsed=180/180)
+  witness       : 58/60 (trunc=2, parsed=170/170)
+  single_agent  : 60/60 (trunc=0, parsed=240/240)
+Paired vs T41_MA_R1:
+  T41_MA_R1_vs_B1_threshold                     : dF1=+0.2785 [0.2484, 0.3091] | McNemar p=0.0 (Holm=0.0)
+  T41_MA_R1_vs_B2_RF_142                        : dF1=-0.0689 [-0.0889, -0.0494] | McNemar p=0.0 (Holm=0.0)
+  T41_MA_R1_vs_B2_RF_summary_matched_142        : dF1=-0.1012 [-0.1227, -0.0783] | McNemar p=0.0 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_142                 : dF1=-0.1024 [-0.1237, -0.0794] | McNemar p=0.0 (Holm=0.0)
+  T41_MA_R1_vs_B2_RF_177                        : dF1=-0.0591 [-0.0783, -0.04] | McNemar p=0.0 (Holm=-)
+  T41_MA_R1_vs_B2_RF_summary_matched_177        : dF1=-0.1199 [-0.1423, -0.0967] | McNemar p=0.0 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_177                 : dF1=-0.1013 [-0.122, -0.0793] | McNemar p=0.0 (Holm=-)
+  T41_MA_R1_vs_T41_B3_recalibrated              : dF1=-0.0235 [-0.0435, -0.0027] | McNemar p=0.132625 (Holm=0.132625)
+  T41_MA_R1_vs_T41_B3_raw                       : dF1=-0.0264 [-0.0459, -0.0063] | McNemar p=0.075531 (Holm=-)
+[17:03:41] DONE  FROZEN TEST: seed=41 split=hard_stress_test
+============================================================
+[17:03:41] START FROZEN TEST: seed=41 split=case_heldout_test
+============================================================
+=== T41 EVALUATION REPORT (case_heldout_test, 500 windows, 211 relays) ===
+  B1_threshold               (cut=0.73): F1=0.4143 [0.3857, 0.4446] | FA=56/235 (23.83%) | MalRec=105/170 (61.76%) | UncAcc=23/95 (24.21%)
+  B2_RF_142                  (t=0.43 ): F1=0.7058 [0.6676, 0.7433] | FA=47/235 (20.00%) | MalRec=98/170 (57.65%) | UncAcc=6/95 (6.32%)
+  B2_RF_summary_matched_142  (t=0.46 ): F1=0.7273 [0.6871, 0.769] | FA=38/235 (16.17%) | MalRec=93/170 (54.71%) | UncAcc=4/95 (4.21%)
+  B2_RF_strong_142           (t=0.4  ): F1=0.7405 [0.7036, 0.7773] | FA=44/235 (18.72%) | MalRec=104/170 (61.18%) | UncAcc=5/95 (5.26%)
+  B2_RF_177                  (t=0.46 ): F1=0.701 [0.6622, 0.7374] | FA=43/235 (18.30%) | MalRec=97/170 (57.06%) | UncAcc=6/95 (6.32%)
+  B2_RF_summary_matched_177  (t=0.35 ): F1=0.77 [0.7346, 0.8063] | FA=49/235 (20.85%) | MalRec=115/170 (67.65%) | UncAcc=5/95 (5.26%)
+  B2_RF_strong_177           (t=0.44 ): F1=0.74 [0.7031, 0.7759] | FA=42/235 (17.87%) | MalRec=103/170 (60.59%) | UncAcc=5/95 (5.26%)
+  T41_B3_raw                 (t=0.54 ): F1=0.7066 [0.6661, 0.7457] | FA=39/235 (16.60%) | MalRec=98/170 (57.65%) | UncAcc=4/95 (4.21%)
+  T41_B3_recalibrated        (t=0.46 ): F1=0.7033 [0.6632, 0.7424] | FA=40/235 (17.02%) | MalRec=98/170 (57.65%) | UncAcc=4/95 (4.21%)
+  T41_MA_R1                  (t=0.4  ): F1=0.6276 [0.5829, 0.6706] | FA=31/235 (13.19%) | MalRec=73/170 (42.94%) | UncAcc=4/95 (4.21%)
+E4 Provenance (1e-6, max_new_tokens=300):
+  link          : 60/60 (trunc=0, parsed=180/180)
+  congestion    : 60/60 (trunc=0, parsed=180/180)
+  mobility      : 60/60 (trunc=0, parsed=180/180)
+  witness       : 60/60 (trunc=0, parsed=198/198)
+  single_agent  : 60/60 (trunc=0, parsed=242/242)
+Paired vs T41_MA_R1:
+  T41_MA_R1_vs_B1_threshold                     : dF1=+0.2133 [0.1592, 0.2635] | McNemar p=0.011664 (Holm=0.011664)
+  T41_MA_R1_vs_B2_RF_142                        : dF1=-0.0782 [-0.1119, -0.0447] | McNemar p=1.1e-05 (Holm=2.2e-05)
+  T41_MA_R1_vs_B2_RF_summary_matched_142        : dF1=-0.0998 [-0.1377, -0.0634] | McNemar p=0.0 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_142                 : dF1=-0.1130 [-0.1504, -0.0783] | McNemar p=0.0 (Holm=0.0)
+  T41_MA_R1_vs_B2_RF_177                        : dF1=-0.0734 [-0.1065, -0.0415] | McNemar p=3.4e-05 (Holm=-)
+  T41_MA_R1_vs_B2_RF_summary_matched_177        : dF1=-0.1424 [-0.1798, -0.1047] | McNemar p=0.0 (Holm=-)
+  T41_MA_R1_vs_B2_RF_strong_177                 : dF1=-0.1125 [-0.1484, -0.0792] | McNemar p=0.0 (Holm=-)
+  T41_MA_R1_vs_T41_B3_recalibrated              : dF1=-0.0758 [-0.1074, -0.046] | McNemar p=2e-06 (Holm=6e-06)
+  T41_MA_R1_vs_T41_B3_raw                       : dF1=-0.0791 [-0.1098, -0.0498] | McNemar p=0.0 (Holm=-)
+[17:20:48] DONE  FROZEN TEST: seed=41 split=case_heldout_test
+[17:20:48] START E2 masking=25% seed=41 split=relay_test
+[17:26:36] START E2 masking=50% seed=41 split=relay_test
+=== E2 PAIRED EVIDENCE MASKING (relay_test, seed=41) ===
+  [mask_0pct]
+    B1_threshold          : F1=0.4765 FA=33/691 (4.78%)  Rec=261/445 (58.65%) Insuff=0/1370 (0.00%)  
+    B2_RF_142             : F1=0.9331 FA=10/691 (1.45%)  Rec=414/445 (93.03%) Insuff=204/1370 (14.89%)
+    B2_RF_strong_142      : F1=0.9303 FA=12/691 (1.74%)  Rec=423/445 (95.06%) Insuff=198/1370 (14.45%)
+    T41_B3_recalibrated   : F1=0.9375 FA=12/691 (1.74%)  Rec=425/445 (95.51%) Insuff=206/1370 (15.04%)
+    T41_MA_R1             : F1=0.9399 FA=13/691 (1.88%)  Rec=421/445 (94.61%) Insuff=215/1370 (15.69%)
+  [mask_25pct]
+    B1_threshold          : F1=0.4972 FA=27/691 (3.91%)  Rec=207/445 (46.52%) Insuff=319/1370 (23.28%)
+    B2_RF_142             : F1=0.8399 FA=30/691 (4.34%)  Rec=400/445 (89.89%) Insuff=204/1370 (14.89%)
+    B2_RF_strong_142      : F1=0.8469 FA=27/691 (3.91%)  Rec=419/445 (94.16%) Insuff=204/1370 (14.89%)
+    T41_B3_recalibrated   : F1=0.8808 FA=32/691 (4.63%)  Rec=400/445 (89.89%) Insuff=204/1370 (14.89%)
+    T41_MA_R1             : F1=0.8726 FA=25/691 (3.62%)  Rec=397/445 (89.21%) Insuff=254/1370 (18.54%)
+  [mask_50pct]
+    B1_threshold          : F1=0.4085 FA=17/691 (2.46%)  Rec=132/445 (29.66%) Insuff=685/1370 (50.00%)
+    B2_RF_142             : F1=0.6924 FA=71/691 (10.27%) Rec=363/445 (81.57%) Insuff=194/1370 (14.16%)
+    B2_RF_strong_142      : F1=0.6952 FA=96/691 (13.89%) Rec=414/445 (93.03%) Insuff=191/1370 (13.94%)
+    T41_B3_recalibrated   : F1=0.7248 FA=75/691 (10.85%) Rec=344/445 (77.30%) Insuff=189/1370 (13.80%)
+    T41_MA_R1             : F1=0.6645 FA=58/691 (8.39%)  Rec=312/445 (70.11%) Insuff=407/1370 (29.71%)
+[17:31:59] DONE  E2 masking
+=== Running unified E5 + E8 + 3-Tier Verdict Scorer ===
+=== PRE-REGISTERED 3-TIER VERDICTS ===
+  primary_MA_vs_B2_RF_strong_142        : Not_supported                  | s41=2/4 all3=True | pooled dF1=-0.0564 [-0.0718, -0.043]
+  secondary_MA_vs_T41_B3_recalibrated   : Not_supported                  | s41=1/4 all3=False | pooled dF1=-0.0209 [-0.0323, -0.0096]
+  supplemental_MA_vs_plain_B2_RF_142    : Not_supported                  | s41=1/4 all3=False | pooled dF1=-0.0360 [-0.0491, -0.0234]
+  supplemental_MA_vs_plain_B2_RF_177    : Not_supported                  | s41=1/4 all3=False | pooled dF1=-0.0287 [-0.0415, -0.0163]
+=== E5 ARBITER ABLATION (relay_test, seed 41) ===
+  T41_MA_R1_learned_arbiter     : F1=0.9399 FA=13/691 (1.88%)   Rec=421/445 (94.61%)
+  E5_equal_mean_prob_far_cal    : F1=0.8640 FA=10/691 (1.45%)   Rec=378/445 (84.94%)
+  E5_equal_mean_prob_argmax     : F1=0.8625 FA=10/691 (1.45%)   Rec=378/445 (84.94%)
+  E5_majority_vote              : F1=0.7730 FA=15/691 (2.17%)   Rec=337/445 (75.73%)
+  E5_asymmetric_veto            : F1=0.6475 FA=1/691 (0.14%)    Rec=269/445 (60.45%)
+=== ALL FROZEN TEST EVALUATIONS COMPLETE ===
+Disk quotas for user acn_group1 (uid 1036): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+     /dev/md126  30101M    100G    100G           52805       0       0        

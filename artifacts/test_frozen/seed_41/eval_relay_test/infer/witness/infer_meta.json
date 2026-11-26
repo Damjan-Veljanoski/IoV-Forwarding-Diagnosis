@@ -1,0 +1,27 @@
+{
+ "split": "relay_test",
+ "task": "witness",
+ "model_id": "Qwen/Qwen3.5-9B",
+ "adapter_sha256": "9aaedff7b18bf30603591c38b99a4c8cd8124cc5a5a0bf423ce49067745cce33",
+ "probs_sha256": "c7d22b59a02378c64e42594aab728256940b108ad8d081e83211f1bbcee1b0de",
+ "n_windows": 1370,
+ "med_prompt_tokens": 736,
+ "mean_prompt_tokens": 737.6,
+ "max_prompt_tokens": 860,
+ "forward_eval_seconds": 68.24,
+ "forward_seconds_per_window": 0.04981,
+ "gen_check_seconds": 276.55,
+ "total_infer_seconds": 355.99,
+ "generation_fidelity_1e6": {
+  "sampled": 60,
+  "sampling_mode": "label_free_deterministic_case_id_shuffle",
+  "max_new_tokens": 300,
+  "tolerance": 1e-06,
+  "truncated": 1,
+  "token0_greedy_matches_forward_argmax": "60/60",
+  "valid_json": "59/60",
+  "all_citations_verified_1e6": "59/60",
+  "all_citations_verified_count": 59,
+  "per_citation_verified_1e6_parsed_context": "180/180"
+ }
+}
