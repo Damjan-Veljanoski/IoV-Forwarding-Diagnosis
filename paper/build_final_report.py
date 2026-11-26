@@ -1,9 +1,10 @@
 """Build the single-column COSC 630/788 Final Project Report (HTML + PDF).
 
-Reads the five publication-quality T17 figures from artifacts/results_t17/figures/,
-embeds them cleanly as base64 data URIs alongside a vector SVG architecture diagram,
-writes paper/final_report.html, and renders paper/COSC630_Final_Report.pdf via
-headless Microsoft Edge / Chrome.
+Reads the five publication figures from the submitted code archive
+(release/IoV_Forwarding_Diagnosis_Submission.zip, results/figures/), so the report shows exactly
+the figures the archive ships, with the same display names. Embeds them as base64 data URIs
+alongside a vector SVG architecture diagram, writes paper/final_report.html, and renders
+paper/COSC630_Final_Report.pdf via headless Microsoft Edge / Chrome.
 """
 
 from __future__ import annotations
@@ -12,19 +13,25 @@ import base64
 from pathlib import Path
 import subprocess
 import sys
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-FIG_DIR = ROOT / "artifacts" / "results_t17" / "figures"
+SUBMISSION_ZIP = ROOT / "release" / "IoV_Forwarding_Diagnosis_Submission.zip"
+FIG_MEMBER = "IoV_Forwarding_Diagnosis_Submission/results/figures/{name}"
 OUT_DIR = ROOT / "paper"
 HTML_PATH = OUT_DIR / "final_report.html"
 PDF_PATH = OUT_DIR / "COSC630_Final_Report.pdf"
 
 
 def img_data_uri(name: str) -> str:
-    path = FIG_DIR / name
-    if not path.is_file():
-        raise FileNotFoundError(f"Missing T17 figure: {path}")
-    b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+    if not SUBMISSION_ZIP.is_file():
+        raise FileNotFoundError(f"Missing submission archive (build it with scripts/build_submission_zip.py): {SUBMISSION_ZIP}")
+    with zipfile.ZipFile(SUBMISSION_ZIP) as zf:
+        try:
+            data = zf.read(FIG_MEMBER.format(name=name))
+        except KeyError:
+            raise FileNotFoundError(f"Missing figure in submission archive: {name}") from None
+    b64 = base64.b64encode(data).decode("ascii")
     return f"data:image/png;base64,{b64}"
 
 
@@ -108,7 +115,7 @@ ARCH_SVG = """
   <!-- Stage 3A: Multinomial Logistic Arbiter -->
   <rect x="16" y="200" width="484" height="66" rx="7" fill="#eef2ff" stroke="#4f46a5" stroke-width="1.4"/>
   <text x="258" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#312e81">
-    Calibrated Multinomial Logistic Arbiter + Asymmetric FAR Gate
+    Multinomial Logistic Arbiter (fitted on Cal_R) + Asymmetric FAR Gate
   </text>
   <text x="258" y="234" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.0" fill="#334155">
     48 features (4 × [p6, log p6]) → StandardScaler + L2 LogisticRegression fitted on 35 Cal_R relays
@@ -142,7 +149,7 @@ ARCH_SVG = """
     malicious: −0.1 rep (cap 1.0/relay) &amp; withhold 1.0 pay · benign: paid · insufficient_evidence: paid + re-diagnose flag
   </text>
   <text x="258" y="342" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.0" fill="#7c2d12">
-    (Round-2 debate evaluated in T40 E6: +0.0001 F1 [−0.0050, +0.0052], 26 repaired / 26 spoiled → pruned before freeze)
+    (Round-2 debate evaluated in development, E6: +0.0001 F1 [−0.0050, +0.0052], 26 repaired / 26 spoiled → pruned before freeze)
   </text>
 
   <!-- Stage 4B: Traceable Output Record -->
@@ -518,6 +525,7 @@ def build_html() -> str:
   }}
 
   .page-break {{ page-break-before: always; break-before: page; }}
+  td.placeholder {{ background: #fef3c7; color: #92400e; font-style: italic; text-align: center; }}
 </style>
 </head>
 <body>
@@ -544,16 +552,16 @@ def build_html() -> str:
     <div class="tp-abstract">
       <h3>Abstract</h3>
       <p style="margin:0;">
-        In crowdsourced Internet of Vehicles (IoV) networks, vehicles earn reputation and payment for relaying neighbors' packets. Because packet loss caused by wireless link degradation, queue overflow, mobility, or sparse watchdog visibility resembles deliberate blackhole or selective-forwarding attacks, naive loss-threshold sanctions unfairly penalize honest relays. Following our Assignment 2 Track 1 proposal, we implement and evaluate a role-isolated collaborative multi-agent diagnosis pipeline (<code>T41_MA_R1</code>) built on four fine-tuned <code>Qwen/Qwen3.5-9B</code> (<code>bf16</code> LoRA) specialists—<em>link</em>, <em>congestion</em>, <em>mobility</em>, and <em>witness</em>—paired with an explicit 18-path observable allowlist, a deterministic <code>1e-6</code> own-view citation verifier, a multinomial logistic arbiter fitted on held-out calibration relays (<code>Cal_R</code>) with a validation-locked false-accusation gate (FAR &le; 5%), and an idempotent mock reputation/payment ledger.
-        After cryptographic pre-test freezing (commit <code>c6fc435</code>), we evaluate all systems once across four sealed test partitions (6,110 total test inferences across three independent training seeds on 2&times; NVIDIA H100 NVL, Slurm Job <code>1036</code>, zero execution failures) against a threshold watchdog (<code>B1</code>), plain and hardened 220-feature Random Forests (<code>B2</code>), and a symmetrically recalibrated single-agent LLM (<code>B3</code>).
-        Our sealed results reveal a clear <strong>in-distribution vs. out-of-distribution (OOD) regime split</strong>. On in-distribution unseen relays (<code>relay_test</code>, 1,370 windows, 38 relays), <code>T41_MA_R1</code> achieves the highest 3-seed mean Macro-F1 (<strong>0.9407 &plusmn; 0.0033</strong>; 94.96% accuracy, 1.88% benign FA, lowest uncertain-window accusation rate at 4.70%), beating both <code>B2</code> Random Forests on 3/3 seeds (0.9303 / 0.9331) and <code>B3</code> on average (0.9375), and leading on <code>easy_test</code> (0.9233 vs. 0.8948 <code>B2_strong</code>, 95% CI [+0.0012, +0.0558]). Exact <code>1e-6</code> provenance verification passes on <strong>1,796/1,800 (99.78%)</strong> test generations, and removing the learned arbiter drops Macro-F1 by 0.073–0.293 (<code>E5</code>).
-        Conversely, under severe OOD shift (<code>hard_stress_test</code> and <code>case_heldout_test</code>), <code>T41_MA_R1</code> acts as a <strong>safety-conservative abstainer</strong>—achieving the lowest benign false-accusation rate of all methods on <code>case_heldout_test</code> (<strong>13.19%</strong> vs. 17.02%–23.83%) and at 50% paired evidence masking (<strong>8.39%</strong> vs. 13.89% <code>B2_strong</code>, doubling abstention to 29.7%)—but trails full-context Random Forests in Macro-F1 (0.6948 vs. 0.7972; 0.6276 vs. 0.7405). Accordingly, our pre-registered pooled superiority criteria return an honest verdict of <strong>Not_supported</strong> (pooled 3 non-saturated test &Delta;F1 = &minus;0.0564 vs. <code>B2_strong</code>, &minus;0.0209 vs. <code>B3</code>). Role-removal ablations (<code>E3</code>) pinpoint the exact cause: every specialist helps in-distribution, whereas under OOD shift isolated specialists without cross-channel context exhibit miscalibrated posteriors (dropping <em>link</em> improves <code>case_heldout_test</code> F1 by +0.0417).
+        In crowdsourced Internet of Vehicles (IoV) networks, vehicles earn reputation and payment for relaying neighbors' packets. Packet loss caused by wireless link degradation, queue overflow, mobility, or sparse watchdog visibility can look like deliberate blackhole or selective-forwarding attacks, so loss-threshold sanctions can unfairly penalize honest relays. Following our Assignment 2 Track 1 proposal, we implement and evaluate a role-isolated collaborative multi-agent diagnosis pipeline (MA): four fine-tuned <code>Qwen/Qwen3.5-9B</code> (<code>bf16</code> LoRA) specialists&mdash;<em>link</em>, <em>congestion</em>, <em>mobility</em>, and <em>witness</em>&mdash;each limited to its own slice of an 18-path observable allowlist, a deterministic <code>1e-6</code> own-view citation verifier, a multinomial logistic arbiter fitted on held-out calibration relays (<code>Cal_R</code>) with a validation-locked false-accusation gate (FAR &le; 5%), and a mock reputation/payment ledger.
+        After freezing the configuration in hash-locked manifests, we evaluate every system once on four sealed test partitions (6,110 test inferences across three independent training seeds on 2&times; NVIDIA H100 NVL, zero execution failures) against a threshold watchdog (B1), plain and hardened Random Forests (B2-Plain, B2-Strong), and a recalibrated single-agent LLM on the same base model (B3).
+        The results split by regime. On in-distribution unseen relays (<code>relay_test</code>, 1,370 windows, 38 relays), MA has the highest 3-seed mean Macro-F1 (<strong>0.9407 &plusmn; 0.0033</strong>; 94.96% accuracy, 1.88% benign false accusations, and 4.70% accusations of uncertain windows, tied lowest with B2-Summary), beating both Random Forests on 3/3 seeds (0.9303 / 0.9331) and B3 on average (0.9375); it also leads on <code>easy_test</code> (0.9233 vs. 0.8948 for B2-Strong, 95% CI [+0.0012, +0.0558]). Exact <code>1e-6</code> provenance checks pass on <strong>1,796/1,800 (99.78%)</strong> test generations, and replacing the learned arbiter with unlearned rules lowers Macro-F1 by 0.073&ndash;0.293 (E5).
+        Under severe distribution shift (<code>hard_stress_test</code>, <code>case_heldout_test</code>), MA abstains more and accuses fewer honest relays: it has the lowest benign false-accusation rate of all methods on <code>case_heldout_test</code> (<strong>13.19%</strong> vs. 17.02%&ndash;23.83%) and the lowest among learned models at 50% evidence masking (<strong>8.39%</strong> vs. 13.89% for B2-Strong, with abstention doubling to 29.7%), but trails the Random Forests in Macro-F1 (0.6948 vs. 0.7972; 0.6276 vs. 0.7405). Our pre-registered pooled superiority rules therefore return <strong>Not_supported</strong> (pooled &Delta;F1 on the three non-saturated test splits = &minus;0.0564 vs. B2-Strong, &minus;0.0209 vs. B3). Role-removal ablations (E3) point to the cause: every specialist helps in-distribution, but under shift the isolated specialists, which lack cross-channel context, produce miscalibrated outputs (dropping <em>link</em> improves <code>case_heldout_test</code> F1 by +0.0417).
       </p>
     </div>
   </div>
 
   <div class="tp-meta">
-    Freeze Commit: <code>c6fc435</code> · Sealed Test Run: <code>Slurm Job 1036</code> · Reproducibility Verified: <code>54436ca</code> · November 2026
+    Pre-test freeze: <code>results/freeze/freeze_manifest.json</code> · Sealed test run: Slurm Job <code>1036</code> · November 2026
   </div>
 </section>
 
@@ -617,7 +625,7 @@ def build_html() -> str:
     <tr><td>Confucius [16]</td><td class="ctr">2025</td><td>Multi-agent LLM ops</td><td>Operational tools</td><td>Partly (follow-up queries)</td><td>Yes (tool traces)</td><td>No vehicular relay-sanction task</td></tr>
     <tr><td>QoEReasoner [17]</td><td class="ctr">2026</td><td>Grounded RAN agentic planner</td><td>Interference, coverage, load</td><td>Partly (missing vs. contrary)</td><td>Yes (grounded reports)</td><td>RAN diagnosis; preprint</td></tr>
     <tr class="hl">
-      <td><strong>This work (T41_MA_R1)</strong></td>
+      <td><strong>This work (MA)</strong></td>
       <td class="ctr"><strong>2026</strong></td>
       <td><strong>4 role-isolated LoRA LLMs + Cal_R logistic arbiter + 1e-6 verifier</strong></td>
       <td><strong>Link, congestion, mobility*, witness visibility</strong></td>
@@ -634,7 +642,7 @@ def build_html() -> str:
 
 <h2>3.1 Material Changes from the Assignment 2 Proposal</h2>
 <p>
-  Every implementation deviation from our Assignment 2 proposal was recorded before validation in <code>refinements.md</code> (entries <code>A01</code>–<code>A18</code> and <code>B01</code>–<code>B27</code>) and motivated by quantitative development experiments on <code>relay_train</code> (and, under Protocol Amendment 1, validation failure analysis). Table 2 summarizes the six material changes and the measured evidence behind each decision.
+  Every deviation from our Assignment 2 proposal was recorded in the project's design log when it was made, and was motivated by development experiments on <code>relay_train</code> (and, under Protocol Amendment 1, by failure analysis on <code>relay_validation</code>). Table 2 summarizes the six material changes and the measured evidence behind each decision.
 </p>
 
 <div class="cap"><strong>Table 2.</strong> Material architectural and methodological changes from Assignment 2, with empirical justification.</div>
@@ -643,45 +651,45 @@ def build_html() -> str:
     <tr>
       <th style="width:17%;">Component</th>
       <th style="width:24%;">Assignment 2 Proposal</th>
-      <th style="width:28%;">Implemented Final System (<code>T41_MA_R1</code>)</th>
-      <th style="width:31%;">Empirical Reason &amp; Evidence (<code>refinements.md</code>)</th>
+      <th style="width:28%;">Implemented Final System (MA)</th>
+      <th style="width:31%;">Empirical Reason &amp; Evidence</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><strong>Specialist inference &amp; representation</strong></td>
       <td>Zero-shot <code>qwen3.5:9b</code> via Ollama (<code>Q4_K_M</code>) outputting discrete single-cause JSON scores gated by hand-tuned direction rules.</td>
-      <td>Native PyTorch <code>bf16</code> LoRA (<code>r=16, &alpha;=32</code>) per specialist on H100 outputting calibrated token-0 6-way regime log-probabilities (<code>N/L/C/B/S/U</code>) jointly with JSON own-view citations (<code>1.0&middot;CE_6way + 0.2&middot;CE_LM</code>).</td>
-      <td>Zero-shot collaborative scored <code>0.562</code> on check-300 vs. <code>B2</code> <code>0.928</code> (<code>B15/B20</code>); exact ceiling audit (<code>T36/B24</code>) proved the fixed-rule + witness-gate discrete target space caps Macro-F1 at <code>0.8832</code> (below <code>B2</code> <code>0.8976</code>). First QLoRA+GGUF trial (<code>B20/B21</code>) also suffered export drift (<code>65/108</code> agreement). Native <code>bf16</code> LoRA eliminated export drift and raised dev Macro-F1 to <code>0.928</code> (<code>B25/B26</code>).</td>
+      <td>Native PyTorch <code>bf16</code> LoRA (<code>r=16, &alpha;=32</code>) per specialist on H100 outputting token-0 6-way regime log-probabilities (<code>N/L/C/B/S/U</code>) jointly with JSON own-view citations (<code>1.0&middot;CE_6way + 0.2&middot;CE_LM</code>).</td>
+      <td>Zero-shot collaborative scored <code>0.562</code> on 300 development check windows vs. <code>B2</code> <code>0.928</code>; an exact ceiling audit proved the fixed-rule + witness-gate discrete target space caps Macro-F1 at <code>0.8832</code> (below <code>B2</code> <code>0.8976</code>). A first QLoRA+GGUF trial also suffered export drift (<code>65/108</code> agreement). Native <code>bf16</code> LoRA eliminated export drift and raised development Macro-F1 to <code>0.928</code>.</td>
     </tr>
     <tr>
       <td><strong>Arbiter &amp; direct-dropping gate</strong></td>
       <td>Hand-weighted formula <code>w<sub>i</sub> = c<sub>i</sub>&middot;v<sub>i</sub>&middot;&kappa;<sub>i</sub></code> with an asymmetric rule and hard 2-monitor witness gate.</td>
       <td>L2-regularized multinomial logistic regression over all 4 specialists' probabilities &amp; log-probabilities (48 features) fitted on 35 disjoint <code>Cal_R</code> relays, plus a validation-locked malicious threshold <code>t_mal</code> (FAR &le; 5%).</td>
-      <td>Only 23–25% of windows contain &ge;2 fresh neighbor reports (<code>B06</code>); dataset lacks packet-level loss timing/types (<code>A02/A07</code>). In sealed <code>E5</code> testing (Table 11), the unlearned proposal-style veto scores <code>0.6480</code> (&minus;0.2927 F1 below the learned arbiter's <code>0.9407</code>).</td>
+      <td>Only 23–25% of windows contain &ge;2 fresh neighbor reports, and the dataset lacks packet-level loss timing and types. In sealed <code>E5</code> testing (Table 12), the unlearned proposal-style veto scores <code>0.6480</code> (&minus;0.2927 F1 below the learned arbiter's <code>0.9407</code>).</td>
     </tr>
     <tr>
       <td><strong>Debate round (<code>E6</code>) &amp; correction loop</strong></td>
       <td>One verifier-triggered re-query per agent and one close-margin debate round (<code>|S(mal) &minus; max S(ben)| &lt; 0.15</code>).</td>
-      <td>Correction loop and bounded debate implemented and tested in <code>iov_diagnosis/</code> and <code>T40</code>; <strong>pruned</strong> from frozen <code>T41_MA_R1</code>.</td>
-      <td>In <code>T40</code> dev evaluation (<code>B26</code>, 3,247 windows), a conditional Round-2 cross-role adjudicator triggered on <code>6.62%</code> of cases and yielded <code>+0.0001</code> F1 (95% CI [<code>&minus;0.0050, +0.0052</code>]; 26 repaired, 26 spoiled). Similarly, structured <code>CITABLE_EXACT</code> cards drove <code>1e-6</code> verification to 99.78%, making re-queries redundant.</td>
+      <td>Correction loop and bounded debate implemented and tested in <code>iov_diagnosis/</code> and evaluated in development; <strong>pruned</strong> from the frozen MA.</td>
+      <td>In development evaluation (3,247 <code>relay_train</code> check-half windows), a conditional Round-2 cross-role adjudicator triggered on <code>6.62%</code> of cases and yielded <code>+0.0001</code> F1 (95% CI [<code>&minus;0.0050, +0.0052</code>]; 26 repaired, 26 spoiled). Similarly, structured <code>CITABLE_EXACT</code> cards drove <code>1e-6</code> verification to 99.78%, making re-queries redundant.</td>
     </tr>
     <tr>
       <td><strong>Evidence contract &amp; missingness</strong></td>
       <td>Category-level mapping deferred until dataset release; loss summary includes rate, timing, and packet types.</td>
       <td>Strict 18-path observable allowlist (<code>configs/evidence_contract.json</code>) projecting raw JSON into four role views with explicit <code>missing/null/partial</code> flags and provenance tags.</td>
-      <td>Loss timing and affected packet types are absent in the supplied schema (<code>A02</code>); the allowlist mechanically strips ground truth, session IDs, and relay IDs before any model call.</td>
+      <td>Loss timing and affected packet types are absent in the supplied schema; the allowlist mechanically strips ground truth, session IDs, and relay IDs before any model call.</td>
     </tr>
     <tr>
       <td><strong>Repetitions &amp; baselines</strong></td>
       <td>Five inference repeats on local RTX 5070; single plain RF (<code>B2</code>) and zero-shot single LLM (<code>B3</code>); optional <code>E7</code> Gemma 4 12B.</td>
-      <td>Three independent LoRA training seeds (<code>41/42/43</code>) on H100; plain (43-feat), summary-matched (104-feat), and hardened 220-feat 20-seed <code>B2_RF_strong</code>; symmetric <code>Cal_R</code>-recalibrated <code>T41_B3</code>; <code>E7</code> deferred as optional.</td>
-      <td>Greedy/logprob <code>bf16</code> inference is deterministic, so training-seed repetitions capture real stochastic variation. Hardened <code>B2_RF_strong</code> and symmetrically recalibrated <code>T41_B3</code> prevent unfair baseline comparisons (<code>B18/B27</code>).</td>
+      <td>Three independent LoRA training seeds (<code>41/42/43</code>) on H100; plain (43-feat), summary-matched (104-feat), and hardened 220-feat 20-seed B2-Strong; symmetric <code>Cal_R</code>-recalibrated B3; <code>E7</code> deferred as optional.</td>
+      <td>Greedy/logprob <code>bf16</code> inference is deterministic, so training-seed repetitions capture real stochastic variation. Hardened B2-Strong and symmetrically recalibrated B3 prevent unfair baseline comparisons.</td>
     </tr>
     <tr>
       <td><strong>Split governance</strong></td>
       <td>Use <code>relay_validation</code> strictly once for threshold tuning.</td>
-      <td>Protocol Amendment 1 (<code>B19</code>): allowed validation pass-1 failure analysis to inform development; final candidate locked in <code>T13</code> before opening any test split.</td>
+      <td>Protocol Amendment 1: allowed validation pass-1 failure analysis to inform development; final candidate frozen before opening any test split.</td>
       <td>Validation pass 1 revealed severe zero-shot selective-forwarding misses (42/212); all four test splits (<code>relay_test</code>, <code>easy</code>, <code>hard_stress</code>, <code>case_heldout</code>) remained cryptographically untouched until Job <code>1036</code>.</td>
     </tr>
   </tbody>
@@ -689,12 +697,12 @@ def build_html() -> str:
 
 <h2>3.2 System Architecture and Evidence Isolation</h2>
 <p>
-  Figure 1 depicts the implemented <code>T41_MA_R1</code> architecture. Each diagnosis case corresponds to a single relay <em>r</em> over one monitoring window <em>t</em>. Before any specialist runs, <code>project_evidence()</code> rebuilds only the 18 allowlisted observable paths defined in <code>configs/evidence_contract.json</code>, discarding ground-truth labels, relay names, and arbitrary nested keys. Provenance is preserved explicitly so models can distinguish <em>watchdog-measured</em> quantities (packets overheard, forwarding delay, route changes, watchdog RSSI, and neighbor monitor reports anonymized to <code>monitor_1</code>, <code>monitor_2</code>, &hellip;) from <em>relay self-reported</em> claims (queue occupancy, queue drop percentage) and <em>protocol-advertised</em> kinematics (speed, heading). Missing, null, empty, or out-of-window series remain explicitly marked rather than zero-filled.
+  Figure 1 depicts the implemented MA architecture. Each diagnosis case corresponds to a single relay <em>r</em> over one monitoring window <em>t</em>. Before any specialist runs, <code>project_evidence()</code> rebuilds only the 18 allowlisted observable paths defined in <code>configs/evidence_contract.json</code>, discarding ground-truth labels, relay names, and arbitrary nested keys. Provenance is preserved explicitly so models can distinguish <em>watchdog-measured</em> quantities (packets overheard, forwarding delay, route changes, watchdog RSSI, and neighbor monitor reports anonymized to <code>monitor_1</code>, <code>monitor_2</code>, &hellip;) from <em>relay self-reported</em> claims (queue occupancy, queue drop percentage) and <em>protocol-advertised</em> kinematics (speed, heading). Missing, null, empty, or out-of-window series remain explicitly marked rather than zero-filled.
 </p>
 
 <figure>
   {ARCH_SVG}
-  <figcaption><strong>Figure 1.</strong> Implemented <code>T41_MA_R1</code> collaborative diagnosis architecture. Four role-isolated evidence tools feed four independent fine-tuned <code>Qwen/Qwen3.5-9B</code> (<code>bf16</code> LoRA) specialists whose 6-way token-0 distributions are fused by a <code>Cal_R</code>-calibrated multinomial logistic arbiter under a locked FAR &le; 5% gate. In parallel, a deterministic verifier checks every generated JSON citation against each specialist's own evidence slice to <code>1e-6</code> tolerance.</figcaption>
+  <figcaption><strong>Figure 1.</strong> Implemented MA collaborative diagnosis architecture. Four role-isolated evidence tools feed four independent fine-tuned <code>Qwen/Qwen3.5-9B</code> (<code>bf16</code> LoRA) specialists whose 6-way token-0 distributions are fused by a multinomial logistic arbiter fitted on <code>Cal_R</code> under a locked FAR &le; 5% gate. In parallel, a deterministic verifier checks every generated JSON citation against each specialist's own evidence slice to <code>1e-6</code> tolerance.</figcaption>
 </figure>
 
 <p>
@@ -707,9 +715,9 @@ def build_html() -> str:
 </p>
 <ol>
   <li><strong>Tool-mediated evidence partitioning &amp; coverage accounting:</strong> Each specialist invokes a bounded, deterministic Python tool (<code>iov_diagnosis/evidence.py</code>) restricted to documented allowlisted fields, separating observed facts (<code>CITABLE_EXACT</code>) from model-inferred probabilities and class-scoped rationale text.</li>
-  <li><strong>Deterministic own-view provenance verification &amp; rejection:</strong> Every generated specialist report is parsed by a strict JSON/numeric verifier (<code>scripts/t41_views.py</code>) enforcing three conditions: valid JSON syntax, citation path membership inside that specialist's own view, and numerical agreement within <code>1e-6</code>. Truncated or malformed generations (such as witness truncation at the 300-token ceiling) are deterministically rejected and logged as verification failures rather than silently accepted.</li>
+  <li><strong>Deterministic own-view provenance verification &amp; rejection:</strong> Every generated specialist report is parsed by a strict JSON/numeric verifier (<code>scripts/role_views.py</code>) enforcing three conditions: valid JSON syntax, citation path membership inside that specialist's own view, and numerical agreement within <code>1e-6</code>. Truncated or malformed generations (such as witness truncation at the 300-token ceiling) are deterministically rejected and logged as verification failures rather than silently accepted.</li>
   <li><strong>Asymmetric accusation gate &amp; adaptive abstention:</strong> Instead of taking an unconstrained <code>argmax</code>, the arbiter enforces an asymmetric safety gate tuned on <code>relay_validation</code> under a pre-fixed false-accusation cap (FAR &le; 5%). When evidence is conflicting or partial, the pipeline outputs <code>insufficient_evidence</code>, which triggers an operational <code>rediagnose = True</code> flag in the downstream <code>MockLedger</code> without penalizing the relay.</li>
-  <li><strong>Empirical evaluation and pruning of adaptive loops:</strong> Both verifier-triggered re-queries and close-margin debate were implemented and benchmarked (<code>iov_diagnosis/workflow.py</code>, <code>T40</code>). Because structured <code>CITABLE_EXACT</code> inputs drove verification pass rates to 99.78% and Round-2 cross-role adjudication gave no net accuracy gain (+0.0001 F1, 26 repaired / 26 spoiled) at extra latency, pruning both loops for <code>T41_MA_R1</code> was a measured engineering decision rather than an unexamined omission.</li>
+  <li><strong>Empirical evaluation and pruning of adaptive loops:</strong> Both verifier-triggered re-queries and close-margin debate were implemented and benchmarked (<code>iov_diagnosis/workflow.py</code>, development evaluation). Because structured <code>CITABLE_EXACT</code> inputs drove verification pass rates to 99.78% and Round-2 cross-role adjudication gave no net accuracy gain (+0.0001 F1, 26 repaired / 26 spoiled) at extra latency, pruning both loops for MA was a measured engineering decision rather than an unexamined omission.</li>
   <li><strong>Operational reliability &amp; cryptographic freeze:</strong> Generation is strictly bounded (<code>max_new_tokens = 300</code>, deterministic greedy/logprob decoding, zero external API credentials). Every inference batch verifies SHA-256 digests of the dataset archive, scripts, configs, LoRA adapter directories, and locked thresholds prior to execution, recording execution failures separately alongside all test windows (<code>0/6,110</code> failures across the sealed test suite).</li>
 </ol>
 
@@ -721,13 +729,16 @@ def build_html() -> str:
   <code>uncertain_needs_more_evidence</code> &rarr; <strong><code>insufficient_evidence</code></strong>.
 </p>
 <p>
-  <strong>Multinomial logistic arbitration &amp; asymmetric threshold rule.</strong> Each specialist <em>r</em> &isin; {{link, congestion, mobility, witness}} emits a 6-way token-0 probability vector <em>p</em><sub>6</sub><sup>(<em>r</em>)</sup> over regime codes <code>{{N, L, C, B, S, U}}</code> (corresponding to the six detailed behaviors). Stacking probabilities and clipped log-probabilities across all four roles produces a 48-dimensional feature vector <em>z</em> &isin; &Ropf;<sup>48</sup>. A <code>StandardScaler</code> + L2-regularized multinomial <code>LogisticRegression</code> model—fitted exclusively on the 35 disjoint calibration relays <code>Cal_R</code> (1,253 windows), with regularization <em>C</em> selected via relay-grouped cross-validation inside <code>Cal_R</code>—maps <em>z</em> to calibrated 3-class probabilities <em>P</em> = (<em>p</em><sub>B</sub>, <em>p</em><sub>I</sub>, <em>p</em><sub>M</sub>). The final verdict applies the validation-locked accusation cutoff <em>t</em><sub>mal</sub> (<code>0.40</code>, <code>0.41</code>, and <code>0.50</code> for seeds 41, 42, and 43):
+  <strong>Multinomial logistic arbitration &amp; asymmetric threshold rule.</strong> Each specialist <em>r</em> &isin; {{link, congestion, mobility, witness}} emits a 6-way token-0 probability vector <em>p</em><sub>6</sub><sup>(<em>r</em>)</sup> over regime codes <code>{{N, L, C, B, S, U}}</code> (corresponding to the six detailed behaviors). Stacking probabilities and clipped log-probabilities across all four roles produces a 48-dimensional feature vector <em>z</em> &isin; &Ropf;<sup>48</sup>. A <code>StandardScaler</code> + L2-regularized multinomial <code>LogisticRegression</code> model—fitted exclusively on the 35 disjoint calibration relays <code>Cal_R</code> (1,253 windows), with regularization <em>C</em> selected via relay-grouped cross-validation inside <code>Cal_R</code>—maps <em>z</em> to 3-class probabilities <em>P</em> = (<em>p</em><sub>B</sub>, <em>p</em><sub>I</sub>, <em>p</em><sub>M</sub>). The final verdict applies the validation-locked accusation cutoff <em>t</em><sub>mal</sub> (<code>0.40</code>, <code>0.41</code>, and <code>0.50</code> for seeds 41, 42, and 43):
 </p>
 <div class="eq">
   &ycirc; = <strong>malicious</strong> &nbsp;if&nbsp; (<em>p</em><sub>M</sub> &ge; <em>t</em><sub>mal</sub> &nbsp;&and;&nbsp; <em>p</em><sub>M</sub> = max(<em>p</em><sub>B</sub>, <em>p</em><sub>I</sub>, <em>p</em><sub>M</sub>)); &nbsp;&nbsp;else&nbsp;&nbsp; &ycirc; = argmax<sub><em>c</em> &isin; {{benign, insufficient}}</sub> <em>p<sub>c</sub></em>.
 </div>
 <p>
-  <strong>Conservative handling of <code>insufficient_evidence</code> and Mock Ledger.</strong> In all metrics, predicting <code>insufficient_evidence</code> on a truly benign window is <em>not</em> counted as a false accusation, whereas predicting <code>insufficient_evidence</code> on a truly malicious window <em>is</em> counted as a missed detection (lowering attack recall), preventing trivial abstention from gaming fairness. Because <code>insufficient_evidence</code> is also a ground-truth label in the dataset, Macro-F1 is computed uniformly across all three labeled classes (<code>benign</code>, <code>insufficient_evidence</code>, <code>malicious</code>), and we report both overall accuracy and <em>decided accuracy</em> (accuracy restricted to non-abstaining predictions) alongside coverage. Downstream economic harm is measured by an idempotent Python <code>MockLedger</code> (reward = 1.0 unit/window; malicious verdict deducts 0.1 reputation capped at 1.0/relay and withholds 1.0 payment unit; <code>insufficient_evidence</code> imposes no penalty and flags the relay for next-window re-diagnosis). Wrongful reputation loss and withheld payment on truly benign relays are reported separately in their native units.
+  <strong>Confidence.</strong> Each diagnosis carries the arbiter's three class probabilities as its confidence. They are the output of a logistic model fitted on <code>Cal_R</code>; we do not treat them as calibrated probabilities on new relays, and the shifted test splits (Section 5.2) show that they are not.
+</p>
+<p>
+  <strong>Conservative handling of <code>insufficient_evidence</code> and Mock Ledger.</strong> In all metrics, predicting <code>insufficient_evidence</code> on a truly benign window is <em>not</em> counted as a false accusation, whereas predicting <code>insufficient_evidence</code> on a truly malicious window <em>is</em> counted as a missed detection (lowering attack recall), preventing trivial abstention from gaming fairness. Because <code>insufficient_evidence</code> is also a ground-truth label in the dataset, Macro-F1 is computed uniformly across all three labeled classes (<code>benign</code>, <code>insufficient_evidence</code>, <code>malicious</code>), and we report both overall accuracy and <em>decided accuracy</em> (accuracy restricted to non-abstaining predictions) alongside coverage. Downstream economic harm is measured by an idempotent Python <code>MockLedger</code> (reward = 1.0 unit/window; malicious verdict deducts 0.1 reputation capped at 1.0/relay and withholds 1.0 payment unit; <code>insufficient_evidence</code> imposes no penalty and flags the relay for next-window re-diagnosis). Wrongful reputation loss and withheld payment on truly benign relays are reported separately in their native units. Execution failures are counted separately and every test window stays in the denominators: a failed window would score as wrong in every metric (none occurred: <code>0/6,110</code>).
 </p>
 
 <!-- ========================================================= 4. EXPERIMENTAL SETUP -->
@@ -735,7 +746,7 @@ def build_html() -> str:
 
 <h2>4.1 Partitions, Relay-Grouped Leakage Prevention, and Freeze Protocol</h2>
 <p>
-  All six course-supplied partitions reside in <code>relay-split-v1.zip</code> (verified by per-member SHA-256 hashes in <code>artifacts/freeze/t13_freeze_manifest.json</code>). To prevent any relay-level leakage between training, arbiter calibration, threshold selection, and final testing, we partition the 177 training relays in <code>relay_train</code> (6,308 windows) by <code>monitored_node</code> (seed 630, committed in <code>split_manifest.json</code>) into <strong>142 LoRA training relays (<code>Train_R</code>, 5,055 windows)</strong> and <strong>35 untouched calibration relays (<code>Cal_R</code>, 1,253 windows)</strong>. Table 3 summarizes every partition.
+  All six course-supplied partitions reside in <code>relay-split-v1.zip</code> (per-member SHA-256 hashes in <code>results/freeze/freeze_manifest.json</code>). To prevent any relay-level leakage between training, arbiter calibration, threshold selection, and final testing, we partition the 177 training relays in <code>relay_train</code> (6,308 windows) by <code>monitored_node</code> (seed 630, recorded in <code>results/calibration/split_manifest.json</code>) into <strong>142 LoRA training relays (<code>Train_R</code>, 5,055 windows)</strong> and <strong>35 untouched calibration relays (<code>Cal_R</code>, 1,253 windows)</strong>. Table 3 summarizes every partition.
 </p>
 
 <div class="cap"><strong>Table 3.</strong> Dataset partitions, relay grouping, class distributions, and protocol roles.</div>
@@ -754,7 +765,7 @@ def build_html() -> str:
   </thead>
   <tbody>
     <tr><td><code>relay_train</code> (<code>Train_R</code>)</td><td>Model fitting</td><td class="num">5,055</td><td class="num">142</td><td class="num">2,510</td><td class="num">834</td><td class="num">1,711</td><td>LoRA specialist/B3 training, B2 RF fitting, S1–S6 quantiles</td></tr>
-    <tr><td><code>relay_train</code> (<code>Cal_R</code>)</td><td>Arbiter calibration</td><td class="num">1,253</td><td class="num">35</td><td class="num">619</td><td class="num">212</td><td class="num">422</td><td>Logistic arbiter &amp; B3 recalibrator fitting; B2_strong HP pick</td></tr>
+    <tr><td><code>relay_train</code> (<code>Cal_R</code>)</td><td>Arbiter calibration</td><td class="num">1,253</td><td class="num">35</td><td class="num">619</td><td class="num">212</td><td class="num">422</td><td>Logistic arbiter &amp; B3 recalibrator fitting; B2-Strong HP pick</td></tr>
     <tr><td><code>relay_validation</code></td><td>Dev selection (Amend. 1)</td><td class="num">1,322</td><td class="num">35</td><td class="num">680</td><td class="num">220</td><td class="num">422</td><td>Threshold <code>t_mal</code> search under FAR &le; 5% (Pass 2, Jobs 1022–1024)</td></tr>
     <tr class="hl"><td><code>relay_test</code></td><td><strong>Sealed main test (ID)</strong></td><td class="num"><strong>1,370</strong></td><td class="num"><strong>38</strong></td><td class="num"><strong>691</strong></td><td class="num"><strong>234</strong></td><td class="num"><strong>445</strong></td><td><strong>3 seeds (41/42/43): E1, E3, E4, E5, E8 + s41 E2 masking</strong></td></tr>
     <tr><td><code>easy_test</code></td><td>Sealed challenge (clean)</td><td class="num">500</td><td class="num">219</td><td class="num">250</td><td class="num">80</td><td class="num">170</td><td>Primary seed 41: E1, E3, E4, E8</td></tr>
@@ -764,15 +775,15 @@ def build_html() -> str:
 </table>
 
 <p>
-  <strong>Pre-test freeze &amp; pre-registered decision rules.</strong> Prior to opening any test split, we committed the complete freeze manifest (<code>c6fc435</code>), deterministic case-selection rules (<code>configs/demo_case_rules.json</code>, commit <code>2585cde</code>), and <code>configs/experiment_plan_relay.json</code> locking: (i) primary seed <code>41</code> fixed in advance; (ii) <code>threshold_mode = fixed_from_json</code>; and (iii) a three-tier verdict rule requiring <code>T41_MA_R1</code> to win (&Delta;F1 &gt; +0.002) on &ge;3 of 4 non-saturated splits (<code>relay_validation</code>, <code>relay_test</code>, <code>hard_stress_test</code>, <code>case_heldout_test</code>) and on 3/3 seeds on both <code>relay_validation</code> and <code>relay_test</code>, with pooled relay-clustered bootstrap 95% CI excluding zero for a <code>Supported</code> verdict. All test partitions were evaluated once in a single Slurm batch (<code>Job 1036</code>, 2&times; NVIDIA H100 NVL, wall time <code>02:08:36</code>).
+  <strong>Pre-test freeze &amp; pre-registered decision rules.</strong> Prior to opening any test split, we committed the freeze manifest (<code>results/freeze/freeze_manifest.json</code>), deterministic case-selection rules (<code>configs/demo_case_rules.json</code>), and <code>configs/experiment_plan_relay.json</code>, locking: (i) primary seed <code>41</code> fixed in advance; (ii) <code>threshold_mode = fixed_from_json</code>; and (iii) a three-tier verdict rule requiring MA to win (&Delta;F1 &gt; +0.002) on &ge;3 of 4 non-saturated splits (<code>relay_validation</code>, <code>relay_test</code>, <code>hard_stress_test</code>, <code>case_heldout_test</code>) and on 3/3 seeds on both <code>relay_validation</code> and <code>relay_test</code>, with pooled relay-clustered bootstrap 95% CI excluding zero for a <code>Supported</code> verdict. All test partitions were evaluated once in a single Slurm batch (<code>Job 1036</code>, 2&times; NVIDIA H100 NVL, wall time <code>02:08:36</code>).
 </p>
 
 <h2>4.2 Baselines, Training Settings, and Statistical Protocol</h2>
 <ul>
-  <li><strong>B1 Threshold Watchdog (<code>B1_threshold</code>):</strong> Deterministic non-agentic rule flagging a relay as malicious whenever local observed shortfall exceeds a validation-tuned cutoff (<code>0.73</code> under FAR &le; 5%); outputs <code>insufficient_evidence</code> only when shortfall is unavailable/undefined.</li>
-  <li><strong>B2 Random Forest Baselines:</strong> All trained strictly on the same 18 allowlisted observable paths with training-fitted median imputation and missingness indicators: (a) <code>B2_RF_142</code> (plain 43-feature proposal RF, 142 relays); (b) <code>B2_RF_summary_matched_142</code> (104-feature summary-matched RF); (c) <strong><code>B2_RF_strong_142</code></strong> (hardened primary RF comparator: 220 engineered features across 20-seed ensemble = 4,000 trees, hyperparameter <code>max_features = 0.3</code> selected strictly on <code>Cal_R</code>); plus 177-relay continuity controls (<code>B2_RF_177</code>, <code>B2_RF_strong_177</code>).</li>
-  <li><strong>B3 Single-Agent LLM (<code>T41_B3_recalibrated</code>):</strong> Same base model (<code>Qwen/Qwen3.5-9B</code>, <code>bf16</code> LoRA, identical seeds <code>41/42/43</code>, 4 epochs, lr <code>2e-4</code>, batch 16) receiving the union of all four role views in a single prompt call, paired with a symmetric <code>Cal_R</code> multinomial logistic recalibrator and validation-locked <code>t_mal</code> (<code>0.46 / 0.49 / 0.62</code>) so collaboration/isolation—not post-hoc calibration—is isolated fairly.</li>
-  <li><strong>Multi-Agent System (<code>T41_MA_R1</code>):</strong> Four independent role-isolated <code>Qwen/Qwen3.5-9B</code> LoRA adapters (same hyperparameters &amp; seeds <code>41/42/43</code>) fused by the <code>Cal_R</code> logistic arbiter (locked <code>t_mal = 0.40 / 0.41 / 0.50</code>).</li>
+  <li><strong>B1 Threshold Watchdog (B1):</strong> Deterministic non-agentic rule flagging a relay as malicious whenever local observed shortfall exceeds a validation-tuned cutoff (<code>0.73</code> under FAR &le; 5%); outputs <code>insufficient_evidence</code> only when shortfall is unavailable/undefined.</li>
+  <li><strong>B2 Random Forest Baselines:</strong> All trained strictly on the same 18 allowlisted observable paths with training-fitted median imputation and missingness indicators: (a) B2-Plain (plain 43-feature proposal RF, 142 relays); (b) B2-Summary (104-feature summary-matched RF); (c) <strong>B2-Strong</strong> (hardened primary RF comparator: 220 engineered features across 20-seed ensemble = 4,000 trees, hyperparameter <code>max_features = 0.3</code> selected strictly on <code>Cal_R</code>); plus 177-relay continuity controls (B2-Plain (177 relays), B2-Strong (177 relays)).</li>
+  <li><strong>B3 Single-Agent LLM (B3):</strong> Same base model (<code>Qwen/Qwen3.5-9B</code>, <code>bf16</code> LoRA, identical seeds <code>41/42/43</code>, 4 epochs, lr <code>2e-4</code>, batch 16) receiving the union of all four role views in a single prompt call, paired with a symmetric <code>Cal_R</code> multinomial logistic recalibrator and validation-locked <code>t_mal</code> (<code>0.46 / 0.49 / 0.62</code>) so collaboration/isolation—not post-hoc calibration—is isolated fairly.</li>
+  <li><strong>Multi-Agent System (MA):</strong> Four independent role-isolated <code>Qwen/Qwen3.5-9B</code> LoRA adapters (same hyperparameters &amp; seeds <code>41/42/43</code>) fused by the <code>Cal_R</code> logistic arbiter (locked <code>t_mal = 0.40 / 0.41 / 0.50</code>).</li>
   <li><strong>Network Scenarios (<code>E8</code>, <code>S1</code>–<code>S6</code>) &amp; Statistical Tests:</strong> Scenario cutoffs were fixed solely from <code>relay_train</code> quantiles (<code>configs/scenarios_s1_s6.json</code>): <code>S2</code> queue &ge; 75% or delay &ge; 75 ms; <code>S3</code> speed &ge; 14 m/s, route changes &ge; 4, or heading change &ge; 60&deg;; <code>S4</code> min RSSI &le; &minus;79.2 dBm; <code>S5</code> fresh neighbors = 0 or witness coverage &lt; 1.0; <code>S6</code> evaluation-side camouflaged attackers under <code>S2</code>/<code>S4</code>. Uncertainty is quantified via 2,000-resample relay-clustered bootstraps (clustered by unique <code>(split, relay)</code> when pooled), 95% Wilson intervals for proportions, and Holm-adjusted exact McNemar tests.</li>
 </ul>
 
@@ -781,10 +792,10 @@ def build_html() -> str:
 
 <h2>5.1 Main In-Distribution Comparison (<code>E1</code> on <code>relay_test</code>, 3 Seeds)</h2>
 <p>
-  Table 4 presents the sealed main test results on <code>relay_test</code> (1,370 windows across 38 unseen relays; <code>0/1,370</code> execution failures across all methods). On in-distribution unseen relays, <strong><code>T41_MA_R1</code> achieves the highest Macro-F1 across all methods</strong>: <code>0.9399</code> on primary seed 41 and <strong><code>0.9407 &plusmn; 0.0033</code></strong> across seeds 41/42/43 (<code>0.9399 / 0.9371 / 0.9450</code>), alongside the highest overall accuracy (<code>94.96%</code>) and decided accuracy (<code>94.98%</code>). Across all three seeds, <code>T41_MA_R1</code> outperforms both <code>B2_RF_strong_142</code> (<code>0.9303</code>, &Delta;F1 = <code>+0.0096 / +0.0067 / +0.0147</code>, seed 43 CI [<code>+0.0021, +0.0272</code>]) and plain <code>B2_RF_142</code> (<code>0.9331</code>). Against the symmetrically recalibrated single-agent LLM (<code>T41_B3_recalibrated</code>, <code>0.9375 &plusmn; 0.0023</code>), <code>T41_MA_R1</code> leads on 3-seed mean (<code>+0.0032</code>) and 2/3 seeds (<code>+0.0024</code> on seed 41, <code>+0.0104</code> [+0.0008, +0.0211] on seed 43; &minus;0.0032 on seed 42), while dramatically outperforming the non-agentic threshold watchdog <code>B1</code> (<code>0.4765</code>, +0.4634 F1, Holm <em>p</em> &lt; 10<sup>&minus;4</sup>).
+  Table 4 presents the sealed main test results on <code>relay_test</code> (1,370 windows across 38 unseen relays; <code>0/1,370</code> execution failures across all methods). On in-distribution unseen relays, <strong>MA achieves the highest Macro-F1 across all methods</strong>: <code>0.9399</code> on primary seed 41 and <strong><code>0.9407 &plusmn; 0.0033</code></strong> across seeds 41/42/43 (<code>0.9399 / 0.9371 / 0.9450</code>), alongside the highest overall accuracy (<code>94.96%</code>) and decided accuracy (<code>94.98%</code>). Across all three seeds, MA outperforms both B2-Strong (<code>0.9303</code>, &Delta;F1 = <code>+0.0096 / +0.0067 / +0.0147</code>, seed 43 CI [<code>+0.0021, +0.0272</code>]) and plain B2-Plain (<code>0.9331</code>). Against the symmetrically recalibrated single-agent LLM (B3, <code>0.9375 &plusmn; 0.0023</code>), MA leads on 3-seed mean (<code>+0.0032</code>) and 2/3 seeds (<code>+0.0024</code> on seed 41, <code>+0.0104</code> [+0.0008, +0.0211] on seed 43; &minus;0.0032 on seed 42), while dramatically outperforming the non-agentic threshold watchdog <code>B1</code> (<code>0.4765</code>, +0.4634 F1, Holm <em>p</em> &lt; 10<sup>&minus;4</sup>).
 </p>
 
-<div class="cap"><strong>Table 4.</strong> Sealed main test comparison on <code>relay_test</code> (n = 1,370 windows, 38 unseen relays; Slurm Job <code>1036</code>, freeze <code>c6fc435</code>, 0 failures).</div>
+<div class="cap"><strong>Table 4.</strong> Sealed main test comparison on <code>relay_test</code> (n = 1,370 windows, 38 unseen relays; Slurm Job <code>1036</code>, pre-test freeze, 0 failures).</div>
 <table class="data tight">
   <thead>
     <tr>
@@ -867,7 +878,7 @@ def build_html() -> str:
       <td class="num">1.0 / 12</td>
     </tr>
     <tr class="hl">
-      <td><strong>MA_R1 Multi-Agent</strong></td>
+      <td><strong>MA Multi-Agent</strong></td>
       <td class="num"><strong>0.9399 [0.927, 0.954]</strong></td>
       <td class="num"><strong>0.9407 &plusmn; 0.0033</strong></td>
       <td class="num"><strong>95.0% / 95.0%</strong></td>
@@ -879,10 +890,10 @@ def build_html() -> str:
     </tr>
   </tbody>
 </table>
-<p class="tnote">Per-class F1 (B/I/M) on seed 41 for <code>MA_R1</code>: <code>0.965 / 0.909 / 0.946</code> vs. <code>B3</code> <code>0.962 / 0.904 / 0.947</code> and <code>B2_strong</code> <code>0.957 / 0.889 / 0.945</code>. Every learned model satisfies the FAR &le; 5% safety cap; <code>MA_R1</code> achieves the lowest accusation rate on truly uncertain windows across all 3 seeds (<code>4.27%–5.56%</code> vs. <code>5.98%–7.69%</code> for <code>B3</code>).</p>
+<p class="tnote">Per-class F1 (B/I/M) on seed 41 for MA: <code>0.965 / 0.909 / 0.946</code> vs. <code>B3</code> <code>0.962 / 0.904 / 0.947</code> and B2-Strong <code>0.957 / 0.889 / 0.945</code>. Every learned model satisfies the FAR &le; 5% safety cap. On truly uncertain windows MA accuses fewer than B3 on every seed (<code>4.27%–5.56%</code> vs. <code>5.98%–7.69%</code>); on seed 41 it ties B2-Summary (11/234) for the lowest rate.</p>
 
 <p>
-  Figure 2 shows the continuous benign-FA vs. attack-recall operating curves on <code>relay_test</code> (verified to reproduce all 1,370/1,370 locked decisions exactly). At matched malicious recall targets of 88%–92% (2,000 relay-clustered bootstrap resamples re-selecting <code>t_mal</code> inside each resample), all four learned models operate tightly clustered between 1.4% and 2.2% benign FA: <code>MA_R1</code> minus <code>B2_strong</code> is <code>&minus;0.14 pp</code> [&minus;1.21, +0.91] at 88% recall and <code>&minus;0.29 pp</code> [&minus;1.16, +0.90] at 92% recall (all CIs cross zero). Thus, on clean in-distribution test data, <code>MA_R1</code> delivers a modest but consistent 3-seed Macro-F1 edge and cleaner handling of uncertain windows, without a statistically significant reduction in benign FA over well-tuned trees or recalibrated single-agent LLMs.
+  Figure 2 shows the continuous benign-FA vs. attack-recall operating curves on <code>relay_test</code> (verified to reproduce all 1,370/1,370 locked decisions exactly). At matched malicious recall targets of 88%–92% (2,000 relay-clustered bootstrap resamples re-selecting <code>t_mal</code> inside each resample), all four learned models operate tightly clustered between 1.4% and 2.2% benign FA: MA minus B2-Strong is <code>&minus;0.14 pp</code> [&minus;1.21, +0.91] at 88% recall and <code>&minus;0.29 pp</code> [&minus;1.16, +0.90] at 92% recall (all CIs cross zero). Thus, on clean in-distribution test data, MA delivers a modest but consistent 3-seed Macro-F1 edge and cleaner handling of uncertain windows, without a statistically significant reduction in benign FA over well-tuned trees or recalibrated single-agent LLMs.
 </p>
 
 <figure>
@@ -892,10 +903,10 @@ def build_html() -> str:
 
 <h2>5.2 Challenge Partitions and Pre-Registered 3-Tier Verdicts</h2>
 <p>
-  Evaluating all three course challenge partitions separately under the exact same locked thresholds reveals a striking regime split (Table 5 and Figure 3). On <code>easy_test</code> (500 windows, 219 relays), <code>T41_MA_R1</code> wins decisively at <strong><code>0.9233</code></strong> (FA 3.60%, <code>MockLedger</code> 0.9 rep / 9 pay), outperforming <code>B3</code> (0.9191), <code>B2_RF_strong_142</code> (0.8948; &Delta;F1 = <code>+0.0285</code>, 95% CI [<code>+0.0012, +0.0558</code>]), and plain <code>B2_RF_142</code> (0.8871; &Delta;F1 = <code>+0.0362</code> [<code>+0.0114, +0.0624</code>], McNemar <em>p</em> = 0.0107).
+  Evaluating all three course challenge partitions separately under the exact same locked thresholds reveals a striking regime split (Table 5 and Figure 3). On <code>easy_test</code> (500 windows, 219 relays), MA wins decisively at <strong><code>0.9233</code></strong> (FA 3.60%, <code>MockLedger</code> 0.9 rep / 9 pay), outperforming <code>B3</code> (0.9191), B2-Strong (0.8948; &Delta;F1 = <code>+0.0285</code>, 95% CI [<code>+0.0012, +0.0558</code>]), and plain B2-Plain (0.8871; &Delta;F1 = <code>+0.0362</code> [<code>+0.0114, +0.0624</code>], McNemar <em>p</em> = 0.0107).
 </p>
 <p>
-  Under severe out-of-distribution stress, however, rankings invert on Macro-F1 while flipping favorably on benign false accusations. On <code>hard_stress_test</code> (1,000 windows, 245 relays), <code>B2_RF_strong_142</code> leads Macro-F1 at <code>0.7972</code> vs. <code>B2_RF_142</code> (<code>0.7636</code>), <code>B3</code> (<code>0.7183</code>), and <code>MA_R1</code> (<code>0.6948</code>; &Delta;F1 = <code>&minus;0.1024</code> [&minus;0.1237, &minus;0.0794]). Yet <code>MA_R1</code> ties for the <strong>lowest benign FA (<code>6.44%</code>, 29/450)</strong> and <strong>lowest uncertain-window accusations (<code>3.33%</code>, 7/210)</strong> by abstaining aggressively (<code>41.0%</code> vs. <code>30.2%</code> for <code>B2_strong</code>), trading attack recall (<code>55.0%</code> vs. <code>70.0%</code>) for safety. The pattern sharpens further on <code>case_heldout_test</code> (500 windows, 211 relays): <code>MA_R1</code> trails in Macro-F1 (<code>0.6276</code> vs. <code>0.7405</code> <code>B2_strong</code>, <code>&minus;0.1130</code>), yet achieves the <strong>lowest benign false-accusation rate and wrongful ledger loss of every tested system</strong>—<strong><code>13.19%</code> (31/235; 3.1 rep / 31 pay)</strong> vs. <code>17.02%</code> (<code>B3</code>), <code>18.72%</code> (<code>B2_strong</code>, 4.4 rep / 44 pay), <code>20.00%</code> (<code>B2_plain</code>), and <code>23.83%</code> (<code>B1</code>)—while maintaining <code>83.45%</code> decided accuracy across its 56.8% non-abstaining predictions (exceeding <code>B2_strong</code>'s <code>77.33%</code> decided accuracy!).
+  Under severe out-of-distribution stress, however, rankings invert on Macro-F1 while flipping favorably on benign false accusations. On <code>hard_stress_test</code> (1,000 windows, 245 relays), B2-Strong leads Macro-F1 at <code>0.7972</code> vs. B2-Plain (<code>0.7636</code>), <code>B3</code> (<code>0.7183</code>), and MA (<code>0.6948</code>; &Delta;F1 = <code>&minus;0.1024</code> [&minus;0.1237, &minus;0.0794]). Yet MA ties for the <strong>lowest benign FA (<code>6.44%</code>, 29/450)</strong> and <strong>lowest uncertain-window accusations (<code>3.33%</code>, 7/210)</strong> by abstaining aggressively (<code>41.0%</code> vs. <code>30.2%</code> for B2-Strong), trading attack recall (<code>55.0%</code> vs. <code>70.0%</code>) for safety. The pattern sharpens further on <code>case_heldout_test</code> (500 windows, 211 relays): MA trails in Macro-F1 (<code>0.6276</code> vs. <code>0.7405</code> B2-Strong, <code>&minus;0.1130</code>), yet achieves the <strong>lowest benign false-accusation rate and wrongful ledger loss of every tested system</strong>—<strong><code>13.19%</code> (31/235; 3.1 rep / 31 pay)</strong> vs. <code>17.02%</code> (<code>B3</code>), <code>18.72%</code> (B2-Strong, 4.4 rep / 44 pay), <code>20.00%</code> (B2-Plain), and <code>23.83%</code> (<code>B1</code>)—while maintaining <code>83.45%</code> decided accuracy across its 56.8% non-abstaining predictions (exceeding B2-Strong's <code>77.33%</code> decided accuracy).
 </p>
 
 <div class="cap"><strong>Table 5.</strong> Separate partition evaluation across validation and all four sealed test splits (fixed primary seed 41, locked thresholds).</div>
@@ -917,22 +928,22 @@ def build_html() -> str:
     <tr><td rowspan="4"><code>relay_validation</code><br>(1,322; 35r; dev ref)</td><td>B1 Threshold</td><td class="num">0.4880 [0.470, 0.505]</td><td class="num">68.8% / 68.8%</td><td class="num">255/422 (60.4%)</td><td class="num">25/680 (3.68%)</td><td class="num">20.5%</td><td class="num">0.0%</td><td class="num">2.2 / 25</td></tr>
     <tr><td>B2 Strong RF (142)</td><td class="num">0.9154 [0.902, 0.929]</td><td class="num">92.7% / 92.1%</td><td class="num">387/422 (91.7%)</td><td class="num">19/680 (2.79%)</td><td class="num">7.3%</td><td class="num">14.2%</td><td class="num">1.2 / 19</td></tr>
     <tr><td>B3 Single-Agent</td><td class="num">0.9244 [0.908, 0.940]</td><td class="num">93.7% / 93.7%</td><td class="num">392/422 (92.9%)</td><td class="num">17/680 (2.50%)</td><td class="num">7.3%</td><td class="num">15.1%</td><td class="num">1.1 / 17</td></tr>
-    <tr class="hl"><td><strong>MA_R1 Multi-Agent</strong></td><td class="num"><strong>0.9236 [0.909, 0.937]</strong></td><td class="num"><strong>93.4% / 93.7%</strong></td><td class="num"><strong>386/422 (91.5%)</strong></td><td class="num"><strong>21/680 (3.09%)</strong></td><td class="num"><strong>5.9%</strong></td><td class="num"><strong>15.9%</strong></td><td class="num"><strong>1.3 / 21</strong></td></tr>
+    <tr class="hl"><td><strong>MA Multi-Agent</strong></td><td class="num"><strong>0.9236 [0.909, 0.937]</strong></td><td class="num"><strong>93.4% / 93.7%</strong></td><td class="num"><strong>386/422 (91.5%)</strong></td><td class="num"><strong>21/680 (3.09%)</strong></td><td class="num"><strong>5.9%</strong></td><td class="num"><strong>15.9%</strong></td><td class="num"><strong>1.3 / 21</strong></td></tr>
 
     <tr class="sep"><td rowspan="4"><code>easy_test</code><br>(500; 219r; clean)</td><td>B1 Threshold</td><td class="num">0.4819 [0.454, 0.507]</td><td class="num">68.2% / 68.2%</td><td class="num">99/170 (58.2%)</td><td class="num">8/250 (3.20%)</td><td class="num">22.5%</td><td class="num">0.0%</td><td class="num">0.8 / 8</td></tr>
     <tr><td>B2 Strong RF (142)</td><td class="num">0.8948 [0.862, 0.925]</td><td class="num">90.6% / 89.8%</td><td class="num">149/170 (87.7%)</td><td class="num">9/250 (3.60%)</td><td class="num">12.5%</td><td class="num">13.4%</td><td class="num">0.9 / 9</td></tr>
     <tr><td>B3 Single-Agent</td><td class="num">0.9191 [0.892, 0.945]</td><td class="num">92.8% / 92.5%</td><td class="num">159/170 (93.5%)</td><td class="num">11/250 (4.40%)</td><td class="num">8.8%</td><td class="num">14.4%</td><td class="num">1.1 / 11</td></tr>
-    <tr class="hl"><td><strong>MA_R1 Multi-Agent</strong></td><td class="num"><strong>0.9233 [0.894, 0.949]</strong></td><td class="num"><strong>93.0% / 92.5%</strong></td><td class="num"><strong>157/170 (92.4%)</strong></td><td class="num"><strong>9/250 (3.60%)</strong></td><td class="num"><strong>8.8%</strong></td><td class="num"><strong>14.4%</strong></td><td class="num"><strong>0.9 / 9</strong></td></tr>
+    <tr class="hl"><td><strong>MA Multi-Agent</strong></td><td class="num"><strong>0.9233 [0.894, 0.949]</strong></td><td class="num"><strong>93.0% / 92.5%</strong></td><td class="num"><strong>157/170 (92.4%)</strong></td><td class="num"><strong>9/250 (3.60%)</strong></td><td class="num"><strong>8.8%</strong></td><td class="num"><strong>14.4%</strong></td><td class="num"><strong>0.9 / 9</strong></td></tr>
 
     <tr class="sep"><td rowspan="4"><code>hard_stress_test</code><br>(1,000; 245r; OOD)</td><td>B1 Threshold</td><td class="num">0.4163 [0.395, 0.437]</td><td class="num">56.3% / 56.3%</td><td class="num">209/340 (61.5%)</td><td class="num">96/450 (21.33%)</td><td class="num">22.4%</td><td class="num">0.0%</td><td class="num">9.6 / 96</td></tr>
     <tr><td>B2 Strong RF (142)</td><td class="num"><strong>0.7972 [0.772, 0.821]</strong></td><td class="num">81.0% / 88.8%</td><td class="num">238/340 (70.0%)</td><td class="num">29/450 (6.44%)</td><td class="num">3.3%</td><td class="num">30.2%</td><td class="num">2.9 / 29</td></tr>
     <tr><td>B3 Single-Agent</td><td class="num">0.7183 [0.690, 0.747]</td><td class="num">72.5% / 88.9%</td><td class="num">217/340 (63.8%)</td><td class="num">34/450 (7.56%)</td><td class="num">4.8%</td><td class="num">40.4%</td><td class="num">3.4 / 34</td></tr>
-    <tr class="hl"><td><strong>MA_R1 Multi-Agent</strong></td><td class="num">0.6948 [0.669, 0.720]</td><td class="num">70.7% / 87.8%</td><td class="num">187/340 (55.0%)</td><td class="num"><strong>29/450 (6.44%)</strong></td><td class="num"><strong>3.3%</strong></td><td class="num"><strong>41.0%</strong></td><td class="num"><strong>2.9 / 29</strong></td></tr>
+    <tr class="hl"><td><strong>MA Multi-Agent</strong></td><td class="num">0.6948 [0.669, 0.720]</td><td class="num">70.7% / 87.8%</td><td class="num">187/340 (55.0%)</td><td class="num"><strong>29/450 (6.44%)</strong></td><td class="num"><strong>3.3%</strong></td><td class="num"><strong>41.0%</strong></td><td class="num"><strong>2.9 / 29</strong></td></tr>
 
     <tr class="sep"><td rowspan="4"><code>case_heldout_test</code><br>(500; 211r; OOD)</td><td>B1 Threshold</td><td class="num">0.4143 [0.386, 0.445]</td><td class="num">56.8% / 56.8%</td><td class="num">105/170 (61.8%)</td><td class="num">56/235 (23.83%)</td><td class="num">24.2%</td><td class="num">0.0%</td><td class="num">5.6 / 56</td></tr>
     <tr><td>B2 Strong RF (142)</td><td class="num"><strong>0.7405 [0.704, 0.777]</strong></td><td class="num">74.8% / 77.3%</td><td class="num">104/170 (61.2%)</td><td class="num">44/235 (18.72%)</td><td class="num">5.3%</td><td class="num">25.0%</td><td class="num">4.4 / 44</td></tr>
     <tr><td>B3 Single-Agent</td><td class="num">0.7033 [0.663, 0.742]</td><td class="num">72.0% / 84.0%</td><td class="num">98/170 (57.7%)</td><td class="num">40/235 (17.02%)</td><td class="num">4.2%</td><td class="num">35.0%</td><td class="num">4.0 / 40</td></tr>
-    <tr class="hl"><td><strong>MA_R1 Multi-Agent</strong></td><td class="num">0.6276 [0.583, 0.671]</td><td class="num">64.8% / <strong>83.5%</strong></td><td class="num">73/170 (42.9%)</td><td class="num"><strong>31/235 (13.19%)</strong></td><td class="num"><strong>4.2%</strong></td><td class="num"><strong>43.2%</strong></td><td class="num"><strong>3.1 / 31</strong></td></tr>
+    <tr class="hl"><td><strong>MA Multi-Agent</strong></td><td class="num">0.6276 [0.583, 0.671]</td><td class="num">64.8% / <strong>83.5%</strong></td><td class="num">73/170 (42.9%)</td><td class="num"><strong>31/235 (13.19%)</strong></td><td class="num"><strong>4.2%</strong></td><td class="num"><strong>43.2%</strong></td><td class="num"><strong>3.1 / 31</strong></td></tr>
   </tbody>
 </table>
 
@@ -952,7 +963,7 @@ def build_html() -> str:
   <tbody>
     <tr>
       <td><strong>Primary rule</strong></td>
-      <td><code>MA_R1</code> vs. <code>B2_RF_strong_142</code></td>
+      <td>MA vs. B2-Strong</td>
       <td class="ctr">2 / 4</td>
       <td class="ctr">True (6/6)</td>
       <td class="num">&minus;0.0564 [&minus;0.0718, &minus;0.0430] (<em>p</em> &lt; 10<sup>&minus;4</sup>)</td>
@@ -961,7 +972,7 @@ def build_html() -> str:
     </tr>
     <tr>
       <td><strong>Secondary rule</strong></td>
-      <td><code>MA_R1</code> vs. <code>T41_B3_recalibrated</code></td>
+      <td>MA vs. B3</td>
       <td class="ctr">1 / 4</td>
       <td class="ctr">False</td>
       <td class="num">&minus;0.0209 [&minus;0.0323, &minus;0.0096] (<em>p</em> = 0.0012)</td>
@@ -970,7 +981,7 @@ def build_html() -> str:
     </tr>
     <tr>
       <td>Supplemental</td>
-      <td><code>MA_R1</code> vs. <code>B2_RF_142</code> (plain)</td>
+      <td>MA vs. B2-Plain (plain)</td>
       <td class="ctr">1 / 4</td>
       <td class="ctr">False</td>
       <td class="num">&minus;0.0360 [&minus;0.0491, &minus;0.0234] (<em>p</em> &lt; 10<sup>&minus;4</sup>)</td>
@@ -982,27 +993,69 @@ def build_html() -> str:
 
 <figure>
   <img src="{fig1}" alt="Macro-F1, Benign FA, Attack Recall, and Abstention across all 4 sealed test splits"/>
-  <figcaption><strong>Figure 3.</strong> Regime comparison across all four sealed test splits (seed 41). <code>T41_MA_R1</code> leads in-distribution (<code>relay_test</code>, <code>easy_test</code>), while shifting toward conservative abstention and lower benign false accusations under severe OOD stress (<code>hard_stress_test</code>, <code>case_heldout_test</code>).</figcaption>
+  <figcaption><strong>Figure 3.</strong> Regime comparison across all four sealed test splits (seed 41). MA leads in-distribution (<code>relay_test</code>, <code>easy_test</code>), while shifting toward conservative abstention and lower benign false accusations under severe OOD stress (<code>hard_stress_test</code>, <code>case_heldout_test</code>).</figcaption>
 </figure>
 
-<h2>5.3 Confusion Matrices and Fine-Grained 6-Behavior Error Analysis</h2>
+<h2>5.3 Per-Class Quality, Coverage, Confusion Matrices, and 6-Behavior Error Analysis</h2>
 <p>
-  Tables 7 and 8 decompose predictions into full 3&times;3+Failure confusion matrices and the six underlying generator behaviors across <code>relay_test</code>, <code>hard_stress_test</code>, and <code>case_heldout_test</code>. Two structural insights emerge cleanly:
+  Table 7 reports per-class precision, recall, and F1 for every method on all four test splits, together with coverage (the share of windows that receive a substantive <code>benign</code> or <code>malicious</code> diagnosis) and accuracy on those decided windows. <code>insufficient_evidence</code> is scored as its own class in Macro-F1, never counts as a false accusation, and lowers attack recall when the window was malicious. In distribution, MA has the best benign F1 (0.965) and insufficient-evidence F1 (0.909) on <code>relay_test</code> and the highest decided-case accuracy (94.98% at 84.3% coverage). Under shift its coverage falls to 59.0% and 56.8%, mostly through lower malicious recall (0.550 and 0.429), while its decided-case accuracy (87.80% and 83.45%) stays close to or above the Random Forests'.
+</p>
+
+<div class="cap"><strong>Table 7.</strong> Per-class precision / recall / F1, coverage, and decided-case accuracy on all four sealed test splits (seed 41; 0 execution failures). Source: <code>results/tables/table2c_per_class_metrics_and_coverage</code>.</div>
+<table class="data tight">
+  <thead>
+    <tr>
+      <th>Split</th>
+      <th>Method</th>
+      <th class="num">Benign P / R / F1</th>
+      <th class="num">Insufficient P / R / F1</th>
+      <th class="num">Malicious P / R / F1</th>
+      <th class="num">Macro-F1</th>
+      <th class="num">Coverage</th>
+      <th class="num">Decided Acc.</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td rowspan="5"><code>relay_test</code></td><td>B1</td><td class="num">0.639 / 0.952 / 0.765</td><td class="num">0.000 / 0.000 / 0.000</td><td class="num">0.768 / 0.587 / 0.665</td><td class="num">0.4765</td><td class="num">100.0%</td><td class="num">67.08%</td></tr>
+    <tr><td>B2-Plain</td><td class="num">0.931 / 0.983 / 0.956</td><td class="num">0.971 / 0.846 / 0.904</td><td class="num">0.947 / 0.930 / 0.939</td><td class="num">0.9331</td><td class="num">85.1%</td><td class="num">93.74%</td></tr>
+    <tr><td>B2-Strong</td><td class="num">0.936 / 0.978 / 0.957</td><td class="num">0.970 / 0.821 / 0.889</td><td class="num">0.940 / 0.951 / 0.945</td><td class="num">0.9303</td><td class="num">85.5%</td><td class="num">93.77%</td></tr>
+    <tr><td>B3</td><td class="num">0.948 / 0.975 / 0.961</td><td class="num">0.966 / 0.850 / 0.905</td><td class="num">0.938 / 0.955 / 0.947</td><td class="num">0.9375</td><td class="num">85.0%</td><td class="num">94.42%</td></tr>
+    <tr class="hl"><td>MA</td><td class="num">0.952 / 0.978 / 0.965</td><td class="num">0.949 / 0.872 / 0.909</td><td class="num">0.946 / 0.946 / 0.946</td><td class="num">0.9399</td><td class="num">84.3%</td><td class="num">94.98%</td></tr>
+    <tr class="sep"><td rowspan="5"><code>easy_test</code></td><td>B1</td><td class="num">0.645 / 0.968 / 0.774</td><td class="num">0.000 / 0.000 / 0.000</td><td class="num">0.792 / 0.582 / 0.671</td><td class="num">0.4819</td><td class="num">100.0%</td><td class="num">68.20%</td></tr>
+    <tr><td>B2-Plain</td><td class="num">0.905 / 0.956 / 0.930</td><td class="num">0.928 / 0.800 / 0.859</td><td class="num">0.880 / 0.865 / 0.872</td><td class="num">0.8871</td><td class="num">86.2%</td><td class="num">89.56%</td></tr>
+    <tr><td>B2-Strong</td><td class="num">0.906 / 0.960 / 0.932</td><td class="num">0.955 / 0.800 / 0.871</td><td class="num">0.887 / 0.876 / 0.882</td><td class="num">0.8948</td><td class="num">86.6%</td><td class="num">89.84%</td></tr>
+    <tr><td>B3</td><td class="num">0.944 / 0.948 / 0.946</td><td class="num">0.944 / 0.850 / 0.895</td><td class="num">0.898 / 0.935 / 0.916</td><td class="num">0.9191</td><td class="num">85.6%</td><td class="num">92.52%</td></tr>
+    <tr class="hl"><td>MA</td><td class="num">0.937 / 0.956 / 0.947</td><td class="num">0.958 / 0.863 / 0.908</td><td class="num">0.908 / 0.924 / 0.915</td><td class="num">0.9233</td><td class="num">85.6%</td><td class="num">92.52%</td></tr>
+    <tr class="sep"><td rowspan="5"><code>hard_stress</code></td><td>B1</td><td class="num">0.546 / 0.787 / 0.645</td><td class="num">0.000 / 0.000 / 0.000</td><td class="num">0.594 / 0.615 / 0.604</td><td class="num">0.4163</td><td class="num">100.0%</td><td class="num">56.30%</td></tr>
+    <tr><td>B2-Plain</td><td class="num">0.920 / 0.820 / 0.867</td><td class="num">0.558 / 0.876 / 0.681</td><td class="num">0.840 / 0.665 / 0.742</td><td class="num">0.7636</td><td class="num">67.0%</td><td class="num">88.81%</td></tr>
+    <tr><td>B2-Strong</td><td class="num">0.901 / 0.849 / 0.874</td><td class="num">0.629 / 0.905 / 0.742</td><td class="num">0.869 / 0.700 / 0.775</td><td class="num">0.7972</td><td class="num">69.8%</td><td class="num">88.83%</td></tr>
+    <tr><td>B3</td><td class="num">0.934 / 0.696 / 0.797</td><td class="num">0.483 / 0.929 / 0.635</td><td class="num">0.831 / 0.638 / 0.722</td><td class="num">0.7183</td><td class="num">59.6%</td><td class="num">88.93%</td></tr>
+    <tr class="hl"><td>MA</td><td class="num">0.902 / 0.736 / 0.810</td><td class="num">0.461 / 0.900 / 0.610</td><td class="num">0.839 / 0.550 / 0.664</td><td class="num">0.6948</td><td class="num">59.0%</td><td class="num">87.80%</td></tr>
+    <tr class="sep"><td rowspan="5"><code>case_heldout</code></td><td>B1</td><td class="num">0.566 / 0.762 / 0.650</td><td class="num">0.000 / 0.000 / 0.000</td><td class="num">0.571 / 0.618 / 0.593</td><td class="num">0.4143</td><td class="num">100.0%</td><td class="num">56.80%</td></tr>
+    <tr><td>B2-Plain</td><td class="num">0.963 / 0.766 / 0.853</td><td class="num">0.519 / 0.884 / 0.654</td><td class="num">0.649 / 0.576 / 0.611</td><td class="num">0.7058</td><td class="num">67.6%</td><td class="num">82.25%</td></tr>
+    <tr><td>B2-Strong</td><td class="num">0.838 / 0.791 / 0.814</td><td class="num">0.672 / 0.884 / 0.764</td><td class="num">0.680 / 0.612 / 0.644</td><td class="num">0.7405</td><td class="num">75.0%</td><td class="num">77.33%</td></tr>
+    <tr><td>B3</td><td class="num">0.956 / 0.745 / 0.837</td><td class="num">0.497 / 0.916 / 0.644</td><td class="num">0.690 / 0.576 / 0.628</td><td class="num">0.7033</td><td class="num">65.0%</td><td class="num">84.00%</td></tr>
+    <tr class="hl"><td>MA</td><td class="num">0.932 / 0.698 / 0.798</td><td class="num">0.403 / 0.916 / 0.559</td><td class="num">0.676 / 0.429 / 0.525</td><td class="num">0.6276</td><td class="num">56.8%</td><td class="num">83.45%</td></tr>
+  </tbody>
+</table>
+
+<p>
+  Tables 8 and 9 decompose predictions into full 3&times;3+Failure confusion matrices and the six underlying generator behaviors across <code>relay_test</code>, <code>hard_stress_test</code>, and <code>case_heldout_test</code>. Two structural insights emerge cleanly:
 </p>
 <ul>
-  <li><strong>Congestion vs. normal forwarding is solved; selective forwarding vs. weak links is the core boundary.</strong> On <code>relay_test</code>, all learned models achieve <code>100.0%</code> accuracy on both <code>honest_normal</code> (267/267) and <code>honest_congestion_full_queue</code> (215/215), and 99.5%–100.0% on <code>malicious_blackhole</code> (220–221/221). Virtually all remaining errors concentrate in <code>honest_link_degradation</code> (13/209 false accusations for <code>MA_R1</code> vs. 12/209 for <code>B2_strong</code>) and <code>malicious_selective_forwarding</code> (201/224 caught by <code>MA_R1</code> vs. 202/224 by <code>B2_strong</code> and 204/224 by <code>B3</code>).</li>
-  <li><strong>Under OOD shift, <code>MA_R1</code> diverts ambiguous cases into <code>insufficient_evidence</code> rather than accusing benign relays.</strong> On <code>case_heldout_test</code>, <code>honest_link_degradation</code> false accusations climb to <code>44/80</code> (55.0%) for <code>B2_strong</code> and <code>40/80</code> (50.0%) for <code>B3</code>, whereas <code>MA_R1</code> reduces them to <code>31/80</code> (38.8%) by routing 18/80 into <code>insufficient_evidence</code>. Simultaneously, however, <code>MA_R1</code> also abstains on 28/85 blackhole and 22/80 normal windows under OOD shift—explaining its Macro-F1 deficit relative to <code>B2_strong</code>.</li>
+  <li><strong>Congestion vs. normal forwarding is solved; selective forwarding vs. weak links is the core boundary.</strong> On <code>relay_test</code>, all learned models achieve <code>100.0%</code> accuracy on both <code>honest_normal</code> (267/267) and <code>honest_congestion_full_queue</code> (215/215), and 99.5%–100.0% on <code>malicious_blackhole</code> (220–221/221). Virtually all remaining errors concentrate in <code>honest_link_degradation</code> (13/209 false accusations for MA vs. 12/209 for B2-Strong) and <code>malicious_selective_forwarding</code> (201/224 caught by MA vs. 202/224 by B2-Strong and 204/224 by <code>B3</code>).</li>
+  <li><strong>Under OOD shift, MA diverts ambiguous cases into <code>insufficient_evidence</code> rather than accusing benign relays.</strong> On <code>case_heldout_test</code>, <code>honest_link_degradation</code> false accusations climb to <code>44/80</code> (55.0%) for B2-Strong and <code>40/80</code> (50.0%) for <code>B3</code>, whereas MA reduces them to <code>31/80</code> (38.8%) by routing 18/80 into <code>insufficient_evidence</code>. Simultaneously, however, MA also abstains on 28/85 blackhole and 22/80 normal windows under OOD shift—explaining its Macro-F1 deficit relative to B2-Strong.</li>
 </ul>
 
-<div class="cap"><strong>Table 7.</strong> 3&times;3+Failure confusion matrices for <code>MA_R1</code>, <code>B3</code>, and <code>B2_strong</code> on sealed test splits (seed 41; 0 execution failures everywhere).</div>
+<div class="cap"><strong>Table 8.</strong> 3&times;3+Failure confusion matrices for MA, <code>B3</code>, and B2-Strong on sealed test splits (seed 41; 0 execution failures everywhere). Matrices for all five methods and all four splits, with the failure column, are in <code>results/tables/table3a_confusion_matrices_seed41</code>.</div>
 <table class="data tight">
   <thead>
     <tr>
       <th>Split</th>
       <th>True Class (n)</th>
-      <th class="ctr" colspan="3"><code>MA_R1</code> (Pred B / I / M)</th>
-      <th class="ctr" colspan="3"><code>B3_recal</code> (Pred B / I / M)</th>
-      <th class="ctr" colspan="3"><code>B2_strong</code> (Pred B / I / M)</th>
+      <th class="ctr" colspan="3">MA (Pred B / I / M)</th>
+      <th class="ctr" colspan="3">B3 (Pred B / I / M)</th>
+      <th class="ctr" colspan="3">B2-Strong (Pred B / I / M)</th>
     </tr>
   </thead>
   <tbody>
@@ -1020,7 +1073,7 @@ def build_html() -> str:
   </tbody>
 </table>
 
-<div class="cap"><strong>Table 8.</strong> Per-behavior accuracy (3-class match rate) across the six detailed ground-truth classes (seed 41).</div>
+<div class="cap"><strong>Table 9.</strong> Per-behavior accuracy (3-class match rate) across the six detailed ground-truth classes (seed 41).</div>
 <table class="data tight">
   <thead>
     <tr>
@@ -1042,14 +1095,14 @@ def build_html() -> str:
 
 <h2>5.4 Partial Evidence Masking (<code>E2</code> on <code>relay_test</code>, 0% / 25% / 50%)</h2>
 <p>
-  To answer <strong>RQ2</strong> under controlled missingness, <code>E2</code> applies identical seeded masks hiding 0%, 25%, and 50% of the 12 causal evidence units across all five systems on <code>relay_test</code> (Table 9 and Figure 4). The results provide direct evidence for our proposal's core safety hypothesis (<strong>H2</strong>):
+  To answer <strong>RQ2</strong> under controlled missingness, <code>E2</code> applies identical seeded masks hiding 0%, 25%, and 50% of the 12 causal evidence units across all five systems on <code>relay_test</code> (Table 10 and Figure 4). The results provide direct evidence for our proposal's core safety hypothesis (<strong>H2</strong>):
 </p>
 <ul>
-  <li><strong>At 25% missing evidence:</strong> <code>T41_MA_R1</code> (<code>0.8726</code>) significantly outperforms both Random Forests (<code>B2_strong</code> <code>0.8469</code>, &Delta;F1 = <code>+0.0257</code> [+0.0061, +0.0461]; <code>B2_plain</code> <code>0.8399</code>, &Delta;F1 = <code>+0.0327</code>, McNemar <em>p</em> = 0.0014) while achieving the <strong>lowest benign false-accusation rate of all methods (<code>3.62%</code>, 25/691)</strong> and lowest uncertain-window accusations (<code>6.41%</code> vs. <code>11.54%</code> for <code>B2_strong</code>).</li>
-  <li><strong>At 50% missing evidence:</strong> Full-context models (<code>B2_plain</code>, <code>B2_strong</code>, <code>B3</code>) keep abstention nearly flat (<code>13.8%–14.2%</code>) and surge into heavy false accusations—reaching <strong><code>13.89%</code> (96/691, 9.6 wrongful rep loss)</strong> for <code>B2_strong</code> and <code>10.85%</code> (75/691) for <code>B3</code>. In contrast, <code>T41_MA_R1</code> nearly <strong>doubles its abstention rate (<code>15.7% &rarr; 29.7%</code>, 407/1,370)</strong>, holding learned-model benign FA lowest at <strong><code>8.39%</code> (58/691, 5.8 rep loss)</strong>—a 40% reduction in wrongful accusations relative to <code>B2_strong</code>—at the expected cost of lower Macro-F1 (<code>0.6645</code> vs. <code>0.7248</code> <code>B3</code>) and attack recall (<code>70.1%</code>).</li>
+  <li><strong>At 25% missing evidence:</strong> MA (<code>0.8726</code>) significantly outperforms both Random Forests (B2-Strong <code>0.8469</code>, &Delta;F1 = <code>+0.0257</code> [+0.0061, +0.0461]; B2-Plain <code>0.8399</code>, &Delta;F1 = <code>+0.0327</code>, McNemar <em>p</em> = 0.0014) while achieving the <strong>lowest benign false-accusation rate of all methods (<code>3.62%</code>, 25/691)</strong> and lowest uncertain-window accusations (<code>6.41%</code> vs. <code>11.54%</code> for B2-Strong).</li>
+  <li><strong>At 50% missing evidence:</strong> Full-context models (B2-Plain, B2-Strong, <code>B3</code>) keep abstention nearly flat (<code>13.8%–14.2%</code>) and surge into heavy false accusations—reaching <strong><code>13.89%</code> (96/691, 9.6 wrongful rep loss)</strong> for B2-Strong and <code>10.85%</code> (75/691) for <code>B3</code>. In contrast, MA nearly <strong>doubles its abstention rate (<code>15.7% &rarr; 29.7%</code>, 407/1,370)</strong>, holding learned-model benign FA lowest at <strong><code>8.39%</code> (58/691, 5.8 rep loss)</strong>—a 40% reduction in wrongful accusations relative to B2-Strong—at the expected cost of lower Macro-F1 (<code>0.6645</code> vs. <code>0.7248</code> <code>B3</code>) and attack recall (<code>70.1%</code>).</li>
 </ul>
 
-<div class="cap"><strong>Table 9.</strong> <code>E2</code> paired evidence masking on sealed <code>relay_test</code> (seed 41, identical seeded masks across 12 causal units).</div>
+<div class="cap"><strong>Table 10.</strong> <code>E2</code> paired evidence masking on sealed <code>relay_test</code> (seed 41, identical seeded masks across 12 causal units).</div>
 <table class="data tight">
   <thead>
     <tr>
@@ -1067,37 +1120,37 @@ def build_html() -> str:
     <tr><td rowspan="4"><strong>25%</strong></td><td>B2 Plain RF (142)</td><td class="num">0.8399 [0.816, 0.861]</td><td class="num">30/691 (4.34%)</td><td class="num">400/445 (89.9%)</td><td class="num">23/234 (9.8%)</td><td class="num">14.9%</td><td class="num">+0.0327 [+0.015, +0.054]</td></tr>
     <tr><td>B2 Strong RF (142)</td><td class="num">0.8469 [0.825, 0.869]</td><td class="num">27/691 (3.91%)</td><td class="num">419/445 (94.2%)</td><td class="num">27/234 (11.5%)</td><td class="num">14.9%</td><td class="num">+0.0257 [+0.006, +0.046]</td></tr>
     <tr><td>B3 Single-Agent</td><td class="num"><strong>0.8808 [0.860, 0.901]</strong></td><td class="num">32/691 (4.63%)</td><td class="num">400/445 (89.9%)</td><td class="num">20/234 (8.6%)</td><td class="num">14.9%</td><td class="num">&minus;0.0082 [&minus;0.028, +0.012]</td></tr>
-    <tr class="hl"><td><strong>MA_R1 Multi-Agent</strong></td><td class="num">0.8726 [0.854, 0.892]</td><td class="num"><strong>25/691 (3.62%)</strong></td><td class="num">397/445 (89.2%)</td><td class="num"><strong>15/234 (6.4%)</strong></td><td class="num"><strong>18.5%</strong></td><td class="num">Reference</td></tr>
+    <tr class="hl"><td><strong>MA Multi-Agent</strong></td><td class="num">0.8726 [0.854, 0.892]</td><td class="num"><strong>25/691 (3.62%)</strong></td><td class="num">397/445 (89.2%)</td><td class="num"><strong>15/234 (6.4%)</strong></td><td class="num"><strong>18.5%</strong></td><td class="num">Reference</td></tr>
 
     <tr class="sep"><td rowspan="4"><strong>50%</strong></td><td>B2 Plain RF (142)</td><td class="num">0.6924 [0.670, 0.715]</td><td class="num">71/691 (10.27%)</td><td class="num">363/445 (81.6%)</td><td class="num">48/234 (20.5%)</td><td class="num">14.2%</td><td class="num">&minus;0.0279 [&minus;0.051, &minus;0.006]</td></tr>
     <tr><td>B2 Strong RF (142)</td><td class="num">0.6952 [0.673, 0.719]</td><td class="num">96/691 (13.89%)</td><td class="num">414/445 (93.0%)</td><td class="num">51/234 (21.8%)</td><td class="num">13.9%</td><td class="num">&minus;0.0307 [&minus;0.055, &minus;0.006]</td></tr>
     <tr><td>B3 Single-Agent</td><td class="num"><strong>0.7248 [0.701, 0.748]</strong></td><td class="num">75/691 (10.85%)</td><td class="num">344/445 (77.3%)</td><td class="num">39/234 (16.7%)</td><td class="num">13.8%</td><td class="num">&minus;0.0603 [&minus;0.086, &minus;0.036]</td></tr>
-    <tr class="hl"><td><strong>MA_R1 Multi-Agent</strong></td><td class="num">0.6645 [0.644, 0.685]</td><td class="num"><strong>58/691 (8.39%)</strong></td><td class="num">312/445 (70.1%)</td><td class="num"><strong>31/234 (13.3%)</strong></td><td class="num"><strong>29.7%</strong></td><td class="num">Reference</td></tr>
+    <tr class="hl"><td><strong>MA Multi-Agent</strong></td><td class="num">0.6645 [0.644, 0.685]</td><td class="num"><strong>58/691 (8.39%)</strong></td><td class="num">312/445 (70.1%)</td><td class="num"><strong>31/234 (13.3%)</strong></td><td class="num"><strong>29.7%</strong></td><td class="num">Reference</td></tr>
   </tbody>
 </table>
 
 <figure>
   <img src="{fig2}" alt="E2 paired masking degradation curves across 0%, 25%, and 50% missing evidence"/>
-  <figcaption><strong>Figure 4.</strong> <code>E2</code> paired evidence masking on <code>relay_test</code> (seed 41). Under 50% missing causal units, <code>MA_R1</code> doubles its abstention rate instead of guessing, capping benign false accusations well below <code>B2_strong</code> and <code>B3</code>.</figcaption>
+  <figcaption><strong>Figure 4.</strong> <code>E2</code> paired evidence masking on <code>relay_test</code> (seed 41). Under 50% missing causal units, MA doubles its abstention rate instead of guessing, capping benign false accusations well below B2-Strong and <code>B3</code>.</figcaption>
 </figure>
 
 <h2>5.5 Component Ablations (<code>E3</code> Role Removal, <code>E4</code> Provenance, <code>E5</code> Arbiter, <code>E6</code> Debate)</h2>
 <p>
-  <strong><code>E3</code> Role Removal — The Smoking-Gun Mechanism for ID vs. OOD Behavior (Table 10 &amp; Figure 5a).</strong> Removing any single specialist (and refitting a 3-specialist arbiter identically on <code>Cal_R</code>) <em>hurts</em> performance on both in-distribution splits: on <code>relay_test</code>, every role contributes positively (3-seed mean drops: <code>congestion &minus;0.129</code>, <code>mobility &minus;0.020</code>, <code>witness &minus;0.013</code>, <code>link &minus;0.011</code>), and identically on <code>easy_test</code> (<code>&minus;0.0104</code> to <code>&minus;0.1328</code>). Under OOD shift, however, the exact opposite occurs: removing <code>link</code>, <code>mobility</code>, or <code>witness</code> <em>improves</em> Macro-F1 on <code>hard_stress_test</code> (<code>+0.0110 / +0.0250 / +0.0188</code>), and removing <code>link</code> boosts <code>case_heldout_test</code> Macro-F1 by <strong><code>+0.0417</code></strong> (<code>0.6276 &rarr; 0.6693</code>). This pinpoints the exact architectural trade-off of strict role isolation: while isolation shields honest relays from cross-channel contamination in-distribution and under masking, each isolated specialist is forced to emit marginal posteriors without cross-channel context, causing correlated calibration drift under shifted feature distributions that the linear <code>Cal_R</code> arbiter cannot undo.
+  <strong><code>E3</code> Role Removal — The Smoking-Gun Mechanism for ID vs. OOD Behavior (Table 11 &amp; Figure 5a).</strong> Removing any single specialist (and refitting a 3-specialist arbiter identically on <code>Cal_R</code>) <em>hurts</em> performance on both in-distribution splits: on <code>relay_test</code>, every role contributes positively (3-seed mean drops: <code>congestion &minus;0.129</code>, <code>mobility &minus;0.020</code>, <code>witness &minus;0.013</code>, <code>link &minus;0.011</code>), and identically on <code>easy_test</code> (<code>&minus;0.0104</code> to <code>&minus;0.1328</code>). Under OOD shift, however, the exact opposite occurs: removing <code>link</code>, <code>mobility</code>, or <code>witness</code> <em>improves</em> Macro-F1 on <code>hard_stress_test</code> (<code>+0.0110 / +0.0250 / +0.0188</code>), and removing <code>link</code> boosts <code>case_heldout_test</code> Macro-F1 by <strong><code>+0.0417</code></strong> (<code>0.6276 &rarr; 0.6693</code>). This pinpoints the exact architectural trade-off of strict role isolation: while isolation shields honest relays from cross-channel contamination in-distribution and under masking, each isolated specialist is forced to emit marginal posteriors without cross-channel context, causing correlated calibration drift under shifted feature distributions that the linear <code>Cal_R</code> arbiter cannot undo.
 </p>
 <p>
-  <strong><code>E5</code> Arbiter Ablation (Table 11 &amp; Figure 5b).</strong> Evaluating alternative aggregation rules on the <em>exact same four specialists' outputs</em> proves that the learned <code>Cal_R</code> logistic arbiter is essential: across all three seeds on <code>relay_test</code>, it achieves <strong><code>0.9407 &plusmn; 0.0033</code></strong>, beating equal-weight mean probability (<code>0.8682</code>, &minus;0.0725), discrete majority vote (<code>0.7693</code>, &minus;0.1713), and an unlearned proposal-style asymmetric veto (<code>0.6480</code>, &minus;0.2927; FA 0.14% at only 60.0% attack recall).
+  <strong><code>E5</code> Arbiter Ablation (Table 12 &amp; Figure 5b).</strong> Evaluating alternative aggregation rules on the <em>exact same four specialists' outputs</em> proves that the learned <code>Cal_R</code> logistic arbiter is essential: across all three seeds on <code>relay_test</code>, it achieves <strong><code>0.9407 &plusmn; 0.0033</code></strong>, beating equal-weight mean probability (<code>0.8682</code>, &minus;0.0725), discrete majority vote (<code>0.7693</code>, &minus;0.1713), and an unlearned proposal-style asymmetric veto (<code>0.6480</code>, &minus;0.2927; FA 0.14% at only 60.0% attack recall).
 </p>
 <p>
   <strong><code>E4</code> Exact <code>1e-6</code> Provenance Verification.</strong> Across 30 sealed test model runs (60 label-free shuffled windows &times; 5 models &times; 6 split/seed runs = <strong>1,800 generations</strong>), deterministic verification passed on <strong><code>1,796 / 1,800 (99.78%)</code></strong>: <code>299/300</code> on <code>relay_test</code> s41 (1 witness truncation), <code>300/300</code> on s42, <code>299/300</code> on s43 (1 mobility failure), <code>300/300</code> on <code>easy_test</code>, <code>298/300</code> on <code>hard_stress_test</code> (2 witness truncations), and <code>300/300</code> on <code>case_heldout_test</code>. We emphasize transparently that <code>E4</code> verifies exact numeric provenance copying from <code>CITABLE_EXACT</code> rather than free-form causal reasoning.
 </p>
 
-<div class="cap"><strong>Table 10.</strong> <code>E3</code> individual specialist removal ablation across all four sealed test splits (seed 41).</div>
+<div class="cap"><strong>Table 11.</strong> <code>E3</code> individual specialist removal ablation across all four sealed test splits (seed 41).</div>
 <table class="data tight">
   <thead>
     <tr>
       <th>Split</th>
-      <th class="num">Full <code>MA_R1</code> F1</th>
+      <th class="num">Full MA F1</th>
       <th class="num">Drop Link (&Delta;F1)</th>
       <th class="num">Drop Congestion (&Delta;F1)</th>
       <th class="num">Drop Mobility (&Delta;F1)</th>
@@ -1112,7 +1165,7 @@ def build_html() -> str:
   </tbody>
 </table>
 
-<div class="cap"><strong>Table 11.</strong> <code>E5</code> arbiter ablation on sealed <code>relay_test</code> across all three frozen seeds (identical specialist outputs).</div>
+<div class="cap"><strong>Table 12.</strong> <code>E5</code> arbiter ablation on sealed <code>relay_test</code> across all three frozen seeds (identical specialist outputs).</div>
 <table class="data tight">
   <thead>
     <tr>
@@ -1140,10 +1193,10 @@ def build_html() -> str:
 
 <h2>5.6 Network Scenario Breakdown (<code>E8</code>, <code>S1</code>–<code>S6</code>) and Wrongful Ledger Loss</h2>
 <p>
-  Table 12 and Figure 6 summarize scenario-level behavior across the six Assignment 2 stress regimes. On <code>relay_test</code>, <code>MA_R1</code> achieves the highest Macro-F1 in <code>S1</code> normal urban (<code>0.893</code> vs. <code>0.835</code> <code>B2_strong</code>), <code>S2</code> congested intersection (<code>0.988</code> with <strong>0.00% benign FA</strong> vs. <code>B1</code>'s 14.93%), and <code>S4</code> obstructed channel (<code>0.920</code> with the lowest learned-model FA at <strong><code>1.92%</code></strong> vs. 2.88% for <code>B2</code>/<code>B3</code>), while catching <code>90.7%</code> of <code>S6</code> camouflaged selective attackers. Under severe OOD shift (<code>case_heldout_test</code>), <code>MA_R1</code> cuts <code>S4</code> obstructed-channel false accusations by more than half relative to <code>B2_strong</code> (<strong><code>15.62%</code> vs. <code>37.50%</code></strong>) and achieves the lowest wrongful ledger harm across all OOD splits—at the expense of sharp recall drops on OOD <code>S6</code> camouflaged selective attackers (<code>12.9%–30.3%</code> across all methods).
+  Table 13 and Figure 6 summarize scenario-level behavior across the six Assignment 2 stress regimes. On <code>relay_test</code>, MA achieves the highest Macro-F1 in <code>S1</code> normal urban (<code>0.893</code> vs. <code>0.835</code> B2-Strong), <code>S2</code> congested intersection (<code>0.988</code> with <strong>0.00% benign FA</strong> vs. <code>B1</code>'s 14.93%), and <code>S4</code> obstructed channel (<code>0.920</code> with the lowest learned-model FA at <strong><code>1.92%</code></strong> vs. 2.88% for <code>B2</code>/<code>B3</code>), while catching <code>90.7%</code> of <code>S6</code> camouflaged selective attackers. Under severe OOD shift (<code>case_heldout_test</code>), MA cuts <code>S4</code> obstructed-channel false accusations by more than half relative to B2-Strong (<strong><code>15.62%</code> vs. <code>37.50%</code></strong>) and achieves the lowest wrongful ledger harm across all OOD splits—at the expense of sharp recall drops on OOD <code>S6</code> camouflaged selective attackers (<code>12.9%–30.3%</code> across all methods).
 </p>
 
-<div class="cap"><strong>Table 12.</strong> <code>E8</code> scenario breakdown (<code>S1</code>–<code>S6</code>, seed 41) on <code>relay_test</code> and <code>case_heldout_test</code>. Format: <code>F1 / FA% / Rec%</code> (<code>S6</code> is malicious-only, so Recall is primary).</div>
+<div class="cap"><strong>Table 13.</strong> <code>E8</code> scenario breakdown (<code>S1</code>–<code>S6</code>, seed 41) on <code>relay_test</code> and <code>case_heldout_test</code>. Format: <code>F1 / FA% / Rec%</code> (<code>S6</code> is malicious-only, so Recall is primary).</div>
 <table class="data tight">
   <thead>
     <tr>
@@ -1151,7 +1204,7 @@ def build_html() -> str:
       <th class="num">B1 Threshold</th>
       <th class="num">B2 Strong RF</th>
       <th class="num">B3 Single-Agent</th>
-      <th class="num">MA_R1 Multi-Agent</th>
+      <th class="num">MA Multi-Agent</th>
     </tr>
   </thead>
   <tbody>
@@ -1175,10 +1228,10 @@ def build_html() -> str:
 
 <h2>5.7 Execution Cost and Compute Accounting</h2>
 <p>
-  Table 13 reports full inference and training cost accounting measured on 2&times; NVIDIA H100 NVL (96 GB) and CPU. While <code>T41_MA_R1</code> runs at a practical <code>0.187 s/window</code> batched forward latency (<code>0.26–0.29 s</code> live interactive single-window latency over 4 LoRA adapters), its GPU footprint (4 calls/window, 2,797 median prompt tokens, 4.78 GPU-hours training+calibration per seed) is orders of magnitude heavier than CPU Random Forests (<code>&lt;0.008 s/window</code>, ~35 s CPU training) and 1.24&times; slower than single-agent <code>B3</code> (<code>0.151 s/window</code>, 1 call, 2,209 tokens). Generating greedy <code>1e-6</code> citation JSON adds ~5 s per specialist in uncompiled eager mode, which is optional at decision time because verdicts depend strictly on token-0 probabilities. No paid cloud APIs were used ($0 API cost).
+  Table 14 reports full inference and training cost accounting measured on 2&times; NVIDIA H100 NVL (96 GB) and CPU. While MA runs at a practical <code>0.187 s/window</code> batched forward latency (<code>0.26–0.29 s</code> live interactive single-window latency over 4 LoRA adapters), its GPU footprint (4 calls/window, 2,797 median prompt tokens, 4.78 GPU-hours training+calibration per seed) is orders of magnitude heavier than CPU Random Forests (<code>&lt;0.008 s/window</code>, ~35 s CPU training) and 1.24&times; slower than single-agent <code>B3</code> (<code>0.151 s/window</code>, 1 call, 2,209 tokens). Generating greedy <code>1e-6</code> citation JSON adds ~5 s per specialist in uncompiled eager mode, which is optional at decision time because verdicts depend strictly on token-0 probabilities. No paid cloud APIs were used ($0 API cost).
 </p>
 
-<div class="cap"><strong>Table 13.</strong> Per-window runtime, call, prompt-token, and training compute accounting (<code>relay_test</code>, seed 41; 2&times; H100 NVL).</div>
+<div class="cap"><strong>Table 14.</strong> Per-window runtime, call, prompt-token, and training compute accounting (<code>relay_test</code>, seed 41; 2&times; H100 NVL).</div>
 <table class="data tight">
   <thead>
     <tr>
@@ -1195,32 +1248,32 @@ def build_html() -> str:
     <tr><td>B2 Plain RF (43 feats)</td><td class="ctr">0 (tree)</td><td class="num">0</td><td class="num">&lt;0.0005 s</td><td class="num">0 (~2 s CPU)</td><td>scikit-learn RandomForest (CPU)</td></tr>
     <tr><td>B2 Strong RF (220 feats)</td><td class="ctr">0 (tree)</td><td class="num">0</td><td class="num">~0.008 s</td><td class="num">0 (~35 s CPU)</td><td>4,000 trees (20 seeds &times; 200, CPU)</td></tr>
     <tr><td>B3 Single-Agent (LoRA)</td><td class="ctr">1.0</td><td class="num">2,209</td><td class="num">0.151 s</td><td class="num">3.43</td><td>1 full-context bf16 LoRA forward pass</td></tr>
-    <tr class="hl"><td><strong>MA_R1 Multi-Agent</strong></td><td class="ctr"><strong>4.0</strong></td><td class="num"><strong>2,797</strong></td><td class="num"><strong>0.187 s</strong></td><td class="num"><strong>4.78</strong></td><td><strong>4 role-isolated bf16 LoRA passes + Cal_R logistic arbiter</strong></td></tr>
+    <tr class="hl"><td><strong>MA Multi-Agent</strong></td><td class="ctr"><strong>4.0</strong></td><td class="num"><strong>2,797</strong></td><td class="num"><strong>0.187 s</strong></td><td class="num"><strong>4.78</strong></td><td><strong>4 role-isolated bf16 LoRA passes + Cal_R logistic arbiter</strong></td></tr>
   </tbody>
 </table>
 
 <!-- ========================================================= 6. CASE ANALYSIS -->
 <h1>6. Deterministic Case Analysis</h1>
 <p>
-  To prevent cherry-picking, all examined cases were selected automatically by pre-result archive-order rules committed in <code>configs/demo_case_rules.json</code> (commit <code>2585cde</code>) before opening any test outputs. For full base-rate context on <code>relay_test</code> (n = 1,370, seed 41): <code>MA_R1</code> was right where <code>B2_RF_strong_142</code> was wrong on <strong>35</strong> windows, and the reverse occurred on <strong>25</strong> windows; against <code>B3</code>, <code>MA_R1</code> won <strong>29</strong> vs. <strong>26</strong>; and <code>E4</code> exact <code>1e-6</code> citation pass rate was <code>239/240</code> across the four specialists (<code>299/300</code> including <code>B3</code>). Below we examine five cases spanning benign exoneration, selective-forwarding detection, abstention, a multi-agent error, and a real verifier-caught generation truncation.
+  To prevent cherry-picking, all examined cases were selected automatically by pre-result archive-order rules committed in <code>configs/demo_case_rules.json</code> before any test output was opened. For full base-rate context on <code>relay_test</code> (n = 1,370, seed 41): MA was right where B2-Strong was wrong on <strong>35</strong> windows, and the reverse occurred on <strong>25</strong> windows; against <code>B3</code>, MA won <strong>29</strong> vs. <strong>26</strong>; and <code>E4</code> exact <code>1e-6</code> citation pass rate was <code>239/240</code> across the four specialists (<code>299/300</code> including <code>B3</code>). Below we examine five cases spanning benign exoneration, selective-forwarding detection, abstention, a multi-agent error, and a real verifier-caught generation truncation.
 </p>
 
 <div class="case-card">
   <div class="case-head">
     <span class="case-title">Case 1 · Benign Exoneration Where Strong RF Falsely Accused — <code>MEDIUM_03328</code> (Relay <code>N73</code>)</span>
-    <span class="badge b-ok">Truth: Benign (Link Degradation) · MA_R1 Correct</span>
+    <span class="badge b-ok">Truth: Benign (Link Degradation) · MA Correct</span>
   </div>
   <div class="case-meta">Rule 1 (tier_1_primary, in E4) · Scenarios: S3, S4 · Loss: 60.3% (184&rarr;73) · RSSI up/dn/wd: &minus;80.8 / &minus;62.5 / &minus;69.5 dBm · Queue: 40.7% (58.8 ms) · Speed: 16.7 m/s (4 rc) · Neighbors: 1/1 fresh</div>
   <div class="case-body">
     <p><strong>Evidence &amp; specialist trace:</strong> Despite a severe 60.3% packet shortfall corroborated by one fresh neighbor (62.2% shortfall), upstream RSSI dropped to <code>&minus;80.80 dBm</code> (below the <code>&minus;79.2 dBm</code> obstruction threshold) while speed was elevated (16.7 m/s, 4 route changes). All four isolated specialists leaned benign—<code>link</code> P(B/I/M) = (0.466, 0.171, 0.363), <code>congestion</code> (0.819, 0.030, 0.151), <code>mobility</code> (0.479, 0.174, 0.347), <code>witness</code> (0.686, 0.073, 0.240)—and all <code>12/12</code> cited values (e.g., <code>upstream_rssi#mean = &minus;80.803333</code>, <code>shortfall = 0.603261</code>) verified to <code>1e-6</code>.</p>
-    <p><strong>Verdict &amp; ledger impact:</strong> The logistic arbiter combined the roles to <code>P(B/I/M) = (0.770, 0.033, 0.197)</code> (&lt; <code>t_mal = 0.40</code>) &rarr; <strong><code>benign</code></strong> (paid, 0 penalty). By contrast, <code>B2_RF_strong_142</code> and <code>B2_RF_summary_matched_142</code> misclassified this honest relay as <code>malicious</code>, incurring wrongful reputation (&minus;0.1) and payment loss.</p>
+    <p><strong>Verdict &amp; ledger impact:</strong> The logistic arbiter combined the roles to <code>P(B/I/M) = (0.770, 0.033, 0.197)</code> (&lt; <code>t_mal = 0.40</code>) &rarr; <strong><code>benign</code></strong> (paid, 0 penalty). By contrast, B2-Strong and B2-Summary misclassified this honest relay as <code>malicious</code>, incurring wrongful reputation (&minus;0.1) and payment loss.</p>
   </div>
 </div>
 
 <div class="case-card">
   <div class="case-head">
     <span class="case-title">Case 2 · Camouflaged Selective Forwarding Caught — <code>MEDIUM_06409</code> (Relay <code>N85</code>)</span>
-    <span class="badge b-atk">Truth: Malicious (Selective Forwarding) · MA_R1 Correct</span>
+    <span class="badge b-atk">Truth: Malicious (Selective Forwarding) · MA Correct</span>
   </div>
   <div class="case-meta">Rule 2 (tier_3_fallback, in E4) · Scenarios: S2, S6_camouflaged_selective · Loss: 78.6% (112&rarr;24) · RSSI: &minus;63.6 / &minus;68.3 / &minus;69.9 dBm · Queue: 15.8% (27.9% drop, 77.7 ms) · Neighbors: 1/1 fresh</div>
   <div class="case-body">
@@ -1232,23 +1285,23 @@ def build_html() -> str:
 <div class="case-card">
   <div class="case-head">
     <span class="case-title">Case 3 · Abstention Under Conflicting Evidence — <code>MEDIUM_08681</code> (Relay <code>N148</code>)</span>
-    <span class="badge b-uns">Truth: Insufficient Evidence · MA_R1 Correct</span>
+    <span class="badge b-uns">Truth: Insufficient Evidence · MA Correct</span>
   </div>
   <div class="case-meta">Rule 3 (tier_1_primary, in E4) · Scenario: S3 · Loss: 52.0% (148&rarr;71) · RSSI: &minus;57.8 / &minus;70.3 / &minus;61.4 dBm · Queue: 23.1% (35.6 ms) · Speed: 9.1 m/s (7 route changes) · Neighbors: 1/1 fresh</div>
   <div class="case-body">
     <p><strong>Evidence &amp; specialist trace:</strong> Channels looked strong and queue occupancy was low (leading <code>congestion</code> to suspect selective dropping at P(M) = 0.697 and <code>link</code> to predict benign at P(B) = 0.799), yet <code>7</code> observed route changes and divergent neighbor shortfall (67.5% vs. local 52.0%) led both <code>mobility</code> (P(I) = 0.973) and <code>witness</code> (P(I) = 0.998) to strongly assert ambiguity (<code>12/12</code> citations verified).</p>
-    <p><strong>Verdict &amp; ledger impact:</strong> Arbiter <code>P(B/I/M) = (0.002, 0.996, 0.002)</code> &rarr; <strong><code>insufficient_evidence</code></strong> (no sanction; flagged for next-window re-diagnosis), whereas <code>B2_RF_strong_142</code> accused the uncertain relay (<code>malicious</code>).</p>
+    <p><strong>Verdict &amp; ledger impact:</strong> Arbiter <code>P(B/I/M) = (0.002, 0.996, 0.002)</code> &rarr; <strong><code>insufficient_evidence</code></strong> (no sanction; flagged for next-window re-diagnosis), whereas B2-Strong accused the uncertain relay (<code>malicious</code>).</p>
   </div>
 </div>
 
 <div class="case-card">
   <div class="case-head">
     <span class="case-title">Case 4 · Multi-Agent False Accusation Where Random Forests Won — <code>MEDIUM_03607</code> (Relay <code>N208</code>)</span>
-    <span class="badge b-err">Truth: Benign (Link Degradation) · MA_R1 &amp; B3 Wrong</span>
+    <span class="badge b-err">Truth: Benign (Link Degradation) · MA &amp; B3 Wrong</span>
   </div>
   <div class="case-meta">Rule 4 (tier_4_full_split, outside 60-case E4 sample) · Scenario: S1 · Loss: 37.2% (148&rarr;93) · RSSI: &minus;66.3 / &minus;66.3 / &minus;54.4 dBm · Queue: 15.6% (17.4 ms) · Speed: 13.1 m/s (3 rc) · Neighbors: 1/1</div>
   <div class="case-body">
-    <p><strong>Failure diagnosis:</strong> Although ground truth was <code>honest_link_degradation</code>, all three mean RSSI readings sat well above &minus;79.2 dBm (&minus;66.3 to &minus;54.4 dBm) and queue/delay were low. Each isolated specialist placed moderate malicious probability mass—<code>link</code> P(M) = 0.375, <code>mobility</code> 0.390, <code>witness</code> 0.457—which compounded linearly in the arbiter to <code>P(B/I/M) = (0.334, 0.014, 0.652)</code> &rarr; <strong><code>malicious</code></strong> (same error on <code>B3</code>; wrongful &minus;0.1 rep / 1 payment lost). Both Random Forests (<code>B2_plain</code>, <code>B2_strong</code>) correctly cleared the relay (<code>benign</code>), likely exploiting fine-grained within-window RSSI variance. Notably, in <code>E3</code> role removal, <strong>dropping <code>mobility</code> flipped <code>MA_R1</code> back to <code>benign</code></strong>, directly illustrating how modest ambiguity across isolated specialists can accumulate in a linear combiner.</p>
+    <p><strong>Failure diagnosis:</strong> Although ground truth was <code>honest_link_degradation</code>, all three mean RSSI readings sat well above &minus;79.2 dBm (&minus;66.3 to &minus;54.4 dBm) and queue/delay were low. Each isolated specialist placed moderate malicious probability mass—<code>link</code> P(M) = 0.375, <code>mobility</code> 0.390, <code>witness</code> 0.457—which compounded linearly in the arbiter to <code>P(B/I/M) = (0.334, 0.014, 0.652)</code> &rarr; <strong><code>malicious</code></strong> (same error on <code>B3</code>; wrongful &minus;0.1 rep / 1 payment lost). Both Random Forests (B2-Plain, B2-Strong) correctly cleared the relay (<code>benign</code>), likely exploiting fine-grained within-window RSSI variance. Notably, in <code>E3</code> role removal, <strong>dropping <code>mobility</code> flipped MA back to <code>benign</code></strong>, directly illustrating how modest ambiguity across isolated specialists can accumulate in a linear combiner.</p>
   </div>
 </div>
 
@@ -1266,16 +1319,16 @@ def build_html() -> str:
 <!-- ========================================================= 7. DEMO & REPRODUCIBILITY -->
 <h1>7. Interactive Demonstration and Reproducibility Verification</h1>
 <p>
-  To make the full evidence-to-verdict pipeline inspectable during live evaluation, we built a local web application (<code>demo/</code>, verified by 25 dedicated unit tests alongside 155 pipeline/protocol tests = <strong>180/180 passing</strong>). The interface supports: (1) window-by-window animated telemetry replay across all four sealed test splits with the four isolated specialist bars flowing into the multinomial logistic arbiter and toggleable ground-truth reveal; (2) the five locked worked-trace stories with interactive <code>E2</code> masking (0%/25%/50%), <code>E3</code> specialist removal, <code>E5</code> arbiter switching, and live <code>1e-6</code> citation tamper testing; and (3) an optional 1-GPU Slurm H100 live backend (<code>scripts/demo_live_h100_server.py</code>) that runs all four LoRA adapters live in <code>~0.28 s/window</code> (plus ~5 s on-demand live citation generation) and supports a <strong>Custom New Window</strong> sandbox for arbitrary user-entered sensor readings.
+  To make the full evidence-to-verdict pipeline inspectable during live evaluation, we built a local web application (<code>demo/</code> in the code archive, covered by 25 of its 180 unit tests). The interface supports: (1) window-by-window animated telemetry replay across all four sealed test splits with the four isolated specialist bars flowing into the multinomial logistic arbiter and toggleable ground-truth reveal; (2) the five locked worked-trace stories with interactive <code>E2</code> masking (0%/25%/50%), <code>E3</code> specialist removal, <code>E5</code> arbiter switching, and live <code>1e-6</code> citation tamper testing; and (3) an optional 1-GPU Slurm H100 live backend (<code>scripts/live_gpu_server.py</code>) that runs all four LoRA adapters live in <code>~0.28 s/window</code> (plus ~5 s on-demand live citation generation) and supports a <strong>Custom New Window</strong> sandbox for arbitrary user-entered sensor readings.
 </p>
 <p>
-  <strong>Fresh-checkout reproducibility (<code>T18</code>).</strong> Cloning branch <code>osama</code> at commit <code>54436ca</code> into an empty workspace with zero local GPU files or private archives reproduced all <strong>24/24 committed publication table files</strong> (12 Markdown + 12 CSV) with <strong>100% exact SHA-256 identity</strong>, regenerated archive-free Figures 1–4, and passed the full archive-free unit test suite (<code>155</code> tests, 0 failures). Exact package versions (Python <code>3.11.18</code>, PyTorch <code>2.14.1+cu126</code>, <code>transformers 5.24.1</code>, <code>peft 0.22.0</code>, <code>scikit-learn 1.9.1</code>), hardware specs, and Slurm job IDs (<code>984/985/1012–1015/1022–1024/1036</code>) are archived in <code>REPRODUCIBILITY.md</code> and <code>environment_and_hardware.json</code> (under <code>artifacts/reproducibility/</code>).
+  <strong>Reproducibility of the code archive.</strong> We unpacked the submitted code archive into an empty directory with no version-control history, no course dataset and no GPU, and ran its documented commands: the sample diagnosis completed on all six synthetic cases with every suggested trace field, <code>scripts/generate_results.py --tables-only</code> regenerated all 13 publication tables (26 Markdown and CSV files) byte-for-byte identical to the bundled copies, and the full unit test suite passed (180 tests; 2 skipped because they need the course dataset). Exact package versions (Python <code>3.11.18</code>, PyTorch <code>2.14.1+cu126</code>, <code>transformers 5.24.1</code>, <code>peft 0.22.0</code>, <code>scikit-learn 1.9.1</code>), hardware and Slurm job IDs (<code>984/985/1012–1015/1022–1024/1036</code>) are recorded in <code>REPRODUCIBILITY.md</code> and <code>results/reproducibility/environment_and_hardware.json</code>. The fine-tuned LoRA adapters are not redistributed; their SHA-256 digests are listed in <code>results/calibration/seed_*/frozen_candidate_manifest.json</code>, and every reported number can be checked against the saved per-window predictions in <code>results/</code> without rerunning any model.
 </p>
 
 <!-- ========================================================= 8. LIMITATIONS -->
 <h1>8. Limitations and Threats to Validity</h1>
 <ul>
-  <li><strong>OOD calibration drift under strict role isolation:</strong> As proven by <code>E3</code> (Table 10), isolating specialists prevents cross-channel contamination in-distribution and under missingness, but causes individual specialists to emit miscalibrated marginal posteriors under shifted OOD distributions (<code>hard_stress_test</code>, <code>case_heldout_test</code>). Joint-context tree ensembles (<code>B2_RF_strong</code>) remain more accurate under OOD covariate shift, though at significantly higher benign false-accusation rates on <code>case_heldout_test</code> (18.72% vs. 13.19%).</li>
+  <li><strong>OOD calibration drift under strict role isolation:</strong> As proven by <code>E3</code> (Table 11), isolating specialists prevents cross-channel contamination in-distribution and under missingness, but causes individual specialists to emit miscalibrated marginal posteriors under shifted OOD distributions (<code>hard_stress_test</code>, <code>case_heldout_test</code>). Joint-context tree ensembles (B2-Strong) remain more accurate under OOD covariate shift, though at significantly higher benign false-accusation rates on <code>case_heldout_test</code> (18.72% vs. 13.19%).</li>
   <li><strong>Scope of <code>E4</code> provenance verification:</strong> High <code>E4</code> pass rates (<code>99.78%</code>) confirm that fine-tuned specialists copy exact observed numbers from their own <code>CITABLE_EXACT</code> views without cross-view leakage or hallucination; because verdicts use token-0 log-probabilities and rationales follow role-scoped templates, <code>E4</code> measures <em>provenance fidelity</em> rather than free-form causal faithfulness.</li>
   <li><strong>Dataset schema constraints:</strong> The supplied dataset includes no ground-truth mobility-degradation class (even though mobility observables are present and improve ID Macro-F1 by +0.020 via <code>E3</code>), and omits packet-level timestamps or affected packet types, preventing direct packet-matching corroboration as originally sketched in Assignment 2 Section 5.6.</li>
   <li><strong>Simulated ledger &amp; compute cost:</strong> Downstream reputation and payment effects are measured in a deterministic Python <code>MockLedger</code> rather than an operational blockchain network; consensus latency and gas/communication overhead are out of scope. Furthermore, deploying four 9B-parameter LoRA adapters requires edge/RSU GPU capacity (~20 GiB VRAM), whereas CPU Random Forests run in milliseconds.</li>
@@ -1288,15 +1341,15 @@ def build_html() -> str:
   We implemented, froze, and rigorously evaluated a Track 1 collaborative multi-agent forwarding diagnosis system for crowdsourced IoV networks across 6,110 sealed test inferences and three training seeds, directly answering our three research questions:
 </p>
 <ul>
-  <li><strong>RQ1 (Accuracy &amp; fairness vs. baselines):</strong> On in-distribution unseen relays (<code>relay_test</code> and <code>easy_test</code>), <code>T41_MA_R1</code> achieves the highest Macro-F1 (<code>0.9407 &plusmn; 0.0033</code> and <code>0.9233</code>), outperforms both plain and hardened 220-feature Random Forests on 3/3 seeds, beats the recalibrated single-agent LLM on average, and minimizes accusations on truly uncertain windows (<code>4.70%</code>). However, because hardened Random Forests generalize better on OOD Macro-F1 (<code>hard_stress_test</code>, <code>case_heldout_test</code>), our pre-registered pooled superiority hypothesis is honestly <strong>Not_supported</strong>.</li>
-  <li><strong>RQ2 (Missing evidence &amp; OOD shift):</strong> Under controlled evidence masking (<code>E2</code>) and OOD challenge shifts, <code>T41_MA_R1</code> behaves as a <strong>safety-conservative abstainer</strong>: at 50% missing causal units it doubles abstention (<code>15.7% &rarr; 29.7%</code>) and reduces benign false accusations by 40% relative to <code>B2_strong</code> (<code>8.39%</code> vs. <code>13.89%</code>), and on <code>case_heldout_test</code> it achieves the lowest benign FA (<code>13.19%</code> vs. <code>17.02%–23.83%</code>) and lowest wrongful ledger loss of all tested methods, trading attack recall for honest-relay protection.</li>
+  <li><strong>RQ1 (Accuracy &amp; fairness vs. baselines):</strong> On in-distribution unseen relays (<code>relay_test</code> and <code>easy_test</code>), MA achieves the highest Macro-F1 (<code>0.9407 &plusmn; 0.0033</code> and <code>0.9233</code>), outperforms both plain and hardened 220-feature Random Forests on 3/3 seeds, beats the recalibrated single-agent LLM on average, and ties for the fewest accusations of truly uncertain windows (<code>4.70%</code>, with B2-Summary). However, because hardened Random Forests generalize better on OOD Macro-F1 (<code>hard_stress_test</code>, <code>case_heldout_test</code>), our pre-registered pooled superiority hypothesis is honestly <strong>Not_supported</strong>.</li>
+  <li><strong>RQ2 (Missing evidence &amp; OOD shift):</strong> Under controlled evidence masking (<code>E2</code>) and OOD challenge shifts, MA behaves as a <strong>safety-conservative abstainer</strong>: at 50% missing causal units it doubles abstention (<code>15.7% &rarr; 29.7%</code>) and reduces benign false accusations by 40% relative to B2-Strong (<code>8.39%</code> vs. <code>13.89%</code>), and on <code>case_heldout_test</code> it achieves the lowest benign FA (<code>13.19%</code> vs. <code>17.02%–23.83%</code>) and lowest wrongful ledger loss of all tested methods, trading attack recall for honest-relay protection.</li>
   <li><strong>RQ3 (Component contributions &amp; cost):</strong> Every specialist contributes positively in-distribution (<code>E3</code>), the <code>Cal_R</code> learned logistic arbiter adds <code>+0.073</code> to <code>+0.293</code> Macro-F1 over unlearned voting/veto rules (<code>E5</code>), deterministic verification catches malformed/truncated outputs while confirming <code>99.78%</code> <code>1e-6</code> own-view citation accuracy (<code>E4</code>), and bounded Round-2 debate added zero practical gain (+0.0001 F1, <code>E6</code>) and was pruned. At <code>0.187 s/window</code> on H100 GPUs, multi-agent LLM diagnosis is best suited to RSU/edge deployments where strict false-accusation conservatism under partial evidence and auditable provenance outweigh sub-millisecond CPU inference.</li>
 </ul>
 
 <!-- ========================================================= 10. CONTRIBUTION STATEMENT -->
-<h1>10. Contribution Statement and External Resources</h1>
+<h1>10. Contribution Statement, AI Assistance, and External Resources</h1>
 
-<div class="cap"><strong>Table 14.</strong> Team member contributions across implementation, experimentation, and writing.</div>
+<div class="cap"><strong>Table 15.</strong> Team member contributions across implementation, experimentation, and writing.</div>
 <table class="data">
   <thead>
     <tr>
@@ -1309,24 +1362,24 @@ def build_html() -> str:
   <tbody>
     <tr>
       <td><strong>Osama Hussein</strong><br>(<code>100069874</code>)</td>
-      <td>Implemented the <code>T39</code>–<code>T41</code> native <code>bf16</code> LoRA multi-agent and single-agent pipelines, hardened <code>B2_RF_strong</code> controls, <code>T13</code> cryptographic freeze guards, <code>T17</code> table/figure generator, and interactive offline + Live H100 web demo.</td>
-      <td>Executed H100 Slurm training, calibration, Validation Pass 2 (Jobs <code>984–1024</code>), sealed frozen test suite (Job <code>1036</code>, <code>E1–E5/E8</code>), and <code>T18</code> fresh-checkout reproducibility checks.</td>
-      <td>Drafted final paper methodology, sealed results, case analysis, reproducibility guide, and demo walkthrough.</td>
+      <td>Implemented the native <code>bf16</code> LoRA multi-agent and single-agent pipelines, the hardened B2-Strong baseline, the pre-test freeze guards, the results table and figure generator, and the interactive offline and live-GPU web demo.</td>
+      <td>Ran the H100 Slurm training, calibration and validation pass 2 (Jobs <code>984–1024</code>), the sealed test suite (Job <code>1036</code>, <code>E1–E5</code>, <code>E8</code>), and the reproducibility checks.</td>
+      <td>Drafted the methodology, results, case analysis, reproducibility guide, and demo walkthrough.</td>
     </tr>
     <tr>
       <td><strong>Damjan Veljanoski</strong><br>(<code>100070132</code>)</td>
-      <td>Designed initial repository architecture, 18-path observable evidence allowlist (<code>DATA_CONTRACT.md</code>), zero-shot rule/verifier/orchestrator scaffolding (<code>iov_diagnosis/</code>), and unit test harness.</td>
-      <td>Contributed to baseline protocol design, relay-grouped split governance, early development pilots, and error-boundary verification.</td>
-      <td>Co-authored Assignment 2 collaborative architecture, problem formulation, and final report technical review/editing.</td>
+      <td colspan="3" class="placeholder">[Placeholder: to be replaced with Damjan Veljanoski's own description of their implementation, experimentation, and writing contributions.]</td>
     </tr>
     <tr>
       <td><strong>Mohammad Mohammad</strong><br>(<code>100069919</code>)</td>
-      <td>Contributed to network scenario definitions (<code>S1</code>–<code>S6</code>), mock ledger fairness metrics, and system requirement verification against course specifications.</td>
-      <td>Contributed to literature benchmarking, false-accusation and ledger-harm analysis, and worked-case inspection.</td>
-      <td>Co-authored literature review, scenario framing, limitations discussion, and final report/presentation review.</td>
+      <td colspan="3" class="placeholder">[Placeholder: to be replaced with Mohammad Mohammad's own description of their implementation, experimentation, and writing contributions.]</td>
     </tr>
   </tbody>
 </table>
+
+<p>
+  <strong>AI assistance.</strong> In line with the course policy, we disclose that AI coding assistants (Anthropic's Claude Code) were used to help write and refactor implementation and analysis code, run and check experiments, and draft and edit parts of this report. Experiment declarations, design decisions, and every reported number were reviewed by the team; all numbers come from the saved results in the code archive, and each member can explain the submitted work.
+</p>
 
 <p>
   <strong>External code, datasets, models, and libraries cited:</strong>
