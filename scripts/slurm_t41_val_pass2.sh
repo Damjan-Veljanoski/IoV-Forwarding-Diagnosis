@@ -26,6 +26,7 @@ SEED="${SEED:-41}"
 SPLIT="${SPLIT:-relay_validation}"
 THRESHOLD_MODE="${THRESHOLD_MODE:-select_on_split}"
 THRESHOLDS_JSON="${THRESHOLDS_JSON:-}"
+FREEZE_RECORD="${FREEZE_RECORD:-}"
 
 PY="$BASE/venvs/iov/bin/python"
 REPO="$BASE/iov"
@@ -52,17 +53,22 @@ run_infer() {
     local task="$2"
     local eb="$3"
     echo "[$(date -u +%H:%M:%S)] START infer split=$SPLIT task=$task gpu=$gpu"
-    CUDA_VISIBLE_DEVICES="$gpu" "$PY" -u scripts/t41_eval_split.py \
-        --phase infer \
-        --split "$SPLIT" \
-        --run-dir "$RUN_DIR" \
-        --frozen-manifest "$FROZEN" \
-        --output-dir "$EVAL_OUT" \
-        --task "$task" \
-        --eval-batch "$eb" \
-        --gen-sample-n 60 \
-        --gen-seed 630 \
-        --max-new-tokens 300 \
+    local INFER_ARGS=(
+        --phase infer
+        --split "$SPLIT"
+        --run-dir "$RUN_DIR"
+        --frozen-manifest "$FROZEN"
+        --output-dir "$EVAL_OUT"
+        --task "$task"
+        --eval-batch "$eb"
+        --gen-sample-n 60
+        --gen-seed 630
+        --max-new-tokens 300
+    )
+    if [[ -n "$FREEZE_RECORD" ]]; then
+        INFER_ARGS+=(--freeze-record "$FREEZE_RECORD")
+    fi
+    CUDA_VISIBLE_DEVICES="$gpu" "$PY" -u scripts/t41_eval_split.py "${INFER_ARGS[@]}" \
         >> "$EVAL_OUT/infer_${task}.log" 2>&1
     echo "[$(date -u +%H:%M:%S)] DONE  infer task=$task"
     tail -n 2 "$EVAL_OUT/infer_${task}.log"
@@ -95,6 +101,9 @@ SCORE_ARGS=(
 )
 if [[ -n "$THRESHOLDS_JSON" ]]; then
     SCORE_ARGS+=(--thresholds-json "$THRESHOLDS_JSON")
+fi
+if [[ -n "$FREEZE_RECORD" ]]; then
+    SCORE_ARGS+=(--freeze-record "$FREEZE_RECORD")
 fi
 "$PY" -u scripts/t41_eval_split.py "${SCORE_ARGS[@]}"
 

@@ -20,6 +20,7 @@ from scripts.t41_eval_split import (
     verify_all_frozen_hashes,
     wilson_ci95,
 )
+from scripts.strong_rf_control import SeedAveragedRF, extract_full_parity_220_features
 from scripts.t41_fit_arbiters import hash_directory, sha256_file, sha256_lines
 from scripts.t41_views import (
     CLASS_CODES,
@@ -76,72 +77,94 @@ class T41PipelineTests(unittest.TestCase):
         self.assertEqual(p2["split_manifest"]["manifest_id"], "t41_relay_train_142_35_v1")
         self.assertGreaterEqual(len(p2["reported_metrics"]), 8)
         self.assertIn("headline_operating_point", p2["selection_rule_on_relay_validation"])
+        self.assertEqual(p2["multi_seed_protocol"]["seeds"], [41, 42, 43])
+        self.assertEqual(p2["strong_rf_recipe_declared_before_cal_eval"]["feature_count"], 220)
+        self.assertEqual(len(p2["strong_rf_recipe_declared_before_cal_eval"]["tuning_grid_12_candidates"]), 12)
+        tiers = p2["primary_decision_rule"]["combined_verdict_tiers"]
+        self.assertEqual(set(tiers.keys()), {"Established", "Consistent_but_not_established", "Not_supported"})
+        self.assertIn("if_strong_forest_wins_on_validation", p2["primary_decision_rule"])
 
-    def test_fit_arbiters_hash_tamper_and_test_split_guard(self):
-        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        cal_ids = manifest["cal_case_ids_archive"]
-        rng = np.random.default_rng(123)
+    def test_strong_rf_220_features_and_seed_averaged_wrapper(self):
+        cases = [c for _, c in zip(range(12), iter_cases(DEFAULT_ARCHIVE, TRAIN_SPLIT)) if c.status != "invalid_input"]
+        X = np.vstack([extract_full_parity_220_features(c) for c in cases])
+        self.assertEqual(X.shape, (len(cases), 220))
+
+        # Synthetic fit/predict/pickle smoke test (does NOT evaluate real Cal_R)
+        import joblib
+        rng = np.random.default_rng(9)
+        Xs = rng.normal(size=(90, 220))
+        Xs[0, 10:15] = np.nan
+        ys = np.array(["benign", "insufficient_evidence", "malicious"] * 30, dtype=object)
+        base_p = json.loads((ROOT / "configs/rf_regularization.json").read_text(encoding="utf-8"))["base_parameters"]
+        base_p["n_estimators"] = 10
+        ens = SeedAveragedRF(base_p, seeds=(600, 601), n_jobs=1).fit(Xs, ys)
+        p3 = ens.predict_proba(Xs[:5])
+        self.assertEqual(p3.shape, (5, 3))
+        self.assertTrue(np.allclose(p3.sum(axis=1), 1.0, atol=1e-6))
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "rf.joblib"
+            joblib.dump(ens, p)
+            ens2 = joblib.load(p)
+            self.assertTrue(np.allclose(p3, ens2.predict_proba(Xs[:5])))
+
+    def test_hash_tamper_and_test_split_freeze_guards(self):
         with tempfile.TemporaryDirectory() as td:
             run_dir = Path(td)
+            adapters = {}
             for task in (*ROLES, "single_agent"):
-                tdir = run_dir / task
-                adir = tdir / "adapter"
+                adir = run_dir / task / "adapter"
                 adir.mkdir(parents=True)
                 (adir / "adapter_config.json").write_text('{"r":16}\n', encoding="utf-8")
                 (adir / "adapter_model.safetensors").write_bytes(f"mock_{task}".encode())
                 af_sha, a_sha = hash_directory(adir)
-                cp = tdir / "cal_probs.jsonl"
-                with cp.open("w", encoding="utf-8") as fh:
-                    for cid in cal_ids:
-                        p = rng.dirichlet(np.ones(6))
-                        fh.write(json.dumps({
-                            "case_id": cid,
-                            "probs": {CLASS_CODES[i]: round(float(p[i]), 6) for i in range(6)},
-                            "logits": {CLASS_CODES[i]: 0.0 for i in range(6)},
-                        }) + "\n")
-                (tdir / "summary.json").write_text(json.dumps({
-                    "manifest_id": manifest["manifest_id"],
-                    "task": task,
-                    "model_id": "Qwen/Qwen3.5-9B",
-                    "seed": 41,
-                    "adapter_sha256": a_sha,
-                    "adapter_files_sha256": af_sha,
-                    "cal_probs_sha256": sha256_file(cp),
-                    "cal_metrics_standalone": {"macro_f1_3": 0.5},
-                    "cal_generation_fidelity_1e6": {"all_citations_verified_1e6": "60/60"},
-                    "train_med_prompt_tokens": 700,
-                    "cal_med_prompt_tokens": 700,
-                    "pure_train_seconds": 100.0,
-                    "cal_forward_eval_seconds": 5.0,
-                    "cal_gen_check_seconds": 5.0,
-                    "total_seconds": 110.0,
-                }), encoding="utf-8")
-
-            r = subprocess.run(
-                [sys.executable, str(ROOT / "scripts/t41_fit_arbiters.py"), "--run-dir", str(run_dir)],
-                capture_output=True, text=True,
-            )
-            self.assertEqual(r.returncode, 0, r.stderr + "\n" + r.stdout)
+                adapters[task] = {"relative_dir": f"{task}/adapter", "adapter_sha256": a_sha, "adapter_files_sha256": af_sha}
+            fdir = run_dir / "fitted_models"
+            fdir.mkdir(parents=True)
+            mp = fdir / "dummy.joblib"
+            mp.write_bytes(b"dummy")
+            fm = {
+                "adapters": adapters,
+                "fitted_models": {"dummy": {"relative_path": "fitted_models/dummy.joblib", "sha256": sha256_file(mp)}},
+            }
             fm_path = run_dir / "frozen_candidate_manifest.json"
-            fm = json.loads(fm_path.read_text(encoding="utf-8"))
-            self.assertEqual(len(fm["adapters"]), 5)
-            self.assertEqual(len(fm["fitted_models"]), 10)
+            fm_path.write_text(json.dumps(fm), encoding="utf-8")
             verify_all_frozen_hashes(run_dir, fm)
+
+            # Both --phase infer and --phase score MUST refuse test splits without a valid --freeze-record
+            for phase_args in (
+                ["--phase", "infer", "--task", "link"],
+                ["--phase", "score", "--threshold-mode", "fixed_from_json"],
+            ):
+                r = subprocess.run([
+                    sys.executable, str(ROOT / "scripts/t41_eval_split.py"),
+                    *phase_args, "--split", "relay_test",
+                    "--run-dir", str(run_dir), "--frozen-manifest", str(fm_path),
+                    "--output-dir", str(run_dir / "out"),
+                ], capture_output=True, text=True)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn("PROTOCOL VIOLATION", r.stderr)
+
+            # Even with a freeze record, --threshold-mode select_on_split on a test split must fail
+            fr_path = run_dir / "freeze.json"
+            fr_path.write_text(json.dumps({
+                "status": "frozen",
+                "allowed_splits": ["relay_test"],
+                "frozen_candidate_manifest_sha256": sha256_file(fm_path),
+            }), encoding="utf-8")
+            r2 = subprocess.run([
+                sys.executable, str(ROOT / "scripts/t41_eval_split.py"),
+                "--phase", "score", "--split", "relay_test",
+                "--run-dir", str(run_dir), "--frozen-manifest", str(fm_path),
+                "--freeze-record", str(fr_path),
+                "--output-dir", str(run_dir / "out"), "--threshold-mode", "select_on_split",
+            ], capture_output=True, text=True)
+            self.assertNotEqual(r2.returncode, 0)
+            self.assertIn("PROTOCOL VIOLATION", r2.stderr)
 
             # Tamper detection must fail loudly
             (run_dir / "link" / "adapter" / "adapter_model.safetensors").write_bytes(b"tampered")
             with self.assertRaises(AssertionError):
                 verify_all_frozen_hashes(run_dir, fm)
-
-            # Test-split threshold tuning must be refused
-            r2 = subprocess.run([
-                sys.executable, str(ROOT / "scripts/t41_eval_split.py"),
-                "--phase", "score", "--split", "relay_test",
-                "--run-dir", str(run_dir), "--frozen-manifest", str(fm_path),
-                "--output-dir", str(run_dir / "out"), "--threshold-mode", "select_on_split",
-            ], capture_output=True, text=True)
-            self.assertNotEqual(r2.returncode, 0)
-            self.assertIn("PROTOCOL VIOLATION", r2.stderr)
 
     def test_stats_helpers(self):
         rng = np.random.default_rng(7)

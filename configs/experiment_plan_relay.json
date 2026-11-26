@@ -201,6 +201,7 @@
     "scripts/t41_train_cal.py",
     "scripts/t41_fit_arbiters.py",
     "scripts/t41_eval_split.py",
+    "scripts/strong_rf_control.py",
     "scripts/slurm_t41_train_ma.sh",
     "scripts/slurm_t41_train_b3.sh",
     "scripts/slurm_t41_val_pass2.sh"
@@ -228,9 +229,52 @@
    "matched_comparators_142_35": [
     "B1_threshold (cutoff searched on relay_validation under FAR <= 0.05)",
     "B2_RF_142 (43 base features, archive order, fitted on 142 Train_R; plus B2_RF_177 fitted on all 177 relay_train relays for proposal continuity)",
-    "B2_RF_summary_matched_142 (104 features: 43 base + 61 within-window summary stats strictly from the 18 allowlisted paths, archive order, fitted on 142 Train_R; plus 177-relay version; noting LLMs also see raw vals=[...] and per-neighbor rows)",
+    "B2_RF_summary_matched_142 (104 features: 43 base + 61 within-window summary stats strictly from the 18 allowlisted paths, archive order, fitted on 142 Train_R; plus 177-relay version)",
+    "B2_RF_strong_142 (PRIMARY TABULAR COMPARATOR: 220 full-parity features strictly from the 18 allowlisted paths including raw chronological vals[0..15] and up to 6 per-neighbor report rows, regularization-tuned strictly on 142 Train_R -> 35 Cal_R by its own Cal_R score, 20-seed probability averaged; plus 177-relay B2_RF_strong_177)",
     "T41_B3_recalibrated (1 Qwen/Qwen3.5-9B bf16 LoRA union-view model trained on the exact same 142 Train_R relays, given the IDENTICAL StandardScaler + LogisticRegression(C=0.5) 6-prob + 6-logprob recalibration layer fitted on the exact same 35 Cal_R relays; raw uncalibrated T41_B3_raw also reported)"
    ],
+   "strong_rf_recipe_declared_before_cal_eval": {
+    "module": "scripts/strong_rf_control.py",
+    "feature_count": 220,
+    "feature_breakdown": "43 base B2 features (iov_diagnosis.random_forest.extract_features) + 61 within-window summary stats (scripts/rich_rf_control.py) + 80 raw chronological sample values vals[0..15] (right-padded NaN) for the 5 series rendered to LLMs (3 link RSSI series, queue occupancy, speed) + 36 individual neighbor report columns (up to 6 sorted monitor slots x [fresh_01, age_s, rssi_dbm, recv, fwd, shortfall], right-padded NaN). Strictly from the exact 18 allowlisted paths in configs/evidence_contract.json.",
+    "imputation": "Training-fitted median imputation + missingness indicator (iov_diagnosis.feature_study.make_model).",
+    "tuning_grid_12_candidates": [
+     "rf_default (depth=None, leaf=1, mf=sqrt, cw=None)",
+     "rf_d8 (depth=8, leaf=1, mf=sqrt, cw=None)",
+     "rf_d16 (depth=16, leaf=1, mf=sqrt, cw=None)",
+     "rf_leaf5 (depth=None, leaf=5, mf=sqrt, cw=None)",
+     "rf_leaf20 (depth=None, leaf=20, mf=sqrt, cw=None)",
+     "rf_bal (depth=None, leaf=1, mf=sqrt, cw=balanced)",
+     "rf_mf02 (depth=None, leaf=1, mf=0.2, cw=None)",
+     "rf_mf03 (depth=None, leaf=1, mf=0.3, cw=None)",
+     "rf_mf03_leaf3 (depth=None, leaf=3, mf=0.3, cw=None)",
+     "rf_mf03_d16 (depth=16, leaf=2, mf=0.3, cw=None)",
+     "rf_mf05_leaf3 (depth=None, leaf=3, mf=0.5, cw=None)",
+     "rf_mf03_bal (depth=None, leaf=2, mf=0.3, cw=balanced)"
+    ],
+    "screening_and_selection_criterion": "Screen all 12 candidates on exact 142 Train_R (archive order) -> 35 Cal_R using a 3-seed probability average (random_state 42, 43, 44). Select the single winning configuration strictly by the forest's OWN Cal_R 3-class macro-F1 under benign FAR <= 0.05 (tie-breaks: lower Cal_R FAR, higher Cal_R malicious recall, smaller Train_R - Cal_R argmax accuracy gap, earlier candidate; never inspecting or comparing against any LLM score).",
+    "final_ensemble": "Refit the winning hyperparameters as a 20-seed probability-averaged Random Forest (random_state 600..619, 20 x 200 = 4,000 trees) in exact archive order on 142 Train_R (B2_RF_strong_142) and on all 177 relay_train relays (B2_RF_strong_177), then freeze and hash both .joblib artifacts before Validation Pass 2."
+   },
+   "primary_decision_rule": {
+    "single_primary_comparison": "T41_MA_R1 (primary seed 41, plus 3-seed consistency across seeds 41, 42, 43) vs B2_RF_strong_142 (220-feature, Cal_R-tuned, 20-seed averaged Random Forest on the exact same 142 Train_R relays).",
+    "single_primary_metric": "3-class macro-F1 at each system's declared FAR <= 0.05 operating point (validation-selected scalar t_mal frozen unchanged for all 4 test partitions).",
+    "primary_bootstrap_interval": "Relay-clustered percentile bootstrap 95% CI (2,000 resamples, seed 630) of macro_F1(T41_MA_R1 seed 41) - macro_F1(B2_RF_strong_142), reported on every individual split AND computed on the pooled 4 held-out test splits (relay_test + easy_test + hard_stress_test + case_heldout_test, clustered by unique (split, relay) unit).",
+    "tie_band": "|delta_F1| <= 0.002 is a tie (neither win nor loss); a win requires delta_F1 > +0.002; a loss is delta_F1 < -0.002.",
+    "consistency_splits": [
+     "relay_validation",
+     "relay_test",
+     "hard_stress_test",
+     "case_heldout_test"
+    ],
+    "easy_test_handling_declared_in_advance": "easy_test is excluded from the consistency win count upfront due to likely ceiling saturation; it is still reported in full on its own and included in the pooled 4 held-out test splits bootstrap interval.",
+    "consistency_rule": "Met iff (1) primary seed 41 achieves a win (delta_F1 > +0.002) over B2_RF_strong_142 on at least 3 of the 4 consistency splits, AND (2) on both relay_validation and relay_test, all 3 seeds (41, 42, 43) individually achieve a win (delta_F1 > +0.002) over B2_RF_strong_142.",
+    "combined_verdict_tiers": {
+     "Established": "The consistency rule is met AND the 95% relay-clustered bootstrap CI for seed 41 minus B2_RF_strong_142 on the pooled 4 held-out test splits lies strictly above zero (CI_low > 0).",
+     "Consistent_but_not_established": "The consistency rule is met, BUT the 95% relay-clustered bootstrap CI on the pooled 4 held-out test splits crosses zero (CI_low <= 0). Reported honestly as consistent with a small advantage, not statistically established.",
+     "Not_supported": "The consistency rule fails."
+    },
+    "if_strong_forest_wins_on_validation": "Even if B2_RF_strong_142 (or any other comparator) beats T41_MA_R1 on relay_validation, T41_MA_R1 (seeds 41, 42, 43, primary seed 41) is STILL frozen as-is and evaluated unchanged on all 4 test partitions alongside every comparator. No weights, prompts, arbiters, features, RF tuning, or thresholds may be adjusted after seeing relay_validation."
+   },
    "selection_rule_on_relay_validation": {
     "tuned_parameter_only": "scalar t_mal in [0.25, 0.85] step 0.01 applied to recalibrated P3(benign, insufficient_evidence, malicious)",
     "headline_operating_point": "Validation-selected t_mal is the declared headline figure on Validation Pass 2 (explicitly labelled an optimistic development estimate per Amendment 1); Cal_R-selected t_mal (for shift transparency) and argmax are reported alongside.",

@@ -45,6 +45,7 @@ from iov_diagnosis.feature_study import make_model  # noqa: E402
 from iov_diagnosis.random_forest import extract_features  # noqa: E402
 from iov_diagnosis.threshold import predict_threshold  # noqa: E402
 from scripts.rich_rf_control import extract_rich_18path_features  # noqa: E402
+from scripts.strong_rf_control import extract_full_parity_220_features  # noqa: E402
 from scripts.t41_views import (  # noqa: E402
     CLASS_CODES,
     build_single_agent_messages,
@@ -57,6 +58,33 @@ CLASSES3 = ["benign", "insufficient_evidence", "malicious"]
 CLS_TO_INT = {c: i for i, c in enumerate(CLASSES3)}
 LEDGER_PENALTY = 0.1
 T_REC_GRID = np.round(np.arange(0.05, 0.991, 0.005), 4)
+TEST_SPLITS = ("relay_test", "easy_test", "hard_stress_test", "case_heldout_test")
+
+
+def verify_test_freeze_guard(split, freeze_record_path, frozen_manifest_path):
+    """Hard protocol guard: refuse to open ANY test split without a valid committed T13 freeze record."""
+    if split not in TEST_SPLITS:
+        return
+    if freeze_record_path is None or not Path(freeze_record_path).exists():
+        raise ValueError(
+            f"PROTOCOL VIOLATION: test split {split!r} cannot be loaded without a valid --freeze-record JSON (T13 freeze)!"
+        )
+    rec = json.loads(Path(freeze_record_path).read_text(encoding="utf-8"))
+    if rec.get("status") != "frozen":
+        raise ValueError(
+            f"PROTOCOL VIOLATION: freeze record {freeze_record_path} has status={rec.get('status')!r}, expected 'frozen'!"
+        )
+    allowed = rec.get("allowed_splits", [])
+    if split not in allowed:
+        raise ValueError(
+            f"PROTOCOL VIOLATION: split {split!r} is not listed in freeze record allowed_splits={allowed!r}!"
+        )
+    expected_sha = rec.get("frozen_candidate_manifest_sha256")
+    actual_sha = sha256_file(frozen_manifest_path)
+    if expected_sha and expected_sha != actual_sha:
+        raise ValueError(
+            f"PROTOCOL VIOLATION: freeze record manifest sha256 {expected_sha} != actual {actual_sha}!"
+        )
 
 
 def sha256_file(path):
@@ -456,6 +484,8 @@ def load_scoring_metadata_for_split(archive, split):
 # PHASE 1: GPU INFERENCE (STRICTLY LABEL-FREE)
 # ==============================================================================
 def run_infer_phase(args):
+    verify_test_freeze_guard(args.split, args.freeze_record, args.frozen_manifest)
+
     import torch
     import torch.nn.functional as F
     from peft import PeftModel
@@ -665,6 +695,7 @@ def run_infer_phase(args):
 # PHASE 2: CPU SCORING (EVALUATION-SIDE ONLY)
 # ==============================================================================
 def run_score_phase(args):
+    verify_test_freeze_guard(args.split, args.freeze_record, args.frozen_manifest)
     if args.threshold_mode == "select_on_split" and args.split != VALIDATION_SPLIT:
         raise ValueError(
             f"PROTOCOL VIOLATION: threshold_mode='select_on_split' is ONLY permitted on {VALIDATION_SPLIT!r}, not {args.split!r}!"
@@ -718,6 +749,7 @@ def run_score_phase(args):
 
     X_base = np.vstack([extract_features(c) for c in valid_cases])
     X_rich = np.vstack([extract_rich_18path_features(c) for c in valid_cases])
+    X_full220 = np.vstack([extract_full_parity_220_features(c) for c in valid_cases])
 
     p3_by_sys = {
         "T41_MA_R1": load_model("T41_MA_R1_arbiter").predict_proba(stack_prob_logprob(infer_probs, case_ids, ROLES)),
@@ -725,8 +757,10 @@ def run_score_phase(args):
         "T41_B3_raw": p6_to_p3(np.array([[infer_probs["single_agent"][c]["probs"][k] for k in CLASS_CODES] for c in case_ids])),
         "B2_RF_142": rf_p3(load_model("B2_RF_142"), X_base),
         "B2_RF_summary_matched_142": rf_p3(load_model("B2_RF_summary_matched_142"), X_rich),
+        "B2_RF_strong_142": load_model("B2_RF_strong_142").predict_proba(X_full220),
         "B2_RF_177": rf_p3(load_model("B2_RF_177"), X_base),
         "B2_RF_summary_matched_177": rf_p3(load_model("B2_RF_summary_matched_177"), X_rich),
+        "B2_RF_strong_177": load_model("B2_RF_strong_177").predict_proba(X_full220),
     }
     for dropped in ROLES:
         kept = tuple(r for r in ROLES if r != dropped)
@@ -796,13 +830,15 @@ def run_score_phase(args):
         standalone_roles[r] = {k: v for k, v in m_r.items() if k != "by_detailed_label"}
 
     # Paired comparisons: T41_MA_R1 vs every comparator (and T41_B3_recalibrated vs RF comparators)
-    primary_family = ["B1_threshold", "B2_RF_142", "B2_RF_summary_matched_142", "T41_B3_recalibrated"]
+    primary_family = ["B1_threshold", "B2_RF_142", "B2_RF_strong_142", "T41_B3_recalibrated"]
     all_comps = [
         "B1_threshold",
         "B2_RF_142",
         "B2_RF_summary_matched_142",
+        "B2_RF_strong_142",
         "B2_RF_177",
         "B2_RF_summary_matched_177",
+        "B2_RF_strong_177",
         "T41_B3_recalibrated",
         "T41_B3_raw",
     ]
@@ -815,7 +851,7 @@ def run_score_phase(args):
     apply_holm(paired_vs_ma, [f"T41_MA_R1_vs_{c}" for c in primary_family])
 
     paired_vs_b3 = {}
-    for comp in ("B2_RF_142", "B2_RF_summary_matched_142", "B2_RF_177", "B2_RF_summary_matched_177", "T41_B3_raw"):
+    for comp in ("B2_RF_142", "B2_RF_summary_matched_142", "B2_RF_strong_142", "B2_RF_177", "B2_RF_summary_matched_177", "B2_RF_strong_177", "T41_B3_raw"):
         paired_vs_b3[f"T41_B3_recalibrated_vs_{comp}"] = {
             "relay_bootstrap": paired_bootstrap_f1_and_acc(y_int, headline_preds["T41_B3_recalibrated"], headline_preds[comp], groups),
             "mcnemar": exact_mcnemar(y_int, headline_preds["T41_B3_recalibrated"], headline_preds[comp]),
@@ -825,11 +861,13 @@ def run_score_phase(args):
     fa_diff_boot = {
         "T41_MA_R1_minus_B2_RF_142": bootstrap_fa_diff_at_matched_recall(p3_by_sys["T41_MA_R1"], p3_by_sys["B2_RF_142"], y_int, groups),
         "T41_MA_R1_minus_B2_RF_summary_matched_142": bootstrap_fa_diff_at_matched_recall(p3_by_sys["T41_MA_R1"], p3_by_sys["B2_RF_summary_matched_142"], y_int, groups),
+        "T41_MA_R1_minus_B2_RF_strong_142": bootstrap_fa_diff_at_matched_recall(p3_by_sys["T41_MA_R1"], p3_by_sys["B2_RF_strong_142"], y_int, groups),
         "T41_MA_R1_minus_B2_RF_177": bootstrap_fa_diff_at_matched_recall(p3_by_sys["T41_MA_R1"], p3_by_sys["B2_RF_177"], y_int, groups),
         "T41_MA_R1_minus_B2_RF_summary_matched_177": bootstrap_fa_diff_at_matched_recall(p3_by_sys["T41_MA_R1"], p3_by_sys["B2_RF_summary_matched_177"], y_int, groups),
+        "T41_MA_R1_minus_B2_RF_strong_177": bootstrap_fa_diff_at_matched_recall(p3_by_sys["T41_MA_R1"], p3_by_sys["B2_RF_strong_177"], y_int, groups),
         "T41_MA_R1_minus_T41_B3_recalibrated": bootstrap_fa_diff_at_matched_recall(p3_by_sys["T41_MA_R1"], p3_by_sys["T41_B3_recalibrated"], y_int, groups),
         "T41_B3_recalibrated_minus_B2_RF_142": bootstrap_fa_diff_at_matched_recall(p3_by_sys["T41_B3_recalibrated"], p3_by_sys["B2_RF_142"], y_int, groups),
-        "T41_B3_recalibrated_minus_B2_RF_summary_matched_142": bootstrap_fa_diff_at_matched_recall(p3_by_sys["T41_B3_recalibrated"], p3_by_sys["B2_RF_summary_matched_142"], y_int, groups),
+        "T41_B3_recalibrated_minus_B2_RF_strong_142": bootstrap_fa_diff_at_matched_recall(p3_by_sys["T41_B3_recalibrated"], p3_by_sys["B2_RF_strong_142"], y_int, groups),
     }
 
     # E4 provenance verification summary across all 5 models
@@ -900,12 +938,27 @@ def run_score_phase(args):
     args.output_dir.mkdir(parents=True, exist_ok=True)
     rep_path = args.output_dir / f"report_{args.split}.json"
     rep_path.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    # Save per-case headline predictions for exact pooled 4-test-split relay-clustered bootstrap
+    preds_path = args.output_dir / f"headline_predictions_{args.split}.jsonl"
+    tmp_p = preds_path.with_suffix(".jsonl.tmp")
+    with tmp_p.open("w", encoding="utf-8") as fh:
+        for i, cid in enumerate(case_ids):
+            fh.write(json.dumps({
+                "split": args.split,
+                "case_id": cid,
+                "relay": str(groups[i]),
+                "y_int": int(y_int[i]),
+                "detailed_label": str(detailed[i]),
+                "preds": {k: int(v[i]) for k, v in headline_preds.items()},
+            }) + "\n")
+    tmp_p.replace(preds_path)
+
     if args.threshold_mode == "select_on_split":
         thr_path = args.output_dir / f"selected_thresholds_{args.split}.json"
         thr_path.write_text(json.dumps(selected_thresholds_out, indent=1) + "\n", encoding="utf-8")
 
     print(f"=== T41 EVALUATION REPORT ({args.split}, {len(case_ids)} windows, {len(split_relay_set)} relays) ===")
-    for sys_name in ("B1_threshold", "B2_RF_142", "B2_RF_summary_matched_142", "B2_RF_177", "B2_RF_summary_matched_177", "T41_B3_raw", "T41_B3_recalibrated", "T41_MA_R1"):
+    for sys_name in ("B1_threshold", "B2_RF_142", "B2_RF_summary_matched_142", "B2_RF_strong_142", "B2_RF_177", "B2_RF_summary_matched_177", "B2_RF_strong_177", "T41_B3_raw", "T41_B3_recalibrated", "T41_MA_R1"):
         h = systems_report[sys_name]["headline"]
         t_str = f"t={systems_report[sys_name]['headline_selection']['t_mal']}" if "headline_selection" in systems_report[sys_name] else f"cut={b1_cutoff}"
         print(f"  {sys_name:26s} ({t_str:7s}): F1={h['macro_f1']} {h['macro_f1_relay_boot_ci95']} | FA={h['benign_fa']} | MalRec={h['malicious_detected']} | UncAcc={h['uncertain_accused']}")
@@ -925,6 +978,7 @@ def main():
     ap.add_argument("--frozen-manifest", type=Path, required=True)
     ap.add_argument("--output-dir", type=Path, required=True)
     ap.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
+    ap.add_argument("--freeze-record", type=Path, default=None, help="Required T13 freeze manifest JSON when --split is any test partition")
     # infer args
     ap.add_argument("--task", choices=(*ROLES, "single_agent"), default=None)
     ap.add_argument("--eval-batch", type=int, default=32)

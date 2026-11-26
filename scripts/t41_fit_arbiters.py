@@ -41,6 +41,14 @@ from iov_diagnosis.feature_study import make_model  # noqa: E402
 from iov_diagnosis.random_forest import extract_features  # noqa: E402
 from iov_diagnosis.scoring import load_truth  # noqa: E402
 from scripts.rich_rf_control import extract_rich_18path_features  # noqa: E402
+from scripts.strong_rf_control import (  # noqa: E402
+    FINAL_ENSEMBLE_SEEDS,
+    SCREEN_SEEDS,
+    STRONG_RF_GRID,
+    SeedAveragedRF,
+    extract_full_parity_220_features,
+    tune_strong_rf_on_cal,
+)
 from scripts.t41_views import CLASS_CODES  # noqa: E402
 from scripts.train_analysis import scoring_side  # noqa: E402
 
@@ -353,6 +361,60 @@ def main():
         oof_rich_177[te] = rf_p3(make_model(rf_params).fit(X_rich_177[tr], y_train_177_str[tr]), X_rich_177[te])
     cal_selected_thresholds["B2_RF_summary_matched_177"] = select_far_threshold_exact(oof_rich_177, y_train_177_int, cap=0.05)
 
+    # 7. Hardened B2_RF_strong: 220 full-parity features, tuned strictly on 142 Train_R -> 35 Cal_R
+    #    (self-only Cal_R macro-F1 under FAR <= 0.05), then 20-seed probability averaged (seeds 600..619).
+    y_train_142_int = np.array([CLS_TO_INT[x] for x in y_train_142_str], dtype=np.int64)
+    X_full220_map = {c.case_id: extract_full_parity_220_features(c) for c in cases_archive}
+    X_full220_142 = np.vstack([X_full220_map[c] for c in train_ids])
+    X_full220_cal = np.vstack([X_full220_map[c] for c in cal_ids])
+    X_full220_177 = np.vstack([X_full220_map[c] for c in all_train_ids_archive])
+
+    strong_winner, strong_grid_log = tune_strong_rf_on_cal(
+        X_full220_142,
+        y_train_142_str,
+        y_train_142_int,
+        X_full220_cal,
+        y_cal,
+        select_far_threshold_exact,
+        rf_params,
+        grid=STRONG_RF_GRID,
+        screen_seeds=SCREEN_SEEDS,
+        n_jobs=-1,
+    )
+    win_params = dict(rf_params)
+    win_params.update(strong_winner["params"])
+
+    rf_strong_142 = SeedAveragedRF(win_params, FINAL_ENSEMBLE_SEEDS, n_jobs=-1).fit(X_full220_142, y_train_142_str)
+    save_fitted("B2_RF_strong_142", rf_strong_142, {
+        "n_features": int(X_full220_142.shape[1]),
+        "n_train_windows": len(train_ids),
+        "archive_order": True,
+        "selected_candidate": strong_winner["name"],
+        "rf_params": strong_winner["params"],
+        "n_ensemble_seeds": len(FINAL_ENSEMBLE_SEEDS),
+        "ensemble_seeds": [int(FINAL_ENSEMBLE_SEEDS[0]), int(FINAL_ENSEMBLE_SEEDS[-1])],
+    })
+    cal_selected_thresholds["B2_RF_strong_142"] = select_far_threshold_exact(
+        rf_strong_142.predict_proba(X_full220_cal), y_cal, cap=0.05
+    )
+
+    rf_strong_177 = SeedAveragedRF(win_params, FINAL_ENSEMBLE_SEEDS, n_jobs=-1).fit(X_full220_177, y_train_177_str)
+    save_fitted("B2_RF_strong_177", rf_strong_177, {
+        "n_features": int(X_full220_177.shape[1]),
+        "n_train_windows": len(all_train_ids_archive),
+        "archive_order": True,
+        "selected_candidate": strong_winner["name"],
+        "rf_params": strong_winner["params"],
+        "n_ensemble_seeds": len(FINAL_ENSEMBLE_SEEDS),
+        "ensemble_seeds": [int(FINAL_ENSEMBLE_SEEDS[0]), int(FINAL_ENSEMBLE_SEEDS[-1])],
+    })
+    oof_strong_177 = np.zeros((len(all_train_ids_archive), 3), dtype=np.float64)
+    for tr, te in GroupKFold(5).split(X_full220_177, y_train_177_int, g_train_177):
+        oof_strong_177[te] = SeedAveragedRF(win_params, SCREEN_SEEDS, n_jobs=-1).fit(
+            X_full220_177[tr], y_train_177_str[tr]
+        ).predict_proba(X_full220_177[te])
+    cal_selected_thresholds["B2_RF_strong_177"] = select_far_threshold_exact(oof_strong_177, y_train_177_int, cap=0.05)
+
     frozen = {
         "schema": "t41_frozen_candidate_manifest_v1",
         "created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -364,6 +426,13 @@ def main():
         "seed": seed,
         "adapters": adapter_records,
         "fitted_models": fitted_records,
+        "strong_rf_cal_tuning": {
+            "feature_count": 220,
+            "screen_seeds": list(SCREEN_SEEDS),
+            "final_ensemble_seeds": [int(FINAL_ENSEMBLE_SEEDS[0]), int(FINAL_ENSEMBLE_SEEDS[-1])],
+            "selected_candidate": strong_winner,
+            "all_candidates_cal_r": strong_grid_log,
+        },
         "cal_r_reference_thresholds_for_shift_transparency": cal_selected_thresholds,
         "training_cost": train_cost,
     }
