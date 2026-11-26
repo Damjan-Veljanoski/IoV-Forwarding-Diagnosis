@@ -193,7 +193,14 @@
    "date": "2026-11-25",
    "task": "T41",
    "candidate_commit": "533f8b6",
-   "status": "candidate_committed_before_training_and_validation_pass_2",
+   "training_scripts_commit": "4e1c999",
+   "stage2_rf_added_commit": "040797c",
+   "status": "complete_3_seeds_41_42_43_all_hashes_verified_zero_failures",
+   "validation_pass_2_run_ids": {
+    "seed_41": "slurm-1022",
+    "seed_42": "slurm-1023",
+    "seed_43": "slurm-1024"
+   },
    "candidate_fixed_in_advance": "T41_MA_R1 (4 strictly role-isolated Qwen/Qwen3.5-9B bf16 LoRA specialists trained on 142 Train_R relays + StandardScaler + LogisticRegression(C=0.5) cross-role arbiter fitted on 35 untouched Cal_R relays using the exact final 4-epoch specialists' outputs; no Round-2 adjudicator; role-scoped rationale templates and max_new_tokens=300, making T41 a new candidate relative to T40).",
    "candidate_scripts": [
     "scripts/t41_make_manifest.py",
@@ -328,9 +335,7 @@
     "primary_seed_fixed_in_advance": 41,
     "no_seed_picking_rule": "All three seeds (41, 42, 43) are trained identically on the exact committed 142 Train_R / 35 Cal_R manifest (commit 4e1c999), hashed in separate frozen_candidate_manifest.json files before Validation Pass 2, scored through Validation Pass 2 (each seed receiving its own validation-selected scalar t_mal under FAR <= 0.05), and carried into T13 freeze and relay_test. Results are reported as both 3-seed mean +/- std and per-seed values. Seed 41 is fixed in advance as the primary checkpoint for single-run outputs (worked traces, demo, and any 1-repetition challenge/masking suite) regardless of validation ordering among seeds 41, 42, and 43."
    },
-   "separate_extensions": "Cross-family model comparison (E7, T42) is kept strictly outside Validation Pass 2 candidate selection.",
-   "training_scripts_commit": "4e1c999",
-   "stage2_rf_added_commit": "040797c"
+   "separate_extensions": "Cross-family model comparison (E7, T42) is kept strictly outside Validation Pass 2 candidate selection."
   }
  ]
 }
