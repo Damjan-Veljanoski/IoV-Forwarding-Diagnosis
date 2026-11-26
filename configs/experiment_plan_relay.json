@@ -251,7 +251,16 @@
     "paired relay-clustered macro-F1/accuracy bootstraps, exact Holm-McNemar tests, and matched-recall FA curves + relay-clustered FA-diff bootstraps",
     "cost per window (calls/window, median/max prompt tokens, forward GPU-seconds/window, and pure/total training GPU-hours)"
    ],
-   "optional_multi_seed": "A second training seed (seed 42 alongside seed 41) for both T41_MA_R1 and T41_B3 may be run if GPU budget allows, reported as seed-variation alongside the primary seed-41 candidate (never selected post-hoc on validation).",
+   "multi_seed_protocol": {
+    "decision_recorded_before_validation_pass_2": "Three independent training seeds (41, 42, 43) committed before any relay_validation inference is run.",
+    "seeds": [
+     41,
+     42,
+     43
+    ],
+    "primary_seed_fixed_in_advance": 41,
+    "no_seed_picking_rule": "All three seeds (41, 42, 43) are trained identically on the exact committed 142 Train_R / 35 Cal_R manifest (commit 4e1c999), hashed in separate frozen_candidate_manifest.json files before Validation Pass 2, scored through Validation Pass 2 (each seed receiving its own validation-selected scalar t_mal under FAR <= 0.05), and carried into T13 freeze and relay_test. Results are reported as both 3-seed mean +/- std and per-seed values. Seed 41 is fixed in advance as the primary checkpoint for single-run outputs (worked traces, demo, and any 1-repetition challenge/masking suite) regardless of validation ordering among seeds 41, 42, and 43."
+   },
    "separate_extensions": "Cross-family model comparison (E7, T42) is kept strictly outside Validation Pass 2 candidate selection."
   }
  ]
