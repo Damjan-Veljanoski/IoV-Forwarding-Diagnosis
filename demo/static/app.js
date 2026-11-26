@@ -210,13 +210,17 @@ async function runLiveOnWindow(d, mask = 0) {
     const bannerTxt = rc.matches_frozen
       ? `✓ Live H100 output matches frozen run! (verdict: ${arb.live_verdict}, arbiter max |Δp| = ${rc.max_abs_dp_arbiter.toExponential(2)}, specialists max |Δp| = ${rc.max_abs_dp_specialists.toExponential(2)}, ${res.elapsed_s}s on ${res.gpu})`
       : `✗ Live output differed from frozen run (live=${arb.live_verdict} vs frozen=${arb.frozen_verdict}, arbiter max |Δp| = ${rc.max_abs_dp_arbiter.toExponential(2)})`;
-    const roleCards = ROLES.map((r) => {
+    const roleCards = [...ROLES, "single_agent"].map((r) => {
       const t = res.tasks[r];
       const c = t.citations;
+      const label = r === "single_agent" ? "Single AI agent" : `${ROLE[r].name} specialist`;
       const citesHtml = c && c.citations.length
         ? `<table><tr><th></th><th>Cited field</th><th>Value</th></tr>${c.citations.map((x) => `<tr><td>${x.verified ? "✓" : "✗"}</td><td>${esc(x.name || x.field)}</td><td class="num"><code>${esc(x.value)}</code></td></tr>`).join("")}</table>`
         : `<p class="io-note">${c && !c.valid_json ? "Invalid/truncated JSON" : "No citations parsed"}</p>`;
-      return `<h4>${esc(ROLE[r].name)} specialist · max |Δp| vs frozen = ${t.max_abs_dp_vs_frozen.toExponential(2)} · P(H/U/A) = ${t.p3.map((x) => pct(x)).join(" / ")}</h4>${citesHtml}`;
+      const rawHtml = c && c.raw_text
+        ? `<details><summary>Raw live generated text (${c.completion_tokens || 0} tokens)</summary><pre class="io-pre">${esc(c.raw_text)}</pre></details>`
+        : "";
+      return `<h4>${esc(label)} · max |Δp| vs frozen = ${t.max_abs_dp_vs_frozen.toExponential(2)} · P(H/U/A) = ${t.p3.map((x) => pct(x)).join(" / ")}</h4>${citesHtml}${rawHtml}`;
     }).join("");
     $("live-h100-sub").textContent = `Completed live in ${res.elapsed_s}s on ${res.gpu} · fresh 1e-6 citations verified locally on CPU`;
     $("live-h100-body").innerHTML = `<div class="repro-banner ${bannerCls}">${esc(bannerTxt)}</div>
