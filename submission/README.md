@@ -18,8 +18,6 @@ IoV_Forwarding_Diagnosis_Submission/
 ├── DATA_CONTRACT.md                   # 18-path observable-only evidence allowlist & provenance spec
 ├── SPLIT_PROTOCOL.md                  # Relay-grouped partition governance & freeze rules
 ├── requirements.txt                   # Exact 60-package Python 3.11 dependency lockfile
-├── report/
-│   └── COSC630_Final_Report.pdf       # Final research report PDF
 ├── iov_diagnosis/                     # Core library (evidence tools, verifier, workflow, MockLedger, B1/B2, scoring)
 ├── demo/                              # Interactive web demo (Replay, Stories, Explore, Live/Custom Window sandbox)
 ├── configs/                           # Active JSON configurations (evidence contract, labels, S1-S6 scenarios, rules)
@@ -137,6 +135,20 @@ Every headline metric, per-class precision/recall/F1, decided-case coverage, con
 - **5 Deterministic Worked Case Traces (`MEDIUM_03328`, `MEDIUM_06409`, `MEDIUM_08681`, `MEDIUM_03607`, `MEDIUM_05206`):** [results/worked_traces.md](results/worked_traces.md) & [results/worked_traces.json](results/worked_traces.json) (selected deterministically by pre-result rules in [configs/demo_case_rules.json](configs/demo_case_rules.json))
 - **Raw Sealed Test Reports, Predictions & `E4` Citation Logs:** [results/sealed_test/](results/sealed_test/) (includes `1,800` raw generated JSON citation records under `seed_41/eval_*/infer/*/gen_check.jsonl` and unified verdicts in `final_verdicts/final_verdicts_e5_e8.json`)
 - **Round-2 Debate Ablation (`E6`):** [results/ablations/e6_round2_debate_summary.json](results/ablations/e6_round2_debate_summary.json) (`26` repaired / `26` spoiled, `ΔF1 = +0.0001 [-0.0050, +0.0052]`, motivating single-round pruning)
+
+### Internal identifiers in saved results and code
+
+Tables, figures and the demo use display names. The saved JSON/JSONL results, and the code that reads or writes them, keep the original method keys so every file stays byte-identical to the frozen, hash-verified runs:
+
+| Key in saved results | Display name |
+|---|---|
+| `T41_MA_R1` | Multi-Agent (MA), learned logistic arbiter over 4 specialists |
+| `T41_B3_recalibrated` | Single-Agent (B3), recalibrated on Cal_R |
+| `T41_B3_raw` | Single-Agent before recalibration (reference only) |
+| `B2_RF_strong_142` / `B2_RF_142` / `B2_RF_summary_matched_142` | B2-Strong / B2-Plain / B2-Summary random forests |
+| `B1_threshold` | B1 watchdog threshold rule |
+
+Run IDs and `task` fields in saved records also begin with a short internal stage code (a capital T followed by two digits). These are provenance labels from the original runs, not separate methods, and are left unchanged for the same reason.
 
 ---
 

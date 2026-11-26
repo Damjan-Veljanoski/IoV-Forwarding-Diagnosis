@@ -299,6 +299,12 @@ def build_table2_splits_verdicts_and_per_class(tables_dir: Path) -> None:
         "T41_MA_R1 vs B2_RF_strong_142": "Multi-Agent (MA) vs Strong RF (B2-Strong)",
         "T41_MA_R1 vs T41_B3_recalibrated": "Multi-Agent (MA) vs Single-Agent (B3)",
     }
+    def clean_comparison(comp: str) -> str:
+        if comp in comp_clean:
+            return comp_clean[comp]
+        a, sep, b = comp.partition(" vs ")
+        return f"{SYSTEM_DISPLAY.get(a, a)} vs {SYSTEM_DISPLAY.get(b, b)}" if sep else SYSTEM_DISPLAY.get(comp, comp)
+
     for _, rv in vv.items():
         sp_d = rv["seed_41_per_split"]
         per_s = (
@@ -312,7 +318,7 @@ def build_table2_splits_verdicts_and_per_class(tables_dir: Path) -> None:
         p4 = rv["pooled_all4_test_boot_seed41_supplemental"]
         v_rows.append([
             rv["rule"],
-            comp_clean.get(rv["comparison"], rv["comparison"]),
+            clean_comparison(rv["comparison"]),
             rv["cond1_seed41_wins_of_4_non_saturated"],
             str(rv["cond2_met"]),
             per_s,

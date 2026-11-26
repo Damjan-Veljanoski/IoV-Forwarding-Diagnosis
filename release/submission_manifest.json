@@ -1,21 +1,29 @@
 {
   "schema": "submission_archive_manifest_v2",
-  "built_utc": "2026-11-26T20:45:43Z",
+  "built_utc": "2026-11-26T21:20:25Z",
   "archive_path": "release/IoV_Forwarding_Diagnosis_Submission.zip",
-  "archive_sha256": "a19577b447548ec21290ed8b0b69af6726954b54c8f4479154d87ad19edce578",
-  "archive_size_bytes": 1969429,
+  "archive_sha256": "6b5f98bb6faeb21914a2b45ab4b7e6a4f8b2bdeaa7144b10fdcdf86619bf58a8",
+  "archive_size_bytes": 1969303,
   "archive_size_mb": 1.878,
-  "uncompressed_size_mb": 8.874,
-  "file_count": 234,
+  "uncompressed_size_mb": 8.872,
+  "file_count": 233,
   "tables_count": 13,
   "figures_count": 5,
-  "includes_report_pdf": false,
   "audits": {
     "restricted_dataset_excluded": true,
     "secrets_and_ips_found": 0,
     "cluster_user_refs_in_code_docs_scripts": 0,
     "t_ticket_filenames_found": 0,
     "t_ticket_labels_in_docs_and_tables": 0,
+    "t_ticket_prose_in_code": 0,
+    "doc_and_table_audit_regex": "(?<![A-Za-z0-9])T\\d{2}(?![0-9])",
+    "doc_identifiers_allowed": "T41_(?:MA_R1|B3_recalibrated|B3_raw)(?![A-Za-z0-9_])",
+    "retained_functional_code_identifiers": {
+      "note": "Sealed method keys, task/receipt keys and run-ID prefixes kept for byte-compatibility with frozen saved results; see README 'Internal identifiers'.",
+      "pattern": "T\\d{2}_\\w*|[\\\"']T\\d{2}[\\\"']|[\\\"']T\\d{2}-|T10 acceptance|T12 timing/forecast|T12 budget: |T13-runs",
+      "total": 308,
+      "files": 21
+    },
     "freeze_manifest_and_seed_hashes_verified": true
   },
   "files": [
@@ -73,7 +81,6 @@
     "prompts/single_agent.txt",
     "prompts/specialist.txt",
     "README.md",
-    "report/README.txt",
     "REPRODUCIBILITY.md",
     "requirements.txt",
     "results/ablations/e6_round2_debate_summary.json",
