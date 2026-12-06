@@ -85,6 +85,7 @@ See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the complete hardware/software 
 
 ## Documentation
 
+- [presentation/](presentation/README.md): final slides (`IoV_Forwarding_Diagnosis_Final.pptx`, 16 slides) and their generator (`cd presentation && npm install && node build_deck.js`, verified 2 Dec), with the source of every number.
 - [REPRODUCIBILITY.md](REPRODUCIBILITY.md): verified commands, hardware/software versions, Slurm run ledger, fresh-checkout verification and limitations.
 - [PLAN.md](PLAN.md): research question, components, experiments, metrics and rubric.
 - [ASSIGNMENT2_CHANGES.md](ASSIGNMENT2_CHANGES.md): how the final proposal's design is implemented.
