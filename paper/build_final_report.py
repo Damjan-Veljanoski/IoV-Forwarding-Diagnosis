@@ -1,8 +1,7 @@
 """Build the single-column COSC 630/788 Final Project Report (HTML + PDF).
 
-Reads the five publication figures from the submitted code archive
-(release/IoV_Forwarding_Diagnosis_Submission.zip, results/figures/), so the report shows exactly
-the figures the archive ships, with the same display names. Embeds them as base64 data URIs
+Reads the five publication figures from paper/figures/ (extracted unchanged from the original
+submission archive's results/figures/). Embeds them as base64 data URIs
 alongside a vector SVG architecture diagram, writes paper/final_report.html, and renders
 paper/COSC630_Final_Report.pdf via headless Microsoft Edge / Chrome.
 """
@@ -14,24 +13,19 @@ import re
 from pathlib import Path
 import subprocess
 import sys
-import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SUBMISSION_ZIP = ROOT / "release" / "IoV_Forwarding_Diagnosis_Submission.zip"
-FIG_MEMBER = "IoV_Forwarding_Diagnosis_Submission/results/figures/{name}"
+FIG_DIR = ROOT / "paper" / "figures"
 OUT_DIR = ROOT / "paper"
 HTML_PATH = OUT_DIR / "final_report.html"
 PDF_PATH = OUT_DIR / "COSC630_Final_Report.pdf"
 
 
 def img_data_uri(name: str) -> str:
-    if not SUBMISSION_ZIP.is_file():
-        raise FileNotFoundError(f"Missing submission archive (build it with scripts/build_submission_zip.py): {SUBMISSION_ZIP}")
-    with zipfile.ZipFile(SUBMISSION_ZIP) as zf:
-        try:
-            data = zf.read(FIG_MEMBER.format(name=name))
-        except KeyError:
-            raise FileNotFoundError(f"Missing figure in submission archive: {name}") from None
+    path = FIG_DIR / name
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing report figure: {path}")
+    data = path.read_bytes()
     b64 = base64.b64encode(data).decode("ascii")
     return f"data:image/png;base64,{b64}"
 

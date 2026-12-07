@@ -24,7 +24,7 @@ from test_evidence import payload, record
 class ProtocolTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.archive, self.audit = self.root / "synthetic.zip", self.root / "audit.json"
         self.counts = {name: 2 for name in SPLITS}
         specs = {}

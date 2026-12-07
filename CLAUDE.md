@@ -1,5 +1,6 @@
-# Claude project instructions
+# Claude Code instructions
 
 @AGENTS.md
 
-Use the final Assignment 2 report (revised 29 October 2026) as the design source. [SPLIT_PROTOCOL.md](SPLIT_PROTOCOL.md) governs data membership: develop and fit on relay_train, select on relay_validation with a declared procedure (Amendment 1 also lets validation failure analysis inform development), and freeze before any test evaluation.
+If the user asks you to set up, install, run or verify this project, follow the steps in AGENTS.md
+in order and finish with the report described in its Step 5.

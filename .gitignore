@@ -17,5 +17,6 @@ Monitoring-Dataset/
 artifacts/dev/**/features.jsonl
 artifacts/dev/**/relay_halves.json
 
-# Node dependencies for the slide generator
-presentation/node_modules/
+# Local staging for the Google Drive data archives, and macOS metadata
+drive_upload/
+.DS_Store
