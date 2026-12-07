@@ -1039,14 +1039,36 @@ function renderIO(tab) {
     const citeHtml = lc && lc.citations && lc.citations.length
       ? `<h4>Live 1e-6 citation verification</h4><table class="cite-list"><tr><th></th><th>Cited field</th><th>Value</th></tr>${lc.citations.map((x) => `<tr><td class="${x.verified ? "c-honest" : "c-attack"}"><b>${x.verified ? "✓" : "✗"}</b></td><td>${esc(x.name || x.field)}</td><td class="num"><code>${esc(x.value)}</code></td></tr>`).join("")}</table>`
       : "";
+    const probsOrdered = {};
+    for (const k of ["N", "L", "C", "B", "S", "U"]) {
+      if (io.class_probs && Object.prototype.hasOwnProperty.call(io.class_probs, k)) {
+        probsOrdered[k] = Number(io.class_probs[k]);
+      }
+    }
+    const rawProbsText = JSON.stringify(probsOrdered);
+    const livePayload = io.livePayload || (io.live ? {
+      gpu: (d.liveMeta && d.liveMeta.gpu) || "NVIDIA H100 NVL",
+      case_id: d.case_id,
+      task: ioCtx.task,
+      probs: probsOrdered,
+      raw_text: g ? g.raw_text : null,
+      valid_json: g ? Boolean(g.valid_json) : null,
+      truncated: g ? Boolean(g.truncated) : null,
+      all_verified_1e6: lc ? Boolean(lc.all_verified) : null,
+    } : null);
+    const rawPayloadHtml = livePayload
+      ? `<details style="margin-top:10px;"><summary>Raw live H100 JSON payload (probs + raw_text + metadata)</summary><pre class="io-pre">${esc(JSON.stringify(livePayload, null, 2))}</pre></details>`
+      : "";
     h = `<p class="io-sum">The decision uses the model's probability for each possible <b>first token</b> (the class letter). The generated text after it carries the citations the checker verifies.</p>
       <h4>First-token probabilities (used for the decision)${liveTag}</h4>
       <table class="io-table"><tr><th>Token</th><th>Meaning</th><th></th><th>Probability</th></tr>${rows}</table>
-      <h4>Generated text (greedy decoding, up to 300 tokens)</h4>
+      <h4>Raw token-0 softmax output (exact 6-decimal probs)</h4>
+      <pre class="io-pre">${esc(rawProbsText)}</pre>
+      <h4>Generated text (raw_text · greedy decoding, up to 300 tokens)</h4>
       ${genBar}
       ${g ? `<pre class="io-pre">${esc(g.raw_text)}</pre>
         <p class="io-note">${g.truncated ? "Cut off at the token limit. " : ""}${g.valid_json ? "" : "The text after the first line is not valid JSON, so it counts as a failure. "}${g.completion_tokens ? `${g.completion_tokens} tokens generated.` : ""}</p>${citeHtml}`
-        : `<p class="io-note">${d.mask ? "Text was only recorded for the full evidence." : "Text was only pre-recorded for the 60-window citation sample. First-token probabilities above exist for every window."}</p>`}`;
+        : `<p class="io-note">${d.mask ? "Text was only recorded for the full evidence." : "Text was only pre-recorded for the 60-window citation sample. First-token probabilities above exist for every window."}</p>`}${rawPayloadHtml}`;
   }
   $("io-body").innerHTML = h;
   $("io-body").scrollTop = 0;
@@ -1060,13 +1082,14 @@ async function generateLiveForIO() {
   const btn = $("io-live-gen-btn");
   if (btn) { btn.disabled = true; btn.textContent = "Generating on H100…"; }
   try {
-    let t = null, elapsed = 0;
+    let t = null, elapsed = 0, rawRes = null;
     if (d.custom && d.custom_spec) {
       const res = await api("/api/custom_infer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ spec: d.custom_spec, generate: true, tasks: [task] }),
       });
+      rawRes = res;
       const rObj = res.roles.find((x) => x.role === task);
       elapsed = (res.liveMeta && res.liveMeta.elapsed_s) || 0;
       if (rObj) t = { probs: rObj.p6, citations: rObj.citations };
@@ -1076,12 +1099,27 @@ async function generateLiveForIO() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ case_id: d.case_id, mask: d.mask || 0, split: S.status && S.status.split, generate: true, tasks: [task] }),
       });
+      rawRes = res;
       t = res.tasks[task];
       elapsed = res.elapsed_s || 0;
     }
     if (t) {
       io.class_probs = t.probs;
       io.live = true;
+      io.livePayload = {
+        gpu: (rawRes && (rawRes.gpu || (rawRes.liveMeta && rawRes.liveMeta.gpu))) || "NVIDIA H100 NVL",
+        case_id: d.case_id,
+        task,
+        elapsed_s: Number(elapsed),
+        prompt_tokens: t.prompt_tokens || io.prompt_tokens || null,
+        max_abs_dp_vs_frozen: t.max_abs_dp_vs_frozen != null ? t.max_abs_dp_vs_frozen : null,
+        probs: t.probs,
+        raw_text: t.citations ? t.citations.raw_text : null,
+        completion_tokens: t.citations ? t.citations.completion_tokens : null,
+        valid_json: t.citations ? Boolean(t.citations.valid_json) : null,
+        truncated: t.citations ? Boolean(t.citations.truncated) : null,
+        all_verified_1e6: t.citations ? Boolean(t.citations.all_verified) : null,
+      };
       if (t.citations) {
         io.liveGeneration = {
           raw_text: t.citations.raw_text,
