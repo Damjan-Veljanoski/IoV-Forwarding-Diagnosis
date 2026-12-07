@@ -1,4 +1,5 @@
 """Hand-counted scoring examples and exact threshold boundary regressions."""
+import _test_env  # noqa: F401  (must precede iov_diagnosis imports)
 
 from fractions import Fraction
 import json
@@ -31,7 +32,7 @@ def count_case(received, forwarded):
     contract = json.loads((ROOT / "configs/evidence_contract.json").read_text(encoding="utf-8"))
     return parse_case({"sample_id": "synthetic", "messages": [
         {"role": "user", "content": json.dumps(payload)}
-    ]}, "medium_train", 1, contract)
+    ]}, "relay_train", 1, contract)
 
 
 class ScoringTests(unittest.TestCase):
@@ -120,7 +121,7 @@ class ThresholdTests(unittest.TestCase):
             prediction = predict_threshold(count_case(received, forwarded), 0.3)
             self.assertEqual(prediction["diagnosis"], "insufficient_evidence")
             self.assertEqual(prediction["execution_status"], "completed")
-        prediction = predict_threshold(EvidenceCase("x", "medium_train", 1, "invalid_input", error="bad window"), 0.3)
+        prediction = predict_threshold(EvidenceCase("x", "relay_train", 1, "invalid_input", error="bad window"), 0.3)
         self.assertIsNone(prediction["diagnosis"])
         self.assertEqual(prediction["execution_status"], "invalid_input")
 

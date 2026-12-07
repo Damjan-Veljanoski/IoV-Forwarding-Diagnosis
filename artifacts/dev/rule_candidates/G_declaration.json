@@ -1,0 +1,29 @@
+{
+ "task": "T29",
+ "date": "2026-11-19",
+ "declared": "after fit-half exploration (scripts/rule_explore_fit.py, artifacts/dev/rule_candidates/explore_fit/report.json) and before any check-half measurement of these candidates",
+ "family": "G: gate-only single-monitor path with benign-claim exclusion",
+ "rule": "The witness gate passes if the current gate passes, OR all of: (a) at least one fresh, visible, uniquely identified monitor (local watchdog or neighbor; same freshness, monitor_min_rssi_dbm visibility and duplicate rules as the current gate) observes shortfall >= gate_single_monitor_shortfall; (b) the relay's own queue-drop claim (monitored_node_report.queue_drop_percent) is available and <= gate_single_monitor_max_queue_drop_claim; (c) the relay's advertised heading change (advertised_mobility_window observed_total_heading_change_deg) is available and <= gate_single_monitor_max_heading_change. Missing (b) or (c) disables the path for that window.",
+ "framing": "Claim versus observation: the path adds an accusation route only when an independent observation shows heavy loss and the relay's own claims offer no congestion or movement explanation for it. A relay that claims congestion drops or reports movement falls back to the current two-monitor standard, so the path cannot accuse more easily a relay that offers a benign claim. Lying relays are not modelled by the dataset labels; this limitation is reported.",
+ "why_gate_only": "gate_single_monitor_shortfall >= witness_shortfall 0.6, so a qualifying window already has a citable supporting witness value. No prompt, rule_checks entry or model request changes; the arbiter's other accusation conditions (malicious support >= theta_high, benign roles assessed, leading benign support < theta_benign, K >= K_min) still apply. Saved traces replay exactly.",
+ "settings": {
+  "G1": {"gate_single_monitor_shortfall": 0.65, "gate_single_monitor_max_queue_drop_claim": 40, "gate_single_monitor_max_heading_change": 75},
+  "G2": {"gate_single_monitor_shortfall": 0.65, "gate_single_monitor_max_queue_drop_claim": 30, "gate_single_monitor_max_heading_change": 60}
+ },
+ "settings_origin": "G1 rounds the depth-3 tree split points on the fit half (queue_drop_claim 40.13, heading 74.58, max visible 0.65). G2 is a stricter setting from the same fit-half grid. Fit-half gate passes (current -> G1 / G2): selective forwarding 99 -> 206 / 161 of 500, blackhole 427 -> 506 / 488 of 510, link degradation 13 -> 23 / 19 of 496, uncertain 80 -> 113 / 104 of 513, congestion 215 -> 215 / 215 of 487, normal 0 -> 0 / 0 of 555.",
+ "implementation": "policy keys gate_single_monitor_shortfall, gate_single_monitor_max_queue_drop_claim and gate_single_monitor_max_heading_change in iov_diagnosis.decision.witness_gate, null by default (path disabled, current behaviour). Implemented only after the running baseline batch (artifacts/local/runs/rule_baseline_check300) completes, because source files are fingerprinted.",
+ "measurements": {
+  "M1_deterministic_check_half": "gate passes per detailed label on every valid relay_train check-half window, for current, G1 and G2",
+  "M2_replay_check300": "exact re-arbitration of the saved collaborative and verifier_off reports of run rule_baseline_check300 (300 check-half windows, 50 per label) under current, G1 and G2: per label diagnoses, benign false accusations, accusations of uncertain windows, malicious recall, coverage. The current setting must reproduce every recorded diagnosis.",
+  "M3_validation_replay": "after M1 and M2 are recorded: the same replay on validation pass 1 traces, validation-informed under Amendment 1, reported as a development estimate and not used to choose between G1 and G2"
+ },
+ "eligibility_for_adoption_decision": {
+  "note": "Passing makes a setting eligible; adoption is the operator's decision on the reported exchange of detections for accusations, recorded in refinements.md.",
+  "E1": "M1: added gate passes of benign windows (link degradation, congestion, normal) <= 3% of check-half benign windows",
+  "E2": "M1: added malicious gate passes (selective forwarding, blackhole) >= 5 x added benign gate passes",
+  "E3": "M1: added gate passes of uncertain windows <= 10% of check-half uncertain windows",
+  "E4": "M2: benign false accusations of collaborative <= 7 of 150 (the 0.05 cap) and no more than baseline + 3",
+  "E5": "M2: replay of the current setting reproduces every recorded diagnosis (0 mismatches)"
+ },
+ "reported_regardless": "accusations of uncertain-labelled windows, insufficient-evidence outcomes, verifier_off under the same gate, and the M3 validation estimate"
+}

@@ -1,4 +1,5 @@
 """ID-only preparation and freeze evidence gates, using synthetic archives only."""
+import _test_env  # noqa: F401  (must precede iov_diagnosis imports)
 
 from copy import deepcopy
 import hashlib
@@ -17,7 +18,6 @@ from iov_diagnosis.batch_score import score_batch
 from iov_diagnosis.data import ROOT, SPLITS
 from iov_diagnosis.diagnose import digest
 from scripts import prepare_protocol as tool
-from scripts.merge_protocol_runs import merge
 from test_evidence import payload, record
 
 
@@ -42,14 +42,20 @@ class ProtocolTests(unittest.TestCase):
                 z.writestr(member, raw)
                 specs[split] = {"member": member, "expected_rows": 2, "sha256": hashlib.sha256(raw).hexdigest(),
                                 "ordered_sample_ids_sha256": hashlib.sha256("\n".join(ids).encode()).hexdigest()}
-        write_json(self.audit, {"status": "passed", "partitions_preserved": True, "archive_sha256": digest(self.archive), "splits": specs})
+        write_json(self.audit, {"status": "passed", "split_version": "relay-split-v1", "source_partitions_preserved": True,
+                                 "archive_sha256": digest(self.archive), "splits": specs})
         self.bundle = self.root / "prepared"
         self.inputs = deepcopy(tool.DEFAULTS)
+        self.inputs["environment"] = Path(__file__).resolve().parent / "fixtures/environment_test.json"
         self.policy = self.root / "policy.json"
         write_json(self.policy, read(self.inputs["policy"]))
         self.inputs["policy"] = self.policy
+        plan_fixture = read(tool.RELAY_PLAN)
+        plan_fixture["status"] = "development_candidate_not_frozen"
+        self.plan_path = self.root / "plan.json"
+        write_json(self.plan_path, plan_fixture)
         with patch.object(tool, "SPLITS", self.counts):
-            self.manifest = tool.prepare(self.bundle, self.archive, self.audit, inputs=self.inputs)
+            self.manifest = tool.prepare(self.bundle, self.archive, self.audit, plan_path=self.plan_path, inputs=self.inputs)
         self.receipt_path = self.root / "readiness.json"
         self.receipt = read(self.bundle / "readiness.template.json")
         write_json(self.receipt_path, self.receipt)
@@ -61,14 +67,14 @@ class ProtocolTests(unittest.TestCase):
         executor.policy = read(self.policy)
         executor.workflow = read(tool.DEFAULTS["workflow"])
 
-    def completed_evidence(self, include_failure=False):
+    def completed_evidence(self, include_failure=False, gpu_policy=None):
         """Fabricated transport outputs are isolated to this temporary unit fixture."""
         self.receipt["operator"] = "synthetic unit-test operator"
         for task in ("T10", "T12"):
             path = self.root / (task + ".json")
             write_json(path, {"purpose": "synthetic unit fixture, NOT live acceptance"})
             self.receipt[task].update(status="passed", artifact=str(path), sha256=digest(path), conclusion="Synthetic test-only conclusion")
-        self.receipt["T12"].update(estimated_gpu_hours=4., available_gpu_hours=5.,
+        self.receipt["T12"].update(estimated_gpu_hours=2., available_gpu_hours=3.,
                                   pilot_cases_per_method={m: 10 for m in tool.METHODS[2:]})
         for entry in self.receipt["decisions"].values():
             entry.update(status="resolved", rationale="Synthetic fixture decision, not an actual configuration selection")
@@ -85,7 +91,9 @@ class ProtocolTests(unittest.TestCase):
             run_dir = self.root / job["id"]
             with patch("iov_diagnosis.batch.Executor.__init__", new=lambda executor, *a, **kw: self.fake_executor_init(executor, *a, **kw)), patch("iov_diagnosis.batch.Executor.predict", new=fake_predict):
                 run_batch(self.archive, job["split"], read(self.bundle / job["cases"]), job["methods"], job["repeats"], run_dir,
-                          policy_path=self.policy, environment_path=self.inputs["environment"] if job["group"] == "gpu" else None)
+                          policy_path=gpu_policy if gpu_policy and job["group"] == "gpu" else self.policy,
+                          threshold_path=self.inputs["threshold"], rf_dir=self.inputs["rf"],
+                          environment_path=self.inputs["environment"] if job["group"] == "gpu" else None)
             score = score_batch(run_dir, self.archive)
             refs.append({"job_id": job["id"], "run_dir": str(run_dir), "score_directory": str(score.relative_to(run_dir))})
         self.receipt["validation_runs"] = refs
@@ -93,7 +101,7 @@ class ProtocolTests(unittest.TestCase):
 
     def test_preparation_has_full_separate_id_lists_and_no_predictions_or_reference_content(self):
         self.assertEqual(self.manifest["status"], "prepared_not_frozen")
-        self.assertEqual(len(self.manifest["jobs"]), 14)
+        self.assertEqual(len(self.manifest["jobs"]), 10)
         self.assertEqual(set(self.manifest["case_counts"]), set(SPLITS))
         for path in self.bundle.rglob("*.json"):
             text = path.read_text()
@@ -102,11 +110,11 @@ class ProtocolTests(unittest.TestCase):
         self.assertFalse(list(self.bundle.rglob("predictions.jsonl")))
         self.assertEqual(tool.verify_preparation(self.bundle), self.manifest)
         jobs = {j["id"]: j for j in self.manifest["jobs"]}
-        self.assertEqual(jobs["medium_test_cpu"]["expected_predictions"], 4)
-        self.assertEqual(jobs["medium_test_gpu_shard_000"]["expected_predictions"], 9)
-        self.assertEqual(jobs["medium_test_gpu_shard_001"]["expected_predictions"], 9)
-        self.assertEqual(read(self.bundle / "protocols/medium_validation_gpu.json")["origin"], "live")
-        self.assertNotIn("rf_model", read(self.bundle / "protocols/medium_validation_gpu.json")["inputs_sha256"])
+        self.assertEqual(jobs["relay_test_cpu"]["expected_predictions"], 4)
+        self.assertEqual(jobs["relay_test_gpu"]["expected_predictions"], 18)  # 2 cases x 3 LLM methods x 3 repetitions
+        self.assertEqual(jobs["easy_test_gpu"]["expected_predictions"], 6)  # challenge sets run once
+        self.assertEqual(read(self.bundle / "protocols/relay_validation_gpu.json")["origin"], "live")
+        self.assertNotIn("rf_model", read(self.bundle / "protocols/relay_validation_gpu.json")["inputs_sha256"])
         with self.assertRaises(ValueError):
             tool.prepare(self.bundle, self.archive, self.audit)
 
@@ -124,11 +132,11 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(sum(map(len, ids.values())), 12)
 
     def test_archive_or_id_order_mismatch_refused_before_output(self):
-        audit = read(self.audit); audit["splits"]["medium_test"]["ordered_sample_ids_sha256"] = "0"*64
+        audit = read(self.audit); audit["splits"]["relay_test"]["ordered_sample_ids_sha256"] = "0"*64
         write_json(self.audit, audit)
         output = self.root / "invalid"
         with patch.object(tool, "SPLITS", self.counts), self.assertRaisesRegex(ValueError, "order/content"):
-            tool.prepare(output, self.archive, self.audit, inputs=self.inputs)
+            tool.prepare(output, self.archive, self.audit, plan_path=self.plan_path, inputs=self.inputs)
         self.assertFalse(output.exists())
 
     def test_pending_evidence_refuses_freeze_without_creating_output(self):
@@ -141,11 +149,11 @@ class ProtocolTests(unittest.TestCase):
         self.assertFalse(output.exists())
 
     def test_current_config_and_prepared_case_drift_refused(self):
-        policy = read(self.policy); policy["theta_high"] = .6; write_json(self.policy, policy)
+        policy = read(self.policy); policy["theta_high"] = .65; write_json(self.policy, policy)
         with self.assertRaisesRegex(ValueError, "differs"):
             tool.verify_preparation(self.bundle)
         write_json(self.policy, read(tool.DEFAULTS["policy"]))
-        write_json(self.bundle / "cases/medium_test.json", ["wrong"])
+        write_json(self.bundle / "cases/relay_test.json", ["wrong"])
         with self.assertRaisesRegex(ValueError, "Prepared file changed"):
             tool.verify_preparation(self.bundle)
 
@@ -157,7 +165,7 @@ class ProtocolTests(unittest.TestCase):
             lambda r: r["T10"].update(sha256="0"*64),
             lambda r: r["T12"].update(estimated_gpu_hours=10),
             lambda r: r["T12"]["pilot_cases_per_method"].update(collaborative=9),
-            lambda r: r["decisions"]["b3_guidance_fairness"].update(status="pending"),
+            lambda r: r["decisions"]["comparator_parity"].update(status="pending"),
         )
         for change in changes:
             altered = deepcopy(original); change(altered); write_json(self.receipt_path, altered)
@@ -178,6 +186,70 @@ class ProtocolTests(unittest.TestCase):
         value = read(metrics); value["total_cases"] = 1; write_json(metrics, value)
         self.assertEqual(tool.readiness(self.bundle, self.receipt_path)["status"], "pending")
 
+    def selection_bundle(self, base_path, name="selection"):
+        """Synthetic selection record shaped like iov_diagnosis.select_policy output (no replay in this unit fixture)."""
+        gpu = next(r for r in self.receipt["validation_runs"] if r["job_id"].endswith("_gpu"))
+        run = read(Path(gpu["run_dir"]) / "run_manifest.json")
+        folder = self.root / name; folder.mkdir()
+        (folder / "base_policy.json").write_bytes(base_path.read_bytes())
+        (folder / "selected_policy.json").write_bytes(self.policy.read_bytes())
+        write_json(folder / "grid.json", [])
+        write_json(folder / "selection.json", {
+            "run_manifest_sha256": digest(Path(gpu["run_dir"]) / "run_manifest.json"), "run_protocol_sha256": run["protocol_sha256"],
+            "run_id": run["run_id"], "split": "relay_validation",
+            "declaration": read(self.bundle / "plan.json")["validation"]["policy_selection"],
+            "base_policy_file_sha256": digest(folder / "base_policy.json"),
+            "selected_policy_file_sha256": digest(folder / "selected_policy.json"),
+            "grid_sha256": digest(folder / "grid.json"), "replay_consistency": {"cases": 2, "mismatches": 0}})
+        return folder
+
+    def test_policy_selection_binds_validation_run_to_selected_policy(self):
+        base = self.root / "base_policy.json"
+        write_json(base, {**read(self.policy), "theta_high": 0.25, "K_min": 0.2})  # tuned keys only
+        self.completed_evidence(gpu_policy=base)
+        report = tool.readiness(self.bundle, self.receipt_path)
+        self.assertEqual(report["status"], "pending")  # a pre-selection run needs a selection record
+        self.receipt["policy_selection_dir"] = str(self.selection_bundle(base))
+        write_json(self.receipt_path, self.receipt)
+        report = tool.readiness(self.bundle, self.receipt_path)
+        self.assertEqual(report["status"], "ready", report["problems"])
+        self.assertIn("policy_selection", report["evidence"]["validation"]["relay_validation_gpu"])
+        # A selection that does not end at the prepared policy is refused.
+        folder = Path(self.receipt["policy_selection_dir"])
+        selected = folder / "selected_policy.json"; original = selected.read_bytes()
+        write_json(selected, {**read(self.policy), "theta_high": 0.9})
+        self.assertEqual(tool.readiness(self.bundle, self.receipt_path)["status"], "pending")
+        selected.write_bytes(original)
+
+    def test_policy_selection_cannot_change_rule_or_prompt_settings(self):
+        base = self.root / "base_policy.json"
+        write_json(base, {**read(self.policy), "weak_rssi_dbm": -95})  # changes prompts: not replay-tunable
+        self.completed_evidence(gpu_policy=base)
+        self.receipt["policy_selection_dir"] = str(self.selection_bundle(base))
+        write_json(self.receipt_path, self.receipt)
+        report = tool.readiness(self.bundle, self.receipt_path)
+        self.assertEqual(report["status"], "pending")
+        self.assertTrue(any("do not bind" in p for p in report["problems"]))
+
+    def test_declared_case_sampling_is_seeded_ordered_and_label_free(self):
+        plan = read(self.plan_path); plan["case_sampling"] = {"seed": 7, "sizes": {"relay_test": 1, "relay_validation": 1}}
+        plan_path = self.root / "plan_sampled.json"; write_json(plan_path, plan)
+        outputs = []
+        for name in ("sampled_a", "sampled_b"):
+            with patch.object(tool, "SPLITS", self.counts):
+                manifest = tool.prepare(self.root / name, self.archive, self.audit, plan_path=plan_path, inputs=self.inputs)
+            outputs.append((read(self.root / name / "cases/relay_test.json"), manifest))
+        self.assertEqual(outputs[0][0], outputs[1][0])  # same seed, same subset
+        self.assertEqual(len(outputs[0][0]), 1)
+        self.assertEqual(len(read(self.root / "sampled_a/cases/easy_test.json")), 2)  # undeclared partitions stay whole
+        self.assertEqual(outputs[0][1]["case_sampling"]["relay_test"]["partition_cases"], 2)
+        job = next(j for j in outputs[0][1]["jobs"] if j["id"] == "relay_test_gpu")
+        self.assertEqual(job["expected_predictions"], 1 * 3 * 3)
+        plan["case_sampling"]["sizes"]["relay_test"] = 5
+        write_json(plan_path, plan)
+        with patch.object(tool, "SPLITS", self.counts), self.assertRaises(ValueError):
+            tool.prepare(self.root / "too_many", self.archive, self.audit, plan_path=plan_path, inputs=self.inputs)
+
     def test_complete_synthetic_evidence_creates_exact_runner_compatible_markers(self):
         self.completed_evidence(include_failure=True)
         ref = self.receipt["validation_runs"][1]
@@ -185,12 +257,13 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(metrics["failure_rate"]["numerator"], 1)  # Failed predictions remain in the complete validation batch.
         output = self.root / "freeze"
         self.assertEqual(tool.freeze(self.bundle, self.receipt_path, output)["status"], "ready")
-        marker = output / "medium_test_cpu.json"
-        self.assertEqual(read(marker)["protocol_sha256"], next(j["protocol_sha256"] for j in self.manifest["jobs"] if j["id"] == "medium_test_cpu"))
-        self.assertEqual(len(read(output / "freeze_manifest.json")["jobs"]), 12)
+        marker = output / "relay_test_cpu.json"
+        self.assertEqual(read(marker)["protocol_sha256"], next(j["protocol_sha256"] for j in self.manifest["jobs"] if j["id"] == "relay_test_cpu"))
+        self.assertEqual(len(read(output / "freeze_manifest.json")["jobs"]), 8)
         with patch("iov_diagnosis.batch.Executor.__init__", new=lambda executor, *a, **kw: self.fake_executor_init(executor, *a, **kw)), patch("iov_diagnosis.batch.Executor.predict", return_value={"execution_status": "completed", "diagnosis": "benign"}):
-            result = run_batch(self.archive, "medium_test", read(self.bundle / "cases/medium_test.json"), list(tool.CPU), 1,
-                               self.root / "test-run", policy_path=self.policy, freeze_path=marker)
+            result = run_batch(self.archive, "relay_test", read(self.bundle / "cases/relay_test.json"), list(tool.CPU), 1,
+                               self.root / "test-run", policy_path=self.policy, threshold_path=self.inputs["threshold"],
+                               rf_dir=self.inputs["rf"], freeze_path=marker)
         self.assertEqual(result["terminal_predictions"], 4)  # Synthetic test partition ONLY.
         with self.assertRaises(ValueError):
             tool.freeze(self.bundle, self.receipt_path, output)
@@ -204,102 +277,6 @@ class ProtocolTests(unittest.TestCase):
         refused = subprocess.run(base+["freeze", *args, "--output-dir", str(output)], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(refused.returncode, 1, refused.stderr)
         self.assertFalse(output.exists())
-
-    def test_shards_have_exact_ordered_union_and_secondary_scope(self):
-        for group in self.manifest["groups"]:
-            full = read(self.bundle / f"cases/{group['split']}.json")
-            jobs = [next(j for j in self.manifest["jobs"] if j["id"] == name) for name in group["jobs"]]
-            joined = [c for job in jobs for c in read(self.bundle / job["cases"])]
-            self.assertEqual(joined, full)
-            self.assertEqual(len(joined), len(set(joined)))
-            if group["stage"] == "evaluation" and group["group"] == "gpu":
-                self.assertEqual(len(jobs), 2)
-                self.assertEqual(group["concurrency"], 2)
-                self.assertEqual(group["repeats"], 3 if group["split"] == "medium_test" else 1)
-                self.assertEqual(group["methods"], list(tool.METHODS[2:]) if group["split"] == "medium_test" else list(tool.METHODS[2:4]))
-
-    def test_invalid_main_repeats_and_execution_contract_refused(self):
-        plan = read(self.bundle / "plan.json")
-        for mutate in (lambda p: p["evaluation"]["repetitions_by_split"].update(medium_test=1),
-                       lambda p: p["execution"].update(ollama_num_parallel=1)):
-            altered = deepcopy(plan); mutate(altered)
-            with self.assertRaises(ValueError):
-                tool.validate_plan(altered)
-
-    def test_shard_list_drift_refused_even_if_file_hash_updated(self):
-        path = self.bundle / "cases/shards/medium_test_gpu_shard_001.json"
-        write_json(path, read(self.bundle / "cases/shards/medium_test_gpu_shard_000.json"))
-        manifest = read(self.bundle / "preparation.json")
-        manifest["files_sha256"][path.relative_to(self.bundle).as_posix()] = digest(path)
-        write_json(self.bundle / "preparation.json", manifest)
-        with self.assertRaisesRegex(ValueError, "Shard union/order"):
-            tool.verify_preparation(self.bundle)
-
-    def test_forecast_scales_with_scope_and_binds_timing_evidence(self):
-        plan = read(self.bundle / "plan.json")
-        ids = {s: read(self.bundle / f"cases/{s}.json") for s in SPLITS}
-        jobs, _ = tool.job_specs(plan, ids)
-        initial = tool.forecast(plan, jobs)
-        plan["evaluation"]["repetitions_by_split"]["medium_test"] = 5
-        expanded = tool.forecast(plan, tool.job_specs(plan, ids)[0])
-        self.assertGreater(expanded["planned_gpu_hours"], initial["planned_gpu_hours"])
-        self.assertEqual(initial["timing_sha256"], digest(ROOT / "artifacts/batch/T10_T12_live_acceptance.json"))
-
-    def test_merge_implementation_is_bound_to_execution_identity(self):
-        original = tool.digest
-        def changed(path):
-            return "0"*64 if Path(path).name == "merge_protocol_runs.py" else original(path)
-        with patch.object(tool, "digest", side_effect=changed), self.assertRaisesRegex(ValueError, "Execution contract changed"):
-            tool.verify_preparation(self.bundle)
-
-    def prepare_frozen_shards(self):
-        self.completed_evidence()
-        frozen = self.root / "frozen-shards"
-        tool.freeze(self.bundle, self.receipt_path, frozen)
-        receipt = read(self.bundle / "receipts/medium_test_gpu.template.json")
-        receipt["operator"] = "synthetic fixture operator"
-        receipt["execution"].update(status="complete", restart_at_utc=read(frozen / "freeze_manifest.json")["frozen_at_utc"])
-        log = self.root / "synthetic-server.log"; log.write_text("Synthetic test evidence only")
-        receipt["execution"]["server_log"] = {"path": str(log), "sha256": digest(log)}
-        for index, ref in enumerate(receipt["runs"]):
-            job = next(j for j in self.manifest["jobs"] if j["id"] == ref["job_id"])
-            directory = self.root / ref["job_id"]
-            ref["run_dir"] = str(directory)
-            diagnosis = "benign" if index == 0 else "malicious"
-            with patch("iov_diagnosis.batch.Executor.__init__", new=lambda executor, *a, **kw: self.fake_executor_init(executor, *a, **kw)), patch(
-                    "iov_diagnosis.batch.Executor.predict", return_value={"execution_status": "completed", "diagnosis": diagnosis}):
-                run_batch(self.archive, job["split"], read(self.bundle / job["cases"]), job["methods"], job["repeats"], directory,
-                          policy_path=self.policy, environment_path=self.inputs["environment"], freeze_path=frozen / (job["id"] + ".json"))
-        path = self.root / "execution-receipt.json"; write_json(path, receipt)
-        return frozen, path
-
-    def test_merge_scores_full_split_instead_of_averaging_shard_f1(self):
-        frozen, receipt = self.prepare_frozen_shards()
-        out = self.root / "merged"
-        command = [sys.executable, "scripts/merge_protocol_runs.py", "--prepared", str(self.bundle), "--freeze-dir", str(frozen),
-                   "--receipt", str(receipt), "--output-dir", str(out), "--score"]
-        checked = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(checked.returncode, 0, checked.stderr)
-        result = read(out / "merge_manifest.json")
-        self.assertEqual(result["terminal_predictions"], 18)
-        metrics = read(out / "single_agent/rep_000/metrics.json")
-        self.assertEqual(metrics["total_cases"], 2)
-        self.assertAlmostEqual(metrics["macro_f1"], (2/3)/3)
-        self.assertNotAlmostEqual(metrics["macro_f1"], (1/3+0)/2)
-        self.assertEqual(len(result["sources"]), 2)
-        with self.assertRaises(ValueError):
-            merge(self.bundle, frozen, receipt, out)
-
-    def test_merge_refuses_missing_shard_or_wrong_server_contract(self):
-        frozen, receipt = self.prepare_frozen_shards()
-        original = read(receipt)
-        for mutation in (lambda r: r["runs"].pop(), lambda r: r["execution"].update(concurrency=1),
-                         lambda r: r["execution"]["server_log"].update(sha256="0"*64)):
-            altered = deepcopy(original); mutation(altered); write_json(receipt, altered)
-            output = self.root / "refused-merge"
-            with self.assertRaises(ValueError):
-                merge(self.bundle, frozen, receipt, output)
-            self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4300 @@
+{
+ "schema": "t41_eval_report_v1",
+ "created_utc": "2026-11-26T16:05:59Z",
+ "split": "relay_test",
+ "threshold_mode": "fixed_from_json",
+ "n_windows": 1370,
+ "n_relays": 38,
+ "frozen_candidate_manifest": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/frozen_candidate_manifest.json",
+ "frozen_candidate_manifest_sha256": "6721ad5d86ba8cecb2d1d63baa6e798d1abf470261b537778a4425dbdab11011",
+ "frozen_hashes_verified": true,
+ "model_id": "Qwen/Qwen3.5-9B",
+ "seed": 42,
+ "framing_notes": {
+  "optimism": "Frozen test partition scored once with fixed validation-selected t_mal.",
+  "citations": "Live greedy 1e-6 citations verify exact provenance copying from CITABLE_EXACT, distinguishing observed facts from inferred token-0 class explanations (not proof of causal reasoning); truncated/unparsed outputs count as failures.",
+  "no_candidate_switching": "T41_MA_R1 is fixed as the declared collaborative candidate regardless of comparator ordering."
+ },
+ "systems": {
+  "B1_threshold": {
+   "cutoff": 0.73,
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.4765,
+    "macro_f1_relay_boot_ci95": [
+     0.4568,
+     0.4949
+    ],
+    "per_class_f1_b_i_m": [
+     0.7647,
+     0.0,
+     0.665
+    ],
+    "accuracy": "919/1370 (67.08%)",
+    "benign_fa": "33/691 (4.78%)",
+    "far_value": 0.04776,
+    "far_wilson_ci95": [
+     0.03421,
+     0.06631
+    ],
+    "far_relay_boot_ci95": [
+     0.03314,
+     0.06356
+    ],
+    "malicious_detected": "261/445 (58.65%)",
+    "mal_rec_value": 0.58652,
+    "mal_rec_wilson_ci95": [
+     0.54021,
+     0.63134
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.53793,
+     0.63183
+    ],
+    "uncertain_accused": "46/234 (19.66%)",
+    "insufficient_outputs": "0/1370 (0.00%)",
+    "coverage": "1370/1370 (100.00%)",
+    "coverage_relay_boot_ci95": [
+     1.0,
+     1.0
+    ],
+    "wrongful_ledger_loss_benign": 3.3,
+    "wrongful_ledger_loss_benign_plus_unc": 7.9,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "malicious": 33,
+      "benign": 182
+     },
+     "honest_link_degradation": {
+      "benign": 209
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "benign": 184,
+      "malicious": 40
+     },
+     "uncertain_needs_more_evidence": {
+      "benign": 188,
+      "malicious": 46
+     }
+    }
+   }
+  },
+  "T41_MA_R1": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.41,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9371,
+    "macro_f1_relay_boot_ci95": [
+     0.9226,
+     0.9513
+    ],
+    "per_class_f1_b_i_m": [
+     0.9628,
+     0.9067,
+     0.9417
+    ],
+    "accuracy": "1297/1370 (94.67%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.01009,
+     0.03189
+    ],
+    "malicious_detected": "420/445 (94.38%)",
+    "mal_rec_value": 0.94382,
+    "mal_rec_wilson_ci95": [
+     0.91838,
+     0.96166
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.92494,
+     0.96235
+    ],
+    "uncertain_accused": "13/234 (5.56%)",
+    "insufficient_outputs": "216/1370 (15.77%)",
+    "coverage": "1154/1370 (84.23%)",
+    "coverage_relay_boot_ci95": [
+     0.81993,
+     0.8625
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 2.7,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 191,
+      "malicious": 14,
+      "insufficient_evidence": 4
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 200,
+      "benign": 17,
+      "insufficient_evidence": 7
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 204,
+      "malicious": 13,
+      "benign": 17
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.52,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9353,
+    "macro_f1_relay_boot_ci95": [
+     0.9208,
+     0.9493
+    ],
+    "per_class_f1_b_i_m": [
+     0.9622,
+     0.9047,
+     0.9391
+    ],
+    "accuracy": "1295/1370 (94.53%)",
+    "benign_fa": "12/691 (1.74%)",
+    "far_value": 0.01737,
+    "far_wilson_ci95": [
+     0.00996,
+     0.03011
+    ],
+    "far_relay_boot_ci95": [
+     0.00736,
+     0.02903
+    ],
+    "malicious_detected": "416/445 (93.48%)",
+    "mal_rec_value": 0.93483,
+    "mal_rec_wilson_ci95": [
+     0.90797,
+     0.95425
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.91455,
+     0.95319
+    ],
+    "uncertain_accused": "13/234 (5.56%)",
+    "insufficient_outputs": "217/1370 (15.84%)",
+    "coverage": "1153/1370 (84.16%)",
+    "coverage_relay_boot_ci95": [
+     0.81902,
+     0.86204
+    ],
+    "wrongful_ledger_loss_benign": 1.2,
+    "wrongful_ledger_loss_benign_plus_unc": 2.5,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 193,
+      "malicious": 12,
+      "insufficient_evidence": 4
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 219,
+      "insufficient_evidence": 2
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 197,
+      "benign": 20,
+      "insufficient_evidence": 7
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 204,
+      "malicious": 13,
+      "benign": 17
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9371,
+    "macro_f1_relay_boot_ci95": [
+     0.9226,
+     0.9513
+    ],
+    "per_class_f1_b_i_m": [
+     0.9628,
+     0.9067,
+     0.9417
+    ],
+    "accuracy": "1297/1370 (94.67%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.01009,
+     0.03189
+    ],
+    "malicious_detected": "420/445 (94.38%)",
+    "mal_rec_value": 0.94382,
+    "mal_rec_wilson_ci95": [
+     0.91838,
+     0.96166
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.92494,
+     0.96235
+    ],
+    "uncertain_accused": "13/234 (5.56%)",
+    "insufficient_outputs": "216/1370 (15.77%)",
+    "coverage": "1154/1370 (84.23%)",
+    "coverage_relay_boot_ci95": [
+     0.81993,
+     0.8625
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 2.7,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 191,
+      "malicious": 14,
+      "insufficient_evidence": 4
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 200,
+      "benign": 17,
+      "insufficient_evidence": 7
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 204,
+      "malicious": 13,
+      "benign": 17
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.765,
+     "achieved_recall": "395/445 (88.76%)",
+     "benign_fa": "2/691 (0.29%)",
+     "far_value": 0.00289,
+     "macro_f1": 0.9295
+    },
+    "rec>=90%": {
+     "t_mal": 0.69,
+     "achieved_recall": "401/445 (90.11%)",
+     "benign_fa": "5/691 (0.72%)",
+     "far_value": 0.00724,
+     "macro_f1": 0.9287
+    },
+    "rec>=91%": {
+     "t_mal": 0.555,
+     "achieved_recall": "414/445 (93.03%)",
+     "benign_fa": "6/691 (0.87%)",
+     "far_value": 0.00868,
+     "macro_f1": 0.9372
+    },
+    "rec>=92%": {
+     "t_mal": 0.555,
+     "achieved_recall": "414/445 (93.03%)",
+     "benign_fa": "6/691 (0.87%)",
+     "far_value": 0.00868,
+     "macro_f1": 0.9372
+    }
+   }
+  },
+  "T41_B3_recalibrated": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.49,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9403,
+    "macro_f1_relay_boot_ci95": [
+     0.9255,
+     0.956
+    ],
+    "per_class_f1_b_i_m": [
+     0.9679,
+     0.9062,
+     0.9467
+    ],
+    "accuracy": "1303/1370 (95.11%)",
+    "benign_fa": "11/691 (1.59%)",
+    "far_value": 0.01592,
+    "far_wilson_ci95": [
+     0.00891,
+     0.02828
+    ],
+    "far_relay_boot_ci95": [
+     0.00694,
+     0.02726
+    ],
+    "malicious_detected": "426/445 (95.73%)",
+    "mal_rec_value": 0.9573,
+    "mal_rec_wilson_ci95": [
+     0.93428,
+     0.9725
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.94105,
+     0.97386
+    ],
+    "uncertain_accused": "18/234 (7.69%)",
+    "insufficient_outputs": "203/1370 (14.82%)",
+    "coverage": "1167/1370 (85.18%)",
+    "coverage_relay_boot_ci95": [
+     0.83097,
+     0.87223
+    ],
+    "wrongful_ledger_loss_benign": 1.1,
+    "wrongful_ledger_loss_benign_plus_unc": 2.9,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 197,
+      "malicious": 11,
+      "insufficient_evidence": 1
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 205,
+      "benign": 15,
+      "insufficient_evidence": 4
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 198,
+      "malicious": 18,
+      "benign": 18
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.51,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9409,
+    "macro_f1_relay_boot_ci95": [
+     0.9263,
+     0.9565
+    ],
+    "per_class_f1_b_i_m": [
+     0.9687,
+     0.9062,
+     0.9477
+    ],
+    "accuracy": "1304/1370 (95.18%)",
+    "benign_fa": "10/691 (1.45%)",
+    "far_value": 0.01447,
+    "far_wilson_ci95": [
+     0.00788,
+     0.02643
+    ],
+    "far_relay_boot_ci95": [
+     0.00586,
+     0.02478
+    ],
+    "malicious_detected": "426/445 (95.73%)",
+    "mal_rec_value": 0.9573,
+    "mal_rec_wilson_ci95": [
+     0.93428,
+     0.9725
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.94105,
+     0.97386
+    ],
+    "uncertain_accused": "18/234 (7.69%)",
+    "insufficient_outputs": "203/1370 (14.82%)",
+    "coverage": "1167/1370 (85.18%)",
+    "coverage_relay_boot_ci95": [
+     0.83097,
+     0.87223
+    ],
+    "wrongful_ledger_loss_benign": 1.0,
+    "wrongful_ledger_loss_benign_plus_unc": 2.8,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 198,
+      "malicious": 10,
+      "insufficient_evidence": 1
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 205,
+      "benign": 15,
+      "insufficient_evidence": 4
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 198,
+      "malicious": 18,
+      "benign": 18
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9413,
+    "macro_f1_relay_boot_ci95": [
+     0.9272,
+     0.9564
+    ],
+    "per_class_f1_b_i_m": [
+     0.9679,
+     0.9083,
+     0.9478
+    ],
+    "accuracy": "1304/1370 (95.18%)",
+    "benign_fa": "11/691 (1.59%)",
+    "far_value": 0.01592,
+    "far_wilson_ci95": [
+     0.00891,
+     0.02828
+    ],
+    "far_relay_boot_ci95": [
+     0.00694,
+     0.02726
+    ],
+    "malicious_detected": "427/445 (95.96%)",
+    "mal_rec_value": 0.95955,
+    "mal_rec_wilson_ci95": [
+     0.93697,
+     0.97426
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.94394,
+     0.97517
+    ],
+    "uncertain_accused": "18/234 (7.69%)",
+    "insufficient_outputs": "202/1370 (14.74%)",
+    "coverage": "1168/1370 (85.26%)",
+    "coverage_relay_boot_ci95": [
+     0.83123,
+     0.87298
+    ],
+    "wrongful_ledger_loss_benign": 1.1,
+    "wrongful_ledger_loss_benign_plus_unc": 2.9,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 197,
+      "malicious": 11,
+      "insufficient_evidence": 1
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 206,
+      "benign": 15,
+      "insufficient_evidence": 3
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 198,
+      "malicious": 18,
+      "benign": 18
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.785,
+     "achieved_recall": "393/445 (88.31%)",
+     "benign_fa": "4/691 (0.58%)",
+     "far_value": 0.00579,
+     "macro_f1": 0.9261
+    },
+    "rec>=90%": {
+     "t_mal": 0.705,
+     "achieved_recall": "410/445 (92.13%)",
+     "benign_fa": "6/691 (0.87%)",
+     "far_value": 0.00868,
+     "macro_f1": 0.9368
+    },
+    "rec>=91%": {
+     "t_mal": 0.705,
+     "achieved_recall": "410/445 (92.13%)",
+     "benign_fa": "6/691 (0.87%)",
+     "far_value": 0.00868,
+     "macro_f1": 0.9368
+    },
+    "rec>=92%": {
+     "t_mal": 0.705,
+     "achieved_recall": "410/445 (92.13%)",
+     "benign_fa": "6/691 (0.87%)",
+     "far_value": 0.00868,
+     "macro_f1": 0.9368
+    }
+   }
+  },
+  "T41_B3_raw": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.53,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9401,
+    "macro_f1_relay_boot_ci95": [
+     0.9253,
+     0.9561
+    ],
+    "per_class_f1_b_i_m": [
+     0.9665,
+     0.9083,
+     0.9457
+    ],
+    "accuracy": "1302/1370 (95.04%)",
+    "benign_fa": "13/691 (1.88%)",
+    "far_value": 0.01881,
+    "far_wilson_ci95": [
+     0.01103,
+     0.03192
+    ],
+    "far_relay_boot_ci95": [
+     0.0087,
+     0.03056
+    ],
+    "malicious_detected": "427/445 (95.96%)",
+    "mal_rec_value": 0.95955,
+    "mal_rec_wilson_ci95": [
+     0.93697,
+     0.97426
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.94318,
+     0.9763
+    ],
+    "uncertain_accused": "18/234 (7.69%)",
+    "insufficient_outputs": "202/1370 (14.74%)",
+    "coverage": "1168/1370 (85.26%)",
+    "coverage_relay_boot_ci95": [
+     0.83187,
+     0.8728
+    ],
+    "wrongful_ledger_loss_benign": 1.3,
+    "wrongful_ledger_loss_benign_plus_unc": 3.1,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 195,
+      "malicious": 13,
+      "insufficient_evidence": 1
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 206,
+      "benign": 15,
+      "insufficient_evidence": 3
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 198,
+      "malicious": 18,
+      "benign": 18
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.62,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9397,
+    "macro_f1_relay_boot_ci95": [
+     0.9255,
+     0.9549
+    ],
+    "per_class_f1_b_i_m": [
+     0.9666,
+     0.9062,
+     0.9464
+    ],
+    "accuracy": "1302/1370 (95.04%)",
+    "benign_fa": "10/691 (1.45%)",
+    "far_value": 0.01447,
+    "far_wilson_ci95": [
+     0.00788,
+     0.02643
+    ],
+    "far_relay_boot_ci95": [
+     0.00564,
+     0.02594
+    ],
+    "malicious_detected": "424/445 (95.28%)",
+    "mal_rec_value": 0.95281,
+    "mal_rec_wilson_ci95": [
+     0.92894,
+     0.96893
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.93622,
+     0.97026
+    ],
+    "uncertain_accused": "17/234 (7.26%)",
+    "insufficient_outputs": "203/1370 (14.82%)",
+    "coverage": "1167/1370 (85.18%)",
+    "coverage_relay_boot_ci95": [
+     0.83097,
+     0.87223
+    ],
+    "wrongful_ledger_loss_benign": 1.0,
+    "wrongful_ledger_loss_benign_plus_unc": 2.7,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 198,
+      "malicious": 10,
+      "insufficient_evidence": 1
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 203,
+      "benign": 17,
+      "insufficient_evidence": 4
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 198,
+      "malicious": 17,
+      "benign": 19
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9406,
+    "macro_f1_relay_boot_ci95": [
+     0.9265,
+     0.9556
+    ],
+    "per_class_f1_b_i_m": [
+     0.9657,
+     0.9103,
+     0.9459
+    ],
+    "accuracy": "1302/1370 (95.04%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.00964,
+     0.03269
+    ],
+    "malicious_detected": "428/445 (96.18%)",
+    "mal_rec_value": 0.9618,
+    "mal_rec_wilson_ci95": [
+     0.93968,
+     0.97601
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.94594,
+     0.97723
+    ],
+    "uncertain_accused": "18/234 (7.69%)",
+    "insufficient_outputs": "201/1370 (14.67%)",
+    "coverage": "1169/1370 (85.33%)",
+    "coverage_relay_boot_ci95": [
+     0.83238,
+     0.87357
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 3.2,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 14,
+      "insufficient_evidence": 1
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 207,
+      "benign": 15,
+      "insufficient_evidence": 2
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 198,
+      "malicious": 18,
+      "benign": 18
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.89,
+     "achieved_recall": "393/445 (88.31%)",
+     "benign_fa": "3/691 (0.43%)",
+     "far_value": 0.00434,
+     "macro_f1": 0.9245
+    },
+    "rec>=90%": {
+     "t_mal": 0.835,
+     "achieved_recall": "404/445 (90.79%)",
+     "benign_fa": "6/691 (0.87%)",
+     "far_value": 0.00868,
+     "macro_f1": 0.9328
+    },
+    "rec>=91%": {
+     "t_mal": 0.65,
+     "achieved_recall": "423/445 (95.06%)",
+     "benign_fa": "7/691 (1.01%)",
+     "far_value": 0.01013,
+     "macro_f1": 0.941
+    },
+    "rec>=92%": {
+     "t_mal": 0.65,
+     "achieved_recall": "423/445 (95.06%)",
+     "benign_fa": "7/691 (1.01%)",
+     "far_value": 0.01013,
+     "macro_f1": 0.941
+    }
+   }
+  },
+  "B2_RF_142": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.43,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9331,
+    "macro_f1_relay_boot_ci95": [
+     0.9171,
+     0.9475
+    ],
+    "per_class_f1_b_i_m": [
+     0.9563,
+     0.9041,
+     0.9388
+    ],
+    "accuracy": "1291/1370 (94.23%)",
+    "benign_fa": "10/691 (1.45%)",
+    "far_value": 0.01447,
+    "far_wilson_ci95": [
+     0.00788,
+     0.02643
+    ],
+    "far_relay_boot_ci95": [
+     0.00578,
+     0.0237
+    ],
+    "malicious_detected": "414/445 (93.03%)",
+    "mal_rec_value": 0.93034,
+    "mal_rec_wilson_ci95": [
+     0.90282,
+     0.95049
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.90969,
+     0.94943
+    ],
+    "uncertain_accused": "13/234 (5.56%)",
+    "insufficient_outputs": "204/1370 (14.89%)",
+    "coverage": "1166/1370 (85.11%)",
+    "coverage_relay_boot_ci95": [
+     0.83075,
+     0.87107
+    ],
+    "wrongful_ledger_loss_benign": 1.0,
+    "wrongful_ledger_loss_benign_plus_unc": 2.3,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 197,
+      "malicious": 10,
+      "insufficient_evidence": 2
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 193,
+      "benign": 27,
+      "insufficient_evidence": 4
+     },
+     "uncertain_needs_more_evidence": {
+      "benign": 23,
+      "insufficient_evidence": 198,
+      "malicious": 13
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.35,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9353,
+    "macro_f1_relay_boot_ci95": [
+     0.9201,
+     0.9493
+    ],
+    "per_class_f1_b_i_m": [
+     0.9562,
+     0.9083,
+     0.9416
+    ],
+    "accuracy": "1293/1370 (94.38%)",
+    "benign_fa": "13/691 (1.88%)",
+    "far_value": 0.01881,
+    "far_wilson_ci95": [
+     0.01103,
+     0.03192
+    ],
+    "far_relay_boot_ci95": [
+     0.00886,
+     0.02958
+    ],
+    "malicious_detected": "419/445 (94.16%)",
+    "mal_rec_value": 0.94157,
+    "mal_rec_wilson_ci95": [
+     0.91577,
+     0.95982
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.92222,
+     0.95949
+    ],
+    "uncertain_accused": "13/234 (5.56%)",
+    "insufficient_outputs": "202/1370 (14.74%)",
+    "coverage": "1168/1370 (85.26%)",
+    "coverage_relay_boot_ci95": [
+     0.83234,
+     0.87215
+    ],
+    "wrongful_ledger_loss_benign": 1.3,
+    "wrongful_ledger_loss_benign_plus_unc": 2.6,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 13,
+      "insufficient_evidence": 2
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 198,
+      "benign": 24,
+      "insufficient_evidence": 2
+     },
+     "uncertain_needs_more_evidence": {
+      "benign": 23,
+      "insufficient_evidence": 198,
+      "malicious": 13
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9342,
+    "macro_f1_relay_boot_ci95": [
+     0.9191,
+     0.9482
+    ],
+    "per_class_f1_b_i_m": [
+     0.9562,
+     0.9062,
+     0.9404
+    ],
+    "accuracy": "1292/1370 (94.31%)",
+    "benign_fa": "13/691 (1.88%)",
+    "far_value": 0.01881,
+    "far_wilson_ci95": [
+     0.01103,
+     0.03192
+    ],
+    "far_relay_boot_ci95": [
+     0.00886,
+     0.02958
+    ],
+    "malicious_detected": "418/445 (93.93%)",
+    "mal_rec_value": 0.93933,
+    "mal_rec_wilson_ci95": [
+     0.91316,
+     0.95797
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.9207,
+     0.95755
+    ],
+    "uncertain_accused": "13/234 (5.56%)",
+    "insufficient_outputs": "203/1370 (14.82%)",
+    "coverage": "1167/1370 (85.18%)",
+    "coverage_relay_boot_ci95": [
+     0.83126,
+     0.87185
+    ],
+    "wrongful_ledger_loss_benign": 1.3,
+    "wrongful_ledger_loss_benign_plus_unc": 2.6,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 13,
+      "insufficient_evidence": 2
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 197,
+      "benign": 24,
+      "insufficient_evidence": 3
+     },
+     "uncertain_needs_more_evidence": {
+      "benign": 23,
+      "insufficient_evidence": 198,
+      "malicious": 13
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.52,
+     "achieved_recall": "395/445 (88.76%)",
+     "benign_fa": "7/691 (1.01%)",
+     "far_value": 0.01013,
+     "macro_f1": 0.9208
+    },
+    "rec>=90%": {
+     "t_mal": 0.465,
+     "achieved_recall": "412/445 (92.58%)",
+     "benign_fa": "9/691 (1.30%)",
+     "far_value": 0.01302,
+     "macro_f1": 0.9306
+    },
+    "rec>=91%": {
+     "t_mal": 0.465,
+     "achieved_recall": "412/445 (92.58%)",
+     "benign_fa": "9/691 (1.30%)",
+     "far_value": 0.01302,
+     "macro_f1": 0.9306
+    },
+    "rec>=92%": {
+     "t_mal": 0.465,
+     "achieved_recall": "412/445 (92.58%)",
+     "benign_fa": "9/691 (1.30%)",
+     "far_value": 0.01302,
+     "macro_f1": 0.9306
+    }
+   }
+  },
+  "B2_RF_summary_matched_142": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.46,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9275,
+    "macro_f1_relay_boot_ci95": [
+     0.9123,
+     0.9422
+    ],
+    "per_class_f1_b_i_m": [
+     0.9508,
+     0.8961,
+     0.9356
+    ],
+    "accuracy": "1284/1370 (93.72%)",
+    "benign_fa": "15/691 (2.17%)",
+    "far_value": 0.02171,
+    "far_wilson_ci95": [
+     0.0132,
+     0.03551
+    ],
+    "far_relay_boot_ci95": [
+     0.00992,
+     0.03458
+    ],
+    "malicious_detected": "414/445 (93.03%)",
+    "mal_rec_value": 0.93034,
+    "mal_rec_wilson_ci95": [
+     0.90282,
+     0.95049
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.9112,
+     0.95023
+    ],
+    "uncertain_accused": "11/234 (4.70%)",
+    "insufficient_outputs": "199/1370 (14.53%)",
+    "coverage": "1171/1370 (85.47%)",
+    "coverage_relay_boot_ci95": [
+     0.83406,
+     0.87518
+    ],
+    "wrongful_ledger_loss_benign": 1.5,
+    "wrongful_ledger_loss_benign_plus_unc": 2.6,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 15
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 193,
+      "benign": 26,
+      "insufficient_evidence": 5
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 194,
+      "malicious": 11,
+      "benign": 29
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.42,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9295,
+    "macro_f1_relay_boot_ci95": [
+     0.9146,
+     0.9442
+    ],
+    "per_class_f1_b_i_m": [
+     0.9561,
+     0.8961,
+     0.9363
+    ],
+    "accuracy": "1288/1370 (94.01%)",
+    "benign_fa": "16/691 (2.32%)",
+    "far_value": 0.02315,
+    "far_wilson_ci95": [
+     0.0143,
+     0.03728
+    ],
+    "far_relay_boot_ci95": [
+     0.0114,
+     0.03626
+    ],
+    "malicious_detected": "419/445 (94.16%)",
+    "mal_rec_value": 0.94157,
+    "mal_rec_wilson_ci95": [
+     0.91577,
+     0.95982
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.92556,
+     0.95879
+    ],
+    "uncertain_accused": "15/234 (6.41%)",
+    "insufficient_outputs": "199/1370 (14.53%)",
+    "coverage": "1171/1370 (85.47%)",
+    "coverage_relay_boot_ci95": [
+     0.83406,
+     0.87518
+    ],
+    "wrongful_ledger_loss_benign": 1.6,
+    "wrongful_ledger_loss_benign_plus_unc": 3.1,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 193,
+      "malicious": 16
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 198,
+      "benign": 21,
+      "insufficient_evidence": 5
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 194,
+      "malicious": 15,
+      "benign": 25
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9317,
+    "macro_f1_relay_boot_ci95": [
+     0.9165,
+     0.9462
+    ],
+    "per_class_f1_b_i_m": [
+     0.9574,
+     0.8977,
+     0.94
+    ],
+    "accuracy": "1291/1370 (94.23%)",
+    "benign_fa": "16/691 (2.32%)",
+    "far_value": 0.02315,
+    "far_wilson_ci95": [
+     0.0143,
+     0.03728
+    ],
+    "far_relay_boot_ci95": [
+     0.0114,
+     0.03626
+    ],
+    "malicious_detected": "423/445 (95.06%)",
+    "mal_rec_value": 0.95056,
+    "mal_rec_wilson_ci95": [
+     0.92628,
+     0.96713
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.93488,
+     0.96644
+    ],
+    "uncertain_accused": "16/234 (6.84%)",
+    "insufficient_outputs": "196/1370 (14.31%)",
+    "coverage": "1174/1370 (85.69%)",
+    "coverage_relay_boot_ci95": [
+     0.83667,
+     0.87646
+    ],
+    "wrongful_ledger_loss_benign": 1.6,
+    "wrongful_ledger_loss_benign_plus_unc": 3.2,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 193,
+      "malicious": 16
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 202,
+      "benign": 19,
+      "insufficient_evidence": 3
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 193,
+      "malicious": 16,
+      "benign": 25
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.55,
+     "achieved_recall": "392/445 (88.09%)",
+     "benign_fa": "6/691 (0.87%)",
+     "far_value": 0.00868,
+     "macro_f1": 0.9174
+    },
+    "rec>=90%": {
+     "t_mal": 0.505,
+     "achieved_recall": "406/445 (91.24%)",
+     "benign_fa": "10/691 (1.45%)",
+     "far_value": 0.01447,
+     "macro_f1": 0.9257
+    },
+    "rec>=91%": {
+     "t_mal": 0.505,
+     "achieved_recall": "406/445 (91.24%)",
+     "benign_fa": "10/691 (1.45%)",
+     "far_value": 0.01447,
+     "macro_f1": 0.9257
+    },
+    "rec>=92%": {
+     "t_mal": 0.475,
+     "achieved_recall": "412/445 (92.58%)",
+     "benign_fa": "14/691 (2.03%)",
+     "far_value": 0.02026,
+     "macro_f1": 0.928
+    }
+   }
+  },
+  "B2_RF_strong_142": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.4,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9303,
+    "macro_f1_relay_boot_ci95": [
+     0.9146,
+     0.9442
+    ],
+    "per_class_f1_b_i_m": [
+     0.9568,
+     0.8889,
+     0.9453
+    ],
+    "accuracy": "1291/1370 (94.23%)",
+    "benign_fa": "12/691 (1.74%)",
+    "far_value": 0.01737,
+    "far_wilson_ci95": [
+     0.00996,
+     0.03011
+    ],
+    "far_relay_boot_ci95": [
+     0.00833,
+     0.02738
+    ],
+    "malicious_detected": "423/445 (95.06%)",
+    "mal_rec_value": 0.95056,
+    "mal_rec_wilson_ci95": [
+     0.92628,
+     0.96713
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.9275,
+     0.9706
+    ],
+    "uncertain_accused": "15/234 (6.41%)",
+    "insufficient_outputs": "198/1370 (14.45%)",
+    "coverage": "1172/1370 (85.55%)",
+    "coverage_relay_boot_ci95": [
+     0.83445,
+     0.87647
+    ],
+    "wrongful_ledger_loss_benign": 1.2,
+    "wrongful_ledger_loss_benign_plus_unc": 2.7,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 12,
+      "insufficient_evidence": 3
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 202,
+      "benign": 19,
+      "insufficient_evidence": 3
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 192,
+      "benign": 27,
+      "malicious": 15
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.43,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.93,
+    "macro_f1_relay_boot_ci95": [
+     0.9146,
+     0.9438
+    ],
+    "per_class_f1_b_i_m": [
+     0.9548,
+     0.8889,
+     0.9462
+    ],
+    "accuracy": "1290/1370 (94.16%)",
+    "benign_fa": "12/691 (1.74%)",
+    "far_value": 0.01737,
+    "far_wilson_ci95": [
+     0.00996,
+     0.03011
+    ],
+    "far_relay_boot_ci95": [
+     0.00833,
+     0.02738
+    ],
+    "malicious_detected": "422/445 (94.83%)",
+    "mal_rec_value": 0.94831,
+    "mal_rec_wilson_ci95": [
+     0.92364,
+     0.96532
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.92551,
+     0.96802
+    ],
+    "uncertain_accused": "13/234 (5.56%)",
+    "insufficient_outputs": "198/1370 (14.45%)",
+    "coverage": "1172/1370 (85.55%)",
+    "coverage_relay_boot_ci95": [
+     0.83445,
+     0.87647
+    ],
+    "wrongful_ledger_loss_benign": 1.2,
+    "wrongful_ledger_loss_benign_plus_unc": 2.5,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 12,
+      "insufficient_evidence": 3
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 201,
+      "benign": 20,
+      "insufficient_evidence": 3
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 192,
+      "benign": 29,
+      "malicious": 13
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9303,
+    "macro_f1_relay_boot_ci95": [
+     0.9146,
+     0.9442
+    ],
+    "per_class_f1_b_i_m": [
+     0.9568,
+     0.8889,
+     0.9453
+    ],
+    "accuracy": "1291/1370 (94.23%)",
+    "benign_fa": "12/691 (1.74%)",
+    "far_value": 0.01737,
+    "far_wilson_ci95": [
+     0.00996,
+     0.03011
+    ],
+    "far_relay_boot_ci95": [
+     0.00833,
+     0.02738
+    ],
+    "malicious_detected": "423/445 (95.06%)",
+    "mal_rec_value": 0.95056,
+    "mal_rec_wilson_ci95": [
+     0.92628,
+     0.96713
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.9275,
+     0.9706
+    ],
+    "uncertain_accused": "15/234 (6.41%)",
+    "insufficient_outputs": "198/1370 (14.45%)",
+    "coverage": "1172/1370 (85.55%)",
+    "coverage_relay_boot_ci95": [
+     0.83445,
+     0.87647
+    ],
+    "wrongful_ledger_loss_benign": 1.2,
+    "wrongful_ledger_loss_benign_plus_unc": 2.7,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 12,
+      "insufficient_evidence": 3
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 202,
+      "benign": 19,
+      "insufficient_evidence": 3
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 192,
+      "benign": 27,
+      "malicious": 15
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.575,
+     "achieved_recall": "395/445 (88.76%)",
+     "benign_fa": "6/691 (0.87%)",
+     "far_value": 0.00868,
+     "macro_f1": 0.9181
+    },
+    "rec>=90%": {
+     "t_mal": 0.545,
+     "achieved_recall": "402/445 (90.34%)",
+     "benign_fa": "7/691 (1.01%)",
+     "far_value": 0.01013,
+     "macro_f1": 0.9224
+    },
+    "rec>=91%": {
+     "t_mal": 0.45,
+     "achieved_recall": "422/445 (94.83%)",
+     "benign_fa": "12/691 (1.74%)",
+     "far_value": 0.01737,
+     "macro_f1": 0.9313
+    },
+    "rec>=92%": {
+     "t_mal": 0.45,
+     "achieved_recall": "422/445 (94.83%)",
+     "benign_fa": "12/691 (1.74%)",
+     "far_value": 0.01737,
+     "macro_f1": 0.9313
+    }
+   }
+  },
+  "B2_RF_177": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.46,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9274,
+    "macro_f1_relay_boot_ci95": [
+     0.9115,
+     0.9415
+    ],
+    "per_class_f1_b_i_m": [
+     0.9508,
+     0.8995,
+     0.9318
+    ],
+    "accuracy": "1283/1370 (93.65%)",
+    "benign_fa": "13/691 (1.88%)",
+    "far_value": 0.01881,
+    "far_wilson_ci95": [
+     0.01103,
+     0.03192
+    ],
+    "far_relay_boot_ci95": [
+     0.00882,
+     0.02941
+    ],
+    "malicious_detected": "410/445 (92.13%)",
+    "mal_rec_value": 0.92135,
+    "mal_rec_wilson_ci95": [
+     0.89258,
+     0.94291
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.89451,
+     0.9442
+    ],
+    "uncertain_accused": "12/234 (5.13%)",
+    "insufficient_outputs": "204/1370 (14.89%)",
+    "coverage": "1166/1370 (85.11%)",
+    "coverage_relay_boot_ci95": [
+     0.82967,
+     0.87078
+    ],
+    "wrongful_ledger_loss_benign": 1.3,
+    "wrongful_ledger_loss_benign_plus_unc": 2.5,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 13,
+      "insufficient_evidence": 2
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 189,
+      "benign": 30,
+      "insufficient_evidence": 5
+     },
+     "uncertain_needs_more_evidence": {
+      "benign": 25,
+      "insufficient_evidence": 197,
+      "malicious": 12
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.37,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9328,
+    "macro_f1_relay_boot_ci95": [
+     0.9199,
+     0.945
+    ],
+    "per_class_f1_b_i_m": [
+     0.9541,
+     0.9049,
+     0.9396
+    ],
+    "accuracy": "1290/1370 (94.16%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.01014,
+     0.03079
+    ],
+    "malicious_detected": "420/445 (94.38%)",
+    "mal_rec_value": 0.94382,
+    "mal_rec_wilson_ci95": [
+     0.91838,
+     0.96166
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.92124,
+     0.96297
+    ],
+    "uncertain_accused": "15/234 (6.41%)",
+    "insufficient_outputs": "197/1370 (14.38%)",
+    "coverage": "1173/1370 (85.62%)",
+    "coverage_relay_boot_ci95": [
+     0.83519,
+     0.87612
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 2.9,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 193,
+      "malicious": 14,
+      "insufficient_evidence": 2
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 199,
+      "benign": 25
+     },
+     "uncertain_needs_more_evidence": {
+      "benign": 24,
+      "insufficient_evidence": 195,
+      "malicious": 15
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9322,
+    "macro_f1_relay_boot_ci95": [
+     0.919,
+     0.9444
+    ],
+    "per_class_f1_b_i_m": [
+     0.9534,
+     0.9049,
+     0.9384
+    ],
+    "accuracy": "1289/1370 (94.09%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.01014,
+     0.03079
+    ],
+    "malicious_detected": "419/445 (94.16%)",
+    "mal_rec_value": 0.94157,
+    "mal_rec_wilson_ci95": [
+     0.91577,
+     0.95982
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.91745,
+     0.962
+    ],
+    "uncertain_accused": "15/234 (6.41%)",
+    "insufficient_outputs": "197/1370 (14.38%)",
+    "coverage": "1173/1370 (85.62%)",
+    "coverage_relay_boot_ci95": [
+     0.83519,
+     0.87612
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 2.9,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 193,
+      "malicious": 14,
+      "insufficient_evidence": 2
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 198,
+      "benign": 26
+     },
+     "uncertain_needs_more_evidence": {
+      "benign": 24,
+      "insufficient_evidence": 195,
+      "malicious": 15
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.53,
+     "achieved_recall": "394/445 (88.54%)",
+     "benign_fa": "3/691 (0.43%)",
+     "far_value": 0.00434,
+     "macro_f1": 0.9226
+    },
+    "rec>=90%": {
+     "t_mal": 0.515,
+     "achieved_recall": "402/445 (90.34%)",
+     "benign_fa": "6/691 (0.87%)",
+     "far_value": 0.00868,
+     "macro_f1": 0.9272
+    },
+    "rec>=91%": {
+     "t_mal": 0.495,
+     "achieved_recall": "406/445 (91.24%)",
+     "benign_fa": "8/691 (1.16%)",
+     "far_value": 0.01158,
+     "macro_f1": 0.9271
+    },
+    "rec>=92%": {
+     "t_mal": 0.47,
+     "achieved_recall": "410/445 (92.13%)",
+     "benign_fa": "12/691 (1.74%)",
+     "far_value": 0.01737,
+     "macro_f1": 0.9281
+    }
+   }
+  },
+  "B2_RF_summary_matched_177": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.35,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9356,
+    "macro_f1_relay_boot_ci95": [
+     0.9218,
+     0.9491
+    ],
+    "per_class_f1_b_i_m": [
+     0.9608,
+     0.9016,
+     0.9444
+    ],
+    "accuracy": "1296/1370 (94.60%)",
+    "benign_fa": "15/691 (2.17%)",
+    "far_value": 0.02171,
+    "far_wilson_ci95": [
+     0.0132,
+     0.03551
+    ],
+    "far_relay_boot_ci95": [
+     0.01048,
+     0.03438
+    ],
+    "malicious_detected": "425/445 (95.51%)",
+    "mal_rec_value": 0.95506,
+    "mal_rec_wilson_ci95": [
+     0.9316,
+     0.97072
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.93917,
+     0.97
+    ],
+    "uncertain_accused": "15/234 (6.41%)",
+    "insufficient_outputs": "203/1370 (14.82%)",
+    "coverage": "1167/1370 (85.18%)",
+    "coverage_relay_boot_ci95": [
+     0.83099,
+     0.87211
+    ],
+    "wrongful_ledger_loss_benign": 1.5,
+    "wrongful_ledger_loss_benign_plus_unc": 3.0,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 192,
+      "malicious": 15,
+      "insufficient_evidence": 2
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 204,
+      "benign": 16,
+      "insufficient_evidence": 4
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 197,
+      "malicious": 15,
+      "benign": 22
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.35,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9356,
+    "macro_f1_relay_boot_ci95": [
+     0.9218,
+     0.9491
+    ],
+    "per_class_f1_b_i_m": [
+     0.9608,
+     0.9016,
+     0.9444
+    ],
+    "accuracy": "1296/1370 (94.60%)",
+    "benign_fa": "15/691 (2.17%)",
+    "far_value": 0.02171,
+    "far_wilson_ci95": [
+     0.0132,
+     0.03551
+    ],
+    "far_relay_boot_ci95": [
+     0.01048,
+     0.03438
+    ],
+    "malicious_detected": "425/445 (95.51%)",
+    "mal_rec_value": 0.95506,
+    "mal_rec_wilson_ci95": [
+     0.9316,
+     0.97072
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.93917,
+     0.97
+    ],
+    "uncertain_accused": "15/234 (6.41%)",
+    "insufficient_outputs": "203/1370 (14.82%)",
+    "coverage": "1167/1370 (85.18%)",
+    "coverage_relay_boot_ci95": [
+     0.83099,
+     0.87211
+    ],
+    "wrongful_ledger_loss_benign": 1.5,
+    "wrongful_ledger_loss_benign_plus_unc": 3.0,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 192,
+      "malicious": 15,
+      "insufficient_evidence": 2
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 204,
+      "benign": 16,
+      "insufficient_evidence": 4
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 197,
+      "malicious": 15,
+      "benign": 22
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9356,
+    "macro_f1_relay_boot_ci95": [
+     0.9215,
+     0.9489
+    ],
+    "per_class_f1_b_i_m": [
+     0.9609,
+     0.9016,
+     0.9443
+    ],
+    "accuracy": "1296/1370 (94.60%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.01006,
+     0.03208
+    ],
+    "malicious_detected": "424/445 (95.28%)",
+    "mal_rec_value": 0.95281,
+    "mal_rec_wilson_ci95": [
+     0.92894,
+     0.96893
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.93709,
+     0.96767
+    ],
+    "uncertain_accused": "15/234 (6.41%)",
+    "insufficient_outputs": "203/1370 (14.82%)",
+    "coverage": "1167/1370 (85.18%)",
+    "coverage_relay_boot_ci95": [
+     0.83099,
+     0.87211
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 2.9,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 193,
+      "malicious": 14,
+      "insufficient_evidence": 2
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 203,
+      "benign": 17,
+      "insufficient_evidence": 4
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 197,
+      "malicious": 15,
+      "benign": 22
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.55,
+     "achieved_recall": "394/445 (88.54%)",
+     "benign_fa": "9/691 (1.30%)",
+     "far_value": 0.01302,
+     "macro_f1": 0.9206
+    },
+    "rec>=90%": {
+     "t_mal": 0.52,
+     "achieved_recall": "404/445 (90.79%)",
+     "benign_fa": "10/691 (1.45%)",
+     "far_value": 0.01447,
+     "macro_f1": 0.9268
+    },
+    "rec>=91%": {
+     "t_mal": 0.495,
+     "achieved_recall": "408/445 (91.69%)",
+     "benign_fa": "11/691 (1.59%)",
+     "far_value": 0.01592,
+     "macro_f1": 0.9277
+    },
+    "rec>=92%": {
+     "t_mal": 0.475,
+     "achieved_recall": "416/445 (93.48%)",
+     "benign_fa": "12/691 (1.74%)",
+     "far_value": 0.01737,
+     "macro_f1": 0.9319
+    }
+   }
+  },
+  "B2_RF_strong_177": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.44,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9315,
+    "macro_f1_relay_boot_ci95": [
+     0.9164,
+     0.9456
+    ],
+    "per_class_f1_b_i_m": [
+     0.9553,
+     0.8975,
+     0.9417
+    ],
+    "accuracy": "1290/1370 (94.16%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.00991,
+     0.03143
+    ],
+    "malicious_detected": "420/445 (94.38%)",
+    "mal_rec_value": 0.94382,
+    "mal_rec_wilson_ci95": [
+     0.91838,
+     0.96166
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.92258,
+     0.9642
+    ],
+    "uncertain_accused": "13/234 (5.56%)",
+    "insufficient_outputs": "205/1370 (14.96%)",
+    "coverage": "1165/1370 (85.04%)",
+    "coverage_relay_boot_ci95": [
+     0.82839,
+     0.87093
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 2.7,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 191,
+      "malicious": 14,
+      "insufficient_evidence": 4
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 199,
+      "benign": 21,
+      "insufficient_evidence": 4
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 197,
+      "benign": 24,
+      "malicious": 13
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.42,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9327,
+    "macro_f1_relay_boot_ci95": [
+     0.9181,
+     0.9466
+    ],
+    "per_class_f1_b_i_m": [
+     0.9566,
+     0.8975,
+     0.9441
+    ],
+    "accuracy": "1292/1370 (94.31%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.00991,
+     0.03143
+    ],
+    "malicious_detected": "422/445 (94.83%)",
+    "mal_rec_value": 0.94831,
+    "mal_rec_wilson_ci95": [
+     0.92364,
+     0.96532
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.92938,
+     0.96645
+    ],
+    "uncertain_accused": "13/234 (5.56%)",
+    "insufficient_outputs": "205/1370 (14.96%)",
+    "coverage": "1165/1370 (85.04%)",
+    "coverage_relay_boot_ci95": [
+     0.82839,
+     0.87093
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 2.7,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 191,
+      "malicious": 14,
+      "insufficient_evidence": 4
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 201,
+      "benign": 19,
+      "insufficient_evidence": 4
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 197,
+      "benign": 24,
+      "malicious": 13
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.932,
+    "macro_f1_relay_boot_ci95": [
+     0.9172,
+     0.9458
+    ],
+    "per_class_f1_b_i_m": [
+     0.9566,
+     0.8975,
+     0.942
+    ],
+    "accuracy": "1291/1370 (94.23%)",
+    "benign_fa": "15/691 (2.17%)",
+    "far_value": 0.02171,
+    "far_wilson_ci95": [
+     0.0132,
+     0.03551
+    ],
+    "far_relay_boot_ci95": [
+     0.01016,
+     0.03469
+    ],
+    "malicious_detected": "422/445 (94.83%)",
+    "mal_rec_value": 0.94831,
+    "mal_rec_wilson_ci95": [
+     0.92364,
+     0.96532
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.92938,
+     0.96645
+    ],
+    "uncertain_accused": "14/234 (5.98%)",
+    "insufficient_outputs": "205/1370 (14.96%)",
+    "coverage": "1165/1370 (85.04%)",
+    "coverage_relay_boot_ci95": [
+     0.82839,
+     0.87093
+    ],
+    "wrongful_ledger_loss_benign": 1.5,
+    "wrongful_ledger_loss_benign_plus_unc": 2.9,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 190,
+      "malicious": 15,
+      "insufficient_evidence": 4
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 221
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 201,
+      "benign": 19,
+      "insufficient_evidence": 4
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 197,
+      "benign": 23,
+      "malicious": 14
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.59,
+     "achieved_recall": "397/445 (89.21%)",
+     "benign_fa": "7/691 (1.01%)",
+     "far_value": 0.01013,
+     "macro_f1": 0.9225
+    },
+    "rec>=90%": {
+     "t_mal": 0.57,
+     "achieved_recall": "401/445 (90.11%)",
+     "benign_fa": "8/691 (1.16%)",
+     "far_value": 0.01158,
+     "macro_f1": 0.9244
+    },
+    "rec>=91%": {
+     "t_mal": 0.535,
+     "achieved_recall": "406/445 (91.24%)",
+     "benign_fa": "13/691 (1.88%)",
+     "far_value": 0.01881,
+     "macro_f1": 0.925
+    },
+    "rec>=92%": {
+     "t_mal": 0.42,
+     "achieved_recall": "422/445 (94.83%)",
+     "benign_fa": "14/691 (2.03%)",
+     "far_value": 0.02026,
+     "macro_f1": 0.9327
+    }
+   }
+  },
+  "E3_drop_link": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.53,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9296,
+    "macro_f1_relay_boot_ci95": [
+     0.9156,
+     0.9435
+    ],
+    "per_class_f1_b_i_m": [
+     0.9575,
+     0.8967,
+     0.9347
+    ],
+    "accuracy": "1288/1370 (94.01%)",
+    "benign_fa": "8/691 (1.16%)",
+    "far_value": 0.01158,
+    "far_wilson_ci95": [
+     0.00588,
+     0.02268
+    ],
+    "far_relay_boot_ci95": [
+     0.00306,
+     0.02092
+    ],
+    "malicious_detected": "408/445 (91.69%)",
+    "mal_rec_value": 0.91685,
+    "mal_rec_wilson_ci95": [
+     0.8875,
+     0.93908
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.8954,
+     0.9375
+    ],
+    "uncertain_accused": "12/234 (5.13%)",
+    "insufficient_outputs": "221/1370 (16.13%)",
+    "coverage": "1149/1370 (83.87%)",
+    "coverage_relay_boot_ci95": [
+     0.81433,
+     0.85995
+    ],
+    "wrongful_ledger_loss_benign": 0.8,
+    "wrongful_ledger_loss_benign_plus_unc": 2.0,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 8,
+      "insufficient_evidence": 7
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 188,
+      "benign": 27,
+      "insufficient_evidence": 9
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 204,
+      "malicious": 12,
+      "benign": 18
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.47,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9277,
+    "macro_f1_relay_boot_ci95": [
+     0.9147,
+     0.9407
+    ],
+    "per_class_f1_b_i_m": [
+     0.9558,
+     0.8962,
+     0.9311
+    ],
+    "accuracy": "1285/1370 (93.80%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.00957,
+     0.03179
+    ],
+    "malicious_detected": "412/445 (92.58%)",
+    "mal_rec_value": 0.92584,
+    "mal_rec_wilson_ci95": [
+     0.89768,
+     0.94671
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.90528,
+     0.94658
+    ],
+    "uncertain_accused": "14/234 (5.98%)",
+    "insufficient_outputs": "219/1370 (15.99%)",
+    "coverage": "1151/1370 (84.01%)",
+    "coverage_relay_boot_ci95": [
+     0.81615,
+     0.86096
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 2.8,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 188,
+      "malicious": 14,
+      "insufficient_evidence": 7
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 192,
+      "benign": 24,
+      "insufficient_evidence": 8
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 203,
+      "malicious": 14,
+      "benign": 17
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9295,
+    "macro_f1_relay_boot_ci95": [
+     0.9163,
+     0.9424
+    ],
+    "per_class_f1_b_i_m": [
+     0.9585,
+     0.8962,
+     0.9336
+    ],
+    "accuracy": "1288/1370 (94.01%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.00957,
+     0.03179
+    ],
+    "malicious_detected": "415/445 (93.26%)",
+    "mal_rec_value": 0.93258,
+    "mal_rec_wilson_ci95": [
+     0.90539,
+     0.95237
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.91169,
+     0.95292
+    ],
+    "uncertain_accused": "15/234 (6.41%)",
+    "insufficient_outputs": "219/1370 (15.99%)",
+    "coverage": "1151/1370 (84.01%)",
+    "coverage_relay_boot_ci95": [
+     0.81615,
+     0.86096
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 2.9,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 188,
+      "malicious": 14,
+      "insufficient_evidence": 7
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 195,
+      "benign": 21,
+      "insufficient_evidence": 8
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 203,
+      "malicious": 15,
+      "benign": 16
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.74,
+     "achieved_recall": "392/445 (88.09%)",
+     "benign_fa": "2/691 (0.29%)",
+     "far_value": 0.00289,
+     "macro_f1": 0.9267
+    },
+    "rec>=90%": {
+     "t_mal": 0.57,
+     "achieved_recall": "406/445 (91.24%)",
+     "benign_fa": "5/691 (0.72%)",
+     "far_value": 0.00724,
+     "macro_f1": 0.9309
+    },
+    "rec>=91%": {
+     "t_mal": 0.57,
+     "achieved_recall": "406/445 (91.24%)",
+     "benign_fa": "5/691 (0.72%)",
+     "far_value": 0.00724,
+     "macro_f1": 0.9309
+    },
+    "rec>=92%": {
+     "t_mal": 0.505,
+     "achieved_recall": "411/445 (92.36%)",
+     "benign_fa": "10/691 (1.45%)",
+     "far_value": 0.01447,
+     "macro_f1": 0.9295
+    }
+   }
+  },
+  "E3_drop_congestion": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.47,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.8159,
+    "macro_f1_relay_boot_ci95": [
+     0.7942,
+     0.8384
+    ],
+    "per_class_f1_b_i_m": [
+     0.8811,
+     0.7101,
+     0.8565
+    ],
+    "accuracy": "1161/1370 (84.74%)",
+    "benign_fa": "30/691 (4.34%)",
+    "far_value": 0.04342,
+    "far_wilson_ci95": [
+     0.03058,
+     0.0613
+    ],
+    "far_relay_boot_ci95": [
+     0.02853,
+     0.05944
+    ],
+    "malicious_detected": "373/445 (83.82%)",
+    "mal_rec_value": 0.8382,
+    "mal_rec_wilson_ci95": [
+     0.80112,
+     0.8695
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.80787,
+     0.86667
+    ],
+    "uncertain_accused": "23/234 (9.83%)",
+    "insufficient_outputs": "180/1370 (13.14%)",
+    "coverage": "1190/1370 (86.86%)",
+    "coverage_relay_boot_ci95": [
+     0.85404,
+     0.88355
+    ],
+    "wrongful_ledger_loss_benign": 3.0,
+    "wrongful_ledger_loss_benign_plus_unc": 5.3,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 203,
+      "malicious": 12
+     },
+     "honest_link_degradation": {
+      "benign": 171,
+      "insufficient_evidence": 20,
+      "malicious": 18
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 219,
+      "insufficient_evidence": 2
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 154,
+      "benign": 59,
+      "insufficient_evidence": 11
+     },
+     "uncertain_needs_more_evidence": {
+      "benign": 64,
+      "insufficient_evidence": 147,
+      "malicious": 23
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.53,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.807,
+    "macro_f1_relay_boot_ci95": [
+     0.7829,
+     0.8315
+    ],
+    "per_class_f1_b_i_m": [
+     0.872,
+     0.7098,
+     0.8392
+    ],
+    "accuracy": "1147/1370 (83.72%)",
+    "benign_fa": "27/691 (3.91%)",
+    "far_value": 0.03907,
+    "far_wilson_ci95": [
+     0.02699,
+     0.05625
+    ],
+    "far_relay_boot_ci95": [
+     0.02524,
+     0.05455
+    ],
+    "malicious_detected": "355/445 (79.78%)",
+    "mal_rec_value": 0.79775,
+    "mal_rec_wilson_ci95": [
+     0.75796,
+     0.83245
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.76157,
+     0.83404
+    ],
+    "uncertain_accused": "19/234 (8.12%)",
+    "insufficient_outputs": "183/1370 (13.36%)",
+    "coverage": "1187/1370 (86.64%)",
+    "coverage_relay_boot_ci95": [
+     0.85174,
+     0.88128
+    ],
+    "wrongful_ledger_loss_benign": 2.7,
+    "wrongful_ledger_loss_benign_plus_unc": 4.6,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 206,
+      "malicious": 9
+     },
+     "honest_link_degradation": {
+      "benign": 171,
+      "insufficient_evidence": 20,
+      "malicious": 18
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 219,
+      "insufficient_evidence": 2
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 136,
+      "benign": 75,
+      "insufficient_evidence": 13
+     },
+     "uncertain_needs_more_evidence": {
+      "benign": 67,
+      "insufficient_evidence": 148,
+      "malicious": 19
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.8161,
+    "macro_f1_relay_boot_ci95": [
+     0.7956,
+     0.8382
+    ],
+    "per_class_f1_b_i_m": [
+     0.8814,
+     0.7119,
+     0.8552
+    ],
+    "accuracy": "1161/1370 (84.74%)",
+    "benign_fa": "32/691 (4.63%)",
+    "far_value": 0.04631,
+    "far_wilson_ci95": [
+     0.03299,
+     0.06464
+    ],
+    "far_relay_boot_ci95": [
+     0.03107,
+     0.06186
+    ],
+    "malicious_detected": "375/445 (84.27%)",
+    "mal_rec_value": 0.8427,
+    "mal_rec_wilson_ci95": [
+     0.80595,
+     0.87357
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.81265,
+     0.87042
+    ],
+    "uncertain_accused": "25/234 (10.68%)",
+    "insufficient_outputs": "179/1370 (13.07%)",
+    "coverage": "1191/1370 (86.93%)",
+    "coverage_relay_boot_ci95": [
+     0.85469,
+     0.88433
+    ],
+    "wrongful_ledger_loss_benign": 3.2,
+    "wrongful_ledger_loss_benign_plus_unc": 5.7,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 203,
+      "malicious": 12
+     },
+     "honest_link_degradation": {
+      "benign": 169,
+      "insufficient_evidence": 20,
+      "malicious": 20
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 219,
+      "insufficient_evidence": 2
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 156,
+      "benign": 58,
+      "insufficient_evidence": 10
+     },
+     "uncertain_needs_more_evidence": {
+      "benign": 62,
+      "insufficient_evidence": 147,
+      "malicious": 25
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": null,
+    "rec>=90%": null,
+    "rec>=91%": null,
+    "rec>=92%": null
+   }
+  },
+  "E3_drop_mobility": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.54,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9175,
+    "macro_f1_relay_boot_ci95": [
+     0.9032,
+     0.9321
+    ],
+    "per_class_f1_b_i_m": [
+     0.9568,
+     0.8784,
+     0.9173
+    ],
+    "accuracy": "1276/1370 (93.14%)",
+    "benign_fa": "10/691 (1.45%)",
+    "far_value": 0.01447,
+    "far_wilson_ci95": [
+     0.00788,
+     0.02643
+    ],
+    "far_relay_boot_ci95": [
+     0.0059,
+     0.02371
+    ],
+    "malicious_detected": "405/445 (91.01%)",
+    "mal_rec_value": 0.91011,
+    "mal_rec_wilson_ci95": [
+     0.87991,
+     0.93329
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.88263,
+     0.93593
+    ],
+    "uncertain_accused": "23/234 (9.83%)",
+    "insufficient_outputs": "210/1370 (15.33%)",
+    "coverage": "1160/1370 (84.67%)",
+    "coverage_relay_boot_ci95": [
+     0.82542,
+     0.86706
+    ],
+    "wrongful_ledger_loss_benign": 1.0,
+    "wrongful_ledger_loss_benign_plus_unc": 3.3,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 10,
+      "insufficient_evidence": 5
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 185,
+      "insufficient_evidence": 9,
+      "benign": 30
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 195,
+      "benign": 16,
+      "malicious": 23
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.53,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9181,
+    "macro_f1_relay_boot_ci95": [
+     0.9045,
+     0.9323
+    ],
+    "per_class_f1_b_i_m": [
+     0.9575,
+     0.8784,
+     0.9186
+    ],
+    "accuracy": "1277/1370 (93.21%)",
+    "benign_fa": "10/691 (1.45%)",
+    "far_value": 0.01447,
+    "far_wilson_ci95": [
+     0.00788,
+     0.02643
+    ],
+    "far_relay_boot_ci95": [
+     0.0059,
+     0.02371
+    ],
+    "malicious_detected": "406/445 (91.24%)",
+    "mal_rec_value": 0.91236,
+    "mal_rec_wilson_ci95": [
+     0.88243,
+     0.93523
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.88641,
+     0.93636
+    ],
+    "uncertain_accused": "23/234 (9.83%)",
+    "insufficient_outputs": "210/1370 (15.33%)",
+    "coverage": "1160/1370 (84.67%)",
+    "coverage_relay_boot_ci95": [
+     0.82542,
+     0.86706
+    ],
+    "wrongful_ledger_loss_benign": 1.0,
+    "wrongful_ledger_loss_benign_plus_unc": 3.3,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 194,
+      "malicious": 10,
+      "insufficient_evidence": 5
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 186,
+      "insufficient_evidence": 9,
+      "benign": 29
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 195,
+      "benign": 16,
+      "malicious": 23
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9221,
+    "macro_f1_relay_boot_ci95": [
+     0.9093,
+     0.9352
+    ],
+    "per_class_f1_b_i_m": [
+     0.9579,
+     0.8844,
+     0.9241
+    ],
+    "accuracy": "1281/1370 (93.50%)",
+    "benign_fa": "14/691 (2.03%)",
+    "far_value": 0.02026,
+    "far_wilson_ci95": [
+     0.01211,
+     0.03372
+    ],
+    "far_relay_boot_ci95": [
+     0.00867,
+     0.03334
+    ],
+    "malicious_detected": "414/445 (93.03%)",
+    "mal_rec_value": 0.93034,
+    "mal_rec_wilson_ci95": [
+     0.90282,
+     0.95049
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.90752,
+     0.95184
+    ],
+    "uncertain_accused": "23/234 (9.83%)",
+    "insufficient_outputs": "207/1370 (15.11%)",
+    "coverage": "1163/1370 (84.89%)",
+    "coverage_relay_boot_ci95": [
+     0.82852,
+     0.86857
+    ],
+    "wrongful_ledger_loss_benign": 1.4,
+    "wrongful_ledger_loss_benign_plus_unc": 3.7,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 190,
+      "malicious": 14,
+      "insufficient_evidence": 5
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 194,
+      "benign": 24,
+      "insufficient_evidence": 6
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 195,
+      "benign": 16,
+      "malicious": 23
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.575,
+     "achieved_recall": "401/445 (90.11%)",
+     "benign_fa": "4/691 (0.58%)",
+     "far_value": 0.00579,
+     "macro_f1": 0.9185
+    },
+    "rec>=90%": {
+     "t_mal": 0.575,
+     "achieved_recall": "401/445 (90.11%)",
+     "benign_fa": "4/691 (0.58%)",
+     "far_value": 0.00579,
+     "macro_f1": 0.9185
+    },
+    "rec>=91%": {
+     "t_mal": 0.55,
+     "achieved_recall": "405/445 (91.01%)",
+     "benign_fa": "7/691 (1.01%)",
+     "far_value": 0.01013,
+     "macro_f1": 0.9193
+    },
+    "rec>=92%": {
+     "t_mal": 0.5,
+     "achieved_recall": "410/445 (92.13%)",
+     "benign_fa": "12/691 (1.74%)",
+     "far_value": 0.01737,
+     "macro_f1": 0.9204
+    }
+   }
+  },
+  "E3_drop_witness": {
+   "headline_operating_point": "frozen_validation_selected_t_mal",
+   "headline_selection": {
+    "t_mal": 0.45,
+    "source": "/data/student_storage/acn_group1/iov/artifacts/local/t41_final_142_35/seed_42/eval_relay_validation/selected_thresholds_relay_validation.json"
+   },
+   "headline": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9239,
+    "macro_f1_relay_boot_ci95": [
+     0.9071,
+     0.9403
+    ],
+    "per_class_f1_b_i_m": [
+     0.9585,
+     0.8814,
+     0.9318
+    ],
+    "accuracy": "1284/1370 (93.72%)",
+    "benign_fa": "16/691 (2.32%)",
+    "far_value": 0.02315,
+    "far_wilson_ci95": [
+     0.0143,
+     0.03728
+    ],
+    "far_relay_boot_ci95": [
+     0.01253,
+     0.03444
+    ],
+    "malicious_detected": "417/445 (93.71%)",
+    "mal_rec_value": 0.93708,
+    "mal_rec_wilson_ci95": [
+     0.91056,
+     0.95611
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.91484,
+     0.95861
+    ],
+    "uncertain_accused": "17/234 (7.26%)",
+    "insufficient_outputs": "213/1370 (15.55%)",
+    "coverage": "1157/1370 (84.45%)",
+    "coverage_relay_boot_ci95": [
+     0.82273,
+     0.86431
+    ],
+    "wrongful_ledger_loss_benign": 1.6,
+    "wrongful_ledger_loss_benign_plus_unc": 3.3,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 188,
+      "malicious": 16,
+      "insufficient_evidence": 5
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 197,
+      "insufficient_evidence": 10,
+      "benign": 17
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 197,
+      "malicious": 17,
+      "benign": 20
+     }
+    }
+   },
+   "cal_r_t_mal_reference": 0.55,
+   "cal_r_threshold_applied": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.9195,
+    "macro_f1_relay_boot_ci95": [
+     0.9032,
+     0.9355
+    ],
+    "per_class_f1_b_i_m": [
+     0.9567,
+     0.8756,
+     0.9262
+    ],
+    "accuracy": "1279/1370 (93.36%)",
+    "benign_fa": "12/691 (1.74%)",
+    "far_value": 0.01737,
+    "far_wilson_ci95": [
+     0.00996,
+     0.03011
+    ],
+    "far_relay_boot_ci95": [
+     0.00784,
+     0.02762
+    ],
+    "malicious_detected": "408/445 (91.69%)",
+    "mal_rec_value": 0.91685,
+    "mal_rec_wilson_ci95": [
+     0.8875,
+     0.93908
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.89318,
+     0.93939
+    ],
+    "uncertain_accused": "16/234 (6.84%)",
+    "insufficient_outputs": "216/1370 (15.77%)",
+    "coverage": "1154/1370 (84.23%)",
+    "coverage_relay_boot_ci95": [
+     0.82048,
+     0.86273
+    ],
+    "wrongful_ledger_loss_benign": 1.2,
+    "wrongful_ledger_loss_benign_plus_unc": 2.8,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 192,
+      "malicious": 12,
+      "insufficient_evidence": 5
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 188,
+      "insufficient_evidence": 13,
+      "benign": 23
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 197,
+      "benign": 21,
+      "malicious": 16
+     }
+    }
+   },
+   "argmax": {
+    "windows": 1370,
+    "execution_failures": "0/1370",
+    "macro_f1": 0.925,
+    "macro_f1_relay_boot_ci95": [
+     0.909,
+     0.9406
+    ],
+    "per_class_f1_b_i_m": [
+     0.9585,
+     0.8834,
+     0.933
+    ],
+    "accuracy": "1285/1370 (93.80%)",
+    "benign_fa": "16/691 (2.32%)",
+    "far_value": 0.02315,
+    "far_wilson_ci95": [
+     0.0143,
+     0.03728
+    ],
+    "far_relay_boot_ci95": [
+     0.01253,
+     0.03444
+    ],
+    "malicious_detected": "418/445 (93.93%)",
+    "mal_rec_value": 0.93933,
+    "mal_rec_wilson_ci95": [
+     0.91316,
+     0.95797
+    ],
+    "mal_rec_relay_boot_ci95": [
+     0.918,
+     0.96059
+    ],
+    "uncertain_accused": "17/234 (7.26%)",
+    "insufficient_outputs": "212/1370 (15.47%)",
+    "coverage": "1158/1370 (84.53%)",
+    "coverage_relay_boot_ci95": [
+     0.82348,
+     0.86494
+    ],
+    "wrongful_ledger_loss_benign": 1.6,
+    "wrongful_ledger_loss_benign_plus_unc": 3.3,
+    "by_detailed_label": {
+     "honest_congestion_full_queue": {
+      "benign": 215
+     },
+     "honest_link_degradation": {
+      "benign": 188,
+      "malicious": 16,
+      "insufficient_evidence": 5
+     },
+     "honest_normal": {
+      "benign": 267
+     },
+     "malicious_blackhole": {
+      "malicious": 220,
+      "insufficient_evidence": 1
+     },
+     "malicious_selective_forwarding": {
+      "malicious": 198,
+      "benign": 17,
+      "insufficient_evidence": 9
+     },
+     "uncertain_needs_more_evidence": {
+      "insufficient_evidence": 197,
+      "malicious": 17,
+      "benign": 20
+     }
+    }
+   },
+   "fa_at_matched_recall": {
+    "rec>=88%": {
+     "t_mal": 0.67,
+     "achieved_recall": "395/445 (88.76%)",
+     "benign_fa": "5/691 (0.72%)",
+     "far_value": 0.00724,
+     "macro_f1": 0.9174
+    },
+    "rec>=90%": {
+     "t_mal": 0.59,
+     "achieved_recall": "404/445 (90.79%)",
+     "benign_fa": "8/691 (1.16%)",
+     "far_value": 0.01158,
+     "macro_f1": 0.9205
+    },
+    "rec>=91%": {
+     "t_mal": 0.575,
+     "achieved_recall": "406/445 (91.24%)",
+     "benign_fa": "9/691 (1.30%)",
+     "far_value": 0.01302,
+     "macro_f1": 0.9212
+    },
+    "rec>=92%": {
+     "t_mal": 0.53,
+     "achieved_recall": "414/445 (93.03%)",
+     "benign_fa": "12/691 (1.74%)",
+     "far_value": 0.01737,
+     "macro_f1": 0.9246
+    }
+   }
+  }
+ },
+ "standalone_roles_argmax": {
+  "link": {
+   "windows": 1370,
+   "execution_failures": "0/1370",
+   "macro_f1": 0.6329,
+   "macro_f1_relay_boot_ci95": [
+    0.6015,
+    0.6629
+   ],
+   "per_class_f1_b_i_m": [
+    0.8421,
+    0.3028,
+    0.7539
+   ],
+   "accuracy": "1035/1370 (75.55%)",
+   "benign_fa": "54/691 (7.81%)",
+   "far_value": 0.07815,
+   "far_wilson_ci95": [
+    0.06039,
+    0.10057
+   ],
+   "far_relay_boot_ci95": [
+    0.05915,
+    0.09692
+   ],
+   "malicious_detected": "360/445 (80.90%)",
+   "mal_rec_value": 0.80899,
+   "mal_rec_wilson_ci95": [
+    0.76988,
+    0.84281
+   ],
+   "mal_rec_relay_boot_ci95": [
+    0.77056,
+    0.84534
+   ],
+   "uncertain_accused": "96/234 (41.03%)",
+   "insufficient_outputs": "50/1370 (3.65%)",
+   "coverage": "1320/1370 (96.35%)",
+   "coverage_relay_boot_ci95": [
+    0.95335,
+    0.97322
+   ],
+   "wrongful_ledger_loss_benign": 5.4,
+   "wrongful_ledger_loss_benign_plus_unc": 15.0
+  },
+  "congestion": {
+   "windows": 1370,
+   "execution_failures": "0/1370",
+   "macro_f1": 0.8784,
+   "macro_f1_relay_boot_ci95": [
+    0.8586,
+    0.8969
+   ],
+   "per_class_f1_b_i_m": [
+    0.9336,
+    0.8249,
+    0.8767
+   ],
+   "accuracy": "1231/1370 (89.85%)",
+   "benign_fa": "18/691 (2.60%)",
+   "far_value": 0.02605,
+   "far_wilson_ci95": [
+    0.01654,
+    0.0408
+   ],
+   "far_relay_boot_ci95": [
+    0.01432,
+    0.03814
+   ],
+   "malicious_detected": "391/445 (87.87%)",
+   "mal_rec_value": 0.87865,
+   "mal_rec_wilson_ci95": [
+    0.84503,
+    0.90579
+   ],
+   "mal_rec_relay_boot_ci95": [
+    0.84954,
+    0.90724
+   ],
+   "uncertain_accused": "38/234 (16.24%)",
+   "insufficient_outputs": "183/1370 (13.36%)",
+   "coverage": "1187/1370 (86.64%)",
+   "coverage_relay_boot_ci95": [
+    0.84576,
+    0.88578
+   ],
+   "wrongful_ledger_loss_benign": 1.8,
+   "wrongful_ledger_loss_benign_plus_unc": 5.6
+  },
+  "mobility": {
+   "windows": 1370,
+   "execution_failures": "0/1370",
+   "macro_f1": 0.7347,
+   "macro_f1_relay_boot_ci95": [
+    0.7053,
+    0.7651
+   ],
+   "per_class_f1_b_i_m": [
+    0.8408,
+    0.5706,
+    0.7927
+   ],
+   "accuracy": "1083/1370 (79.05%)",
+   "benign_fa": "49/691 (7.09%)",
+   "far_value": 0.07091,
+   "far_wilson_ci95": [
+    0.05405,
+    0.09252
+   ],
+   "far_relay_boot_ci95": [
+    0.0486,
+    0.09366
+   ],
+   "malicious_detected": "348/445 (78.20%)",
+   "mal_rec_value": 0.78202,
+   "mal_rec_wilson_ci95": [
+    0.74134,
+    0.81788
+   ],
+   "mal_rec_relay_boot_ci95": [
+    0.74937,
+    0.81422
+   ],
+   "uncertain_accused": "36/234 (15.38%)",
+   "insufficient_outputs": "120/1370 (8.76%)",
+   "coverage": "1250/1370 (91.24%)",
+   "coverage_relay_boot_ci95": [
+    0.89723,
+    0.92615
+   ],
+   "wrongful_ledger_loss_benign": 4.9,
+   "wrongful_ledger_loss_benign_plus_unc": 8.5
+  },
+  "witness": {
+   "windows": 1370,
+   "execution_failures": "0/1370",
+   "macro_f1": 0.7006,
+   "macro_f1_relay_boot_ci95": [
+    0.6731,
+    0.7295
+   ],
+   "per_class_f1_b_i_m": [
+    0.8238,
+    0.5273,
+    0.7506
+   ],
+   "accuracy": "1048/1370 (76.50%)",
+   "benign_fa": "50/691 (7.24%)",
+   "far_value": 0.07236,
+   "far_wilson_ci95": [
+    0.05531,
+    0.09413
+   ],
+   "far_relay_boot_ci95": [
+    0.04936,
+    0.09517
+   ],
+   "malicious_detected": "325/445 (73.03%)",
+   "mal_rec_value": 0.73034,
+   "mal_rec_wilson_ci95": [
+    0.68726,
+    0.76947
+   ],
+   "mal_rec_relay_boot_ci95": [
+    0.68856,
+    0.77216
+   ],
+   "uncertain_accused": "46/234 (19.66%)",
+   "insufficient_outputs": "96/1370 (7.01%)",
+   "coverage": "1274/1370 (92.99%)",
+   "coverage_relay_boot_ci95": [
+    0.91707,
+    0.94188
+   ],
+   "wrongful_ledger_loss_benign": 5.0,
+   "wrongful_ledger_loss_benign_plus_unc": 9.6
+  }
+ },
+ "paired_comparisons_vs_T41_MA_R1": {
+  "T41_MA_R1_vs_B1_threshold": {
+   "relay_bootstrap": {
+    "f1_diff": 0.4605,
+    "f1_ci95": [
+     0.4372,
+     0.4845
+    ],
+    "p_boot_f1_gt_0": 1.0,
+    "acc_diff": 0.2759,
+    "acc_ci95": [
+     0.2462,
+     0.3054
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 398,
+    "b_only_correct": 20,
+    "discordant": 418,
+    "p_raw": 0.0,
+    "p_holm": 0.0,
+    "holm_family_size": 4
+   }
+  },
+  "T41_MA_R1_vs_B2_RF_142": {
+   "relay_bootstrap": {
+    "f1_diff": 0.004,
+    "f1_ci95": [
+     -0.0097,
+     0.0186
+    ],
+    "p_boot_f1_gt_0": 0.7355,
+    "acc_diff": 0.0044,
+    "acc_ci95": [
+     -0.0071,
+     0.0172
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 35,
+    "b_only_correct": 29,
+    "discordant": 64,
+    "p_raw": 0.532309,
+    "p_holm": 1.0,
+    "holm_family_size": 4
+   }
+  },
+  "T41_MA_R1_vs_B2_RF_summary_matched_142": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0096,
+    "f1_ci95": [
+     -0.0024,
+     0.0217
+    ],
+    "p_boot_f1_gt_0": 0.941,
+    "acc_diff": 0.0095,
+    "acc_ci95": [
+     -0.0015,
+     0.0205
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 41,
+    "b_only_correct": 28,
+    "discordant": 69,
+    "p_raw": 0.148032
+   }
+  },
+  "T41_MA_R1_vs_B2_RF_strong_142": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0067,
+    "f1_ci95": [
+     -0.0058,
+     0.0196
+    ],
+    "p_boot_f1_gt_0": 0.846,
+    "acc_diff": 0.0044,
+    "acc_ci95": [
+     -0.0051,
+     0.0146
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 35,
+    "b_only_correct": 29,
+    "discordant": 64,
+    "p_raw": 0.532309,
+    "p_holm": 1.0,
+    "holm_family_size": 4
+   }
+  },
+  "T41_MA_R1_vs_B2_RF_177": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0097,
+    "f1_ci95": [
+     -0.0047,
+     0.0247
+    ],
+    "p_boot_f1_gt_0": 0.919,
+    "acc_diff": 0.0102,
+    "acc_ci95": [
+     -0.0016,
+     0.0233
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 41,
+    "b_only_correct": 27,
+    "discordant": 68,
+    "p_raw": 0.114254
+   }
+  },
+  "T41_MA_R1_vs_B2_RF_summary_matched_177": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0014,
+    "f1_ci95": [
+     -0.0103,
+     0.0128
+    ],
+    "p_boot_f1_gt_0": 0.607,
+    "acc_diff": 0.0007,
+    "acc_ci95": [
+     -0.0089,
+     0.0108
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 29,
+    "b_only_correct": 28,
+    "discordant": 57,
+    "p_raw": 1.0
+   }
+  },
+  "T41_MA_R1_vs_B2_RF_strong_177": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0056,
+    "f1_ci95": [
+     -0.0063,
+     0.0171
+    ],
+    "p_boot_f1_gt_0": 0.824,
+    "acc_diff": 0.0051,
+    "acc_ci95": [
+     -0.0042,
+     0.0143
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 30,
+    "b_only_correct": 23,
+    "discordant": 53,
+    "p_raw": 0.410103
+   }
+  },
+  "T41_MA_R1_vs_T41_B3_recalibrated": {
+   "relay_bootstrap": {
+    "f1_diff": -0.0032,
+    "f1_ci95": [
+     -0.0154,
+     0.0089
+    ],
+    "p_boot_f1_gt_0": 0.311,
+    "acc_diff": -0.0044,
+    "acc_ci95": [
+     -0.0142,
+     0.0051
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 17,
+    "b_only_correct": 23,
+    "discordant": 40,
+    "p_raw": 0.429591,
+    "p_holm": 1.0,
+    "holm_family_size": 4
+   }
+  },
+  "T41_MA_R1_vs_T41_B3_raw": {
+   "relay_bootstrap": {
+    "f1_diff": -0.0031,
+    "f1_ci95": [
+     -0.0164,
+     0.0099
+    ],
+    "p_boot_f1_gt_0": 0.336,
+    "acc_diff": -0.0036,
+    "acc_ci95": [
+     -0.0143,
+     0.0067
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 19,
+    "b_only_correct": 24,
+    "discordant": 43,
+    "p_raw": 0.542384
+   }
+  }
+ },
+ "paired_comparisons_vs_T41_B3_recalibrated": {
+  "T41_B3_recalibrated_vs_B2_RF_142": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0072,
+    "f1_ci95": [
+     -0.0049,
+     0.02
+    ],
+    "p_boot_f1_gt_0": 0.89,
+    "acc_diff": 0.0088,
+    "acc_ci95": [
+     -0.0022,
+     0.0199
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 34,
+    "b_only_correct": 22,
+    "discordant": 56,
+    "p_raw": 0.140895
+   }
+  },
+  "T41_B3_recalibrated_vs_B2_RF_summary_matched_142": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0128,
+    "f1_ci95": [
+     -0.0013,
+     0.0271
+    ],
+    "p_boot_f1_gt_0": 0.9615,
+    "acc_diff": 0.0139,
+    "acc_ci95": [
+     0.0021,
+     0.0261
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 39,
+    "b_only_correct": 20,
+    "discordant": 59,
+    "p_raw": 0.018337
+   }
+  },
+  "T41_B3_recalibrated_vs_B2_RF_strong_142": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0099,
+    "f1_ci95": [
+     -0.0053,
+     0.0252
+    ],
+    "p_boot_f1_gt_0": 0.9075,
+    "acc_diff": 0.0088,
+    "acc_ci95": [
+     -0.003,
+     0.021
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 34,
+    "b_only_correct": 22,
+    "discordant": 56,
+    "p_raw": 0.140895
+   }
+  },
+  "T41_B3_recalibrated_vs_B2_RF_177": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0129,
+    "f1_ci95": [
+     0.001,
+     0.0251
+    ],
+    "p_boot_f1_gt_0": 0.984,
+    "acc_diff": 0.0146,
+    "acc_ci95": [
+     0.0036,
+     0.0261
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 38,
+    "b_only_correct": 18,
+    "discordant": 56,
+    "p_raw": 0.010455
+   }
+  },
+  "T41_B3_recalibrated_vs_B2_RF_summary_matched_177": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0046,
+    "f1_ci95": [
+     -0.01,
+     0.0195
+    ],
+    "p_boot_f1_gt_0": 0.729,
+    "acc_diff": 0.0051,
+    "acc_ci95": [
+     -0.0066,
+     0.0173
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 32,
+    "b_only_correct": 25,
+    "discordant": 57,
+    "p_raw": 0.427043
+   }
+  },
+  "T41_B3_recalibrated_vs_B2_RF_strong_177": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0088,
+    "f1_ci95": [
+     -0.0062,
+     0.024
+    ],
+    "p_boot_f1_gt_0": 0.87,
+    "acc_diff": 0.0095,
+    "acc_ci95": [
+     -0.0022,
+     0.0214
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 35,
+    "b_only_correct": 22,
+    "discordant": 57,
+    "p_raw": 0.111161
+   }
+  },
+  "T41_B3_recalibrated_vs_T41_B3_raw": {
+   "relay_bootstrap": {
+    "f1_diff": 0.0001,
+    "f1_ci95": [
+     -0.0029,
+     0.0024
+    ],
+    "p_boot_f1_gt_0": 0.5795,
+    "acc_diff": 0.0007,
+    "acc_ci95": [
+     -0.0015,
+     0.003
+    ]
+   },
+   "mcnemar": {
+    "a_only_correct": 2,
+    "b_only_correct": 1,
+    "discordant": 3,
+    "p_raw": 1.0
+   }
+  }
+ },
+ "fa_diff_bootstrap_at_matched_recall": {
+  "T41_MA_R1_minus_B2_RF_142": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.00724,
+    "ci95": [
+     -0.01495,
+     0.00153
+    ],
+    "p_boot_a_lower_fa": 0.8855,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.00579,
+    "ci95": [
+     -0.01597,
+     0.00278
+    ],
+    "p_boot_a_lower_fa": 0.88,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": -0.00434,
+    "ci95": [
+     -0.01544,
+     0.00297
+    ],
+    "p_boot_a_lower_fa": 0.8404,
+    "feasible_resamples": "1999/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   },
+   "rec>=92%": {
+    "far_diff_a_minus_b": -0.00434,
+    "ci95": [
+     -0.0142,
+     0.00688
+    ],
+    "p_boot_a_lower_fa": 0.7859,
+    "feasible_resamples": "1957/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   }
+  },
+  "T41_MA_R1_minus_B2_RF_summary_matched_142": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.00579,
+    "ci95": [
+     -0.01669,
+     0.00149
+    ],
+    "p_boot_a_lower_fa": 0.8925,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.00724,
+    "ci95": [
+     -0.01852,
+     0.00143
+    ],
+    "p_boot_a_lower_fa": 0.938,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": -0.00579,
+    "ci95": [
+     -0.02091,
+     0.00146
+    ],
+    "p_boot_a_lower_fa": 0.927,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=92%": {
+    "far_diff_a_minus_b": -0.01158,
+    "ci95": [
+     -0.02294,
+     0.00294
+    ],
+    "p_boot_a_lower_fa": 0.9248,
+    "feasible_resamples": "1981/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   }
+  },
+  "T41_MA_R1_minus_B2_RF_strong_142": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.00579,
+    "ci95": [
+     -0.01513,
+     0.00284
+    ],
+    "p_boot_a_lower_fa": 0.874,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.00289,
+    "ci95": [
+     -0.01627,
+     0.003
+    ],
+    "p_boot_a_lower_fa": 0.8765,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": -0.00868,
+    "ci95": [
+     -0.01706,
+     0.00421
+    ],
+    "p_boot_a_lower_fa": 0.8935,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=92%": {
+    "far_diff_a_minus_b": -0.00868,
+    "ci95": [
+     -0.01723,
+     0.00453
+    ],
+    "p_boot_a_lower_fa": 0.8864,
+    "feasible_resamples": "1972/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   }
+  },
+  "T41_MA_R1_minus_B2_RF_177": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.00145,
+    "ci95": [
+     -0.00999,
+     0.00575
+    ],
+    "p_boot_a_lower_fa": 0.579,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.00145,
+    "ci95": [
+     -0.01506,
+     0.00548
+    ],
+    "p_boot_a_lower_fa": 0.6815,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": -0.00289,
+    "ci95": [
+     -0.01761,
+     0.00475
+    ],
+    "p_boot_a_lower_fa": 0.756,
+    "feasible_resamples": "1996/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   },
+   "rec>=92%": {
+    "far_diff_a_minus_b": -0.00868,
+    "ci95": [
+     -0.01887,
+     0.00574
+    ],
+    "p_boot_a_lower_fa": 0.8084,
+    "feasible_resamples": "1947/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   }
+  },
+  "T41_MA_R1_minus_B2_RF_summary_matched_177": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.01013,
+    "ci95": [
+     -0.01767,
+     0.00289
+    ],
+    "p_boot_a_lower_fa": 0.842,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.00724,
+    "ci95": [
+     -0.01796,
+     0.00144
+    ],
+    "p_boot_a_lower_fa": 0.9345,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": -0.00724,
+    "ci95": [
+     -0.01729,
+     0.00146
+    ],
+    "p_boot_a_lower_fa": 0.9335,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=92%": {
+    "far_diff_a_minus_b": -0.00868,
+    "ci95": [
+     -0.01743,
+     0.00423
+    ],
+    "p_boot_a_lower_fa": 0.9036,
+    "feasible_resamples": "1981/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   }
+  },
+  "T41_MA_R1_minus_B2_RF_strong_177": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.00724,
+    "ci95": [
+     -0.01515,
+     0.00276
+    ],
+    "p_boot_a_lower_fa": 0.872,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.00434,
+    "ci95": [
+     -0.01873,
+     0.00149
+    ],
+    "p_boot_a_lower_fa": 0.9185,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": -0.01013,
+    "ci95": [
+     -0.01977,
+     0.00145
+    ],
+    "p_boot_a_lower_fa": 0.9335,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=92%": {
+    "far_diff_a_minus_b": -0.01158,
+    "ci95": [
+     -0.0207,
+     0.00145
+    ],
+    "p_boot_a_lower_fa": 0.9448,
+    "feasible_resamples": "1975/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   }
+  },
+  "T41_MA_R1_minus_T41_B3_recalibrated": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.00289,
+    "ci95": [
+     -0.00882,
+     0.00295
+    ],
+    "p_boot_a_lower_fa": 0.651,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.00145,
+    "ci95": [
+     -0.00913,
+     0.00429
+    ],
+    "p_boot_a_lower_fa": 0.614,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": 0.0,
+    "ci95": [
+     -0.00881,
+     0.00564
+    ],
+    "p_boot_a_lower_fa": 0.517,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=92%": {
+    "far_diff_a_minus_b": 0.0,
+    "ci95": [
+     -0.00718,
+     0.00867
+    ],
+    "p_boot_a_lower_fa": 0.4235,
+    "feasible_resamples": "1981/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   }
+  },
+  "T41_B3_recalibrated_minus_B2_RF_142": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.00434,
+    "ci95": [
+     -0.012,
+     0.00418
+    ],
+    "p_boot_a_lower_fa": 0.767,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.00434,
+    "ci95": [
+     -0.01198,
+     0.00432
+    ],
+    "p_boot_a_lower_fa": 0.767,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": -0.00434,
+    "ci95": [
+     -0.01199,
+     0.00307
+    ],
+    "p_boot_a_lower_fa": 0.7779,
+    "feasible_resamples": "1999/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   },
+   "rec>=92%": {
+    "far_diff_a_minus_b": -0.00434,
+    "ci95": [
+     -0.01246,
+     0.00425
+    ],
+    "p_boot_a_lower_fa": 0.7935,
+    "feasible_resamples": "1976/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   }
+  },
+  "T41_B3_recalibrated_minus_B2_RF_strong_142": {
+   "rec>=88%": {
+    "far_diff_a_minus_b": -0.00289,
+    "ci95": [
+     -0.01403,
+     0.00706
+    ],
+    "p_boot_a_lower_fa": 0.733,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=90%": {
+    "far_diff_a_minus_b": -0.00145,
+    "ci95": [
+     -0.01558,
+     0.00734
+    ],
+    "p_boot_a_lower_fa": 0.731,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=91%": {
+    "far_diff_a_minus_b": -0.00868,
+    "ci95": [
+     -0.01622,
+     0.00588
+    ],
+    "p_boot_a_lower_fa": 0.8275,
+    "feasible_resamples": "2000/2000"
+   },
+   "rec>=92%": {
+    "far_diff_a_minus_b": -0.00868,
+    "ci95": [
+     -0.01662,
+     0.00305
+    ],
+    "p_boot_a_lower_fa": 0.9106,
+    "feasible_resamples": "1991/2000",
+    "ci_note": "conditional_on_feasible_resamples"
+   }
+  }
+ },
+ "e4_exact_1e6_provenance_citations": {
+  "link": {
+   "sampled": 60,
+   "sampling_mode": "label_free_deterministic_case_id_shuffle",
+   "max_new_tokens": 300,
+   "tolerance": 1e-06,
+   "truncated": 0,
+   "token0_greedy_matches_forward_argmax": "60/60",
+   "valid_json": "60/60",
+   "all_citations_verified_1e6": "60/60",
+   "all_citations_verified_count": 60,
+   "per_citation_verified_1e6_parsed_context": "180/180"
+  },
+  "congestion": {
+   "sampled": 60,
+   "sampling_mode": "label_free_deterministic_case_id_shuffle",
+   "max_new_tokens": 300,
+   "tolerance": 1e-06,
+   "truncated": 0,
+   "token0_greedy_matches_forward_argmax": "60/60",
+   "valid_json": "60/60",
+   "all_citations_verified_1e6": "60/60",
+   "all_citations_verified_count": 60,
+   "per_citation_verified_1e6_parsed_context": "180/180"
+  },
+  "mobility": {
+   "sampled": 60,
+   "sampling_mode": "label_free_deterministic_case_id_shuffle",
+   "max_new_tokens": 300,
+   "tolerance": 1e-06,
+   "truncated": 0,
+   "token0_greedy_matches_forward_argmax": "59/60",
+   "valid_json": "60/60",
+   "all_citations_verified_1e6": "60/60",
+   "all_citations_verified_count": 60,
+   "per_citation_verified_1e6_parsed_context": "180/180"
+  },
+  "witness": {
+   "sampled": 60,
+   "sampling_mode": "label_free_deterministic_case_id_shuffle",
+   "max_new_tokens": 300,
+   "tolerance": 1e-06,
+   "truncated": 0,
+   "token0_greedy_matches_forward_argmax": "60/60",
+   "valid_json": "60/60",
+   "all_citations_verified_1e6": "60/60",
+   "all_citations_verified_count": 60,
+   "per_citation_verified_1e6_parsed_context": "184/184"
+  },
+  "single_agent": {
+   "sampled": 60,
+   "sampling_mode": "label_free_deterministic_case_id_shuffle",
+   "max_new_tokens": 300,
+   "tolerance": 1e-06,
+   "truncated": 0,
+   "token0_greedy_matches_forward_argmax": "60/60",
+   "valid_json": "60/60",
+   "all_citations_verified_1e6": "60/60",
+   "all_citations_verified_count": 60,
+   "per_citation_verified_1e6_parsed_context": "240/240"
+  }
+ },
+ "cost_accounting": {
+  "per_task_infer": {
+   "link": {
+    "med_prompt_tokens": 982,
+    "max_prompt_tokens": 1094,
+    "forward_eval_seconds": 89.94,
+    "forward_seconds_per_window": 0.06565,
+    "gen_check_seconds": 307.11
+   },
+   "congestion": {
+    "med_prompt_tokens": 553,
+    "max_prompt_tokens": 598,
+    "forward_eval_seconds": 50.27,
+    "forward_seconds_per_window": 0.03669,
+    "gen_check_seconds": 240.1
+   },
+   "mobility": {
+    "med_prompt_tokens": 526,
+    "max_prompt_tokens": 557,
+    "forward_eval_seconds": 47.82,
+    "forward_seconds_per_window": 0.03491,
+    "gen_check_seconds": 245.95
+   },
+   "witness": {
+    "med_prompt_tokens": 736,
+    "max_prompt_tokens": 860,
+    "forward_eval_seconds": 67.07,
+    "forward_seconds_per_window": 0.04896,
+    "gen_check_seconds": 260.99
+   },
+   "single_agent": {
+    "med_prompt_tokens": 2209,
+    "max_prompt_tokens": 2507,
+    "forward_eval_seconds": 207.43,
+    "forward_seconds_per_window": 0.15141,
+    "gen_check_seconds": 307.83
+   }
+  },
+  "T41_MA_R1": {
+   "calls_per_window": 4.0,
+   "median_prompt_tokens_per_window": 2797,
+   "forward_gpu_seconds_per_window": 0.1862,
+   "pure_train_gpu_hours": 4.437,
+   "total_train_plus_cal_gpu_hours": 4.813
+  },
+  "T41_B3_recalibrated": {
+   "calls_per_window": 1.0,
+   "median_prompt_tokens_per_window": 2209,
+   "forward_gpu_seconds_per_window": 0.15141,
+   "pure_train_gpu_hours": 3.287,
+   "total_train_plus_cal_gpu_hours": 3.435
+  }
+ }
+}

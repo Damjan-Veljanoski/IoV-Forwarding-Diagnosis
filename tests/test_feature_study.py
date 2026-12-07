@@ -1,4 +1,5 @@
 """Analytical probability checks and feature-removal boundary regressions."""
+import _test_env  # noqa: F401  (must precede iov_diagnosis imports)
 
 import json
 import unittest
@@ -10,7 +11,7 @@ from sklearn.metrics import mutual_info_score
 from iov_diagnosis.data import ROOT
 from iov_diagnosis.feature_study import (entropy_bits, groups_for_features, make_model,
     metric_changes, metrics_for, mutual_information, permute_group, probabilities,
-    labels_from_probabilities, validate_config)
+    labels_from_probabilities)
 from iov_diagnosis.random_forest import FEATURES
 from iov_diagnosis.scoring import LABELS, score_predictions
 
@@ -55,8 +56,8 @@ class FeatureStudyTests(unittest.TestCase):
     def test_groups_cover_parent_summaries_and_bundle_overlap(self):
         groups = groups_for_features(FEATURES, {"radio": ["rssi"]})
         sources = [g for g in groups if g["kind"] == "source"]
-        self.assertEqual(len(sources), 18)
-        self.assertEqual(sorted(i for g in sources for i in g["columns"]), list(range(37)))
+        self.assertEqual(len(sources), 21)  # 18 contract paths + 3 derived-only source paths (B18)
+        self.assertEqual(sorted(i for g in sources for i in g["columns"]), list(range(43)))
         self.assertEqual(len(groups[-1]["columns"]), 12)
 
     def test_removal_drops_indicators_and_imputation_uses_fit_rows(self):
@@ -94,13 +95,6 @@ class FeatureStudyTests(unittest.TestCase):
         encoded = np.unique(np.nan_to_num(x[:, 0], nan=1.5), return_inverse=True)[1]
         expected = mutual_info_score(encoded, y) / np.log(2)
         self.assertAlmostEqual(rows[0]["mi_bits_mean"], expected)
-
-    def test_nontraining_split_and_invalid_limits_are_rejected(self):
-        c = json.loads((ROOT / "configs/feature_study.json").read_text())
-        validate_config(c)
-        for invalid in ({**c, "split": "medium_test"}, {**c, "folds": 1}, {**c, "permutation_repeats": 0}):
-            with self.assertRaises(ValueError):
-                validate_config(invalid)
 
 
 if __name__ == "__main__":

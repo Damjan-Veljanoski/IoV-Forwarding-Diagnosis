@@ -7,8 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .data import ROOT
-from .evidence import CAUSE_BY_ROLE, EVIDENCE_TOOLS
+from .data import DEFAULT_POLICY, ROOT
+from .evidence import CAUSE_BY_ROLE, EVIDENCE_TOOLS, shared_loss_summary
 from .validation import validate_numeric
 
 
@@ -43,22 +43,43 @@ class AgentReport(BaseModel):
         return self
 
 
-def load_policy(path=ROOT / "configs/decision_policy.json"):
+RATIO_KEYS = ("theta_high", "theta_benign", "kappa_min", "K_min", "verification_min",
+              "witness_shortfall", "witness_fraction_spread", "ledger_reputation_penalty", "negligible_loss_fraction",
+              "gate_witness_shortfall", "gate_contradiction_shortfall")
+RSSI_KEYS = ("weak_rssi_dbm", "monitor_min_rssi_dbm")
+# Optional single-monitor gate path (refinement B20 candidate); all three unset or null disables it.
+SINGLE_MONITOR_KEYS = ("gate_single_monitor_shortfall", "gate_single_monitor_max_queue_drop_claim",
+                       "gate_single_monitor_max_heading_change")
+QUEUE_DROP_CLAIM = "raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent"
+HEADING_ADVERTISED = "raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg#observed_total_heading_change_deg"
+NONNEGATIVE_KEYS = ("citation_tolerance", "debate_margin", "queue_percent", "queue_drop_percent", "delay_ms",
+                    "route_changes", "speed_mps", "heading_change_deg")
+
+
+def load_policy(path=DEFAULT_POLICY):
     policy = json.loads(Path(path).read_text(encoding="utf-8"))
-    # Version-one policies retain their original neighbor-only interpretation.
-    policy.setdefault("allow_local_monitor", False)
+    unset = [key for key in (*RATIO_KEYS, *NONNEGATIVE_KEYS, *RSSI_KEYS, "allow_local_monitor") if policy.get(key) is None]
+    if unset:
+        raise ValueError("Decision policy settings are not set: " + ", ".join(unset))
     if not isinstance(policy["allow_local_monitor"], bool):
         raise ValueError("allow_local_monitor must be boolean")
-    for key in ("theta_high", "theta_benign", "kappa_min", "K_min", "verification_min",
-                "witness_shortfall", "witness_fraction_spread", "ledger_reputation_penalty"):
+    for key in RATIO_KEYS:
         if type(policy[key]) not in (int, float) or not math.isfinite(policy[key]) or not 0 <= policy[key] <= 1:
             raise ValueError(f"Invalid policy parameter {key}")
-    for key in ("citation_tolerance", "debate_margin", "queue_percent", "queue_drop_percent", "delay_ms",
-                "route_changes", "speed_mps", "heading_change_deg"):
+    for key in NONNEGATIVE_KEYS:
         if type(policy[key]) not in (int, float) or not math.isfinite(policy[key]) or policy[key] < 0:
             raise ValueError(f"Invalid policy parameter {key}")
-    if type(policy["weak_rssi_dbm"]) not in (int, float) or not math.isfinite(policy["weak_rssi_dbm"]):
-        raise ValueError("Invalid RSSI policy")
+    for key in RSSI_KEYS:
+        if type(policy[key]) not in (int, float) or not math.isfinite(policy[key]):
+            raise ValueError("Invalid RSSI policy")
+    if policy["gate_contradiction_shortfall"] > policy["gate_witness_shortfall"]:
+        raise ValueError("gate_contradiction_shortfall must not exceed gate_witness_shortfall")
+    single = [policy.get(key) for key in SINGLE_MONITOR_KEYS]
+    if any(value is not None for value in single):
+        if any(type(value) not in (int, float) or not math.isfinite(value) or value < 0 for value in single):
+            raise ValueError("Single-monitor gate settings must all be set to finite non-negative numbers")
+        if not policy["witness_shortfall"] <= single[0] <= 1:
+            raise ValueError("gate_single_monitor_shortfall must lie between witness_shortfall and 1")
     return policy
 
 
@@ -103,6 +124,94 @@ def supports_cause(reference, value, role, policy):
     return None
 
 
+def rule_for(reference, role):
+    """(comparison, policy key, unit) of the direction rule for a reference, mirroring supports_cause; None if none."""
+    if role == "link" and reference.endswith("#mean") and "rssi" in reference:
+        return "<=", "weak_rssi_dbm", " dBm"
+    for rule_role, suffix, key, unit in (
+            ("congestion", "queue_occupancy_percent_samples#mean", "queue_percent", "%"),
+            ("congestion", "queue_drop_percent", "queue_drop_percent", "%"),
+            ("congestion", "avg_forwarding_delay_ms", "delay_ms", " ms"),
+            ("mobility", "observed_route_change_count", "route_changes", " changes"),
+            ("mobility", "speed_samples_mps#mean", "speed_mps", " m/s"),
+            ("mobility", "heading_samples_deg#observed_total_heading_change_deg", "heading_change_deg", " degrees")):
+        if role == rule_role and reference.endswith(suffix):
+            return ">=", key, unit
+    if role == "witness" and reference.endswith(".observed_shortfall_fraction") and reference.startswith("raw_sources."):
+        return ">=", "witness_shortfall", ""
+    return None
+
+
+SUMMARY_SUFFIXES = ("", "#mean", "#observed_total_heading_change_deg")
+
+
+def observer(reference, view):
+    """Who made the observation behind a reference: kept distinct so claims and observations are not merged."""
+    if "watchdog_reports[" in reference:
+        prefix = reference.split(".observed_shortfall_fraction")[0].split("#")[0].rsplit(".", 1)[0] if not reference.endswith(".observed_shortfall_fraction") else reference.rsplit(".", 1)[0]
+        monitor = next((item.get("monitor") for item in view["observations"] if item["reference"].startswith(prefix + ".")), None)
+        return "neighbor_watchdog" + (":" + monitor if monitor else "")
+    base = reference.split("#")[0]
+    if base.endswith(".observed_shortfall_fraction"):
+        return "local_watchdog"
+    item = next((item for item in view["observations"] if item["reference"] == base), None)
+    return item["provenance"] if item else None
+
+
+def rule_checks(view, role, policy):
+    """Deterministic threshold comparisons for a role's rule-bearing evidence (refinement B15).
+
+    Observed facts computed by the tool, not explanations. For every citable value: the observer, value, threshold,
+    whether the comparison holds and which way that points for the role's cause; stale or unknown-age neighbor reports
+    are marked as unable to verify. Every rule-bearing reference that is missing, null, empty or invalid is listed as
+    unavailable: it is neither evidence for nor against the cause, and it lowers coverage. Source references and values
+    are unchanged. Shared loss context has no rule and never appears."""
+    index = citation_index(view)
+    duration = index.get("window.duration_s")
+    cause = CAUSE_BY_ROLE[role]
+    checks = []
+    for reference in eligible_citations(view, role, policy):
+        op, key, unit = rule_for(reference, role)
+        value, threshold = index[reference], policy[key]
+        holds = supports_cause(reference, value, role, policy)
+        if holds != (value <= threshold if op == "<=" else value >= threshold):
+            raise AssertionError("rule_for disagrees with supports_cause")
+        entry = {"reference": reference, "observer": observer(reference, view), "available": True,
+                 "value": value, "holds": holds,
+                 "statement": (f"{value:g}{unit} {op} {threshold:g}{unit} is {'true' if holds else 'false'}: "
+                               f"this value {'favours' if holds else 'goes against'} {cause} "
+                               f"(stance {'supports' if holds else 'opposes'})")}
+        if role == "witness" and "watchdog_reports[" in reference:
+            age = index.get(reference.rsplit(".", 1)[0] + ".report_age_s")
+            if age is None or duration is None or age > duration:
+                entry["verifiable"] = False
+                entry["statement"] += "; this neighbor report is stale or of unknown age, so a citation of it cannot verify"
+        checks.append(entry)
+    unavailable = []
+    for item in view["observations"]:
+        if item["status"] in ("available", "partial"):
+            continue
+        reference = item["reference"]
+        if role == "witness" and reference.endswith((".packets_overheard_received", ".packets_overheard_forwarded")):
+            candidates = [reference.rsplit(".", 1)[0] + ".observed_shortfall_fraction"]
+        else:
+            candidates = [reference + suffix for suffix in SUMMARY_SUFFIXES]
+        for candidate in candidates:
+            if rule_for(candidate, role) and candidate not in index and candidate not in unavailable:
+                unavailable.append(candidate)
+                checks.append({"reference": candidate, "observer": item.get("provenance"), "available": False,
+                               "status": item["status"],
+                               "statement": f"unavailable ({item['status']}): not evidence for or against {cause}; it lowers coverage"})
+    return checks
+
+
+def eligible_citations(view, role, policy):
+    """References in this role's view that the verifier can direction-check: the only fields a citation may name."""
+    index = citation_index(view)
+    return sorted(reference for reference, value in index.items()
+                  if type(value) in (int, float) and math.isfinite(value) and supports_cause(reference, value, role, policy) is not None)
+
+
 # Plain-language statement of supports_cause for prompts; tests keep the two consistent.
 # Each entry: (reference description, comparison, policy key, unit).
 DIRECTION_RULES = {
@@ -118,12 +227,24 @@ DIRECTION_RULES = {
 }
 
 
+def rule_condition(role, rule, policy):
+    """One threshold statement shared by specialist citation rules and the single-agent prompt."""
+    reference, op, key, unit = rule
+    threshold = policy[key]
+    # Worked examples on both sides of the cut: numeric comparisons with negative dBm values were misread in the
+    # relay_train pilot (refinement B10).
+    margin = max(abs(threshold) * 0.25, 0.1)
+    favour, against = (threshold - margin, threshold + margin) if op == "<=" else (threshold + margin, threshold - margin)
+    return (f"{reference}: the value favours {CAUSE_BY_ROLE[role]} when it is {op} {threshold:g}{unit} "
+            f"(for example {favour:g}{unit} favours it and {against:g}{unit} goes against it)")
+
+
 def citation_rules(role, policy):
     """Describe, for one role, which citations can verify and in which direction."""
     cause = CAUSE_BY_ROLE[role]
     lines = [f"Citation rules for {role} (these are the verifier's exact rules):"]
-    for reference, op, key, unit in DIRECTION_RULES[role]:
-        lines.append(f"- {reference}: the value favours {cause} when it is {op} {policy[key]:g}{unit}; "
+    for rule in DIRECTION_RULES[role]:
+        lines.append(f"- {rule_condition(role, rule, policy)}; "
                      f"cite it with stance supports in that case and stance opposes otherwise.")
     lines.append("- Every other reference, including loss_summary.* and raw packet counts, has no causal direction "
                  "rule for your role and can never verify. Use such values in the rationale only, not as citations.")
@@ -132,6 +253,19 @@ def citation_rules(role, policy):
                      "or exceeds window.duration_s.")
     lines.append(f"Set the score from the verifiable evidence: if it mainly favours {cause}, score >= 0.5 with at least "
                  f"one supports citation; if it mainly goes against {cause}, score < 0.5 with at least one opposes citation.")
+    return "\n".join(lines)
+
+
+def domain_rules(policy):
+    """Domain thresholds for the single-agent baseline: same statements as the specialists, no verifier mechanics."""
+    lines = ["Domain thresholds used by this project (the same values the specialists receive):"]
+    for role, rules in DIRECTION_RULES.items():
+        for rule in rules:
+            lines.append(f"- {rule_condition(role, rule, policy)}.")
+    lines.append("- Shared loss context, such as loss_summary.observed_shortfall_fraction, and raw packet counts describe the loss "
+                 "but cannot by themselves establish any particular cause.")
+    lines.append(f"- Triage: a window whose loss_summary.observed_shortfall_fraction is at most {policy['negligible_loss_fraction']:g} "
+                 "has negligible observed loss and is treated as benign normal forwarding.")
     return "\n".join(lines)
 
 
@@ -213,9 +347,13 @@ def verify_report(case, role, raw_report, policy):
 
 
 def witness_gate(case, policy):
-    """A documented observable proxy; packet matching and clean channels remain unknown."""
+    """A documented observable proxy; packet matching and clean channels remain unknown.
+
+    A fresh, visible monitor confirms dropping at gate_witness_shortfall or above and contradicts it only below
+    gate_contradiction_shortfall; between the two it is neutral. Both are gate-only settings: witness_shortfall
+    remains the prompt and citation rule, and the gate runs after every model call."""
     view = EVIDENCE_TOOLS["witness"](case)
-    include_local = policy.get("allow_local_monitor", False)
+    include_local = policy["allow_local_monitor"]
     result = {"passed": False, "mode": "window_count_proxy", "qualifying_monitors": [],
               "monitor_policy": "local_and_neighbors" if include_local else "neighbors_only",
               "limitations": ["packet_matching_unavailable", "monitor_channel_conditions_unavailable",
@@ -261,11 +399,11 @@ def witness_gate(case, policy):
         monitor, prefix = candidate["monitor"], candidate["reference"]
         shortfall, rssi, age = candidate["shortfall"], candidate["rssi"], candidate["age"]
         if shortfall is not None and rssi is not None and age is not None and (
-            rssi >= policy["weak_rssi_dbm"] and age <= duration and shortfall < policy["witness_shortfall"]
+            rssi >= policy["monitor_min_rssi_dbm"] and age <= duration and shortfall < policy["gate_contradiction_shortfall"]
         ):
             contradictory.append(prefix)
         if shortfall is not None and rssi is not None and age is not None and (
-            shortfall >= policy["witness_shortfall"] and rssi >= policy["weak_rssi_dbm"] and age <= duration
+            shortfall >= policy["gate_witness_shortfall"] and rssi >= policy["monitor_min_rssi_dbm"] and age <= duration
         ):
             selected[monitor] = candidate
     for monitor in duplicates:
@@ -281,7 +419,50 @@ def witness_gate(case, policy):
         or math.isclose(spread, policy["witness_fraction_spread"], abs_tol=1e-12, rel_tol=0)
     )
     result["passed"] = not contradictory and len(fractions) >= 2 and consistent
+    if policy.get("gate_single_monitor_shortfall") is not None and not result["passed"]:
+        result["single_monitor_path"] = single_monitor_path(case, candidates, duplicates, duration, policy)
+        result["passed"] = result["single_monitor_path"]["passed"]
     return result
+
+
+def single_monitor_path(case, candidates, duplicates, duration, policy):
+    """Optional gate path (refinement B20 candidate): one heavy independent observation and no benign claim.
+
+    Passes when a fresh, visible, uniquely identified monitor observes shortfall >= gate_single_monitor_shortfall
+    and the relay's own queue-drop claim and advertised heading change are both available and at or below their
+    limits. A relay that claims congestion drops or reports movement keeps the two-monitor standard; a missing
+    claim disables the path. The claims are unauthenticated: the path does not model a relay that lies about them."""
+    strong = [c for c in candidates
+              if c["monitor"] not in duplicates and None not in (c["shortfall"], c["rssi"], c["age"])
+              and c["rssi"] >= policy["monitor_min_rssi_dbm"] and c["age"] <= duration
+              and c["shortfall"] >= policy["gate_single_monitor_shortfall"]]
+    queue_drop = citation_index(EVIDENCE_TOOLS["congestion"](case)).get(QUEUE_DROP_CLAIM)
+    heading = citation_index(EVIDENCE_TOOLS["mobility"](case)).get(HEADING_ADVERTISED)
+    passed = (bool(strong) and queue_drop is not None and heading is not None
+              and queue_drop <= policy["gate_single_monitor_max_queue_drop_claim"]
+              and heading <= policy["gate_single_monitor_max_heading_change"])
+    return {"passed": passed, "strong_monitors": [c["monitor"] for c in strong],
+            "queue_drop_claim": queue_drop, "heading_change_advertised": heading,
+            "limitations": ["single_independent_observation", "relay_claims_unauthenticated"]}
+
+
+def triage(case, policy):
+    """Proposal 5.7 triage: close a window with negligible observed loss as normal forwarding without agent calls.
+
+    Uses only the shared loss summary (local watchdog window counts). An unavailable or undefined shortfall never
+    triages; the case then receives the full collaborative run."""
+    loss = shared_loss_summary(case)["observed_shortfall_fraction"] if case.status != "invalid_input" else {"status": "invalid_input", "value": None}
+    closed = loss["status"] == "available" and loss["value"] <= policy["negligible_loss_fraction"]
+    return {"closed": closed, "observed_shortfall_fraction": loss["value"], "shortfall_status": loss["status"],
+            "negligible_loss_fraction": policy["negligible_loss_fraction"],
+            "rule": "observed_shortfall_fraction <= negligible_loss_fraction closes the window as benign normal forwarding"}
+
+
+def triage_decision(result):
+    return {"diagnosis": "benign", "execution_status": "completed", "triaged": True,
+            "justification": "Negligible observed loss: closed as normal forwarding at triage without agent calls",
+            "triage": result, "cause_support": None, "agent_weights": None, "K": None, "benign_causes_assessed": None,
+            "witness_gate": None, "dominant_benign_causes": ["normal_forwarding"], "debate_requested": False}
 
 
 def arbitrate(verified, gate, policy):

@@ -1,0 +1,40 @@
+{
+ "task": "T35",
+ "date": "2026-11-19",
+ "declared": "before the threshold is computed and before any agent output is combined with B2 for this experiment; committed before the single run",
+ "question": "Does this B2-margin deferral rule, combined with the saved agent decisions of run T10-20261118T203256089133Z, improve on B2 alone on the 300 relay_train check-half windows? A negative result rejects this candidate only; it does not show that other hybrids or redesigned agents lack useful information.",
+ "provenance_and_limits": [
+  "relay_train only. The 300 check-half windows (artifacts/dev/rule_candidates/baseline_check300/cases.json, 50 per detailed label, 58 relays) are development data already used in T30 and T32, and their agent outputs have been seen in aggregate; this is not an independent evaluation.",
+  "Validation-informed (Amendment 1): the design was motivated by the T29 relay_validation complementarity analysis (collaborative right where B2 wrong on 30/1,322, 28 of them uncertain windows where the collaborative system abstained).",
+  "Power: B2 (C0) makes about 20 errors on these 300 windows, so the deferred set will be small and paired intervals will probably include zero even if the agents help."
+ ],
+ "threshold": {
+  "source": "B2 only. Out-of-fold class probabilities on the 3,061 relay_train fit-half windows (invalid_input windows excluded), relay-grouped GroupKFold(5) on monitored-node relay IDs (same folds as scripts/ft_design_audit.py), B2 = make_model(configs/rf_regularization.json base_parameters). No agent output is read.",
+  "margin": "top class probability minus second class probability",
+  "deferral_set": "D(m) = windows with margin <= m",
+  "rule": "m* = the largest observed margin value m such that |D(m)| >= 30 and B2's out-of-fold accuracy within D(m) is <= 0.50",
+  "fallback": "if no m qualifies, nothing is deferred; arms 2-4 equal arm 1 and the candidate is rejected",
+  "known_mismatch": "the out-of-fold models are fitted on four fifths of the fit half, while C0 (applied to the check windows) is fitted on the whole fit half, so margins may be calibrated slightly differently; reported, not corrected"
+ },
+ "arms_on_check300": {
+  "arm1_B2": "C0: B2 fitted on the whole fit half, argmax (as T30 C0)",
+  "arm2_B2_abstain": "arm 1, except windows with C0 margin <= m* become insufficient_evidence",
+  "arm3_B2_collaborative": "arm 1, except deferred windows take the collaborative diagnosis recorded in artifacts/local/runs/rule_baseline_check300/predictions.jsonl (run T10-20261118T203256089133Z, method collaborative, repetition 0), insufficient_evidence included",
+  "arm4_B2_single_agent": "as arm 3 with the single_agent diagnosis from the same run (matched B3: same Qwen3.5 9B model)"
+ },
+ "metrics": [
+  "macro-F1 (sample and prior-reweighted with relay_train detailed-label frequencies, as T30), benign false accusations /150, malicious detected /100, uncertain accused /50, insufficient outputs, outcomes by detailed label",
+  "paired changes vs arm 1: B2 errors repaired, B2-correct answers spoiled, net; and the same for arm 3 vs arm 2",
+  "deferral rate on the fit half (out of fold) and on the check windows; B2 accuracy within the deferred check windows",
+  "added LLM cost: agent calls, prompt and completion tokens and runtime of the deferred windows only (from the saved run)",
+  "paired relay-clustered bootstrap (2,000 resamples of relays, seed 630), 95% intervals for arm3-arm1 (primary), arm2-arm1, arm3-arm2, arm4-arm1, arm4-arm2"
+ ],
+ "decisions_declared": {
+  "primary_comparison": "arm 3 vs arm 1 (B2 alone)",
+  "eligible_for_one_validation_pass": "all of: arm3 macro-F1 >= arm1 + 0.01 (sample and prior-reweighted); arm3 macro-F1 > arm2 macro-F1 (the agents add something beyond abstaining); arm3 benign false accusations <= 7/150 (FAR <= 5%); arm3 uncertain accused <= arm1 uncertain accused. Eligibility is a recommendation to the operator, not an automatic validation run; a validation pass would need its own declaration in configs/experiment_plan_relay.json.",
+  "interval": "reported for every comparison; not required for eligibility because of the declared low power; an eligible result whose interval includes zero is reported as positive but uncertain",
+  "arm2_only": "if arm 2 beats arm 1 but arm 3 does not beat arm 2, the gain is a B2 abstention effect, reported as such, not as agent value",
+  "otherwise": "reject this candidate; no threshold, rule or run change is made to rescue it on these 300 windows"
+ },
+ "run_once": "scripts/deferral_eval.py -> artifacts/dev/deferral/report.json; one execution after this declaration and the script are committed"
+}

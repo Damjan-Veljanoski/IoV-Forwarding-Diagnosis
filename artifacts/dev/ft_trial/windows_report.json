@@ -1,0 +1,53 @@
+{
+ "model_dir": "Qwen3.5-9B",
+ "torch": "2.11.0+cu128",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "note": "Windows native; reference PyTorch kernels (no flash-linear-attention, no causal_conv1d). single_agent_longest (8,892 tokens) was stopped after >10 min without completing 4 steps at 24 GB used: not feasible here.",
+ "token_lengths": {
+  "specialist": {
+   "n": 60,
+   "median": 3332,
+   "max": 4646,
+   "completion_median": 333
+  },
+  "single_agent": {
+   "n": 60,
+   "median": 7876,
+   "max": 8892,
+   "completion_median": 1
+  }
+ },
+ "load": {
+  "class": "Qwen3_5ForCausalLM",
+  "seconds": 19.5,
+  "memory_gib": 7.12
+ },
+ "lora": {
+  "rank": 16,
+  "trainable_parameters": 29097984
+ },
+ "train": {
+  "specialist_typical": {
+   "tokens": 3332,
+   "seconds_per_step": [
+    16.0,
+    10.73,
+    24.39,
+    32.23
+   ],
+   "steady_seconds_per_step": 24.39,
+   "tokens_per_second": 136.6,
+   "peak_memory_gib": 22.18,
+   "last_loss": 0.066
+  }
+ },
+ "inference": {
+  "prompt_tokens": 3019,
+  "prefill_seconds": 2.91,
+  "new_tokens": 314,
+  "generate_seconds": 28.96,
+  "decode_tokens_per_second": 12.1,
+  "output_parses_as_json_without_schema_constraint": true,
+  "output_head": "{\n  \"agent\": \"witness\",\n  \"cause\": \"malicious\",\n  \"score\": 0.5,\n  \"confidence\": 0.6,\n  \"coverage\": 1.0,\n  \"evidence_cited\": [\n    {\n      \"field\": \"raw_sources.watchdog_direct_observation.observed_shortfall_fraction\",\n      \"value\": 0.6255924170616114,\n      \"supports\": \"malicious\",\n      \"stance\": "
+ }
+}

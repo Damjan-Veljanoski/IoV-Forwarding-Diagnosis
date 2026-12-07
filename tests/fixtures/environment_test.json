@@ -1,0 +1,11 @@
+{
+  "status": "ready",
+  "synthetic_test_fixture": true,
+  "ollama": {
+    "status": "inference_verified",
+    "selected_model": {
+      "name": "qwen3.5:9b",
+      "digest": "synthetic-test-digest"
+    }
+  }
+}

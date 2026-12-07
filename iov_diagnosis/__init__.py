@@ -1,1 +1,1 @@
-"""Evidence-based forwarding diagnosis for the supplied IoV dataset."""
+"""Evidence-based forwarding diagnosis on the relay-split-v1 IoV monitoring partitions."""

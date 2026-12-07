@@ -1,0 +1,145 @@
+{
+  "recorded_at_utc": "2026-11-17T08:46:13.919951+00:00",
+  "python": "3.11.9",
+  "executable": "C:\\Users\\USER\\Desktop\\IoV-Fresh\\.venv\\Scripts\\python.exe",
+  "os": "Windows-10-10.0.22631-SP0",
+  "cpu_architecture": "AMD64",
+  "git_revision": {
+    "status": "ok",
+    "output": "cbeb707c1e91aec6dacbebd4bc5982d8e838e55e"
+  },
+  "gpu": {
+    "status": "ok",
+    "output": "NVIDIA GeForce RTX 3090, 24576 MiB, 621.14"
+  },
+  "ollama_cli_available": true,
+  "packages": {
+    "pydantic": {
+      "version": "2.14.3",
+      "status": "ok"
+    },
+    "langgraph": {
+      "version": "1.2.21",
+      "status": "ok"
+    },
+    "pandas": {
+      "version": "3.1.1",
+      "status": "ok"
+    },
+    "scikit-learn": {
+      "version": "1.9.1",
+      "status": "ok"
+    },
+    "scipy": {
+      "version": "1.17.1",
+      "status": "ok"
+    },
+    "statsmodels": {
+      "version": "0.15.0",
+      "status": "ok"
+    },
+    "matplotlib": {
+      "version": "3.11.2",
+      "status": "ok"
+    }
+  },
+  "ollama": {
+    "status": "inference_verified",
+    "server": {
+      "version": "0.40.16"
+    },
+    "selected_model": {
+      "name": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "modified_at": "2026-11-16T00:22:14.719085+04:00",
+      "size": 6550825550,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "details": {
+        "parent_model": "model.gguf",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 4096,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ]
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "details": {
+      "parent_model": "model.gguf",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "9.0B",
+      "quantization_level": "Q4_K_M",
+      "runner": "llamacpp"
+    },
+    "elapsed_s": 3.245,
+    "smoke": {
+      "content": "{\"status\":\"ok\"}",
+      "done": true,
+      "done_reason": "stop",
+      "prompt_tokens": 21,
+      "generated_tokens": 6
+    },
+    "running_models": {
+      "models": [
+        {
+          "name": "qwen3.5:9b",
+          "model": "qwen3.5:9b",
+          "size": 6825590128,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "9.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-17T12:51:19.2995184+04:00",
+          "size_vram": 6825590128,
+          "context_length": 8192,
+          "runner": "llamacpp"
+        }
+      ]
+    }
+  },
+  "development_ready": true,
+  "config": {
+    "version": 1,
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3.5:9b",
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1024
+    },
+    "timeout_s": 120,
+    "max_request_bytes": 131072,
+    "max_response_bytes": 262144,
+    "max_calls": 1
+  },
+  "status": "ready"
+}

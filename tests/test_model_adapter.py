@@ -1,4 +1,5 @@
 """T05 contract and transport tests; no real LLM or GPU is used."""
+import _test_env  # noqa: F401  (must precede iov_diagnosis imports)
 
 from copy import deepcopy
 import io
@@ -32,7 +33,7 @@ class AdapterTests(unittest.TestCase):
     def setUp(self):
         self.config = json.loads((ROOT / "configs/diagnosis.json").read_text())
         self.policy = load_policy()
-        self.case = parse_case(record(payload()), "medium_train", 1, CONTRACT)
+        self.case = parse_case(record(payload()), "relay_train", 1, CONTRACT)
 
     def report(self, role="congestion", coverage=1.):
         return {"agent": role, "cause": CAUSE_BY_ROLE[role], "score": 0., "confidence": 0.,
@@ -101,14 +102,14 @@ class AdapterTests(unittest.TestCase):
             config = {**self.config, key: limit}
             result = run_case(self.case, "congestion", config, self.policy, lambda c,p:response(self.report()), "mock")
             self.assertEqual((result["execution_status"], result["agent_calls"]), (status, calls))
-        bad = EvidenceCase("bad", "medium_train", 1, "invalid_input")
+        bad = EvidenceCase("bad", "relay_train", 1, "invalid_input")
         result = run_case(bad, "congestion", self.config, self.policy, lambda c,p: self.fail("Model must not be called"), "mock")
         self.assertEqual(result["execution_status"], "invalid_input")
         self.assertEqual(result["agent_calls"], 0)
 
     def test_no_causal_data_requires_neutral_abstention(self):
         telemetry = payload(); telemetry["raw_sources"] = {}
-        case = parse_case(record(telemetry), "medium_train", 1, CONTRACT)
+        case = parse_case(record(telemetry), "relay_train", 1, CONTRACT)
         for report, status in ((self.report(coverage=0), "completed"), ({**self.report(coverage=0), "abstain": False}, "invalid_report")):
             result = run_case(case, "congestion", self.config, self.policy, lambda c,p:response(report), "mock")
             self.assertEqual(result["execution_status"], status)
@@ -129,7 +130,7 @@ class AdapterTests(unittest.TestCase):
     def test_http_payload_and_connection_failure_classification(self):
         request = build_request(EVIDENCE_TOOLS["congestion"](self.case), "congestion", self.config)
         self.assertIn("Citation rules for congestion", request["messages"][0]["content"])
-        self.assertIn(">= 80%", request["messages"][0]["content"])
+        self.assertIn(">= 70%", request["messages"][0]["content"])
         self.assertNotIn("$RULES", request["messages"][0]["content"])
         with patch("iov_diagnosis.ollama.urlopen", return_value=io.BytesIO(json.dumps(response(self.report())).encode())) as opened:
             self.assertTrue(http_chat(self.config, request)["done"])
@@ -173,7 +174,7 @@ class AdapterTests(unittest.TestCase):
             folder = Path(temporary)
             archive = folder / "data.zip"
             with zipfile.ZipFile(archive, "w") as z:
-                z.writestr("Monitoring-Dataset/medium_train_sft.jsonl", json.dumps(record(payload())) + "\n")
+                z.writestr("Monitoring-Dataset/relay_train_sft.jsonl", json.dumps(record(payload())) + "\n")
             fixture = folder / "response.json"
             fixture.write_text(json.dumps(response(self.report())))
             command = [sys.executable, "-m", "iov_diagnosis.diagnose", "--archive", str(archive), "--case-id", "CASE_SECRET",

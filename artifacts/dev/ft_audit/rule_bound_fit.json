@@ -1,0 +1,89 @@
+{
+ "windows": 3061,
+ "b2_oof_macro_f1": 0.8976,
+ "variants": {
+  "A0": {
+   "reachable_correct": {
+    "benign": "1461/1538",
+    "malicious": "808/1010",
+    "insufficient_evidence": "464/513"
+   },
+   "unreachable_by_label": {
+    "honest_link_degradation": 74,
+    "malicious_selective_forwarding": 198,
+    "uncertain_needs_more_evidence": 49,
+    "honest_normal": 3,
+    "malicious_blackhole": 4
+   },
+   "proven_macro_f1_max": 0.9377,
+   "constructed_assignment_macro_f1": 0.8621,
+   "constructed_per_class_f1": [
+    0.9587,
+    0.8889,
+    0.7389
+   ]
+  },
+  "A1": {
+   "reachable_correct": {
+    "benign": "1461/1538",
+    "malicious": "929/1010",
+    "insufficient_evidence": "464/513"
+   },
+   "unreachable_by_label": {
+    "honest_link_degradation": 74,
+    "malicious_selective_forwarding": 81,
+    "uncertain_needs_more_evidence": 49,
+    "honest_normal": 3
+   },
+   "proven_macro_f1_max": 0.9608,
+   "constructed_assignment_macro_f1": 0.9115,
+   "constructed_per_class_f1": [
+    0.9587,
+    0.9582,
+    0.8176
+   ]
+  },
+  "A2": {
+   "reachable_correct": {
+    "benign": "1461/1538",
+    "malicious": "808/1010",
+    "insufficient_evidence": "464/513"
+   },
+   "unreachable_by_label": {
+    "honest_link_degradation": 74,
+    "malicious_selective_forwarding": 198,
+    "uncertain_needs_more_evidence": 49,
+    "honest_normal": 3,
+    "malicious_blackhole": 4
+   },
+   "proven_macro_f1_max": 0.9377,
+   "constructed_assignment_macro_f1": 0.8621,
+   "constructed_per_class_f1": [
+    0.9587,
+    0.8889,
+    0.7389
+   ]
+  },
+  "A3": {
+   "reachable_correct": {
+    "benign": "1461/1538",
+    "malicious": "929/1010",
+    "insufficient_evidence": "464/513"
+   },
+   "unreachable_by_label": {
+    "honest_link_degradation": 74,
+    "malicious_selective_forwarding": 81,
+    "uncertain_needs_more_evidence": 49,
+    "honest_normal": 3
+   },
+   "proven_macro_f1_max": 0.9608,
+   "constructed_assignment_macro_f1": 0.9115,
+   "constructed_per_class_f1": [
+    0.9587,
+    0.9582,
+    0.8176
+   ]
+  }
+ },
+ "constructed_note": "T36 pre-check: every reachable window correct, unreachable windows output insufficient_evidence, triaged windows benign. An achievable assignment, unlike proven_macro_f1_max, which assumes perfect precision in every class at once."
+}

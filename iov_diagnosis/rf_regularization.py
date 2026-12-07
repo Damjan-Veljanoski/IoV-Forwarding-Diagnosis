@@ -1,11 +1,12 @@
-"""Bounded T26 RF regularization search on the fixed train/validation partitions."""
+"""Random forest baseline search over a declared configuration on the train/validation partitions."""
 
 import argparse
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import platform
+import subprocess
 import sys
 import time
 import zipfile
@@ -16,11 +17,10 @@ import sklearn
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import ParameterSampler
 
-from .artifacts import write_json, write_jsonl, write_text
-from .data import ROOT, SPLITS, iter_cases
+from .artifacts import sha, write_json, write_jsonl, write_text
+from .data import DEFAULT_ARCHIVE, ROOT, SPLITS, TRAIN_SPLIT, VALIDATION_SPLIT, check_study_archive, iter_cases
 from .feature_study import make_model, probabilities, metrics_for, labels_from_probabilities
 from .random_forest import FEATURES, METHOD, load_model, predict_forest
-from .rf_baseline import sha
 from .scoring import LABELS, load_truth, score_predictions
 from .random_forest import extract_features
 
@@ -59,47 +59,62 @@ def select_best(rows, cap):
     return max(feasible, key=selection_key)
 
 
-def run_search(archive, config_path, output):
+def git_state():
+    try:
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        dirty = bool(subprocess.check_output(["git", "status", "--porcelain", "--", "iov_diagnosis", "configs"], cwd=ROOT, text=True).strip())
+        return revision + ("+uncommitted" if dirty else "")
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def run_search(archive, config_path, output, training_split=None, validation_split=None, task="T11", operator=None):
+    training_split = TRAIN_SPLIT if training_split is None else training_split
+    validation_split = VALIDATION_SPLIT if validation_split is None else validation_split
+    if (training_split, validation_split) != (TRAIN_SPLIT, VALIDATION_SPLIT):
+        raise ValueError(f"Only the development partitions {TRAIN_SPLIT}/{VALIDATION_SPLIT} may be used")
+    check_study_archive(archive)
     config = json.loads(config_path.read_text(encoding="utf-8"))
     candidates = candidates_for(config)
     if output.exists() and any(output.iterdir()):
         raise ValueError("Use a fresh output directory; previous runs are preserved")
     output.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
-    run_id = "T26-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    manifest = {"run_id": run_id, "task": "T26", "experiment": "E1/B2 regularization development",
-                "date_dubai": "2026-11-15", "operator": "Codex assisting Damjan", "status": "active",
+    now = datetime.now(timezone.utc)
+    run_id = f"{task}-" + now.strftime("%Y%m%dT%H%M%S%fZ")
+    manifest = {"run_id": run_id, "task": task, "experiment": "E1/B2 regularization development",
+                "date_dubai": (now + timedelta(hours=4)).date().isoformat(), "operator": operator, "status": "active",
                 "purpose": "exploratory train/validation selection; not final test measurement",
-                "training_split": "medium_train", "selection_split": "medium_validation",
+                "training_split": training_split, "selection_split": validation_split,
                 "seed": config["seed"], "repetition": 1, "test_cases_loaded": 0,
                 "command": [sys.executable, "-m", "iov_diagnosis.rf_regularization", *sys.argv[1:]],
                 "python": platform.python_version(), "sklearn": sklearn.__version__,
-                "hardware": "laptop Intel Core i7-1165G7 CPU; one forest worker",
+                "hardware": platform.platform() + "; CPU; one forest worker",
                 "config_sha256": sha(config_path), "archive_sha256": sha(archive),
                 "contract_sha256": sha(ROOT / "configs/evidence_contract.json"),
                 "label_mapping_sha256": sha(ROOT / "configs/label_mapping.json"),
                 "source_sha256": {name: sha(ROOT / "iov_diagnosis" / name) for name in
-                                  ("rf_regularization.py", "random_forest.py", "rf_baseline.py", "feature_study.py", "data.py", "evidence.py", "scoring.py")},
-                "expected_candidates": len(candidates), "working_tree": "uncommitted T26 implementation"}
+                                  ("rf_regularization.py", "random_forest.py", "artifacts.py", "feature_study.py", "data.py", "evidence.py", "scoring.py")},
+                "expected_candidates": len(candidates), "git_revision": git_state()}
     write_json(output / "run_manifest.json", manifest)
     write_json(output / "search_config.json", config)
     write_json(output / "candidate_plan.json", candidates)
     rows, best_model, best_row = [], None, None
     try:
-        train = list(iter_cases(archive, "medium_train"))
-        val = list(iter_cases(archive, "medium_validation"))
-        train_truth = load_truth(archive, "medium_train")
-        val_truth = load_truth(archive, "medium_validation")
+        train = list(iter_cases(archive, training_split))
+        val = list(iter_cases(archive, validation_split))
+        train_truth = load_truth(archive, training_split)
+        val_truth = load_truth(archive, validation_split)
         train_y = {r["case_id"]: r["diagnosis"] for r in train_truth}
         val_y = {r["case_id"]: r["diagnosis"] for r in val_truth}
-        for cases, truth, split in ((train, train_y, "medium_train"), (val, val_y, "medium_validation")):
+        for cases, truth, split in ((train, train_y, training_split), (val, val_y, validation_split)):
             if len(cases) != SPLITS[split] or len({c.case_id for c in cases}) != len(cases) or {c.case_id for c in cases} != set(truth):
                 raise ValueError("Partition count or identity mismatch")
         x = np.vstack([extract_features(c) for c in train])
         xv = np.vstack([extract_features(c) for c in val])
         y = np.asarray([train_y[c.case_id] for c in train])
         yv = np.asarray([val_y[c.case_id] for c in val])
-        write_json(output / "case_lists.json", {"medium_train": [c.case_id for c in train], "medium_validation": [c.case_id for c in val]})
+        write_json(output / "case_lists.json", {training_split: [c.case_id for c in train], validation_split: [c.case_id for c in val]})
         for candidate in candidates:
             row = dict(candidate)
             fit_start = time.perf_counter()
@@ -131,9 +146,9 @@ def run_search(archive, config_path, output):
         joblib.dump(best_model, output / "model.joblib", compress=3)
         model_config = {"version": 1, "method": METHOD, "features": FEATURES, "seed": config["seed"],
                         "parameters": selected["parameters"], "selected_candidate": selected["index"],
-                        "training_split": "medium_train", "selection_split": "medium_validation",
+                        "training_split": training_split, "selection_split": validation_split,
                         "max_false_accusation_rate": config["max_far"], "objective": config["selection"],
-                        "status": "T26 development selected; freeze pending T13", "sklearn_version": sklearn.__version__,
+                        "status": f"{task} development selected; freeze pending", "sklearn_version": sklearn.__version__,
                         "contract_sha256": manifest["contract_sha256"], "model_sha256": sha(output / "model.joblib"),
                         "imputation": {"strategy": "training_median", "add_indicator": True, "keep_empty_features": True},
                         "imputer_statistics": best_model["imputer"].statistics_.tolist(),
@@ -172,8 +187,8 @@ def run_search(archive, config_path, output):
 
 
 def render_report(summary, rows):
-    lines = ["# Full-feature RF regularization search", "", f"Run: {summary['run_id']}. Selection uses medium validation; no test cases accessed.", "",
-             "All 37 numeric features and training-fitted missing indicators retained. The search includes the reference, one-parameter controls and seeded combinations. Models fit only medium train. Selection maximizes three-class macro-F1 under 5% FAR, then lower FAR, smaller accuracy gap, fewer trees and earlier candidate. Gap is training minus validation accuracy.", "",
+    lines = ["# Random forest baseline search", "", f"Run: {summary['run_id']}. Selection uses the declared validation partition; no test cases scored.", "",
+             "All 43 numeric features (37 contract + 6 derived shortfall, B18) and training-fitted missing indicators retained. Models fit only the declared training partition. Selection maximizes three-class macro-F1 under 5% FAR, then lower FAR, smaller accuracy gap, fewer trees and earlier candidate. Gap is training minus validation accuracy.", "",
              f"Selected candidate: {summary['selected']['index']}. Parameters: `{json.dumps(summary['selected']['parameters'], sort_keys=True)}`.", "",
              summary["selection_caveat"], "",
              "| Index | Origin | Train accuracy | Val accuracy | Accuracy gap pp | Val macro-F1 | FAR | Recall | Parameters |",
@@ -186,12 +201,16 @@ def render_report(summary, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ROOT / "Monitoring-Dataset 2.zip")
+    parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument("--config", type=Path, default=ROOT / "configs/rf_regularization.json")
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--training-split", choices=[TRAIN_SPLIT], default=TRAIN_SPLIT)
+    parser.add_argument("--validation-split", choices=[VALIDATION_SPLIT], default=VALIDATION_SPLIT)
+    parser.add_argument("--task", default="T11", help="Task ID recorded in the run ID and manifest")
+    parser.add_argument("--operator", help="Who ran the search (recorded in the manifest)")
     args = parser.parse_args()
     try:
-        run_search(args.archive, args.config, args.output_dir)
+        run_search(args.archive, args.config, args.output_dir, args.training_split, args.validation_split, args.task, args.operator)
         return 0
     except (OSError, ValueError, KeyError, zipfile.BadZipFile) as error:
         print(f"RF regularization failed: {error}", file=sys.stderr)

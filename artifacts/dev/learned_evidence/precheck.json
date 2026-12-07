@@ -1,0 +1,45 @@
+{
+ "windows": 3061,
+ "note": "fit half, out-of-fold learned scores; N's threshold is selected on the same scores (optimistic)",
+ "N_learned_rule": {
+  "t_mal": 0.4,
+  "macro_f1": 0.8805,
+  "benign_false_accusations": "66/1538",
+  "malicious_detected": "925/1010",
+  "uncertain_accused": "51/513",
+  "insufficient_outputs": 382
+ },
+ "B2_oof": {
+  "macro_f1": 0.8976,
+  "benign_false_accusations": "67/1538",
+  "malicious_detected": "921/1010",
+  "uncertain_accused": "52/513",
+  "insufficient_outputs": 430
+ },
+ "S_score_following|mobility_follows_rules": {
+  "macro_f1": 0.6954,
+  "benign_false_accusations": "42/1538",
+  "malicious_detected": "765/1010",
+  "uncertain_accused": "21/513",
+  "insufficient_outputs": 297
+ },
+ "exact_max_drafted_rules|mobility_follows_rules": 0.8945,
+ "unreachable|mobility_follows_rules": {
+  "honest_link_degradation: no own-cause score >= 0.5": 99,
+  "malicious_selective_forwarding: p_malicious < 0.5": 130,
+  "honest_normal: no own-cause score >= 0.5": 3
+ },
+ "S_score_following|mobility_never_supports": {
+  "macro_f1": 0.8459,
+  "benign_false_accusations": "51/1538",
+  "malicious_detected": "880/1010",
+  "uncertain_accused": "38/513",
+  "insufficient_outputs": 590
+ },
+ "exact_max_drafted_rules|mobility_never_supports": 0.8763,
+ "unreachable|mobility_never_supports": {
+  "honest_link_degradation: no own-cause score >= 0.5": 140,
+  "malicious_selective_forwarding: p_malicious < 0.5": 130,
+  "honest_normal: no own-cause score >= 0.5": 3
+ }
+}

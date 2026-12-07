@@ -1,0 +1,373 @@
+{
+ "run_dir": "artifacts\\local\\runs\\pilot_v1",
+ "run_id": "T10-20261117T084005635387Z",
+ "status": "running",
+ "purpose": "relay_train development pilot; not a validation or test result",
+ "methods": {
+  "collaborative": {
+   "cases": 9,
+   "macro_f1": 0.35000000000000003,
+   "false_accusations": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0
+   },
+   "coverage": {
+    "numerator": 3,
+    "denominator": 9,
+    "value": 0.3333333333333333
+   },
+   "insufficient": {
+    "numerator": 6,
+    "denominator": 9,
+    "value": 0.6666666666666666
+   },
+   "failures": {},
+   "confusion": {
+    "rows": [
+     "benign",
+     "malicious",
+     "insufficient_evidence"
+    ],
+    "columns": [
+     "benign",
+     "malicious",
+     "insufficient_evidence",
+     "failure"
+    ],
+    "counts": [
+     [
+      2,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      4,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      0
+     ]
+    ]
+   },
+   "outcome_by_detailed_label": {
+    "honest_congestion_full_queue": {
+     "benign": 2,
+     "insufficient_evidence": 1
+    },
+    "malicious_blackhole": {
+     "insufficient_evidence": 2
+    },
+    "malicious_selective_forwarding": {
+     "insufficient_evidence": 2
+    },
+    "uncertain_needs_more_evidence": {
+     "insufficient_evidence": 1,
+     "malicious": 1
+    }
+   },
+   "runtime_s": {
+    "mean": 45.555444444445634,
+    "max": 70.57799999999406,
+    "total": 409.9990000000107
+   },
+   "agent_calls": {
+    "mean": 5.555555555555555,
+    "max": 9
+   },
+   "prompt_tokens_mean": 15562.555555555555,
+   "completion_tokens_mean": 1943.2222222222222,
+   "triaged": 0,
+   "corrections": 10,
+   "debate_rounds": 1,
+   "decision_reasons": {
+    "Unresolved cause or accusation gate": 4,
+    "A verified benign explanation reaches its support threshold": 2,
+    "Insufficient verified evidence support": 2,
+    "All accusation conditions passed under the window-count proxy": 1
+   },
+   "attempts_by_role_phase": {
+    "congestion:debate": {
+     "completed": 1
+    },
+    "congestion:final": {
+     "assessed": 7,
+     "score<0.5": 6,
+     "score>=0.5": 3,
+     "not_assessed": 2
+    },
+    "congestion:first": {
+     "completed": 9
+    },
+    "link:correction": {
+     "completed": 9
+    },
+    "link:debate": {
+     "completed": 1
+    },
+    "link:final": {
+     "assessed": 8,
+     "score<0.5": 9,
+     "not_assessed": 1
+    },
+    "link:first": {
+     "completed": 9
+    },
+    "mobility:debate": {
+     "completed": 1
+    },
+    "mobility:final": {
+     "assessed": 6,
+     "score<0.5": 9,
+     "not_assessed": 3
+    },
+    "mobility:first": {
+     "completed": 9
+    },
+    "witness:correction": {
+     "completed": 1
+    },
+    "witness:debate": {
+     "completed": 1
+    },
+    "witness:final": {
+     "assessed": 9,
+     "score>=0.5": 7,
+     "score<0.5": 2
+    },
+    "witness:first": {
+     "completed": 9
+    }
+   },
+   "mean_verification": {
+    "link": 0.8888888888888888,
+    "congestion": 0.7777777777777778,
+    "mobility": 0.6666666666666666,
+    "witness": 0.9444444444444444
+   }
+  },
+  "single_agent": {
+   "cases": 10,
+   "macro_f1": 0.15384615384615385,
+   "false_accusations": {
+    "numerator": 4,
+    "denominator": 4,
+    "value": 1.0
+   },
+   "coverage": {
+    "numerator": 9,
+    "denominator": 10,
+    "value": 0.9
+   },
+   "insufficient": {
+    "numerator": 1,
+    "denominator": 10,
+    "value": 0.1
+   },
+   "failures": {},
+   "confusion": {
+    "rows": [
+     "benign",
+     "malicious",
+     "insufficient_evidence"
+    ],
+    "columns": [
+     "benign",
+     "malicious",
+     "insufficient_evidence",
+     "failure"
+    ],
+    "counts": [
+     [
+      0,
+      4,
+      0,
+      0
+     ],
+     [
+      0,
+      3,
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0
+     ]
+    ]
+   },
+   "outcome_by_detailed_label": {
+    "honest_congestion_full_queue": {
+     "malicious": 4
+    },
+    "malicious_blackhole": {
+     "malicious": 2
+    },
+    "malicious_selective_forwarding": {
+     "malicious": 1,
+     "insufficient_evidence": 1
+    },
+    "uncertain_needs_more_evidence": {
+     "malicious": 2
+    }
+   },
+   "runtime_s": {
+    "mean": 9.59210000000021,
+    "max": 13.26600000000326,
+    "total": 95.9210000000021
+   },
+   "agent_calls": {
+    "mean": 1,
+    "max": 1
+   },
+   "prompt_tokens_mean": 6282.9,
+   "completion_tokens_mean": 360.3
+  },
+  "verifier_off": {
+   "cases": 9,
+   "macro_f1": 0.1818181818181818,
+   "false_accusations": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0
+   },
+   "coverage": {
+    "numerator": 8,
+    "denominator": 9,
+    "value": 0.8888888888888888
+   },
+   "insufficient": {
+    "numerator": 1,
+    "denominator": 9,
+    "value": 0.1111111111111111
+   },
+   "failures": {},
+   "confusion": {
+    "rows": [
+     "benign",
+     "malicious",
+     "insufficient_evidence"
+    ],
+    "columns": [
+     "benign",
+     "malicious",
+     "insufficient_evidence",
+     "failure"
+    ],
+    "counts": [
+     [
+      3,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      1,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "outcome_by_detailed_label": {
+    "honest_congestion_full_queue": {
+     "benign": 3
+    },
+    "malicious_blackhole": {
+     "insufficient_evidence": 1,
+     "benign": 1
+    },
+    "malicious_selective_forwarding": {
+     "benign": 2
+    },
+    "uncertain_needs_more_evidence": {
+     "benign": 2
+    }
+   },
+   "runtime_s": {
+    "mean": 8.869888888890273,
+    "max": 42.53200000000652,
+    "total": 79.82900000001246
+   },
+   "agent_calls": {
+    "mean": 4.888888888888889,
+    "max": 8
+   },
+   "prompt_tokens_mean": 12028,
+   "completion_tokens_mean": 1827,
+   "triaged": 0,
+   "corrections": 0,
+   "debate_rounds": 2,
+   "decision_reasons": {
+    "A verified benign explanation reaches its support threshold": 8,
+    "Insufficient verified evidence support": 1
+   },
+   "attempts_by_role_phase": {
+    "congestion:debate": {
+     "completed": 2
+    },
+    "congestion:final": {
+     "assessed": 8,
+     "score<0.5": 6,
+     "score>=0.5": 3,
+     "not_assessed": 1
+    },
+    "congestion:first": {
+     "completed": 9
+    },
+    "link:debate": {
+     "completed": 2
+    },
+    "link:final": {
+     "assessed": 9,
+     "score>=0.5": 9
+    },
+    "link:first": {
+     "completed": 9
+    },
+    "mobility:debate": {
+     "completed": 2
+    },
+    "mobility:final": {
+     "not_assessed": 4,
+     "score<0.5": 9,
+     "assessed": 5
+    },
+    "mobility:first": {
+     "completed": 9
+    },
+    "witness:debate": {
+     "completed": 2
+    },
+    "witness:final": {
+     "assessed": 9,
+     "score>=0.5": 8,
+     "score<0.5": 1
+    },
+    "witness:first": {
+     "completed": 9
+    }
+   },
+   "mean_verification": {
+    "link": 1.0,
+    "congestion": 1.0,
+    "mobility": 1.0,
+    "witness": 1.0
+   }
+  }
+ }
+}

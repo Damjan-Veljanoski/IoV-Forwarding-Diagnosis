@@ -1,0 +1,137 @@
+{
+ "reference": "qwen3.5:9b",
+ "candidate": "iov-qwen35-base-q4km",
+ "requests": 16,
+ "identical_text": 10,
+ "same_decision_field": 16,
+ "rows": [
+  {
+   "case_id": "MEDIUM_07987",
+   "kind": "single",
+   "identical_text": false,
+   "reference_diagnosis": "malicious",
+   "candidate_diagnosis": "malicious",
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_02796",
+   "kind": "link",
+   "identical_text": true,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_04211",
+   "kind": "link",
+   "identical_text": true,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_02068",
+   "kind": "single",
+   "identical_text": false,
+   "reference_diagnosis": "insufficient_evidence",
+   "candidate_diagnosis": "insufficient_evidence",
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_05182",
+   "kind": "single",
+   "identical_text": false,
+   "reference_diagnosis": "benign",
+   "candidate_diagnosis": "benign",
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_07658",
+   "kind": "single",
+   "identical_text": false,
+   "reference_diagnosis": "malicious",
+   "candidate_diagnosis": "malicious",
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_03336",
+   "kind": "link",
+   "identical_text": true,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_00126",
+   "kind": "link",
+   "identical_text": false,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_08343",
+   "kind": "link",
+   "identical_text": true,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_07133",
+   "kind": "link",
+   "identical_text": true,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_06553",
+   "kind": "link",
+   "identical_text": true,
+   "reference_score": 0.35,
+   "candidate_score": 0.35,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_04855",
+   "kind": "link",
+   "identical_text": true,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_02620",
+   "kind": "link",
+   "identical_text": true,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_07664",
+   "kind": "link",
+   "identical_text": true,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_03216",
+   "kind": "link",
+   "identical_text": false,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  },
+  {
+   "case_id": "MEDIUM_01851",
+   "kind": "link",
+   "identical_text": true,
+   "reference_score": 0.0,
+   "candidate_score": 0.0,
+   "same_decision_field": true
+  }
+ ]
+}

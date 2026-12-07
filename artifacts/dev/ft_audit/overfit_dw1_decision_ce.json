@@ -1,0 +1,1625 @@
+{
+"decision_weight": 1.0,
+"micro_batches": [
+{
+"mean_ce": 0.13341,
+"digit_ce": 2.55757,
+"tokens": 276
+},
+{
+"mean_ce": 0.72609,
+"digit_ce": 5.80887,
+"tokens": 67
+},
+{
+"mean_ce": 0.12708,
+"digit_ce": 4.65088,
+"tokens": 235
+},
+{
+"mean_ce": 0.15546,
+"digit_ce": 4.15457,
+"tokens": 236
+},
+{
+"mean_ce": 0.14151,
+"digit_ce": 2.49069,
+"tokens": 276
+},
+{
+"mean_ce": 0.66934,
+"digit_ce": 2.3789,
+"tokens": 67
+},
+{
+"mean_ce": 0.66617,
+"digit_ce": 8.4251,
+"tokens": 67
+},
+{
+"mean_ce": 0.1401,
+"digit_ce": 0.90529,
+"tokens": 225
+},
+{
+"mean_ce": 0.14226,
+"digit_ce": 0.99439,
+"tokens": 216
+},
+{
+"mean_ce": 0.15206,
+"digit_ce": 3.82182,
+"tokens": 276
+},
+{
+"mean_ce": 0.14165,
+"digit_ce": 1.72748,
+"tokens": 228
+},
+{
+"mean_ce": 0.64989,
+"digit_ce": 3.32343,
+"tokens": 67
+},
+{
+"mean_ce": 0.12475,
+"digit_ce": 3.02009,
+"tokens": 225
+},
+{
+"mean_ce": 0.09735,
+"digit_ce": 0.65543,
+"tokens": 305
+},
+{
+"mean_ce": 0.14597,
+"digit_ce": 3.18809,
+"tokens": 235
+},
+{
+"mean_ce": 0.1214,
+"digit_ce": 0.82113,
+"tokens": 276
+},
+{
+"mean_ce": 0.12468,
+"digit_ce": 1.21436,
+"tokens": 276
+},
+{
+"mean_ce": 0.21092,
+"digit_ce": 3.33314,
+"tokens": 140
+},
+{
+"mean_ce": 0.68226,
+"digit_ce": 6.90396,
+"tokens": 65
+},
+{
+"mean_ce": 0.55655,
+"digit_ce": 1.15007,
+"tokens": 67
+},
+{
+"mean_ce": 0.11778,
+"digit_ce": 0.95067,
+"tokens": 276
+},
+{
+"mean_ce": 0.58134,
+"digit_ce": 6.00978,
+"tokens": 67
+},
+{
+"mean_ce": 0.09016,
+"digit_ce": 1.86963,
+"tokens": 310
+},
+{
+"mean_ce": 0.11123,
+"digit_ce": 0.97374,
+"tokens": 276
+},
+{
+"mean_ce": 0.10906,
+"digit_ce": 1.03137,
+"tokens": 276
+},
+{
+"mean_ce": 0.12169,
+"digit_ce": 1.00617,
+"tokens": 205
+},
+{
+"mean_ce": 0.08296,
+"digit_ce": 3.07336,
+"tokens": 238
+},
+{
+"mean_ce": 0.13225,
+"digit_ce": 3.41214,
+"tokens": 148
+},
+{
+"mean_ce": 0.56594,
+"digit_ce": 1.29028,
+"tokens": 65
+},
+{
+"mean_ce": 0.48338,
+"digit_ce": 1.87304,
+"tokens": 67
+},
+{
+"mean_ce": 0.07152,
+"digit_ce": 1.72931,
+"tokens": 237
+},
+{
+"mean_ce": 0.10441,
+"digit_ce": 2.34093,
+"tokens": 225
+},
+{
+"mean_ce": 0.0658,
+"digit_ce": 2.54184,
+"tokens": 328
+},
+{
+"mean_ce": 0.49297,
+"digit_ce": 1.19786,
+"tokens": 67
+},
+{
+"mean_ce": 0.48471,
+"digit_ce": 0.8085,
+"tokens": 67
+},
+{
+"mean_ce": 0.44596,
+"digit_ce": 0.99567,
+"tokens": 67
+},
+{
+"mean_ce": 0.45309,
+"digit_ce": 0.36568,
+"tokens": 67
+},
+{
+"mean_ce": 0.11667,
+"digit_ce": 2.17076,
+"tokens": 227
+},
+{
+"mean_ce": 0.49519,
+"digit_ce": 0.40302,
+"tokens": 65
+},
+{
+"mean_ce": 0.06523,
+"digit_ce": 1.37144,
+"tokens": 238
+},
+{
+"mean_ce": 0.42424,
+"digit_ce": 0.4604,
+"tokens": 67
+},
+{
+"mean_ce": 0.09224,
+"digit_ce": 1.29553,
+"tokens": 222
+},
+{
+"mean_ce": 0.46334,
+"digit_ce": 0.29979,
+"tokens": 65
+},
+{
+"mean_ce": 0.45946,
+"digit_ce": 0.48969,
+"tokens": 65
+},
+{
+"mean_ce": 0.08194,
+"digit_ce": 1.46032,
+"tokens": 276
+},
+{
+"mean_ce": 0.40302,
+"digit_ce": 0.16668,
+"tokens": 65
+},
+{
+"mean_ce": 0.10489,
+"digit_ce": 2.23229,
+"tokens": 230
+},
+{
+"mean_ce": 0.06265,
+"digit_ce": 3.24856,
+"tokens": 328
+},
+{
+"mean_ce": 0.08266,
+"digit_ce": 0.55251,
+"tokens": 225
+},
+{
+"mean_ce": 0.07786,
+"digit_ce": 1.52401,
+"tokens": 277
+},
+{
+"mean_ce": 0.09009,
+"digit_ce": 1.53356,
+"tokens": 273
+},
+{
+"mean_ce": 0.0458,
+"digit_ce": 0.81916,
+"tokens": 324
+},
+{
+"mean_ce": 0.07141,
+"digit_ce": 0.20751,
+"tokens": 276
+},
+{
+"mean_ce": 0.05892,
+"digit_ce": 1.01288,
+"tokens": 298
+},
+{
+"mean_ce": 0.08122,
+"digit_ce": 0.86691,
+"tokens": 276
+},
+{
+"mean_ce": 0.31016,
+"digit_ce": 1.89022,
+"tokens": 67
+},
+{
+"mean_ce": 0.06546,
+"digit_ce": 0.54298,
+"tokens": 235
+},
+{
+"mean_ce": 0.07995,
+"digit_ce": 1.3775,
+"tokens": 236
+},
+{
+"mean_ce": 0.08036,
+"digit_ce": 0.3025,
+"tokens": 276
+},
+{
+"mean_ce": 0.27406,
+"digit_ce": 1.98178,
+"tokens": 67
+},
+{
+"mean_ce": 0.302,
+"digit_ce": 3.1271,
+"tokens": 67
+},
+{
+"mean_ce": 0.10052,
+"digit_ce": 0.85398,
+"tokens": 225
+},
+{
+"mean_ce": 0.0949,
+"digit_ce": 0.11132,
+"tokens": 216
+},
+{
+"mean_ce": 0.06324,
+"digit_ce": 0.60411,
+"tokens": 276
+},
+{
+"mean_ce": 0.09482,
+"digit_ce": 0.14284,
+"tokens": 228
+},
+{
+"mean_ce": 0.2227,
+"digit_ce": 1.70023,
+"tokens": 67
+},
+{
+"mean_ce": 0.07414,
+"digit_ce": 0.27359,
+"tokens": 225
+},
+{
+"mean_ce": 0.0806,
+"digit_ce": 0.15654,
+"tokens": 305
+},
+{
+"mean_ce": 0.07028,
+"digit_ce": 0.32106,
+"tokens": 235
+},
+{
+"mean_ce": 0.05625,
+"digit_ce": 0.15759,
+"tokens": 276
+},
+{
+"mean_ce": 0.06274,
+"digit_ce": 0.53028,
+"tokens": 276
+},
+{
+"mean_ce": 0.15308,
+"digit_ce": 0.42936,
+"tokens": 140
+},
+{
+"mean_ce": 0.24423,
+"digit_ce": 2.80185,
+"tokens": 65
+},
+{
+"mean_ce": 0.17896,
+"digit_ce": 1.55613,
+"tokens": 67
+},
+{
+"mean_ce": 0.04617,
+"digit_ce": 0.31072,
+"tokens": 276
+},
+{
+"mean_ce": 0.22575,
+"digit_ce": 2.97067,
+"tokens": 67
+},
+{
+"mean_ce": 0.05281,
+"digit_ce": 0.22594,
+"tokens": 310
+},
+{
+"mean_ce": 0.04321,
+"digit_ce": 0.14833,
+"tokens": 276
+},
+{
+"mean_ce": 0.03828,
+"digit_ce": 0.13046,
+"tokens": 276
+},
+{
+"mean_ce": 0.07388,
+"digit_ce": 0.24465,
+"tokens": 205
+},
+{
+"mean_ce": 0.04291,
+"digit_ce": 1.04826,
+"tokens": 238
+},
+{
+"mean_ce": 0.09343,
+"digit_ce": 3.90454,
+"tokens": 148
+},
+{
+"mean_ce": 0.18961,
+"digit_ce": 2.10079,
+"tokens": 65
+},
+{
+"mean_ce": 0.16941,
+"digit_ce": 2.13878,
+"tokens": 67
+},
+{
+"mean_ce": 0.03323,
+"digit_ce": 0.11496,
+"tokens": 237
+},
+{
+"mean_ce": 0.04222,
+"digit_ce": 0.03766,
+"tokens": 225
+},
+{
+"mean_ce": 0.02587,
+"digit_ce": 0.24312,
+"tokens": 328
+},
+{
+"mean_ce": 0.25374,
+"digit_ce": 5.97162,
+"tokens": 67
+},
+{
+"mean_ce": 0.23177,
+"digit_ce": 3.45465,
+"tokens": 67
+},
+{
+"mean_ce": 0.12996,
+"digit_ce": 0.90676,
+"tokens": 67
+},
+{
+"mean_ce": 0.1396,
+"digit_ce": 1.30392,
+"tokens": 67
+},
+{
+"mean_ce": 0.04276,
+"digit_ce": 0.37364,
+"tokens": 227
+},
+{
+"mean_ce": 0.17549,
+"digit_ce": 0.71162,
+"tokens": 65
+},
+{
+"mean_ce": 0.03189,
+"digit_ce": 0.10469,
+"tokens": 238
+},
+{
+"mean_ce": 0.22002,
+"digit_ce": 2.83088,
+"tokens": 67
+},
+{
+"mean_ce": 0.04191,
+"digit_ce": 0.0606,
+"tokens": 222
+},
+{
+"mean_ce": 0.15314,
+"digit_ce": 0.40527,
+"tokens": 65
+},
+{
+"mean_ce": 0.20647,
+"digit_ce": 1.99849,
+"tokens": 65
+},
+{
+"mean_ce": 0.01872,
+"digit_ce": 0.07961,
+"tokens": 276
+},
+{
+"mean_ce": 0.17987,
+"digit_ce": 0.43707,
+"tokens": 65
+},
+{
+"mean_ce": 0.05466,
+"digit_ce": 1.72253,
+"tokens": 230
+},
+{
+"mean_ce": 0.02908,
+"digit_ce": 2.50898,
+"tokens": 328
+},
+{
+"mean_ce": 0.02965,
+"digit_ce": 0.50314,
+"tokens": 225
+},
+{
+"mean_ce": 0.02938,
+"digit_ce": 2.20386,
+"tokens": 277
+},
+{
+"mean_ce": 0.03038,
+"digit_ce": 1.50549,
+"tokens": 273
+},
+{
+"mean_ce": 0.0228,
+"digit_ce": 0.96033,
+"tokens": 324
+},
+{
+"mean_ce": 0.02103,
+"digit_ce": 0.7658,
+"tokens": 276
+},
+{
+"mean_ce": 0.0293,
+"digit_ce": 1.689,
+"tokens": 298
+},
+{
+"mean_ce": 0.02743,
+"digit_ce": 0.95671,
+"tokens": 276
+},
+{
+"mean_ce": 0.15886,
+"digit_ce": 0.33006,
+"tokens": 67
+},
+{
+"mean_ce": 0.03069,
+"digit_ce": 1.30297,
+"tokens": 235
+},
+{
+"mean_ce": 0.05004,
+"digit_ce": 1.50053,
+"tokens": 236
+},
+{
+"mean_ce": 0.02699,
+"digit_ce": 0.545,
+"tokens": 276
+},
+{
+"mean_ce": 0.13404,
+"digit_ce": 0.4369,
+"tokens": 67
+},
+{
+"mean_ce": 0.10721,
+"digit_ce": 0.95149,
+"tokens": 67
+},
+{
+"mean_ce": 0.04535,
+"digit_ce": 1.93442,
+"tokens": 225
+},
+{
+"mean_ce": 0.0342,
+"digit_ce": 0.42974,
+"tokens": 216
+},
+{
+"mean_ce": 0.02054,
+"digit_ce": 0.77428,
+"tokens": 276
+},
+{
+"mean_ce": 0.0335,
+"digit_ce": 0.4473,
+"tokens": 228
+},
+{
+"mean_ce": 0.13277,
+"digit_ce": 0.58043,
+"tokens": 67
+},
+{
+"mean_ce": 0.04175,
+"digit_ce": 0.44927,
+"tokens": 225
+},
+{
+"mean_ce": 0.03144,
+"digit_ce": 0.36079,
+"tokens": 305
+},
+{
+"mean_ce": 0.03581,
+"digit_ce": 0.51729,
+"tokens": 235
+},
+{
+"mean_ce": 0.02646,
+"digit_ce": 0.40646,
+"tokens": 276
+},
+{
+"mean_ce": 0.02032,
+"digit_ce": 0.44964,
+"tokens": 276
+},
+{
+"mean_ce": 0.07765,
+"digit_ce": 0.20941,
+"tokens": 140
+},
+{
+"mean_ce": 0.11465,
+"digit_ce": 1.72455,
+"tokens": 65
+},
+{
+"mean_ce": 0.12332,
+"digit_ce": 1.02574,
+"tokens": 67
+},
+{
+"mean_ce": 0.01803,
+"digit_ce": 0.35002,
+"tokens": 276
+},
+{
+"mean_ce": 0.11312,
+"digit_ce": 1.94354,
+"tokens": 67
+},
+{
+"mean_ce": 0.02329,
+"digit_ce": 0.46846,
+"tokens": 310
+},
+{
+"mean_ce": 0.02767,
+"digit_ce": 0.22696,
+"tokens": 276
+},
+{
+"mean_ce": 0.01645,
+"digit_ce": 0.26497,
+"tokens": 276
+},
+{
+"mean_ce": 0.03398,
+"digit_ce": 0.34318,
+"tokens": 205
+},
+{
+"mean_ce": 0.02135,
+"digit_ce": 0.36171,
+"tokens": 238
+},
+{
+"mean_ce": 0.08015,
+"digit_ce": 4.09482,
+"tokens": 148
+},
+{
+"mean_ce": 0.11278,
+"digit_ce": 1.16456,
+"tokens": 65
+},
+{
+"mean_ce": 0.10933,
+"digit_ce": 1.21719,
+"tokens": 67
+},
+{
+"mean_ce": 0.02005,
+"digit_ce": 0.27769,
+"tokens": 237
+},
+{
+"mean_ce": 0.02465,
+"digit_ce": 0.2575,
+"tokens": 225
+},
+{
+"mean_ce": 0.02618,
+"digit_ce": 0.61372,
+"tokens": 328
+},
+{
+"mean_ce": 0.11894,
+"digit_ce": 1.92748,
+"tokens": 67
+},
+{
+"mean_ce": 0.11124,
+"digit_ce": 1.39426,
+"tokens": 67
+},
+{
+"mean_ce": 0.10067,
+"digit_ce": 0.98364,
+"tokens": 67
+},
+{
+"mean_ce": 0.09743,
+"digit_ce": 0.74135,
+"tokens": 67
+},
+{
+"mean_ce": 0.0349,
+"digit_ce": 0.63302,
+"tokens": 227
+},
+{
+"mean_ce": 0.09339,
+"digit_ce": 0.81187,
+"tokens": 65
+},
+{
+"mean_ce": 0.01735,
+"digit_ce": 0.24001,
+"tokens": 238
+},
+{
+"mean_ce": 0.10706,
+"digit_ce": 1.50419,
+"tokens": 67
+},
+{
+"mean_ce": 0.0215,
+"digit_ce": 0.23362,
+"tokens": 222
+},
+{
+"mean_ce": 0.10215,
+"digit_ce": 0.41626,
+"tokens": 65
+},
+{
+"mean_ce": 0.10602,
+"digit_ce": 1.20973,
+"tokens": 65
+},
+{
+"mean_ce": 0.01254,
+"digit_ce": 0.30106,
+"tokens": 276
+},
+{
+"mean_ce": 0.07906,
+"digit_ce": 0.3144,
+"tokens": 65
+},
+{
+"mean_ce": 0.03951,
+"digit_ce": 1.3882,
+"tokens": 230
+},
+{
+"mean_ce": 0.02892,
+"digit_ce": 1.66091,
+"tokens": 328
+},
+{
+"mean_ce": 0.01957,
+"digit_ce": 0.63304,
+"tokens": 225
+},
+{
+"mean_ce": 0.0351,
+"digit_ce": 1.18025,
+"tokens": 277
+},
+{
+"mean_ce": 0.03359,
+"digit_ce": 1.12268,
+"tokens": 273
+},
+{
+"mean_ce": 0.01549,
+"digit_ce": 0.91206,
+"tokens": 324
+},
+{
+"mean_ce": 0.01273,
+"digit_ce": 0.34458,
+"tokens": 276
+},
+{
+"mean_ce": 0.02936,
+"digit_ce": 0.67513,
+"tokens": 298
+},
+{
+"mean_ce": 0.03114,
+"digit_ce": 0.59352,
+"tokens": 276
+},
+{
+"mean_ce": 0.07941,
+"digit_ce": 0.75408,
+"tokens": 67
+},
+{
+"mean_ce": 0.01942,
+"digit_ce": 0.65675,
+"tokens": 235
+},
+{
+"mean_ce": 0.03668,
+"digit_ce": 0.69692,
+"tokens": 236
+},
+{
+"mean_ce": 0.03098,
+"digit_ce": 0.23913,
+"tokens": 276
+},
+{
+"mean_ce": 0.06747,
+"digit_ce": 0.37463,
+"tokens": 67
+},
+{
+"mean_ce": 0.10386,
+"digit_ce": 2.51063,
+"tokens": 67
+},
+{
+"mean_ce": 0.0294,
+"digit_ce": 1.04459,
+"tokens": 225
+},
+{
+"mean_ce": 0.03484,
+"digit_ce": 0.13677,
+"tokens": 216
+},
+{
+"mean_ce": 0.01242,
+"digit_ce": 0.30125,
+"tokens": 276
+},
+{
+"mean_ce": 0.03229,
+"digit_ce": 0.0993,
+"tokens": 228
+},
+{
+"mean_ce": 0.06317,
+"digit_ce": 0.42804,
+"tokens": 67
+},
+{
+"mean_ce": 0.0424,
+"digit_ce": 0.29276,
+"tokens": 225
+},
+{
+"mean_ce": 0.03106,
+"digit_ce": 0.0896,
+"tokens": 305
+},
+{
+"mean_ce": 0.03384,
+"digit_ce": 0.24291,
+"tokens": 235
+},
+{
+"mean_ce": 0.02714,
+"digit_ce": 0.04433,
+"tokens": 276
+},
+{
+"mean_ce": 0.0117,
+"digit_ce": 0.16864,
+"tokens": 276
+},
+{
+"mean_ce": 0.06589,
+"digit_ce": 0.13873,
+"tokens": 140
+},
+{
+"mean_ce": 0.11158,
+"digit_ce": 4.05458,
+"tokens": 65
+},
+{
+"mean_ce": 0.06393,
+"digit_ce": 1.13559,
+"tokens": 67
+},
+{
+"mean_ce": 0.01032,
+"digit_ce": 0.11516,
+"tokens": 276
+},
+{
+"mean_ce": 0.1138,
+"digit_ce": 4.50482,
+"tokens": 67
+},
+{
+"mean_ce": 0.00981,
+"digit_ce": 0.12831,
+"tokens": 310
+},
+{
+"mean_ce": 0.02417,
+"digit_ce": 0.01742,
+"tokens": 276
+},
+{
+"mean_ce": 0.00798,
+"digit_ce": 0.08693,
+"tokens": 276
+},
+{
+"mean_ce": 0.02217,
+"digit_ce": 0.17159,
+"tokens": 205
+},
+{
+"mean_ce": 0.00854,
+"digit_ce": 0.0626,
+"tokens": 238
+},
+{
+"mean_ce": 0.0276,
+"digit_ce": 0.15386,
+"tokens": 148
+},
+{
+"mean_ce": 0.11007,
+"digit_ce": 4.0405,
+"tokens": 65
+},
+{
+"mean_ce": 0.11094,
+"digit_ce": 4.65464,
+"tokens": 67
+},
+{
+"mean_ce": 0.00784,
+"digit_ce": 0.04227,
+"tokens": 237
+},
+{
+"mean_ce": 0.00915,
+"digit_ce": 0.05131,
+"tokens": 225
+},
+{
+"mean_ce": 0.01455,
+"digit_ce": 0.04226,
+"tokens": 328
+},
+{
+"mean_ce": 0.10284,
+"digit_ce": 3.02294,
+"tokens": 67
+},
+{
+"mean_ce": 0.06809,
+"digit_ce": 0.67116,
+"tokens": 67
+},
+{
+"mean_ce": 0.08153,
+"digit_ce": 2.85951,
+"tokens": 67
+},
+{
+"mean_ce": 0.08347,
+"digit_ce": 3.07315,
+"tokens": 67
+},
+{
+"mean_ce": 0.01611,
+"digit_ce": 0.05698,
+"tokens": 227
+},
+{
+"mean_ce": 0.10462,
+"digit_ce": 2.14853,
+"tokens": 65
+},
+{
+"mean_ce": 0.00745,
+"digit_ce": 0.05085,
+"tokens": 238
+},
+{
+"mean_ce": 0.09788,
+"digit_ce": 2.35617,
+"tokens": 67
+},
+{
+"mean_ce": 0.01058,
+"digit_ce": 0.05874,
+"tokens": 222
+},
+{
+"mean_ce": 0.0867,
+"digit_ce": 1.42078,
+"tokens": 65
+},
+{
+"mean_ce": 0.10398,
+"digit_ce": 2.35185,
+"tokens": 65
+},
+{
+"mean_ce": 0.00616,
+"digit_ce": 0.05363,
+"tokens": 276
+},
+{
+"mean_ce": 0.10036,
+"digit_ce": 1.45431,
+"tokens": 65
+},
+{
+"mean_ce": 0.01684,
+"digit_ce": 0.35614,
+"tokens": 230
+},
+{
+"mean_ce": 0.01131,
+"digit_ce": 0.50114,
+"tokens": 328
+},
+{
+"mean_ce": 0.00921,
+"digit_ce": 0.15063,
+"tokens": 225
+},
+{
+"mean_ce": 0.01116,
+"digit_ce": 0.40768,
+"tokens": 277
+},
+{
+"mean_ce": 0.01121,
+"digit_ce": 0.3529,
+"tokens": 273
+},
+{
+"mean_ce": 0.00738,
+"digit_ce": 0.16278,
+"tokens": 324
+},
+{
+"mean_ce": 0.00708,
+"digit_ce": 0.10826,
+"tokens": 276
+},
+{
+"mean_ce": 0.01307,
+"digit_ce": 0.52082,
+"tokens": 298
+},
+{
+"mean_ce": 0.01223,
+"digit_ce": 0.28929,
+"tokens": 276
+},
+{
+"mean_ce": 0.06423,
+"digit_ce": 0.55997,
+"tokens": 67
+},
+{
+"mean_ce": 0.01195,
+"digit_ce": 0.20692,
+"tokens": 235
+},
+{
+"mean_ce": 0.01915,
+"digit_ce": 0.64662,
+"tokens": 236
+},
+{
+"mean_ce": 0.01229,
+"digit_ce": 0.1937,
+"tokens": 276
+},
+{
+"mean_ce": 0.07616,
+"digit_ce": 0.42362,
+"tokens": 67
+},
+{
+"mean_ce": 0.08479,
+"digit_ce": 1.71949,
+"tokens": 67
+},
+{
+"mean_ce": 0.02062,
+"digit_ce": 1.21159,
+"tokens": 225
+},
+{
+"mean_ce": 0.01526,
+"digit_ce": 0.26631,
+"tokens": 216
+},
+{
+"mean_ce": 0.00683,
+"digit_ce": 0.11216,
+"tokens": 276
+},
+{
+"mean_ce": 0.0169,
+"digit_ce": 0.27716,
+"tokens": 228
+},
+{
+"mean_ce": 0.08246,
+"digit_ce": 0.31581,
+"tokens": 67
+},
+{
+"mean_ce": 0.01521,
+"digit_ce": 0.36995,
+"tokens": 225
+},
+{
+"mean_ce": 0.01386,
+"digit_ce": 0.14332,
+"tokens": 305
+},
+{
+"mean_ce": 0.01434,
+"digit_ce": 0.36215,
+"tokens": 235
+},
+{
+"mean_ce": 0.01181,
+"digit_ce": 0.13584,
+"tokens": 276
+},
+{
+"mean_ce": 0.00671,
+"digit_ce": 0.09387,
+"tokens": 276
+},
+{
+"mean_ce": 0.03848,
+"digit_ce": 0.31356,
+"tokens": 140
+},
+{
+"mean_ce": 0.10498,
+"digit_ce": 2.36456,
+"tokens": 65
+},
+{
+"mean_ce": 0.07511,
+"digit_ce": 0.53685,
+"tokens": 67
+},
+{
+"mean_ce": 0.00595,
+"digit_ce": 0.07883,
+"tokens": 276
+},
+{
+"mean_ce": 0.08959,
+"digit_ce": 2.69448,
+"tokens": 67
+},
+{
+"mean_ce": 0.00795,
+"digit_ce": 0.23771,
+"tokens": 310
+},
+{
+"mean_ce": 0.01135,
+"digit_ce": 0.07611,
+"tokens": 276
+},
+{
+"mean_ce": 0.00541,
+"digit_ce": 0.07385,
+"tokens": 276
+},
+{
+"mean_ce": 0.01499,
+"digit_ce": 0.20874,
+"tokens": 205
+},
+{
+"mean_ce": 0.00886,
+"digit_ce": 0.14795,
+"tokens": 238
+},
+{
+"mean_ce": 0.04748,
+"digit_ce": 3.69914,
+"tokens": 148
+},
+{
+"mean_ce": 0.10127,
+"digit_ce": 2.1154,
+"tokens": 65
+},
+{
+"mean_ce": 0.09315,
+"digit_ce": 2.66431,
+"tokens": 67
+},
+{
+"mean_ce": 0.00902,
+"digit_ce": 0.18563,
+"tokens": 237
+},
+{
+"mean_ce": 0.01062,
+"digit_ce": 0.22575,
+"tokens": 225
+},
+{
+"mean_ce": 0.01224,
+"digit_ce": 0.15238,
+"tokens": 328
+},
+{
+"mean_ce": 0.06481,
+"digit_ce": 1.51006,
+"tokens": 67
+},
+{
+"mean_ce": 0.04973,
+"digit_ce": 0.33651,
+"tokens": 67
+},
+{
+"mean_ce": 0.08328,
+"digit_ce": 2.24289,
+"tokens": 67
+},
+{
+"mean_ce": 0.06961,
+"digit_ce": 1.84891,
+"tokens": 67
+},
+{
+"mean_ce": 0.01496,
+"digit_ce": 0.18113,
+"tokens": 227
+},
+{
+"mean_ce": 0.08545,
+"digit_ce": 1.34098,
+"tokens": 65
+},
+{
+"mean_ce": 0.00836,
+"digit_ce": 0.19947,
+"tokens": 238
+},
+{
+"mean_ce": 0.06052,
+"digit_ce": 0.89978,
+"tokens": 67
+},
+{
+"mean_ce": 0.01135,
+"digit_ce": 0.17591,
+"tokens": 222
+},
+{
+"mean_ce": 0.08546,
+"digit_ce": 1.49268,
+"tokens": 65
+},
+{
+"mean_ce": 0.05422,
+"digit_ce": 0.42807,
+"tokens": 65
+},
+{
+"mean_ce": 0.00549,
+"digit_ce": 0.07286,
+"tokens": 276
+},
+{
+"mean_ce": 0.07729,
+"digit_ce": 0.87228,
+"tokens": 65
+},
+{
+"mean_ce": 0.01557,
+"digit_ce": 0.28621,
+"tokens": 230
+},
+{
+"mean_ce": 0.0119,
+"digit_ce": 0.33741,
+"tokens": 328
+},
+{
+"mean_ce": 0.00875,
+"digit_ce": 0.1693,
+"tokens": 225
+},
+{
+"mean_ce": 0.01043,
+"digit_ce": 0.35805,
+"tokens": 277
+},
+{
+"mean_ce": 0.01139,
+"digit_ce": 0.33639,
+"tokens": 273
+},
+{
+"mean_ce": 0.00681,
+"digit_ce": 0.25341,
+"tokens": 324
+},
+{
+"mean_ce": 0.00515,
+"digit_ce": 0.06231,
+"tokens": 276
+},
+{
+"mean_ce": 0.01288,
+"digit_ce": 0.45968,
+"tokens": 298
+},
+{
+"mean_ce": 0.01115,
+"digit_ce": 0.36282,
+"tokens": 276
+},
+{
+"mean_ce": 0.04868,
+"digit_ce": 0.27303,
+"tokens": 67
+},
+{
+"mean_ce": 0.00816,
+"digit_ce": 0.15734,
+"tokens": 235
+},
+{
+"mean_ce": 0.01586,
+"digit_ce": 0.72663,
+"tokens": 236
+},
+{
+"mean_ce": 0.01014,
+"digit_ce": 0.36523,
+"tokens": 276
+},
+{
+"mean_ce": 0.06897,
+"digit_ce": 0.05506,
+"tokens": 67
+},
+{
+"mean_ce": 0.05837,
+"digit_ce": 1.14234,
+"tokens": 67
+},
+{
+"mean_ce": 0.01503,
+"digit_ce": 0.56511,
+"tokens": 225
+},
+{
+"mean_ce": 0.01409,
+"digit_ce": 0.40772,
+"tokens": 216
+},
+{
+"mean_ce": 0.00506,
+"digit_ce": 0.05562,
+"tokens": 276
+},
+{
+"mean_ce": 0.01505,
+"digit_ce": 0.38543,
+"tokens": 228
+},
+{
+"mean_ce": 0.06897,
+"digit_ce": 0.04557,
+"tokens": 67
+},
+{
+"mean_ce": 0.01714,
+"digit_ce": 0.9029,
+"tokens": 225
+},
+{
+"mean_ce": 0.01309,
+"digit_ce": 0.39068,
+"tokens": 305
+},
+{
+"mean_ce": 0.01439,
+"digit_ce": 0.52492,
+"tokens": 235
+},
+{
+"mean_ce": 0.00944,
+"digit_ce": 0.35614,
+"tokens": 276
+},
+{
+"mean_ce": 0.00508,
+"digit_ce": 0.0501,
+"tokens": 276
+},
+{
+"mean_ce": 0.03737,
+"digit_ce": 0.73114,
+"tokens": 140
+},
+{
+"mean_ce": 0.05751,
+"digit_ce": 1.14496,
+"tokens": 65
+},
+{
+"mean_ce": 0.0632,
+"digit_ce": 0.15413,
+"tokens": 67
+},
+{
+"mean_ce": 0.00464,
+"digit_ce": 0.03683,
+"tokens": 276
+},
+{
+"mean_ce": 0.05228,
+"digit_ce": 1.12391,
+"tokens": 67
+},
+{
+"mean_ce": 0.00622,
+"digit_ce": 0.10713,
+"tokens": 310
+},
+{
+"mean_ce": 0.00964,
+"digit_ce": 0.33129,
+"tokens": 276
+},
+{
+"mean_ce": 0.00433,
+"digit_ce": 0.03565,
+"tokens": 276
+},
+{
+"mean_ce": 0.01426,
+"digit_ce": 0.2176,
+"tokens": 205
+},
+{
+"mean_ce": 0.00778,
+"digit_ce": 0.08159,
+"tokens": 238
+},
+{
+"mean_ce": 0.01674,
+"digit_ce": 0.12306,
+"tokens": 148
+},
+{
+"mean_ce": 0.05786,
+"digit_ce": 1.07012,
+"tokens": 65
+},
+{
+"mean_ce": 0.05407,
+"digit_ce": 1.35825,
+"tokens": 67
+},
+{
+"mean_ce": 0.00752,
+"digit_ce": 0.08091,
+"tokens": 237
+},
+{
+"mean_ce": 0.0112,
+"digit_ce": 0.26613,
+"tokens": 225
+},
+{
+"mean_ce": 0.01032,
+"digit_ce": 0.38161,
+"tokens": 328
+},
+{
+"mean_ce": 0.05799,
+"digit_ce": 0.9676,
+"tokens": 67
+},
+{
+"mean_ce": 0.03869,
+"digit_ce": 0.04138,
+"tokens": 67
+},
+{
+"mean_ce": 0.05076,
+"digit_ce": 1.17216,
+"tokens": 67
+},
+{
+"mean_ce": 0.04777,
+"digit_ce": 1.12436,
+"tokens": 67
+},
+{
+"mean_ce": 0.01399,
+"digit_ce": 0.35426,
+"tokens": 227
+},
+{
+"mean_ce": 0.06148,
+"digit_ce": 0.34547,
+"tokens": 65
+},
+{
+"mean_ce": 0.00683,
+"digit_ce": 0.07056,
+"tokens": 238
+},
+{
+"mean_ce": 0.04419,
+"digit_ce": 0.25048,
+"tokens": 67
+},
+{
+"mean_ce": 0.01051,
+"digit_ce": 0.11678,
+"tokens": 222
+},
+{
+"mean_ce": 0.05383,
+"digit_ce": 0.94245,
+"tokens": 65
+},
+{
+"mean_ce": 0.06145,
+"digit_ce": 1.26516,
+"tokens": 65
+},
+{
+"mean_ce": 0.00419,
+"digit_ce": 0.02705,
+"tokens": 276
+},
+{
+"mean_ce": 0.0608,
+"digit_ce": 0.49211,
+"tokens": 65
+},
+{
+"mean_ce": 0.01613,
+"digit_ce": 0.36941,
+"tokens": 230
+},
+{
+"mean_ce": 0.01128,
+"digit_ce": 0.42871,
+"tokens": 328
+},
+{
+"mean_ce": 0.0082,
+"digit_ce": 0.09306,
+"tokens": 225
+},
+{
+"mean_ce": 0.00862,
+"digit_ce": 0.36242,
+"tokens": 277
+},
+{
+"mean_ce": 0.00929,
+"digit_ce": 0.33695,
+"tokens": 273
+},
+{
+"mean_ce": 0.00525,
+"digit_ce": 0.05801,
+"tokens": 324
+},
+{
+"mean_ce": 0.00409,
+"digit_ce": 0.02757,
+"tokens": 276
+},
+{
+"mean_ce": 0.01134,
+"digit_ce": 0.41936,
+"tokens": 298
+}
+]
+}

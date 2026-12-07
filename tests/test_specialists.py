@@ -1,4 +1,5 @@
 """Four-specialist scope, citation, abstention and failure accounting regressions."""
+import _test_env  # noqa: F401  (must precede iov_diagnosis imports)
 
 from copy import deepcopy
 import json
@@ -35,7 +36,7 @@ class SpecialistTests(unittest.TestCase):
         self.model = json.loads((ROOT / "configs/diagnosis.json").read_text())
         self.workflow = json.loads((ROOT / "configs/specialists.json").read_text())
         self.policy = load_policy()
-        self.case = parse_case(record(payload()), "medium_train", 1, CONTRACT)
+        self.case = parse_case(record(payload()), "relay_train", 1, CONTRACT)
 
     def run_reports(self, reports, **kwargs):
         return run_specialists(self.case, self.model, self.policy, self.workflow,
@@ -58,7 +59,7 @@ class SpecialistTests(unittest.TestCase):
         for role, request in zip(ROLES, requests):
             user = json.loads(request["messages"][1]["content"])
             self.assertEqual(user["view"], EVIDENCE_TOOLS[role](self.case))
-            self.assertEqual(set(user), {"tool", "view", "citation_values"})
+            self.assertEqual(set(user), {"tool", "view", "citation_values", "rule_checks"})
             self.assertNotIn("SECRET", request["messages"][1]["content"])
             self.assertEqual(request["format"]["properties"]["cause"]["const"], CAUSE_BY_ROLE[role])
             self.assertTrue(result["verified_reports"][role]["assessed"])
@@ -70,7 +71,7 @@ class SpecialistTests(unittest.TestCase):
 
     def test_missing_all_causal_evidence_accepts_only_neutral_abstention(self):
         telemetry = payload(); telemetry["raw_sources"] = {}
-        case = parse_case(record(telemetry), "medium_train", 1, CONTRACT)
+        case = parse_case(record(telemetry), "relay_train", 1, CONTRACT)
         reports = {role: {"agent": role, "cause": cause, "score": 0., "confidence": 0., "coverage": 0.,
                           "evidence_cited": [], "abstain": True, "rationale": "No causal observations."}
                    for role, cause in CAUSE_BY_ROLE.items()}
@@ -133,7 +134,7 @@ class SpecialistTests(unittest.TestCase):
         self.assertEqual(result["completion_tokens_unmeasured_calls"], 1)
 
     def test_invalid_case_never_calls_a_model(self):
-        result = run_specialists(EvidenceCase("bad", "medium_train", 1, "invalid_input"),
+        result = run_specialists(EvidenceCase("bad", "relay_train", 1, "invalid_input"),
                                  self.model, self.policy, self.workflow,
                                  lambda c,p: self.fail("Invalid case must not call model"), "mock")
         self.assertEqual(result["execution_status"], "invalid_input")
@@ -152,7 +153,7 @@ class SpecialistTests(unittest.TestCase):
             folder = Path(temporary)
             archive = folder / "data.zip"
             with zipfile.ZipFile(archive, "w") as z:
-                z.writestr("Monitoring-Dataset/medium_train_sft.jsonl", json.dumps(record(payload())) + "\n")
+                z.writestr("Monitoring-Dataset/relay_train_sft.jsonl", json.dumps(record(payload())) + "\n")
             fixture = folder / "mock.json"
             fixture.write_text(json.dumps({"origin": "synthetic", "reports": supported_reports()}))
             command = [sys.executable, "-m", "iov_diagnosis.specialists", "--archive", str(archive),

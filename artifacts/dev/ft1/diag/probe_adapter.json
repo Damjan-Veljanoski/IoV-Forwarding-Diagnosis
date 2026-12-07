@@ -1,0 +1,794 @@
+[
+ {
+  "case_id": "MEDIUM_06604",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0023,
+  "n_tokens": 274,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.6333,
+  "decision_top5": [
+   [
+    "1",
+    0.531
+   ],
+   [
+    "5",
+    0.468
+   ],
+   [
+    "8",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ],
+   [
+    "3",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"f"
+ },
+ {
+  "case_id": "MEDIUM_08773",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.003,
+  "n_tokens": 276,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.8283,
+  "decision_top5": [
+   [
+    "5",
+    0.561
+   ],
+   [
+    "1",
+    0.437
+   ],
+   [
+    "8",
+    0.002
+   ],
+   [
+    "3",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 1.0, \"evidence_cited\": [], \""
+ },
+ {
+  "case_id": "MEDIUM_08176",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0028,
+  "n_tokens": 277,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.7591,
+  "decision_top5": [
+   [
+    "5",
+    0.53
+   ],
+   [
+    "1",
+    0.468
+   ],
+   [
+    "8",
+    0.001
+   ],
+   [
+    "3",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"f"
+ },
+ {
+  "case_id": "MEDIUM_04171",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0028,
+  "n_tokens": 276,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.7596,
+  "decision_top5": [
+   [
+    "5",
+    0.53
+   ],
+   [
+    "1",
+    0.468
+   ],
+   [
+    "8",
+    0.002
+   ],
+   [
+    "3",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"f"
+ },
+ {
+  "case_id": "MEDIUM_06943",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0023,
+  "n_tokens": 276,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.6332,
+  "decision_top5": [
+   [
+    "1",
+    0.531
+   ],
+   [
+    "5",
+    0.469
+   ],
+   [
+    "8",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ],
+   [
+    "3",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"f"
+ },
+ {
+  "case_id": "MEDIUM_07862",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0027,
+  "n_tokens": 277,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.7594,
+  "decision_top5": [
+   [
+    "5",
+    0.53
+   ],
+   [
+    "1",
+    0.468
+   ],
+   [
+    "8",
+    0.001
+   ],
+   [
+    "3",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 1.0, \"evidence_cited\": [], \""
+ },
+ {
+  "case_id": "MEDIUM_06459",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0029,
+  "n_tokens": 262,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.759,
+  "decision_top5": [
+   [
+    "5",
+    0.53
+   ],
+   [
+    "1",
+    0.468
+   ],
+   [
+    "8",
+    0.001
+   ],
+   [
+    "3",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 1.0, \"evidence_cited\": [], \""
+ },
+ {
+  "case_id": "MEDIUM_05554",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0025,
+  "n_tokens": 277,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.6942,
+  "decision_top5": [
+   [
+    "1",
+    0.499
+   ],
+   [
+    "5",
+    0.499
+   ],
+   [
+    "8",
+    0.001
+   ],
+   [
+    "3",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 1.0, \"evidence_cited\": [], \""
+ },
+ {
+  "case_id": "MEDIUM_00368",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0035,
+  "n_tokens": 260,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.9048,
+  "decision_top5": [
+   [
+    "5",
+    0.589
+   ],
+   [
+    "1",
+    0.405
+   ],
+   [
+    "8",
+    0.006
+   ],
+   [
+    "3",
+    0.001
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 1.0, \"evidence_cited\": [], \""
+ },
+ {
+  "case_id": "MEDIUM_07132",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0025,
+  "n_tokens": 276,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.6943,
+  "decision_top5": [
+   [
+    "1",
+    0.499
+   ],
+   [
+    "5",
+    0.499
+   ],
+   [
+    "8",
+    0.001
+   ],
+   [
+    "3",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"f"
+ },
+ {
+  "case_id": "MEDIUM_02671",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0021,
+  "n_tokens": 277,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.5763,
+  "decision_top5": [
+   [
+    "1",
+    0.562
+   ],
+   [
+    "5",
+    0.438
+   ],
+   [
+    "8",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ],
+   [
+    "3",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"f"
+ },
+ {
+  "case_id": "MEDIUM_07156",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage",
+  "mean_loss": 0.0027,
+  "n_tokens": 277,
+  "decision_index": 20,
+  "decision_target": "1",
+  "decision_loss": 0.758,
+  "decision_top5": [
+   [
+    "5",
+    0.531
+   ],
+   [
+    "1",
+    0.469
+   ],
+   [
+    "3",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ],
+   [
+    "8",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"f"
+ },
+ {
+  "case_id": "MEDIUM_06020",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\"",
+  "mean_loss": 0.0066,
+  "n_tokens": 67,
+  "decision_index": 20,
+  "decision_target": "5",
+  "decision_loss": 0.4388,
+  "decision_top5": [
+   [
+    "5",
+    0.645
+   ],
+   [
+    "1",
+    0.345
+   ],
+   [
+    "8",
+    0.008
+   ],
+   [
+    "3",
+    0.002
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 1.0, \"evidence_cited\": [], \""
+ },
+ {
+  "case_id": "MEDIUM_08788",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\"",
+  "mean_loss": 0.0072,
+  "n_tokens": 67,
+  "decision_index": 20,
+  "decision_target": "5",
+  "decision_loss": 0.484,
+  "decision_top5": [
+   [
+    "5",
+    0.616
+   ],
+   [
+    "1",
+    0.374
+   ],
+   [
+    "8",
+    0.008
+   ],
+   [
+    "3",
+    0.002
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 1.0, \"evidence_cited\": [], \""
+ },
+ {
+  "case_id": "MEDIUM_08341",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\"",
+  "mean_loss": 0.0025,
+  "n_tokens": 67,
+  "decision_index": 20,
+  "decision_target": "5",
+  "decision_loss": 0.1639,
+  "decision_top5": [
+   [
+    "5",
+    0.849
+   ],
+   [
+    "1",
+    0.079
+   ],
+   [
+    "8",
+    0.07
+   ],
+   [
+    "3",
+    0.002
+   ],
+   [
+    "6",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 1.0, \"evidence_cited\": [], \""
+ },
+ {
+  "case_id": "MEDIUM_05243",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\"",
+  "mean_loss": 0.0038,
+  "n_tokens": 67,
+  "decision_index": 20,
+  "decision_target": "5",
+  "decision_loss": 0.2536,
+  "decision_top5": [
+   [
+    "5",
+    0.776
+   ],
+   [
+    "8",
+    0.196
+   ],
+   [
+    "1",
+    0.027
+   ],
+   [
+    "6",
+    0.001
+   ],
+   [
+    "7",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 1.0, \"evidence_cited\": [], \""
+ },
+ {
+  "case_id": "MEDIUM_05522",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\"",
+  "mean_loss": 0.0019,
+  "n_tokens": 67,
+  "decision_index": 20,
+  "decision_target": "5",
+  "decision_loss": 0.1286,
+  "decision_top5": [
+   [
+    "5",
+    0.879
+   ],
+   [
+    "8",
+    0.056
+   ],
+   [
+    "1",
+    0.056
+   ],
+   [
+    "3",
+    0.008
+   ],
+   [
+    "6",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 1.0, \"evidence_cited\": [], \""
+ },
+ {
+  "case_id": "MEDIUM_07144",
+  "task": "congestion",
+  "target": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\"",
+  "mean_loss": 0.0104,
+  "n_tokens": 67,
+  "decision_index": 20,
+  "decision_target": "5",
+  "decision_loss": 0.6939,
+  "decision_top5": [
+   [
+    "1",
+    0.5
+   ],
+   [
+    "5",
+    0.5
+   ],
+   [
+    "8",
+    0.0
+   ],
+   [
+    "3",
+    0.0
+   ],
+   [
+    "2",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"congestion\", \"cause\": \"congestion\", \"score\": 0.1, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"f"
+ },
+ {
+  "case_id": "MEDIUM_05981",
+  "task": "witness",
+  "target": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.85, \"confidence\": 0.85, \"coverage\": ",
+  "mean_loss": 0.0019,
+  "n_tokens": 223,
+  "decision_index": 20,
+  "decision_target": "8",
+  "decision_loss": 0.4289,
+  "decision_top5": [
+   [
+    "8",
+    0.651
+   ],
+   [
+    "5",
+    0.349
+   ],
+   [
+    "9",
+    0.0
+   ],
+   [
+    "6",
+    0.0
+   ],
+   [
+    "7",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.85, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"fiel"
+ },
+ {
+  "case_id": "MEDIUM_05554",
+  "task": "witness",
+  "target": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.85, \"confidence\": 0.85, \"coverage\": ",
+  "mean_loss": 0.0017,
+  "n_tokens": 225,
+  "decision_index": 20,
+  "decision_target": "8",
+  "decision_loss": 0.3871,
+  "decision_top5": [
+   [
+    "8",
+    0.679
+   ],
+   [
+    "5",
+    0.321
+   ],
+   [
+    "9",
+    0.0
+   ],
+   [
+    "6",
+    0.0
+   ],
+   [
+    "7",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.85, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"fiel"
+ },
+ {
+  "case_id": "MEDIUM_03505",
+  "task": "witness",
+  "target": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.85, \"confidence\": 0.85, \"coverage\": ",
+  "mean_loss": 0.0074,
+  "n_tokens": 155,
+  "decision_index": 20,
+  "decision_target": "8",
+  "decision_loss": 1.1401,
+  "decision_top5": [
+   [
+    "5",
+    0.677
+   ],
+   [
+    "8",
+    0.32
+   ],
+   [
+    "1",
+    0.003
+   ],
+   [
+    "6",
+    0.0
+   ],
+   [
+    "9",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 0.5555555555555556, \"evidence_ci"
+ },
+ {
+  "case_id": "MEDIUM_07114",
+  "task": "witness",
+  "target": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.85, \"confidence\": 0.85, \"coverage\": ",
+  "mean_loss": 0.0059,
+  "n_tokens": 154,
+  "decision_index": 20,
+  "decision_target": "8",
+  "decision_loss": 0.9003,
+  "decision_top5": [
+   [
+    "5",
+    0.591
+   ],
+   [
+    "8",
+    0.406
+   ],
+   [
+    "1",
+    0.002
+   ],
+   [
+    "6",
+    0.0
+   ],
+   [
+    "9",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 0.5555555555555556, \"evidence_ci"
+ },
+ {
+  "case_id": "MEDIUM_01699",
+  "task": "witness",
+  "target": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.85, \"confidence\": 0.85, \"coverage\": ",
+  "mean_loss": 0.0063,
+  "n_tokens": 155,
+  "decision_index": 20,
+  "decision_target": "8",
+  "decision_loss": 0.9774,
+  "decision_top5": [
+   [
+    "5",
+    0.62
+   ],
+   [
+    "8",
+    0.376
+   ],
+   [
+    "1",
+    0.003
+   ],
+   [
+    "6",
+    0.0
+   ],
+   [
+    "9",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.5, \"confidence\": 0.3, \"coverage\": 0.5555555555555556, \"evidence_ci"
+ },
+ {
+  "case_id": "MEDIUM_02650",
+  "task": "witness",
+  "target": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.85, \"confidence\": 0.85, \"coverage\": ",
+  "mean_loss": 0.0016,
+  "n_tokens": 225,
+  "decision_index": 20,
+  "decision_target": "8",
+  "decision_loss": 0.3487,
+  "decision_top5": [
+   [
+    "8",
+    0.706
+   ],
+   [
+    "5",
+    0.294
+   ],
+   [
+    "9",
+    0.0
+   ],
+   [
+    "6",
+    0.0
+   ],
+   [
+    "7",
+    0.0
+   ]
+  ],
+  "greedy": "{\"agent\": \"witness\", \"cause\": \"malicious\", \"score\": 0.85, \"confidence\": 0.85, \"coverage\": 1.0, \"evidence_cited\": [{\"fiel"
+ }
+]

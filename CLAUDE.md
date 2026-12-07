@@ -2,10 +2,4 @@
 
 @AGENTS.md
 
-Use the final Assignment 2 revision and [ASSIGNMENT2_CHANGES.md](ASSIGNMENT2_CHANGES.md) when implementing own-cause report schemas, cause support and debate. The supplied partitions govern data membership.
-
-Follow the shared [contributor instructions](AGENTS.md). For each session, select the task in [TASKS.md](TASKS.md), use the protocol in [PLAN.md](PLAN.md), and record the outcome and evidence in [PROJECT_LOG.md](PROJECT_LOG.md). The [README](README.md) is the entry point for verified setup and run commands.
-
-Record subsequent proposal-to-implementation refinements in [refinements.md](refinements.md), alongside task and work-log updates.
-
-Apply AGENTS.md's 16 November independent completion policy: Osama validates and closes his own GPU milestones, records evidence and continues without Damjan's approval. Wait only for an actual missing prerequisite deliverable; continue other unblocked work. Published T13 frozen configurations/manifests remain required before test runs.
+Use the final Assignment 2 report (revised 29 October 2026) as the design source. [SPLIT_PROTOCOL.md](SPLIT_PROTOCOL.md) governs data membership: develop and fit on relay_train, select on relay_validation with a declared procedure (Amendment 1 also lets validation failure analysis inform development), and freeze before any test evaluation.

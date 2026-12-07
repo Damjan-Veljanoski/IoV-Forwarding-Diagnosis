@@ -1,0 +1,59 @@
+B2 OOF {'macro_f1': 0.8976, 'benign_false_accusations': '67/1538', 'malicious_detected': '921/1010', 'uncertain_accused': '52/513'}
+windows 3061 reach specialists 2423
+ft1|own|link {'balanced_accuracy': 0.585, 'recall_by_target': {'abstain': 0.408, 'opposes': 0.888, 'supports': 0.458}}
+ft1|full|link {'balanced_accuracy': 0.889, 'recall_by_target': {'abstain': 0.846, 'opposes': 0.948, 'supports': 0.872}}
+ft1|own|congestion {'balanced_accuracy': 0.908, 'recall_by_target': {'abstain': 0.752, 'opposes': 0.973, 'supports': 1.0}}
+ft1|full|congestion {'balanced_accuracy': 0.931, 'recall_by_target': {'abstain': 0.804, 'opposes': 0.992, 'supports': 0.998}}
+ft1|own|mobility {'balanced_accuracy': 0.689, 'recall_by_target': {'abstain': 0.425, 'opposes': 0.953}}
+ft1|full|mobility {'balanced_accuracy': 0.898, 'recall_by_target': {'abstain': 0.802, 'opposes': 0.994}}
+ft1|own|witness {'balanced_accuracy': 0.669, 'recall_by_target': {'abstain': 0.758, 'opposes': 0.57, 'supports': 0.678}}
+ft1|full|witness {'balanced_accuracy': 0.909, 'recall_by_target': {'abstain': 0.886, 'opposes': 0.903, 'supports': 0.936}}
+verdict_inverse|own|link {'balanced_accuracy': 0.585, 'recall_by_target': {'abstain': 0.362, 'opposes': 0.915, 'supports': 0.477}}
+verdict_inverse|full|link {'balanced_accuracy': 0.887, 'recall_by_target': {'abstain': 0.846, 'opposes': 0.973, 'supports': 0.841}}
+verdict_inverse|own|congestion {'balanced_accuracy': 0.908, 'recall_by_target': {'abstain': 0.752, 'opposes': 0.973, 'supports': 1.0}}
+verdict_inverse|full|congestion {'balanced_accuracy': 0.931, 'recall_by_target': {'abstain': 0.804, 'opposes': 0.992, 'supports': 0.998}}
+verdict_inverse|own|mobility {'balanced_accuracy': 0.69, 'recall_by_target': {'abstain': 0.42, 'opposes': 0.945, 'supports': 0.705}}
+verdict_inverse|full|mobility {'balanced_accuracy': 0.895, 'recall_by_target': {'abstain': 0.821, 'opposes': 0.983, 'supports': 0.88}}
+verdict_inverse|own|witness {'balanced_accuracy': 0.669, 'recall_by_target': {'abstain': 0.758, 'opposes': 0.57, 'supports': 0.678}}
+verdict_inverse|full|witness {'balanced_accuracy': 0.909, 'recall_by_target': {'abstain': 0.886, 'opposes': 0.903, 'supports': 0.936}}
+ft1|A0|perfect {'macro_f1': 0.8376, 'gap_to_b2': -0.06, 'benign_false_accusations': '0/1538', 'malicious_detected': '783/1010', 'uncertain_accused': '0/513', 'insufficient_outputs': 817}
+ft1|A1|perfect {'macro_f1': 0.883, 'gap_to_b2': -0.0146, 'benign_false_accusations': '0/1538', 'malicious_detected': '900/1010', 'uncertain_accused': '0/513', 'insufficient_outputs': 700}
+ft1|A2|perfect {'macro_f1': 0.8472, 'gap_to_b2': -0.0504, 'benign_false_accusations': '0/1538', 'malicious_detected': '808/1010', 'uncertain_accused': '0/513', 'insufficient_outputs': 792}
+ft1|A3|perfect {'macro_f1': 0.8946, 'gap_to_b2': -0.003, 'benign_false_accusations': '0/1538', 'malicious_detected': '929/1010', 'uncertain_accused': '0/513', 'insufficient_outputs': 671}
+ft1|A0|proxy_own {'macro_f1': 0.6574, 'gap_to_b2': -0.2402, 'benign_false_accusations': '14/1538', 'malicious_detected': '530/1010', 'uncertain_accused': '9/513', 'insufficient_outputs': 1084}
+ft1|A1|proxy_own {'macro_f1': 0.664, 'gap_to_b2': -0.2336, 'benign_false_accusations': '25/1538', 'malicious_detected': '549/1010', 'uncertain_accused': '9/513', 'insufficient_outputs': 1054}
+ft1|A2|proxy_own {'macro_f1': 0.6589, 'gap_to_b2': -0.2387, 'benign_false_accusations': '20/1538', 'malicious_detected': '588/1010', 'uncertain_accused': '50/513', 'insufficient_outputs': 979}
+ft1|A3|proxy_own {'macro_f1': 0.6584, 'gap_to_b2': -0.2392, 'benign_false_accusations': '39/1538', 'malicious_detected': '617/1010', 'uncertain_accused': '70/513', 'insufficient_outputs': 911}
+ft1|A0|proxy_full {'macro_f1': 0.7867, 'gap_to_b2': -0.1109, 'benign_false_accusations': '24/1538', 'malicious_detected': '737/1010', 'uncertain_accused': '23/513', 'insufficient_outputs': 790}
+ft1|A1|proxy_full {'macro_f1': 0.8153, 'gap_to_b2': -0.0823, 'benign_false_accusations': '35/1538', 'malicious_detected': '823/1010', 'uncertain_accused': '32/513', 'insufficient_outputs': 684}
+ft1|A2|proxy_full {'macro_f1': 0.7946, 'gap_to_b2': -0.103, 'benign_false_accusations': '27/1538', 'malicious_detected': '767/1010', 'uncertain_accused': '30/513', 'insufficient_outputs': 750}
+ft1|A3|proxy_full {'macro_f1': 0.8248, 'gap_to_b2': -0.0728, 'benign_false_accusations': '39/1538', 'malicious_detected': '858/1010', 'uncertain_accused': '40/513', 'insufficient_outputs': 637}
+verdict_inverse|A0|perfect {'macro_f1': 0.8522, 'gap_to_b2': -0.0454, 'benign_false_accusations': '0/1538', 'malicious_detected': '783/1010', 'uncertain_accused': '0/513', 'insufficient_outputs': 768}
+verdict_inverse|A1|perfect {'macro_f1': 0.8994, 'gap_to_b2': 0.0018, 'benign_false_accusations': '0/1538', 'malicious_detected': '900/1010', 'uncertain_accused': '0/513', 'insufficient_outputs': 651}
+verdict_inverse|A2|perfect {'macro_f1': 0.8621, 'gap_to_b2': -0.0355, 'benign_false_accusations': '0/1538', 'malicious_detected': '808/1010', 'uncertain_accused': '0/513', 'insufficient_outputs': 743}
+verdict_inverse|A3|perfect {'macro_f1': 0.9115, 'gap_to_b2': 0.0139, 'benign_false_accusations': '0/1538', 'malicious_detected': '929/1010', 'uncertain_accused': '0/513', 'insufficient_outputs': 622}
+verdict_inverse|A0|proxy_own {'macro_f1': 0.6657, 'gap_to_b2': -0.2319, 'benign_false_accusations': '7/1538', 'malicious_detected': '527/1010', 'uncertain_accused': '10/513', 'insufficient_outputs': 931}
+verdict_inverse|A1|proxy_own {'macro_f1': 0.6731, 'gap_to_b2': -0.2245, 'benign_false_accusations': '16/1538', 'malicious_detected': '548/1010', 'uncertain_accused': '11/513', 'insufficient_outputs': 900}
+verdict_inverse|A2|proxy_own {'macro_f1': 0.6693, 'gap_to_b2': -0.2283, 'benign_false_accusations': '12/1538', 'malicious_detected': '584/1010', 'uncertain_accused': '45/513', 'insufficient_outputs': 834}
+verdict_inverse|A3|proxy_own {'macro_f1': 0.6685, 'gap_to_b2': -0.2291, 'benign_false_accusations': '28/1538', 'malicious_detected': '612/1010', 'uncertain_accused': '65/513', 'insufficient_outputs': 770}
+verdict_inverse|A0|proxy_full {'macro_f1': 0.8003, 'gap_to_b2': -0.0973, 'benign_false_accusations': '28/1538', 'malicious_detected': '742/1010', 'uncertain_accused': '25/513', 'insufficient_outputs': 724}
+verdict_inverse|A1|proxy_full {'macro_f1': 0.8323, 'gap_to_b2': -0.0653, 'benign_false_accusations': '41/1538', 'malicious_detected': '831/1010', 'uncertain_accused': '33/513', 'insufficient_outputs': 614}
+verdict_inverse|A2|proxy_full {'macro_f1': 0.808, 'gap_to_b2': -0.0896, 'benign_false_accusations': '28/1538', 'malicious_detected': '768/1010', 'uncertain_accused': '30/513', 'insufficient_outputs': 693}
+verdict_inverse|A3|proxy_full {'macro_f1': 0.8406, 'gap_to_b2': -0.057, 'benign_false_accusations': '41/1538', 'malicious_detected': '859/1010', 'uncertain_accused': '39/513', 'insufficient_outputs': 580}
+bootstrap ft1|A0|own {'proxy_minus_b2': -0.2402, 'ci95': [-0.2615, -0.2193], 'proxy_beats_b2': False}
+bootstrap ft1|A0|full {'proxy_minus_b2': -0.1109, 'ci95': [-0.1255, -0.0959], 'proxy_beats_b2': False}
+bootstrap ft1|A1|own {'proxy_minus_b2': -0.2336, 'ci95': [-0.2546, -0.213], 'proxy_beats_b2': False}
+bootstrap ft1|A1|full {'proxy_minus_b2': -0.0823, 'ci95': [-0.0948, -0.069], 'proxy_beats_b2': False}
+bootstrap ft1|A2|own {'proxy_minus_b2': -0.2387, 'ci95': [-0.2595, -0.2194], 'proxy_beats_b2': False}
+bootstrap ft1|A2|full {'proxy_minus_b2': -0.103, 'ci95': [-0.1169, -0.0881], 'proxy_beats_b2': False}
+bootstrap ft1|A3|own {'proxy_minus_b2': -0.2392, 'ci95': [-0.2586, -0.22], 'proxy_beats_b2': False}
+bootstrap ft1|A3|full {'proxy_minus_b2': -0.0728, 'ci95': [-0.0845, -0.0602], 'proxy_beats_b2': False}
+bootstrap verdict_inverse|A0|own {'proxy_minus_b2': -0.2319, 'ci95': [-0.2527, -0.2111], 'proxy_beats_b2': False}
+bootstrap verdict_inverse|A0|full {'proxy_minus_b2': -0.0973, 'ci95': [-0.1119, -0.0826], 'proxy_beats_b2': False}
+bootstrap verdict_inverse|A1|own {'proxy_minus_b2': -0.2245, 'ci95': [-0.2449, -0.2041], 'proxy_beats_b2': False}
+bootstrap verdict_inverse|A1|full {'proxy_minus_b2': -0.0653, 'ci95': [-0.0782, -0.0515], 'proxy_beats_b2': False}
+bootstrap verdict_inverse|A2|own {'proxy_minus_b2': -0.2283, 'ci95': [-0.2485, -0.2083], 'proxy_beats_b2': False}
+bootstrap verdict_inverse|A2|full {'proxy_minus_b2': -0.0896, 'ci95': [-0.1037, -0.0746], 'proxy_beats_b2': False}
+bootstrap verdict_inverse|A3|own {'proxy_minus_b2': -0.2291, 'ci95': [-0.2482, -0.2098], 'proxy_beats_b2': False}
+bootstrap verdict_inverse|A3|full {'proxy_minus_b2': -0.057, 'ci95': [-0.069, -0.0436], 'proxy_beats_b2': False}
+outcome not_viable

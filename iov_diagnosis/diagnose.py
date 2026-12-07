@@ -13,12 +13,12 @@ import time
 import zipfile
 
 from .artifacts import write_json
-from .data import ROOT, load_case
-from .decision import AgentReport, citation_index, citation_rules, load_policy, verify_report
+from .data import DEFAULT_ARCHIVE, DEFAULT_TRAIN_SPLIT, DEFAULT_POLICY, ROOT, load_case
+from .decision import AgentReport, citation_index, citation_rules, eligible_citations, load_policy, rule_checks, verify_report
 from .evidence import CAUSE_BY_ROLE, EVIDENCE_TOOLS
 from .ollama import ModelError, http_chat, response_content, strict_json, validate_config
 
-PROMPT = ROOT / "prompts/specialist_v2.txt"
+PROMPT = ROOT / "prompts/specialist.txt"
 SCOPES = {
     "link": "Assess weak radio links or limited overhearing using measured versus reported RSSI.",
     "congestion": "Assess whether claimed queue occupancy/drops are consistent with observed forwarding delay.",
@@ -32,19 +32,36 @@ def digest(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
+def _git_revision():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "release-archive"
+
+
 def build_request(view, role, config, policy=None):
     if role not in CAUSE_BY_ROLE or view["role"] != role:
         raise ValueError("Dispatched role/view mismatch")
     prompt = PROMPT.read_text(encoding="utf-8")
+    policy = policy if policy is not None else load_policy()
     # Citation rules are rendered from the same policy the verifier applies.
-    rules = citation_rules(role, policy if policy is not None else load_policy())
+    rules = citation_rules(role, policy)
     for key, value in (("ROLE", role), ("CAUSE", CAUSE_BY_ROLE[role]), ("SCOPE", SCOPES[role]), ("RULES", rules)):
         prompt = prompt.replace("$" + key, value)
     schema = AgentReport.model_json_schema()
     schema["properties"]["agent"] = {"type": "string", "const": role}
     schema["properties"]["cause"] = {"type": "string", "const": CAUSE_BY_ROLE[role]}
     schema["properties"]["coverage"] = {"type": "number", "const": view["coverage"]["fraction"]}
-    evidence = {"tool": f"inspect_{role}", "view": view, "citation_values": citation_index(view)}
+    # Constrain citations to this role's references that carry a direction rule. Stance and value stay the model's.
+    eligible = eligible_citations(view, role, policy)
+    citation = schema["$defs"]["Citation"]["properties"]
+    citation["supports"] = {"type": "string", "const": CAUSE_BY_ROLE[role]}
+    if eligible:
+        citation["field"] = {"type": "string", "enum": eligible}
+    else:
+        schema["properties"]["evidence_cited"]["maxItems"] = 0
+    evidence = {"tool": f"inspect_{role}", "view": view, "citation_values": citation_index(view),
+                "rule_checks": rule_checks(view, role, policy)}
     return {"model": config["model"], "think": False, "stream": False,
             "options": config["options"], "format": schema,
             "messages": [{"role": "system", "content": prompt + "\nSchema:\n" + json.dumps(schema)},
@@ -57,7 +74,8 @@ def run_case(case, role, config, policy, transport=http_chat, origin="live", eve
     if origin not in ("live", "mock") or role not in EVIDENCE_TOOLS:
         raise ValueError("Invalid transport origin or specialist role")
     started = time.perf_counter()
-    trace = {"trace_version": 1, "stage": "single_specialist_smoke", "case_id": case.case_id,
+    # Version 2 adds response_content (the returned answer only) so a committed call can be replayed exactly.
+    trace = {"trace_version": 2, "stage": "single_specialist_smoke", "case_id": case.case_id,
              "split": case.split, "source_line": case.line_number, "role": role, "cause": CAUSE_BY_ROLE[role],
              "origin": origin, "execution_status": "running", "report": None, "verification": None,
              "agent_calls": 0, "tool_calls": 0, "prompt_tokens": None, "completion_tokens": None,
@@ -99,6 +117,7 @@ def run_case(case, role, config, policy, transport=http_chat, origin="live", eve
         content, metadata = response_content(response, config)
         trace.update(prompt_tokens=metadata["prompt_tokens"], completion_tokens=metadata["completion_tokens"])
         trace["response"] = metadata
+        trace["response_content"] = content
         trace["response_content_sha256"] = hashlib.sha256(content.encode("utf-8")).hexdigest()
         if metadata["returned_model"] is not None and metadata["returned_model"] != config["model"]:
             raise ModelError("model_mismatch", "Service returned a different model identity")
@@ -132,12 +151,12 @@ def run_case(case, role, config, policy, transport=http_chat, origin="live", eve
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ROOT / "Monitoring-Dataset 2.zip")
-    parser.add_argument("--split", choices=["medium_train"], default="medium_train")
+    parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
+    parser.add_argument("--split", choices=[DEFAULT_TRAIN_SPLIT], default=DEFAULT_TRAIN_SPLIT)
     parser.add_argument("--case-id", required=True)
     parser.add_argument("--role", choices=EVIDENCE_TOOLS, default="congestion")
     parser.add_argument("--config", type=Path, default=ROOT / "configs/diagnosis.json")
-    parser.add_argument("--policy", type=Path, default=ROOT / "configs/decision_policy.json")
+    parser.add_argument("--policy", type=Path, default=DEFAULT_POLICY)
     parser.add_argument("--mock-response", type=Path, help="Explicit synthetic Ollama response fixture; no network calls.")
     parser.add_argument("--environment", type=Path, help="Optional T02 record linked by hash; not sent to the model.")
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -161,7 +180,7 @@ def main():
         provenance = {"run_id": run_id, "task": "T05", "purpose": "mock integration" if origin == "mock" else "training smoke",
                       "recorded_at_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
                       "command": [sys.executable, "-m", "iov_diagnosis.diagnose", *sys.argv[1:]],
-                      "git_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                      "git_revision": _git_revision(),
                       "config_sha256": digest(args.config), "policy_sha256": digest(args.policy),
                       "prompt_sha256": digest(PROMPT), "contract_sha256": digest(ROOT / "configs/evidence_contract.json"),
                       "archive_sha256": digest(args.archive), "schema": AgentReport.model_json_schema(),

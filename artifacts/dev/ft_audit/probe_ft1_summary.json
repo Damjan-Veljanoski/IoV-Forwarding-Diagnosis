@@ -1,0 +1,86 @@
+{
+ "congestion|abstain|held_out": {
+  "score": "6/6 loss 0.29",
+  "abstain": "6/6 loss 0.00"
+ },
+ "congestion|abstain|train": {
+  "score": "5/6 loss 0.41",
+  "abstain": "6/6 loss 0.00"
+ },
+ "congestion|opposes|held_out": {
+  "score": "4/6 loss 0.70",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "congestion|opposes|train": {
+  "score": "4/6 loss 0.70",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "congestion|supports|held_out": {
+  "score": "6/6 loss 0.01",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "congestion|supports|train": {
+  "score": "6/6 loss 0.00",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "link|abstain|held_out": {
+  "score": "6/6 loss 0.55",
+  "abstain": "6/6 loss 0.00"
+ },
+ "link|abstain|train": {
+  "score": "6/6 loss 0.50",
+  "abstain": "6/6 loss 0.00"
+ },
+ "link|opposes|held_out": {
+  "score": "1/6 loss 1.08",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "link|opposes|train": {
+  "score": "2/6 loss 0.97",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "link|supports|held_out": {
+  "score": "0/6 loss 2.04",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "link|supports|train": {
+  "score": "0/6 loss 1.82",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "witness|abstain|held_out": {
+  "score": "6/6 loss 0.39",
+  "abstain": "6/6 loss 0.00"
+ },
+ "witness|abstain|train": {
+  "score": "6/6 loss 0.24",
+  "abstain": "6/6 loss 0.00"
+ },
+ "witness|opposes|held_out": {
+  "score": "0/6 loss 1.53",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "witness|opposes|train": {
+  "score": "0/6 loss 1.26",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "witness|supports|held_out": {
+  "score": "4/6 loss 0.70",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ },
+ "witness|supports|train": {
+  "score": "3/6 loss 1.17",
+  "abstain": "6/6 loss 0.00",
+  "stance": "6/6 loss 0.00"
+ }
+}

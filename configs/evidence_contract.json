@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "status": "implementation_allowlist_selected_from_training_schema; final selection freezes at T13",
+  "status": "implementation allowlist selected from the training schema",
   "path_root": "parsed user-message JSON",
   "series_item_keys": [
     "t_s",

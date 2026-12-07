@@ -1,0 +1,104 @@
+{
+ "task": "congestion",
+ "model_id": "Qwen/Qwen3.5-9B",
+ "best_epoch": 4,
+ "best_cal_log_loss_6": 0.26251,
+ "cal_metrics": {
+  "log_loss_6": 0.26251,
+  "acc_6": 0.8989,
+  "macro_f1_3": 0.881,
+  "fa": "4/330 (1.21%)",
+  "mal_rec": "164/199 (82.4%)"
+ },
+ "check_metrics_standalone": {
+  "log_loss_6": 0.28159,
+  "acc_6": 0.8793,
+  "macro_f1_3": 0.8651,
+  "fa": "37/1591 (2.33%)",
+  "mal_rec": "918/1123 (81.7%)"
+ },
+ "generation_fidelity_check": {
+  "sampled": 60,
+  "token0_greedy_matches_forward_argmax": "58/60",
+  "valid_json": "60/60",
+  "all_citations_verified_own_view": "42/60"
+ },
+ "total_seconds": 1797.8,
+ "peak_memory_gib": 34.2,
+ "history": [
+  {
+   "epoch": 1,
+   "train_cls_loss": 0.99932,
+   "train_lm_loss": 0.57362,
+   "cal": {
+    "log_loss_6": 0.50228,
+    "acc_6": 0.7646,
+    "macro_f1_3": 0.737,
+    "fa": "82/330 (24.85%)",
+    "mal_rec": "199/199 (100.0%)"
+   },
+   "elapsed_s": 374.2,
+   "peak_gib": 21.08
+  },
+  {
+   "epoch": 2,
+   "train_cls_loss": 0.49818,
+   "train_lm_loss": 0.03338,
+   "cal": {
+    "log_loss_6": 0.39751,
+    "acc_6": 0.8499,
+    "macro_f1_3": 0.8474,
+    "fa": "12/330 (3.64%)",
+    "mal_rec": "163/199 (81.9%)"
+   },
+   "elapsed_s": 730.9,
+   "peak_gib": 21.08
+  },
+  {
+   "epoch": 3,
+   "train_cls_loss": 0.31951,
+   "train_lm_loss": 0.02989,
+   "cal": {
+    "log_loss_6": 0.2868,
+    "acc_6": 0.8878,
+    "macro_f1_3": 0.8708,
+    "fa": "3/330 (0.91%)",
+    "mal_rec": "160/199 (80.4%)"
+   },
+   "elapsed_s": 1087.6,
+   "peak_gib": 21.08
+  },
+  {
+   "epoch": 4,
+   "train_cls_loss": 0.25453,
+   "train_lm_loss": 0.02913,
+   "cal": {
+    "log_loss_6": 0.26251,
+    "acc_6": 0.8989,
+    "macro_f1_3": 0.881,
+    "fa": "4/330 (1.21%)",
+    "mal_rec": "164/199 (82.4%)"
+   },
+   "elapsed_s": 1444.3,
+   "peak_gib": 21.08
+  }
+ ],
+ "args": {
+  "task": "congestion",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "archive": "/data/student_storage/acn_group1/iov/artifacts/local/relay-data-v1/relay-split-v1.zip",
+  "halves": "/data/student_storage/acn_group1/iov/artifacts/dev/train_analysis_v1/relay_halves.json",
+  "output_dir": "/data/student_storage/acn_group1/iov/artifacts/local/t39_bf16_logprob/congestion",
+  "epochs": "4",
+  "lr": "0.0002",
+  "rank": "16",
+  "alpha": "32",
+  "dropout": "0.05",
+  "aux_weight": "0.1",
+  "micro_batch": "8",
+  "effective_batch": "16",
+  "eval_batch": "32",
+  "seed": "39",
+  "verify_gen_per_label": "10"
+ }
+}

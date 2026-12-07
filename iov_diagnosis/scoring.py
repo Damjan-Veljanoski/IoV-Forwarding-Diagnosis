@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import zipfile
 
-from .data import ROOT, SPLITS
+from .data import SPLITS, DEFAULT_ARCHIVE, ROOT, member
 from .validation import validate_numeric
 
 
@@ -16,12 +16,14 @@ FAILURE = "failure"
 def load_truth(archive_path, split):
     """Read only scoring identifiers and labels; inference never imports this module."""
     if split not in SPLITS:
-        raise ValueError(f"Unknown supplied split: {split}")
+        raise ValueError(f"Unknown split: {split}")
     mapping = json.loads((ROOT / "configs/label_mapping.json").read_text(encoding="utf-8"))["mapping"]
     truth = []
     seen = set()
     with zipfile.ZipFile(archive_path) as archive:
-        with archive.open(f"Monitoring-Dataset/{split}_sft.jsonl") as source:
+        if member(split) not in archive.namelist():
+            raise ValueError(f"Split {split} is not in this archive")
+        with archive.open(member(split)) as source:
             for line_number, line in enumerate(source, 1):
                 try:
                     row = json.loads(line)
@@ -146,7 +148,7 @@ def main():
     from .artifacts import write_json, write_jsonl
 
     parser = argparse.ArgumentParser(description="Score saved predictions against one original split.")
-    parser.add_argument("--archive", type=Path, default=ROOT / "Monitoring-Dataset 2.zip")
+    parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument("--split", choices=SPLITS, required=True)
     parser.add_argument("--predictions", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)

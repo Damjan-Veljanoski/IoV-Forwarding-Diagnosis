@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 import json
+import os
 from pathlib import Path
 import zipfile
 
@@ -9,14 +10,41 @@ from .evidence import project_evidence
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPLITS = {
-    "medium_train": 7000,
-    "medium_validation": 1000,
-    "medium_test": 1000,
-    "easy_test": 500,
-    "hard_stress_test": 1000,
-    "case_heldout_test": 500,
-}
+# Study partitions (SPLIT_PROTOCOL.md).
+TRAIN_SPLIT, VALIDATION_SPLIT, TEST_SPLIT = "relay_train", "relay_validation", "relay_test"
+SPLITS = {TRAIN_SPLIT: 6308, VALIDATION_SPLIT: 1322, TEST_SPLIT: 1370,
+          "easy_test": 500, "hard_stress_test": 1000, "case_heldout_test": 500}
+RELAY_SPLITS = SPLITS
+DEVELOPMENT_SPLITS = (TRAIN_SPLIT, VALIDATION_SPLIT)
+DEFAULT_ARCHIVE = ROOT / "artifacts/local/relay-data-v1/relay-split-v1.zip"
+DEFAULT_TRAIN_SPLIT = TRAIN_SPLIT
+DEFAULT_THRESHOLD = Path(os.environ.get("IOV_THRESHOLD_CONFIG") or ROOT / "artifacts/baseline/relay_validation/threshold_config.json")
+DEFAULT_RF_DIR = Path(os.environ.get("IOV_RF_DIR") or ROOT / "artifacts/random_forest/relay_regularization")
+# The IOV_* variables let the test suite use synthetic inputs; runs record the files they actually used.
+DEFAULT_POLICY = Path(os.environ.get("IOV_DECISION_POLICY") or ROOT / "configs/decision_policy.json")
+
+
+def member(split):
+    return f"Monitoring-Dataset/{split}_sft.jsonl"
+
+
+def check_study_archive(archive_path):
+    """Refuse archives holding partitions other than the study partitions."""
+    with zipfile.ZipFile(archive_path) as archive:
+        names = {name for name in archive.namelist() if name.endswith(".jsonl")}
+    unexpected = sorted(names - {member(split) for split in SPLITS})
+    if unexpected:
+        raise ValueError(f"Archive holds partitions outside the study partitions: {unexpected}")
+
+
+def check_baselines(threshold_config=None, rf_config=None):
+    """Fitted baselines must come from relay_train (fitting) and relay_validation (selection)."""
+    if threshold_config is not None and threshold_config.get("selection_split") != VALIDATION_SPLIT:
+        raise ValueError(f"Threshold config was selected on {threshold_config.get('selection_split')}; "
+                         f"the study requires {VALIDATION_SPLIT}")
+    if rf_config is not None and (rf_config.get("training_split"), rf_config.get("selection_split")) != (TRAIN_SPLIT, VALIDATION_SPLIT):
+        raise ValueError(f"Random forest was fitted on {rf_config.get('training_split')}/{rf_config.get('selection_split')}; "
+                         f"the study requires {TRAIN_SPLIT}/{VALIDATION_SPLIT}")
 
 
 @dataclass(frozen=True)
@@ -63,11 +91,13 @@ def parse_case(row, split, line_number, contract):
 
 def iter_cases(archive_path, split, contract_path=ROOT / "configs/evidence_contract.json"):
     if split not in SPLITS:
-        raise ValueError(f"Unknown supplied split: {split}")
+        raise ValueError(f"Unknown split: {split}")
     contract = json.loads(Path(contract_path).read_text(encoding="utf-8"))
     seen = set()
     with zipfile.ZipFile(archive_path) as archive:
-        with archive.open(f"Monitoring-Dataset/{split}_sft.jsonl") as source:
+        if member(split) not in archive.namelist():
+            raise ValueError(f"Split {split} is not in this archive")
+        with archive.open(member(split)) as source:
             for line_number, line in enumerate(source, 1):
                 try:
                     row = json.loads(line)

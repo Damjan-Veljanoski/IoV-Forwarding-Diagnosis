@@ -1,0 +1,38 @@
+{
+ "windows": 300,
+ "policy": "artifacts/dev/ft1/policy.json",
+ "c0_macro_f1": 0.9275,
+ "variants": {
+  "candidate_gate": {
+   "reachable_correct": {
+    "benign": "141/150",
+    "malicious": "77/100",
+    "insufficient_evidence": "46/50"
+   },
+   "unreachable_by_label": {
+    "malicious_selective_forwarding": 23,
+    "honest_link_degradation": 6,
+    "uncertain_needs_more_evidence": 4,
+    "honest_normal": 3
+   },
+   "proven_macro_f1_max": 0.9325,
+   "constructed_assignment_macro_f1": 0.8482
+  },
+  "two_monitor_gate": {
+   "reachable_correct": {
+    "benign": "141/150",
+    "malicious": "60/100",
+    "insufficient_evidence": "46/50"
+   },
+   "unreachable_by_label": {
+    "malicious_selective_forwarding": 29,
+    "malicious_blackhole": 11,
+    "honest_link_degradation": 6,
+    "uncertain_needs_more_evidence": 4,
+    "honest_normal": 3
+   },
+   "proven_macro_f1_max": 0.8925,
+   "constructed_assignment_macro_f1": 0.7801
+  }
+ }
+}

@@ -11,7 +11,7 @@ import time
 import zipfile
 
 from .artifacts import write_json, write_jsonl
-from .data import ROOT, SPLITS, iter_cases
+from .data import DEFAULT_ARCHIVE, ROOT, SPLITS, DEVELOPMENT_SPLITS, VALIDATION_SPLIT, check_baselines, check_study_archive, iter_cases
 from .scoring import load_truth, score_predictions
 from .threshold import METHOD, classify_counts, predict_threshold, validate_threshold
 
@@ -27,11 +27,15 @@ def select_candidate(candidates, max_false_accusation_rate):
     ))
 
 
-def tune_threshold(archive_path, max_false_accusation_rate):
+def tune_threshold(archive_path, max_false_accusation_rate, validation_split=None):
+    validation_split = VALIDATION_SPLIT if validation_split is None else validation_split
+    if validation_split != VALIDATION_SPLIT:
+        raise ValueError(f"Threshold selection requires the validation partition ({VALIDATION_SPLIT})")
+    check_study_archive(archive_path)
     validate_threshold(max_false_accusation_rate)
     # Collect observables first. This module uses truth only to evaluate candidates.
-    templates = [predict_threshold(case, 0.0) for case in iter_cases(archive_path, "medium_validation")]
-    truth = load_truth(archive_path, "medium_validation")
+    templates = [predict_threshold(case, 0.0) for case in iter_cases(archive_path, validation_split)]
+    truth = load_truth(archive_path, validation_split)
     candidates = []
     for index in range(101):
         threshold = index / 100
@@ -50,13 +54,13 @@ def tune_threshold(archive_path, max_false_accusation_rate):
     best = select_candidate(candidates, max_false_accusation_rate)
     config = {
         "version": 1, "method": METHOD, "threshold": best["threshold"],
-        "selection_split": "medium_validation", "objective": "maximize_three_class_macro_f1",
+        "selection_split": validation_split, "objective": "maximize_three_class_macro_f1",
         "max_false_accusation_rate": max_false_accusation_rate,
         "threshold_grid": "0.00 to 1.00 inclusive, step 0.01",
         "comparison": "observed shortfall strictly greater than threshold",
         "tie_break": ["lower_false_accusation_rate", "higher_threshold"],
         "undefined_ratio": "insufficient_evidence", "invalid_input": "execution_failure",
-        "status": "development_selected; final experiment freeze pending T13",
+        "status": "development_selected; final experiment freeze pending",
     }
     return config, candidates
 
@@ -91,7 +95,7 @@ def save_run(archive_path, split, config, output_dir, candidates=None):
         "contract_sha256": hashlib.sha256((ROOT / "configs/evidence_contract.json").read_bytes()).hexdigest(),
         "label_mapping_sha256": hashlib.sha256((ROOT / "configs/label_mapping.json").read_bytes()).hexdigest(),
         "total_cases": len(predictions), "seed": None, "deterministic": True,
-        "purpose": "development" if split in ("medium_train", "medium_validation") else "evaluation",
+        "purpose": "development" if split in DEVELOPMENT_SPLITS else "evaluation",
         "runtime_definition": "Per-case runtime covers witness tool and rule; batch runtime includes loading and scoring.",
         "artifacts_sha256": {name: hashlib.sha256((output_dir / name).read_bytes()).hexdigest() for name in artifact_names},
     })
@@ -101,24 +105,27 @@ def save_run(archive_path, split, config, output_dir, candidates=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
-    tune = subparsers.add_parser("tune", help="Select a threshold on medium validation only.")
+    tune = subparsers.add_parser("tune", help="Select a threshold on relay_validation only.")
     tune.add_argument("--max-far", type=float, default=0.05)
+    tune.add_argument("--validation-split", choices=[VALIDATION_SPLIT],
+                      help="The validation partition (relay_validation)")
     run = subparsers.add_parser("run", help="Predict and score a split with a saved threshold config.")
     run.add_argument("--split", choices=SPLITS, required=True)
     run.add_argument("--config", type=Path, required=True)
     for command in (tune, run):
-        command.add_argument("--archive", type=Path, default=ROOT / "Monitoring-Dataset 2.zip")
+        command.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
         command.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "tune":
-            config, candidates = tune_threshold(args.archive, args.max_far)
-            split = "medium_validation"
+            config, candidates = tune_threshold(args.archive, args.max_far, args.validation_split)
+            split = config["selection_split"]
         else:
             config = json.loads(args.config.read_text(encoding="utf-8"))
             if config.get("method") != METHOD:
                 raise ValueError("Configuration belongs to a different method")
             validate_threshold(config["threshold"])
+            check_baselines(threshold_config=config)
             config = deepcopy(config)
             split, candidates = args.split, None
         metrics = save_run(args.archive, split, config, args.output_dir, candidates)

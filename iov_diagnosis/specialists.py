@@ -12,9 +12,9 @@ import time
 import zipfile
 
 from .artifacts import write_json
-from .data import ROOT, load_case
+from .data import DEFAULT_ARCHIVE, DEFAULT_TRAIN_SPLIT, DEFAULT_POLICY, ROOT, load_case
 from .decision import load_policy
-from .diagnose import PROMPT, digest, run_case
+from .diagnose import PROMPT, _git_revision, digest, run_case
 from .evidence import CAUSE_BY_ROLE
 from .ollama import http_chat, strict_json, validate_config
 
@@ -102,12 +102,12 @@ def run_specialists(case, model_config, policy, workflow, transport=http_chat, o
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ROOT / "Monitoring-Dataset 2.zip")
-    parser.add_argument("--split", choices=["medium_train"], default="medium_train")
+    parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
+    parser.add_argument("--split", choices=[DEFAULT_TRAIN_SPLIT], default=DEFAULT_TRAIN_SPLIT)
     parser.add_argument("--case-id", required=True)
     parser.add_argument("--config", type=Path, default=ROOT / "configs/diagnosis.json")
     parser.add_argument("--workflow", type=Path, default=ROOT / "configs/specialists.json")
-    parser.add_argument("--policy", type=Path, default=ROOT / "configs/decision_policy.json")
+    parser.add_argument("--policy", type=Path, default=DEFAULT_POLICY)
     parser.add_argument("--mock-reports", type=Path, help="Explicit synthetic four-report fixture; no network access.")
     parser.add_argument("--environment", type=Path, help="Optional T02 record linked by hash, never sent to inference.")
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -136,7 +136,7 @@ def main():
         provenance = {"run_id": run_id, "task": "T07", "purpose": "mock integration" if origin == "mock" else "training first-round smoke",
                       "recorded_at_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
                       "command": [sys.executable, "-m", "iov_diagnosis.specialists", *sys.argv[1:]],
-                      "git_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                      "git_revision": _git_revision(),
                       "config_sha256": digest(args.config), "workflow_sha256": digest(args.workflow),
                       "policy_sha256": digest(args.policy), "prompt_sha256": digest(PROMPT),
                       "contract_sha256": digest(ROOT / "configs/evidence_contract.json"), "archive_sha256": digest(args.archive),

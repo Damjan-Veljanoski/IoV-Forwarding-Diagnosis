@@ -1,0 +1,136 @@
+{
+ "declaration": "artifacts/dev/hybrid/declaration.json",
+ "run_id": "T10-20261118T203256089133Z",
+ "windows": 300,
+ "relays": 87,
+ "results": {
+  "C0_B2": {
+   "macro_f1": 0.9275,
+   "macro_f1_prior_reweighted": 0.9275,
+   "benign_false_accusations": "6/150",
+   "malicious_detected": "92/100",
+   "uncertain_accused": "3/50",
+   "insufficient_outputs": 46,
+   "by_detailed_label": {
+    "honest_congestion_full_queue": {
+     "benign": 50
+    },
+    "honest_link_degradation": {
+     "benign": 44,
+     "malicious": 6
+    },
+    "honest_normal": {
+     "benign": 50
+    },
+    "malicious_blackhole": {
+     "malicious": 50
+    },
+    "malicious_selective_forwarding": {
+     "malicious": 42,
+     "insufficient_evidence": 2,
+     "benign": 6
+    },
+    "uncertain_needs_more_evidence": {
+     "benign": 3,
+     "insufficient_evidence": 44,
+     "malicious": 3
+    }
+   }
+  },
+  "C1_selector_no_agents": {
+   "macro_f1": 0.9091,
+   "macro_f1_prior_reweighted": 0.909,
+   "benign_false_accusations": "8/150",
+   "malicious_detected": "91/100",
+   "uncertain_accused": "3/50",
+   "insufficient_outputs": 50,
+   "by_detailed_label": {
+    "honest_congestion_full_queue": {
+     "benign": 50
+    },
+    "honest_link_degradation": {
+     "benign": 41,
+     "malicious": 8,
+     "insufficient_evidence": 1
+    },
+    "honest_normal": {
+     "benign": 50
+    },
+    "malicious_blackhole": {
+     "malicious": 50
+    },
+    "malicious_selective_forwarding": {
+     "malicious": 41,
+     "insufficient_evidence": 5,
+     "benign": 4
+    },
+    "uncertain_needs_more_evidence": {
+     "benign": 3,
+     "insufficient_evidence": 44,
+     "malicious": 3
+    }
+   }
+  },
+  "C2_hybrid": {
+   "macro_f1": 0.9014,
+   "macro_f1_prior_reweighted": 0.9012,
+   "benign_false_accusations": "8/150",
+   "malicious_detected": "90/100",
+   "uncertain_accused": "3/50",
+   "insufficient_outputs": 49,
+   "by_detailed_label": {
+    "honest_congestion_full_queue": {
+     "benign": 50
+    },
+    "honest_link_degradation": {
+     "benign": 41,
+     "malicious": 8,
+     "insufficient_evidence": 1
+    },
+    "honest_normal": {
+     "benign": 50
+    },
+    "malicious_blackhole": {
+     "malicious": 50
+    },
+    "malicious_selective_forwarding": {
+     "malicious": 40,
+     "insufficient_evidence": 5,
+     "benign": 5
+    },
+    "uncertain_needs_more_evidence": {
+     "benign": 4,
+     "insufficient_evidence": 43,
+     "malicious": 3
+    }
+   }
+  }
+ },
+ "paired_bootstrap_macro_f1_difference": {
+  "C1-C0": {
+   "point": -0.0176,
+   "ci95": [
+    -0.0391,
+    0.0037
+   ]
+  },
+  "C2-C0": {
+   "point": -0.025,
+   "ci95": [
+    -0.0548,
+    0.0052
+   ]
+  },
+  "C2-C1": {
+   "point": -0.0074,
+   "ci95": [
+    -0.0317,
+    0.0174
+   ]
+  }
+ },
+ "decisions": {
+  "agents_add_information": false,
+  "hybrid_eligible_for_a_validation_design": false
+ }
+}

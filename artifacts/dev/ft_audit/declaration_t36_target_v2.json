@@ -1,0 +1,30 @@
+{
+ "task": "T36",
+ "date": "2026-11-19",
+ "declared": "before any T36 computation; committed with scripts/ft_design_audit_v2.py before its single run",
+ "question": "Is there a specialist target design that (a) would beat B2 by a real margin if specialists produced it perfectly and (b) is learnable out of fold by relay from the evidence a specialist receives? This decides whether further fine-tuning work (tiny consistent set, staged export, full run) can move toward beating B2. CPU only; no model training, no export, no validation or test data.",
+ "data": "relay_train fit half only: the 3,061 windows and relay-grouped GroupKFold(5) folds of T33 (scripts/ft_design_audit.py). The 300 check windows are not used. Labels build targets and score results; relay IDs only form folds; neither enters a feature.",
+ "comparator": "B2 out of fold on the same folds (make_model(configs/rf_regularization.json base_parameters)); T33 measured 0.8976 (FA 67/1538); recomputed in the run.",
+ "target_designs": {
+  "ft1": "as T33 (reference): the generating cause's role supports if one of its rules holds; another role opposes if its generating cause is a different, non-insufficient cause and one of its rules fails; otherwise abstain.",
+  "verdict_inverse": "new: per window, the stances that let the verifier and arbiter reach the true diagnosis wherever the role's own rule evidence allows. Insufficient-evidence windows: every role abstains. Malicious windows: witness supports if one of its rules holds, else abstains; each benign role opposes if one of its rules fails, else abstains. Benign windows: each benign role supports if one of its rules holds, else opposes if one fails, else abstains; witness opposes if one of its rules fails, else abstains. Unlike ft1, a benign role may support a benign window it did not generate (as the rule bound allows), and benign roles must take a stance on every resolved window because abstaining roles add nothing to K."
+ },
+ "evidence_access": {
+  "own": "each role's proxy sees only its own evidence view (current architecture): pooled citation values (max, min, count per field pattern) and its rule outcomes, as T33 features().",
+  "full": "each role's proxy sees the union of all four role views' features (prefixed by role). Tests whether role-restricted evidence is the bottleneck; adopting it would be a proposal deviation (specialists receiving the whole window's evidence), recorded if pursued."
+ },
+ "arbiters": "A0 current (candidate gate), A1 no gate, A2 relaxed accusation with gate, A3 relaxed without gate, as T33. A1-A3 remain audit-only proposal deviations.",
+ "learned_proxy": "one HistGradientBoostingClassifier per role (max_iter 200, random_state 0; fixed, not tuned), out of fold on the relay folds, predicting the target stance; predictions turned into reports by T33 report_for (fixed scores per stance) and passed through the real verify_report and arbitrate. The proxy is evidence about learnability from these features, not a bound on what a fine-tuned LLM could learn.",
+ "criteria": {
+  "perfect_targets": "reported as a measured ceiling for each design and arbiter, not as a go/no-go criterion",
+  "proxy_beats_b2": "learned-proxy macro-F1 > B2 out of fold with benign false accusations <= 5%, reported with a paired relay-clustered bootstrap interval (2,000 resamples of fit-half relays, seed 630) for proxy - B2",
+  "viable_current_architecture": "proxy_beats_b2 under evidence access 'own' for at least one design and arbiter",
+  "viable_only_with_full_evidence": "proxy_beats_b2 only under 'full'",
+  "not_viable": "neither; report the gap",
+  "multiplicity": "16 proxy cells (2 designs x 4 arbiters x 2 evidence settings) are compared and the best is chosen after the fact, so a pass is a screen for a declared follow-up, not a result; a pass under A1/A3 also depends on removing the witness gate, a proposal deviation affecting false-accusation safety"
+ },
+ "reported": "for every design x evidence access x arbiter: macro-F1, benign FA, attacks detected, uncertain accused, insufficient outputs; per-role out-of-fold balanced accuracy and recall by target; target class counts; the gap to B2.",
+ "run_once": "scripts/ft_design_audit_v2.py -> artifacts/dev/ft_audit/design_audit_v2.json; one execution; no design, feature or setting change after seeing results.",
+ "pre_check": "Before commit (no proxy or agent output computed): achievable constructed assignment on the fit half (every reachable window correct, unreachable windows insufficient_evidence, triaged windows benign; artifacts/dev/ft_audit/rule_bound_fit.json): A0/A2 0.8621, A1/A3 0.9115, against B2 out of fold 0.8976. The 0.9377/0.9608 bounds assume perfect precision in every class at once and are not achievable. So with the current witness gate no specialist outputs can beat B2 on these windows, and without the gate the headroom for perfect specialists is about +0.014. The original perfect-target criterion (B2 + 0.02) is unreachable for every design and was replaced before any run.",
+ "interpretation_limits": "Under verdict_inverse each role's target is nearly a function of the window's diagnosis and the role's own rule outcomes, so the 'own' proxy largely measures how well one role's view predicts the diagnosis, and the 'full' proxy is close to a B2-like classifier on the agents' evidence routed through the verifier and arbiter."
+}

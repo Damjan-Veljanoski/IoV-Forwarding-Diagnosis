@@ -1,44 +1,46 @@
-# Deterministic diagnosis and mock ledger
+# Deterministic verification, arbitration and simulated ledger
 
-T08 implements final Assignment 2 sections 5.3–5.6 and 5.9. The policy in configs/decision_policy.json contains **provisional development defaults**. The direction thresholds, accusation thresholds, coverage minimum, evidence minimum and witness parameters await validation tuning and T13 freeze.
+Implements Assignment 2 sections 5.3–5.6 and 5.9 in `iov_diagnosis.decision` and `iov_diagnosis.ledger`. All numeric settings live in [configs/decision_policy.json](configs/decision_policy.json), which ships unset; `load_policy` refuses to run until every setting is chosen. Design choices embedded here are listed in [INHERITED_DESIGN.md](INHERITED_DESIGN.md).
 
 ## Report and citation interface
 
-The shared AgentReport Pydantic model in iov_diagnosis.decision validates one cause per dispatched role, scores/confidence/coverage in [0,1], a bounded citation list and a bounded rationale. Extra fields and the old scores vector fail validation. Coverage is recomputed from the tools. A mismatched claimed coverage receives zero verification weight and requests correction.
+The `AgentReport` model validates one cause per dispatched role, score, confidence and coverage in [0, 1], a bounded citation list and a bounded rationale. Extra fields and multi-cause score vectors fail validation. Coverage is recomputed from the evidence tools; a mismatched claimed coverage receives zero verification weight and requests correction.
 
-Citations use field, value and supports. The optional stance field defaults to supports and can be opposes. This extension represents counter-evidence for a low own-cause score. A report with score at least 0.5 needs a passed supporting citation. A lower score needs a passed opposing citation. The 0.5 interpretation is a documented development convention. It prevents an agent's low-cause conclusion from being mistaken for absence of an assessment.
+Citations carry field, value and supports, plus an optional stance (supports or opposes, default supports). A report with score at least 0.5 needs a passed supporting citation; a lower non-abstaining score needs a passed opposing citation. Otherwise the report is not counted as an assessment of its cause.
 
-Scalar references use their original source path. Series summaries append #mean or #observed_total_heading_change_deg. Witness-derived shortfalls use the local or indexed neighbor prefix followed by .observed_shortfall_fraction. A source-window age greater than its duration is stale for neighbor citation support. A missing neighbor age also fails that support check.
+Scalar references use their source path. Series summaries append `#<statistic>` (for example `#mean`). Witness-derived shortfalls use the local or indexed neighbor prefix followed by `.observed_shortfall_fraction`. A neighbor report whose age is unknown or exceeds the window duration fails citation support.
 
-Verification checks existence in the role's own view, numeric agreement at absolute tolerance 1e-6 and the configured direction rule. Unsupported paths and shared loss context alone fail direction. Wrong units fail value matching. Verification is the passed fraction of citations. A report needs verified evidence consistent with its score, matching coverage and no abstention to count as assessed. Empty, malformed or unsupported reports contribute zero and remain visible in the trace.
+## Verifier
 
-Initial direction rules use mean RSSI for link, queue mean/drop percentage or forwarding delay for congestion, route changes/speed/observed heading change for mobility, and observed shortfall for witness. Thresholds only establish whether a citation fits the claimed interpretation. They do not alone establish a diagnosis.
+For each citation the verifier checks existence in the citing role's own view, numeric agreement within `citation_tolerance`, and direction under the rule table (`DIRECTION_RULES`, `supports_cause`). References without a direction rule, and shared loss context, cannot verify. Verification is the passed fraction of citations. A report counts as assessed only with a verified citation consistent with its score side, matching coverage and no abstention. Below `verification_min`, or without a consistent verified citation, the verifier requests one correction.
 
-## Witness gate and arbiter
+The rule table is rendered into the specialist prompts (`citation_rules`) and the single-agent prompt (`domain_rules`) from the same policy the verifier uses, and the request schema limits citation fields to rule-bearing references (`eligible_citations`).
 
-The witness gate is explicitly named window_count_proxy. Policy version 2 permits a qualified local watchdog plus a qualified neighbor, or two distinct qualified neighbors. Local counts must define a ratio and local measured mean RSSI must pass the visibility cutoff. Direct local observations belong to the current validated window. Neighbors additionally require fresh reported age. Duplicate neighbor identities cannot inflate corroboration. Reliable low-shortfall observations from any source, including local, block the gate. Qualifying shortfall fractions must fit the configured spread, with 1e-12 tolerance at equality. The trace includes source type, age basis and source references.
+## Witness gate
 
-The local monitor has no explicit ID, so its distinction from neighbors is assumed from the separate direct-observation and other-watchdog source types. This assumption is recorded in gate output. [refinements.md](refinements.md) tracks this adaptation and the training-only before/after comparison.
+`witness_gate` computes the proposal's direct-dropping-evidence check deterministically as a window-count proxy. A monitor qualifies when its observed shortfall reaches `witness_shortfall`, its measured RSSI reaches `weak_rssi_dbm` (a visibility proxy) and its observation is within the window. Duplicate monitor identities cannot inflate corroboration. A reliable low-shortfall observation blocks the gate. Qualifying shortfalls must lie within `witness_fraction_spread`. At least two qualifying monitors are required. Whether the local watchdog counts as one of them is the required setting `allow_local_monitor`.
 
-Packet matching, channel cleanliness and statistical independence are unavailable in the supplied observations. The gate records these limitations. RSSI is a visibility proxy. This is the implementation adaptation recorded in PLAN.md and requires robustness evaluation before empirical claims about accusation performance.
+Packet matching, monitor channel conditions and statistical independence are unavailable in the data; the gate output lists these limitations.
 
-Weights are confidence x verification x coverage. Each cause's support is its responsible role's weight x own score. K is the mean verification x coverage across all four roles, with absent or unassessed roles contributing zero. Confidence is excluded from K. A malicious decision requires the configured score threshold, every benign role assessed with coverage at least kappa_min, every benign score below theta_benign, and a passing witness gate. A supported benign cause can produce benign when accusation conditions fail. Otherwise the result is insufficient evidence.
+## Arbiter
 
-The arbiter reports a debate request for an absolute malicious-versus-leading-benign gap strictly below 0.15, with 1e-12 equality tolerance. T09 will implement the bounded correction/debate loop. T08 only returns its request and the citation checks.
+Weight is confidence × verification × coverage; an abstaining role has zero weight. Each cause's support is its responsible role's weight × own score. K is the mean of verification × coverage over the four roles, with absent roles contributing zero; confidence is excluded.
+
+1. If K < K_min, return insufficient evidence.
+2. Return malicious only if malicious support ≥ theta_high, every benign role was assessed with coverage ≥ kappa_min, every benign support < theta_benign, and the witness gate passes.
+3. Otherwise return benign if the highest benign support ≥ theta_benign.
+4. Otherwise return insufficient evidence.
+
+The arbiter requests a debate when |malicious support − highest benign support| < `debate_margin` (strict). The workflow in [ORCHESTRATION.md](ORCHESTRATION.md) acts on that request.
 
 ## Simulated ledger
 
-MockLedger in iov_diagnosis.ledger starts a relay at reputation 1 and balance 0. The provisional malicious penalty is 0.1 reputation, bounded by the remaining reputation. A malicious decision withholds the supplied window reward. Benign and insufficient-evidence decisions impose no penalty and credit that supplied reward. Insufficient evidence requests re-diagnosis. Failed execution defers payment and requests re-diagnosis without recording a punitive withholding.
+`MockLedger` starts a relay at reputation 1 and balance 0. A malicious decision applies `ledger_reputation_penalty` (bounded by the remaining reputation) and withholds the supplied window reward. Benign and insufficient-evidence decisions impose no penalty and credit the reward; insufficient evidence requests re-diagnosis. A failed execution defers payment without punitive withholding. Rewards are caller-supplied simulated units. Identical event IDs are idempotent and conflicting retries fail. The evaluation-side `wrongful_loss` helper totals reputation loss and punitive withholding for honest cases, using ground truth supplied separately.
 
-Rewards are supplied by the caller in simulated units. No actual earnings are inferred from hidden packet counts or existing payment status. The CLI uses one simulated unit by default. Decimal arithmetic preserves balances. Repeated identical event IDs return the original event. Conflicting retries fail. A lock serializes concurrent application, and returned events are copies. State persists for the lifetime of the ledger instance. Common-run checkpointing remains T10.
-
-The evaluation-side wrongful_loss helper takes ground truth separately and totals reputation loss and punitive payment withholding for honest cases. It rejects duplicate events and unknown scoring labels. It excludes deferred payment following execution failure from punitive loss.
-
-## Controlled integration example
+## Deterministic review
 
 ```powershell
-.\.venv\Scripts\python.exe -m iov_diagnosis.review --case-id MEDIUM_01210 --reports artifacts/decision/controlled_reports.json --output artifacts/decision/MEDIUM_01210_review.json
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m iov_diagnosis.review --split relay_train --case-id <CASE_ID> --reports <reports.json> --output artifacts/local/review.json
 ```
 
-[The reports](artifacts/decision/controlled_reports.json) are controlled fixtures generated from training observations, explicitly labeled with origin controlled_fixture_no_LLM_inference. [The resulting review](artifacts/decision/MEDIUM_01210_review.json) includes citation checks, cause support, witness limitations and a simulated ledger event. It demonstrates deterministic integration. Model-generated reports and real-model behavior await T05/T07.
+Reviews externally supplied reports against one case's evidence and returns verified reports, the decision and a simulated ledger event. Failed executions and mismatched case/split metadata are rejected. Unit tests in `tests/test_decision.py` cover the schema, verifier, gate, arbiter, worked example and ledger.

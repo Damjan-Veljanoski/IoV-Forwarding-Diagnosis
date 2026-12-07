@@ -1,9 +1,33 @@
 """Atomically replace a complete UTF-8 result file."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+import time
+
+# On Windows, os.replace fails with PermissionError while any process (a reader, indexer or antivirus scan) holds the
+# destination open. Retry briefly instead of failing a long unattended run; other errors are raised at once.
+REPLACE_ATTEMPTS = 20
+REPLACE_WAIT_S = 0.05
+
+
+def replace(source, destination):
+    for attempt in range(REPLACE_ATTEMPTS):
+        try:
+            os.replace(source, destination)
+            return
+        except PermissionError:
+            if attempt == REPLACE_ATTEMPTS - 1:
+                raise
+            time.sleep(REPLACE_WAIT_S * (attempt + 1))
+
+
+def sha(path):
+    """SHA-256 of a file."""
+    with Path(path).open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
 
 
 def write_text(path, text):
@@ -14,7 +38,7 @@ def write_text(path, text):
         with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as target:
             temporary = Path(target.name)
             target.write(text)
-        os.replace(temporary, path)
+        replace(temporary, path)
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)

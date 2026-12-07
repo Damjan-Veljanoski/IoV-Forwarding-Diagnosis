@@ -1,0 +1,236 @@
+[
+ {
+  "variant": "current",
+  "bound": 0.8514,
+  "reachable": {
+   "benign": "1309/1538",
+   "malicious": "526/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1",
+  "bound": 0.8988,
+  "reachable": {
+   "benign": "1309/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.6 gw0.6 rssi-80 head100",
+  "bound": 0.8988,
+  "reachable": {
+   "benign": "1309/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.6 gw0.6 rssi-80 head70",
+  "bound": 0.9081,
+  "reachable": {
+   "benign": "1385/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.6 gw0.6 rssi-72 head100",
+  "bound": 0.9132,
+  "reachable": {
+   "benign": "1428/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.6 gw0.6 rssi-72 head70",
+  "bound": 0.917,
+  "reachable": {
+   "benign": "1461/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.6 gw0.45 rssi-80 head100",
+  "bound": 0.9055,
+  "reachable": {
+   "benign": "1309/1538",
+   "malicious": "742/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.6 gw0.45 rssi-80 head70",
+  "bound": 0.9148,
+  "reachable": {
+   "benign": "1385/1538",
+   "malicious": "742/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.6 gw0.45 rssi-72 head100",
+  "bound": 0.9199,
+  "reachable": {
+   "benign": "1428/1538",
+   "malicious": "742/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.6 gw0.45 rssi-72 head70",
+  "bound": 0.9237,
+  "reachable": {
+   "benign": "1461/1538",
+   "malicious": "742/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.45 gw0.6 rssi-80 head100",
+  "bound": 0.8988,
+  "reachable": {
+   "benign": "1309/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.45 gw0.6 rssi-80 head70",
+  "bound": 0.9081,
+  "reachable": {
+   "benign": "1385/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.45 gw0.6 rssi-72 head100",
+  "bound": 0.9132,
+  "reachable": {
+   "benign": "1428/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.45 gw0.6 rssi-72 head70",
+  "bound": 0.917,
+  "reachable": {
+   "benign": "1461/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.45 gw0.45 rssi-80 head100",
+  "bound": 0.9194,
+  "reachable": {
+   "benign": "1309/1538",
+   "malicious": "808/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.45 gw0.45 rssi-80 head70",
+  "bound": 0.9288,
+  "reachable": {
+   "benign": "1385/1538",
+   "malicious": "808/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.45 gw0.45 rssi-72 head100",
+  "bound": 0.9339,
+  "reachable": {
+   "benign": "1428/1538",
+   "malicious": "808/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.45 gw0.45 rssi-72 head70",
+  "bound": 0.9377,
+  "reachable": {
+   "benign": "1461/1538",
+   "malicious": "808/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.35 gw0.6 rssi-80 head100",
+  "bound": 0.8988,
+  "reachable": {
+   "benign": "1309/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.35 gw0.6 rssi-80 head70",
+  "bound": 0.9081,
+  "reachable": {
+   "benign": "1385/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.35 gw0.6 rssi-72 head100",
+  "bound": 0.9132,
+  "reachable": {
+   "benign": "1428/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.35 gw0.6 rssi-72 head70",
+  "bound": 0.917,
+  "reachable": {
+   "benign": "1461/1538",
+   "malicious": "712/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.35 gw0.45 rssi-80 head100",
+  "bound": 0.9194,
+  "reachable": {
+   "benign": "1309/1538",
+   "malicious": "808/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.35 gw0.45 rssi-80 head70",
+  "bound": 0.9288,
+  "reachable": {
+   "benign": "1385/1538",
+   "malicious": "808/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.35 gw0.45 rssi-72 head100",
+  "bound": 0.9339,
+  "reachable": {
+   "benign": "1428/1538",
+   "malicious": "808/1010",
+   "insufficient_evidence": "464/513"
+  }
+ },
+ {
+  "variant": "G1 ws0.35 gw0.45 rssi-72 head70",
+  "bound": 0.9377,
+  "reachable": {
+   "benign": "1461/1538",
+   "malicious": "808/1010",
+   "insufficient_evidence": "464/513"
+  }
+ }
+]

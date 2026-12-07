@@ -11,14 +11,14 @@ from typing import Any, TypedDict
 from langgraph.graph import StateGraph, START, END
 
 from .data import ROOT
-from .decision import arbitrate, repair_guidance, verify_report, witness_gate
+from .decision import arbitrate, repair_guidance, triage, triage_decision, verify_report, witness_gate
 from .diagnose import build_request, run_case
 from .ledger import MockLedger
 from .ollama import ModelError, http_chat, validate_config
 from .specialists import ROLES
 
-CORRECTION_PROMPT = ROOT / "prompts/correction_v2.txt"
-DEBATE_PROMPT = ROOT / "prompts/debate_v1.txt"
+CORRECTION_PROMPT = ROOT / "prompts/correction.txt"
+DEBATE_PROMPT = ROOT / "prompts/debate.txt"
 
 
 def validate_workflow(config, policy):
@@ -127,11 +127,13 @@ class Context:
         self.reports, self.verified = {}, {}
         self.provisional = None
         self.debate_snapshot = None
+        self.triage = triage(case, policy)
         self.result = {"trace_version": 1, "stage": "bounded_collaborative_diagnosis", "origin": origin,
                        "case_id": case.case_id, "split": case.split, "source_line": case.line_number,
                        "execution_status": "running", "diagnosis": None, "events": [], "attempts": [],
                        "verifier_enabled": verifier_enabled,
                        "arbitrations": [], "revisions": [], "corrections": [], "debate_rounds": 0,
+                       "triage": deepcopy(self.triage),
                        "model_config": deepcopy(model), "workflow_config": deepcopy(config), "policy": deepcopy(policy),
                        "limitations": ["token reservation assumes the server respects configured context/output caps",
                                        "local deadline cannot confirm remote GPU cancellation; late responses are ignored",
@@ -205,6 +207,9 @@ class State(TypedDict):
 def initial(state):
     ctx = state["context"]
     ctx.save("graph_node", node="initial")
+    if ctx.triage["closed"]:
+        ctx.save("triage_closed", observed_shortfall_fraction=ctx.triage["observed_shortfall_fraction"])
+        return state
     if ctx.case.status != "invalid_input":
         for role in ROLES:
             if not ctx.budget.check_time():
@@ -215,7 +220,7 @@ def initial(state):
 
 def after_initial(state):
     ctx = state["context"]
-    if ctx.case.status == "invalid_input" or not ctx.budget.check_time():
+    if ctx.case.status == "invalid_input" or ctx.triage["closed"] or not ctx.budget.check_time():
         return "finalize"
     return "correct" if ctx.correction_roles() and ctx.config["max_corrections"] else "arbitrate"
 
@@ -288,9 +293,13 @@ def finalize(state):
     ctx = state["context"]
     ctx.budget.check_time()
     status = "invalid_input" if ctx.case.status == "invalid_input" else ctx.budget.stop_reason
-    if not status and len(ctx.reports) != 4:
+    if not status and not ctx.triage["closed"] and len(ctx.reports) != 4:
         status = "failed"
-    if status:
+    if not status and ctx.triage["closed"]:
+        decision = triage_decision(ctx.triage)
+        decision["debate_condition_after_review"] = False
+        decision["debate_rounds_used"] = 0
+    elif status:
         decision = {"diagnosis": None, "execution_status": status,
                     "justification": "No substantive verdict after execution/budget failure"}
     else:

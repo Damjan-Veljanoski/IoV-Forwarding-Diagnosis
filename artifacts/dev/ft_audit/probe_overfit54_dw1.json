@@ -1,0 +1,2774 @@
+[
+ {
+  "case_id": "MEDIUM_03807",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0556,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.0363,
+   "p_target": 0.964
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0267,
+   "p_target": 0.974
+  }
+ },
+ {
+  "case_id": "MEDIUM_00791",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0505,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 1.2247,
+   "p_target": 0.294
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0186,
+   "p_target": 0.982
+  }
+ },
+ {
+  "case_id": "MEDIUM_08915",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.1007,
+  "score": {
+   "target": "5",
+   "argmax": "8",
+   "correct": false,
+   "loss": 2.6954,
+   "p_target": 0.068
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0626,
+   "p_target": 0.939
+  }
+ },
+ {
+  "case_id": "MEDIUM_02209",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0544,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.051,
+   "p_target": 0.95
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0435,
+   "p_target": 0.957
+  }
+ },
+ {
+  "case_id": "MEDIUM_00271",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0587,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.0642,
+   "p_target": 0.938
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0341,
+   "p_target": 0.966
+  }
+ },
+ {
+  "case_id": "MEDIUM_06457",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0501,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 1.2247,
+   "p_target": 0.294
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.021,
+   "p_target": 0.979
+  }
+ },
+ {
+  "case_id": "MEDIUM_00781",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0094,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3883,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0507,
+   "p_target": 0.951
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_08253",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0095,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.4299,
+   "p_target": 0.651
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0399,
+   "p_target": 0.961
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_01458",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0096,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.388,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0355,
+   "p_target": 0.965
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03075",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0091,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3496,
+   "p_target": 0.705
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0358,
+   "p_target": 0.965
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_06329",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.01,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3496,
+   "p_target": 0.705
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0451,
+   "p_target": 0.956
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_02489",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0097,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3881,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0357,
+   "p_target": 0.965
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_00041",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0042,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0299,
+   "p_target": 0.971
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0048,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_07387",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0042,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0264,
+   "p_target": 0.974
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0048,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_04344",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0048,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.03,
+   "p_target": 0.97
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0054,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_02382",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0039,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0234,
+   "p_target": 0.977
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0054,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_05234",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0048,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0265,
+   "p_target": 0.974
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0046,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_00575",
+  "task": "congestion",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0043,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0299,
+   "p_target": 0.971
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0061,
+   "p_target": 0.994
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03807",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0677,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.5844,
+   "p_target": 0.557
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0209,
+   "p_target": 0.979
+  }
+ },
+ {
+  "case_id": "MEDIUM_00791",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0512,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 1.0565,
+   "p_target": 0.348
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0236,
+   "p_target": 0.977
+  }
+ },
+ {
+  "case_id": "MEDIUM_08915",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.055,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 0.9777,
+   "p_target": 0.376
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0236,
+   "p_target": 0.977
+  }
+ },
+ {
+  "case_id": "MEDIUM_02209",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.058,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.2572,
+   "p_target": 0.773
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0209,
+   "p_target": 0.979
+  }
+ },
+ {
+  "case_id": "MEDIUM_00271",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.1057,
+  "score": {
+   "target": "5",
+   "argmax": "8",
+   "correct": false,
+   "loss": 2.6953,
+   "p_target": 0.068
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0554,
+   "p_target": 0.946
+  }
+ },
+ {
+  "case_id": "MEDIUM_06457",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0526,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 0.9776,
+   "p_target": 0.376
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0209,
+   "p_target": 0.979
+  }
+ },
+ {
+  "case_id": "MEDIUM_00781",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0574,
+  "score": {
+   "target": "1",
+   "argmax": "8",
+   "correct": false,
+   "loss": 3.8711,
+   "p_target": 0.021
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0456,
+   "p_target": 0.955
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.005,
+   "p_target": 0.995
+  }
+ },
+ {
+  "case_id": "MEDIUM_08253",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.045,
+  "score": {
+   "target": "1",
+   "argmax": "5",
+   "correct": false,
+   "loss": 1.6164,
+   "p_target": 0.199
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0453,
+   "p_target": 0.956
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0015,
+   "p_target": 0.999
+  }
+ },
+ {
+  "case_id": "MEDIUM_00041",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0104,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.4322,
+   "p_target": 0.649
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.056,
+   "p_target": 0.946
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0007,
+   "p_target": 0.999
+  }
+ },
+ {
+  "case_id": "MEDIUM_04205",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0095,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.4775,
+   "p_target": 0.62
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0712,
+   "p_target": 0.931
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0004,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_07199",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.1021,
+  "score": {
+   "target": "1",
+   "argmax": "8",
+   "correct": false,
+   "loss": 9.6133,
+   "p_target": 0.0
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0362,
+   "p_target": 0.964
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0005,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_06784",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0489,
+  "score": {
+   "target": "1",
+   "argmax": "5",
+   "correct": false,
+   "loss": 2.747,
+   "p_target": 0.064
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0575,
+   "p_target": 0.944
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0011,
+   "p_target": 0.999
+  }
+ },
+ {
+  "case_id": "MEDIUM_01458",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.022,
+  "score": {
+   "target": "8",
+   "argmax": "5",
+   "correct": false,
+   "loss": 0.7184,
+   "p_target": 0.488
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0094,
+   "p_target": 0.991
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0003,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03075",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0095,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.1809,
+   "p_target": 0.835
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0092,
+   "p_target": 0.991
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0005,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_06329",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0133,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0703,
+   "p_target": 0.932
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0115,
+   "p_target": 0.989
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0004,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_02489",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0178,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.3231,
+   "p_target": 0.724
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0165,
+   "p_target": 0.984
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_00458",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0222,
+  "score": {
+   "target": "8",
+   "argmax": "5",
+   "correct": false,
+   "loss": 0.9409,
+   "p_target": 0.39
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0087,
+   "p_target": 0.991
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0003,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_00614",
+  "task": "link",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0065,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0705,
+   "p_target": 0.932
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.009,
+   "p_target": 0.991
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03807",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0485,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 0.9771,
+   "p_target": 0.376
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0185,
+   "p_target": 0.982
+  }
+ },
+ {
+  "case_id": "MEDIUM_00041",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0404,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.0291,
+   "p_target": 0.971
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0163,
+   "p_target": 0.984
+  }
+ },
+ {
+  "case_id": "MEDIUM_00791",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0491,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 1.1386,
+   "p_target": 0.32
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0164,
+   "p_target": 0.984
+  }
+ },
+ {
+  "case_id": "MEDIUM_08915",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0393,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.2392,
+   "p_target": 0.787
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0163,
+   "p_target": 0.984
+  }
+ },
+ {
+  "case_id": "MEDIUM_02209",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0393,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 1.1386,
+   "p_target": 0.32
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0185,
+   "p_target": 0.982
+  }
+ },
+ {
+  "case_id": "MEDIUM_00271",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "abstain",
+  "mean_loss": 0.0831,
+  "score": {
+   "target": "5",
+   "argmax": "8",
+   "correct": false,
+   "loss": 2.8124,
+   "p_target": 0.06
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0435,
+   "p_target": 0.957
+  }
+ },
+ {
+  "case_id": "MEDIUM_01458",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0806,
+  "score": {
+   "target": "1",
+   "argmax": "5",
+   "correct": false,
+   "loss": 6.9148,
+   "p_target": 0.001
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0535,
+   "p_target": 0.948
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0005,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03075",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0161,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3891,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0405,
+   "p_target": 0.96
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0006,
+   "p_target": 0.999
+  }
+ },
+ {
+  "case_id": "MEDIUM_06329",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.015,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.4306,
+   "p_target": 0.65
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0362,
+   "p_target": 0.964
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0004,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_02489",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0127,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.4308,
+   "p_target": 0.65
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0451,
+   "p_target": 0.956
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_07387",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.0539,
+  "score": {
+   "target": "1",
+   "argmax": "5",
+   "correct": false,
+   "loss": 2.6517,
+   "p_target": 0.071
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0295,
+   "p_target": 0.971
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_05291",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "opposes",
+  "mean_loss": 0.048,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.4309,
+   "p_target": 0.65
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0918,
+   "p_target": 0.912
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0003,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_00781",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0082,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0554,
+   "p_target": 0.946
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0052,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_08253",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0224,
+  "score": {
+   "target": "8",
+   "argmax": "5",
+   "correct": false,
+   "loss": 0.8297,
+   "p_target": 0.436
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0146,
+   "p_target": 0.986
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_04205",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0115,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.1813,
+   "p_target": 0.834
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0076,
+   "p_target": 0.992
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_07199",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0052,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0624,
+   "p_target": 0.939
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0062,
+   "p_target": 0.994
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_06784",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0102,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.1434,
+   "p_target": 0.866
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0094,
+   "p_target": 0.991
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_02048",
+  "task": "witness",
+  "subset": "held_out",
+  "kind": "supports",
+  "mean_loss": 0.0112,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.2268,
+   "p_target": 0.797
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0085,
+   "p_target": 0.992
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_01416",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.047,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 1.0555,
+   "p_target": 0.348
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0267,
+   "p_target": 0.974
+  }
+ },
+ {
+  "case_id": "MEDIUM_01832",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0547,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.051,
+   "p_target": 0.95
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0341,
+   "p_target": 0.966
+  }
+ },
+ {
+  "case_id": "MEDIUM_03696",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0514,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 1.138,
+   "p_target": 0.32
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.021,
+   "p_target": 0.979
+  }
+ },
+ {
+  "case_id": "MEDIUM_02940",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0525,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 1.3143,
+   "p_target": 0.269
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.021,
+   "p_target": 0.979
+  }
+ },
+ {
+  "case_id": "MEDIUM_01312",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0563,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.0219,
+   "p_target": 0.978
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0386,
+   "p_target": 0.962
+  }
+ },
+ {
+  "case_id": "MEDIUM_00241",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0554,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.0221,
+   "p_target": 0.978
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0342,
+   "p_target": 0.966
+  }
+ },
+ {
+  "case_id": "MEDIUM_03255",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0093,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3496,
+   "p_target": 0.705
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0402,
+   "p_target": 0.961
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_07113",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0092,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3497,
+   "p_target": 0.705
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0451,
+   "p_target": 0.956
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_01644",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0092,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3144,
+   "p_target": 0.73
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0449,
+   "p_target": 0.956
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_05544",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0093,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3881,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0451,
+   "p_target": 0.956
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03116",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0102,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3497,
+   "p_target": 0.705
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0357,
+   "p_target": 0.965
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_04094",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0086,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3881,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0357,
+   "p_target": 0.965
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_01991",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0046,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0299,
+   "p_target": 0.971
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0054,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03382",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0042,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0264,
+   "p_target": 0.974
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0055,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_02439",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0041,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0264,
+   "p_target": 0.974
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0053,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_01824",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0045,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0264,
+   "p_target": 0.974
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0054,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_01597",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0041,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0265,
+   "p_target": 0.974
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0054,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03903",
+  "task": "congestion",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0042,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0265,
+   "p_target": 0.974
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0055,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_01270",
+  "task": "link",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0535,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 1.0569,
+   "p_target": 0.348
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0267,
+   "p_target": 0.974
+  }
+ },
+ {
+  "case_id": "MEDIUM_01731",
+  "task": "link",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0546,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 0.9784,
+   "p_target": 0.376
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0302,
+   "p_target": 0.97
+  }
+ },
+ {
+  "case_id": "MEDIUM_01087",
+  "task": "link",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0532,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 0.9022,
+   "p_target": 0.406
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0209,
+   "p_target": 0.979
+  }
+ },
+ {
+  "case_id": "MEDIUM_08220",
+  "task": "link",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0635,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.2834,
+   "p_target": 0.753
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0209,
+   "p_target": 0.979
+  }
+ },
+ {
+  "case_id": "MEDIUM_07748",
+  "task": "link",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0576,
+  "score": {
+   "target": "5",
+   "argmax": "8",
+   "correct": false,
+   "loss": 1.0563,
+   "p_target": 0.348
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0127,
+   "p_target": 0.987
+  }
+ },
+ {
+  "case_id": "MEDIUM_03279",
+  "task": "link",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0586,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.4363,
+   "p_target": 0.646
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0163,
+   "p_target": 0.984
+  }
+ },
+ {
+  "case_id": "MEDIUM_02582",
+  "task": "link",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0116,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.431,
+   "p_target": 0.65
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.08,
+   "p_target": 0.923
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0003,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_06439",
+  "task": "link",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0163,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.6991,
+   "p_target": 0.497
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0641,
+   "p_target": 0.938
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0005,
+   "p_target": 0.999
+  }
+ },
+ {
+  "case_id": "MEDIUM_02545",
+  "task": "link",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0113,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.4308,
+   "p_target": 0.65
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0713,
+   "p_target": 0.931
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0005,
+   "p_target": 0.999
+  }
+ },
+ {
+  "case_id": "MEDIUM_03073",
+  "task": "link",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0141,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.4312,
+   "p_target": 0.65
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0352,
+   "p_target": 0.965
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_00237",
+  "task": "link",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0107,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3897,
+   "p_target": 0.677
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0635,
+   "p_target": 0.938
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0136,
+   "p_target": 0.987
+  }
+ },
+ {
+  "case_id": "MEDIUM_05877",
+  "task": "link",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0145,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.4765,
+   "p_target": 0.621
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0353,
+   "p_target": 0.965
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_00164",
+  "task": "link",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0052,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0554,
+   "p_target": 0.946
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0121,
+   "p_target": 0.988
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_04302",
+  "task": "link",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.007,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0704,
+   "p_target": 0.932
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.014,
+   "p_target": 0.986
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03751",
+  "task": "link",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0075,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0624,
+   "p_target": 0.939
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0112,
+   "p_target": 0.989
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03919",
+  "task": "link",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0073,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0704,
+   "p_target": 0.932
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0113,
+   "p_target": 0.989
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_08796",
+  "task": "link",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0164,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.1008,
+   "p_target": 0.904
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0094,
+   "p_target": 0.991
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0003,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_05573",
+  "task": "link",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0066,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0553,
+   "p_target": 0.946
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0098,
+   "p_target": 0.99
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_02134",
+  "task": "witness",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0363,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.0377,
+   "p_target": 0.963
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0163,
+   "p_target": 0.984
+  }
+ },
+ {
+  "case_id": "MEDIUM_03874",
+  "task": "witness",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0472,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 1.0559,
+   "p_target": 0.348
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0185,
+   "p_target": 0.982
+  }
+ },
+ {
+  "case_id": "MEDIUM_01464",
+  "task": "witness",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0406,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.1558,
+   "p_target": 0.856
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0163,
+   "p_target": 0.984
+  }
+ },
+ {
+  "case_id": "MEDIUM_06711",
+  "task": "witness",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.051,
+  "score": {
+   "target": "5",
+   "argmax": "1",
+   "correct": false,
+   "loss": 0.9762,
+   "p_target": 0.377
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0237,
+   "p_target": 0.977
+  }
+ },
+ {
+  "case_id": "MEDIUM_01577",
+  "task": "witness",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0343,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.1454,
+   "p_target": 0.865
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0144,
+   "p_target": 0.986
+  }
+ },
+ {
+  "case_id": "MEDIUM_01331",
+  "task": "witness",
+  "subset": "train",
+  "kind": "abstain",
+  "mean_loss": 0.0491,
+  "score": {
+   "target": "5",
+   "argmax": "5",
+   "correct": true,
+   "loss": 0.6363,
+   "p_target": 0.529
+  },
+  "abstain": {
+   "target": " true",
+   "argmax": " true",
+   "correct": true,
+   "loss": 0.0184,
+   "p_target": 0.982
+  }
+ },
+ {
+  "case_id": "MEDIUM_06128",
+  "task": "witness",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0146,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3888,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0453,
+   "p_target": 0.956
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0004,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_04606",
+  "task": "witness",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0331,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.4313,
+   "p_target": 0.65
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0364,
+   "p_target": 0.964
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_07692",
+  "task": "witness",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0141,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3887,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.036,
+   "p_target": 0.965
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0004,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_06803",
+  "task": "witness",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0162,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3885,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0359,
+   "p_target": 0.965
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0004,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_01904",
+  "task": "witness",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.016,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3886,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0511,
+   "p_target": 0.95
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0005,
+   "p_target": 0.999
+  }
+ },
+ {
+  "case_id": "MEDIUM_01555",
+  "task": "witness",
+  "subset": "train",
+  "kind": "opposes",
+  "mean_loss": 0.0159,
+  "score": {
+   "target": "1",
+   "argmax": "1",
+   "correct": true,
+   "loss": 0.3891,
+   "p_target": 0.678
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0284,
+   "p_target": 0.972
+  },
+  "stance": {
+   "target": "op",
+   "argmax": "op",
+   "correct": true,
+   "loss": 0.0003,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_06520",
+  "task": "witness",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0082,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0894,
+   "p_target": 0.914
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0077,
+   "p_target": 0.992
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_03870",
+  "task": "witness",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0137,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.161,
+   "p_target": 0.851
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0081,
+   "p_target": 0.992
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_00315",
+  "task": "witness",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0106,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.2532,
+   "p_target": 0.776
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0094,
+   "p_target": 0.991
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_07454",
+  "task": "witness",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0106,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.1135,
+   "p_target": 0.893
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0075,
+   "p_target": 0.993
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0001,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_01942",
+  "task": "witness",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0055,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.0705,
+   "p_target": 0.932
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0052,
+   "p_target": 0.995
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ },
+ {
+  "case_id": "MEDIUM_05780",
+  "task": "witness",
+  "subset": "train",
+  "kind": "supports",
+  "mean_loss": 0.0132,
+  "score": {
+   "target": "8",
+   "argmax": "8",
+   "correct": true,
+   "loss": 0.2826,
+   "p_target": 0.754
+  },
+  "abstain": {
+   "target": " false",
+   "argmax": " false",
+   "correct": true,
+   "loss": 0.0067,
+   "p_target": 0.993
+  },
+  "stance": {
+   "target": "supports",
+   "argmax": "supports",
+   "correct": true,
+   "loss": 0.0002,
+   "p_target": 1.0
+  }
+ }
+]

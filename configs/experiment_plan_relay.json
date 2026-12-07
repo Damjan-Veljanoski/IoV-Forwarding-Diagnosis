@@ -1,0 +1,342 @@
+{
+ "version": 1,
+ "status": "frozen",
+ "t13_freeze_manifest": "artifacts/freeze/t13_freeze_manifest.json",
+ "core_experiments": [
+  "E1",
+  "E4"
+ ],
+ "methods": {
+  "cpu": [
+   "threshold",
+   "random_forest"
+  ],
+  "gpu": [
+   "single_agent",
+   "collaborative",
+   "verifier_off"
+  ]
+ },
+ "validation": {
+  "split": "relay_validation",
+  "repetitions": 1,
+  "selection": "Declared 17 Nov 2026, before any relay_validation inference. LLM methods: one complete collaborative/verifier_off/single_agent batch under the committed development candidate; arbiter and witness-gate settings in policy_selection are then selected by deterministic replay of the saved collaborative verified reports (iov_diagnosis.select_policy). verifier_off and single_agent are not tuned; verifier_off uses the policy selected for collaborative. B1 and B2 are selected as declared in baselines. All prompts, rule-table thresholds, triage, verification_min, model and limits stay fixed. Never select from test results.",
+  "policy_selection": {
+   "method": "collaborative",
+   "tuned_keys": [
+    "theta_high",
+    "theta_benign",
+    "kappa_min",
+    "K_min",
+    "monitor_min_rssi_dbm"
+   ],
+   "grid": {
+    "theta_high": [
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "theta_benign": [
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "kappa_min": [
+     0.5,
+     0.75,
+     1.0
+    ],
+    "K_min": [
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "monitor_min_rssi_dbm": [
+     -90,
+     -85,
+     -80,
+     -75,
+     -70
+    ]
+   },
+   "objective": "three-class macro-F1 over every relay_validation case; failures count as misses for their true class",
+   "max_far": 0.05,
+   "max_far_basis": "Assignment 2 section 5.5 example target, fixed before tuning",
+   "tie_break": "lower false-accusation rate, then higher malicious recall, then tie_break_preference in order",
+   "tie_break_preference": [
+    {
+     "key": "theta_high",
+     "direction": "higher"
+    },
+    {
+     "key": "K_min",
+     "direction": "higher"
+    },
+    {
+     "key": "kappa_min",
+     "direction": "higher"
+    },
+    {
+     "key": "monitor_min_rssi_dbm",
+     "direction": "higher"
+    },
+    {
+     "key": "theta_benign",
+     "direction": "higher"
+    }
+   ],
+   "no_feasible_candidate": "select the lowest false-accusation rate, then the same order, and report cap_unmet",
+   "fixed_from_relay_train": [
+    "weak_rssi_dbm",
+    "queue_percent",
+    "queue_drop_percent",
+    "delay_ms",
+    "route_changes",
+    "speed_mps",
+    "heading_change_deg",
+    "witness_shortfall",
+    "witness_fraction_spread",
+    "gate_witness_shortfall",
+    "gate_contradiction_shortfall",
+    "allow_local_monitor",
+    "negligible_loss_fraction",
+    "verification_min",
+    "citation_tolerance",
+    "debate_margin",
+    "ledger_reputation_penalty"
+   ]
+  },
+  "baselines": {
+   "B1_threshold": "iov_diagnosis.baseline tune: cutoffs 0.00-1.00 step 0.01 on relay_validation, max three-class macro-F1 subject to FAR <= 0.05; ties lower FAR then higher cutoff",
+   "B2_random_forest": "iov_diagnosis.rf_regularization: fit on relay_train, select on relay_validation among the candidates declared in configs/rf_regularization.json by macro-F1 subject to FAR <= 0.05, then lower FAR, smaller train-validation accuracy gap, fewer trees, earlier candidate"
+  }
+ },
+ "evaluation": {
+  "splits": [
+   "relay_test",
+   "easy_test",
+   "hard_stress_test",
+   "case_heldout_test"
+  ],
+  "llm_repetitions": 3,
+  "minimum_stochastic_repetitions": 3,
+  "seed_rule": "Same configured seed per method/repetition, as in configs/batch.json; repetitions remain separately scored.",
+  "priority": "relay_test first; report each challenge set separately",
+  "repetitions_by_split": {
+   "relay_test": 3,
+   "easy_test": 1,
+   "hard_stress_test": 1,
+   "case_heldout_test": 1
+  },
+  "reporting": "Report every test partition separately. Grouping, if any, is evaluation-side only and declared before testing.",
+  "statistics": "Report numerator and denominator for every rate. Wilson 95% intervals for the false-accusation rate and malicious recall, plus relay-clustered percentile bootstrap 95% intervals (2,000 resamples of relays with replacement, seed 630) for FAR, malicious recall, macro-F1 and coverage, because windows of one relay may be correlated. Repetitions measure run-to-run variation (mean and standard deviation over repetitions, plus per-case agreement) and are not independent cases.",
+  "failure_handling": "Execution failures stay in every denominator and count as misses for their true class. Committed terminals are never re-run; an interrupted batch resumes with --resume only under unchanged inputs; any post-freeze fix is a new, disclosed run.",
+  "execution_order": [
+   "fit B1 (baseline tune) and B2 (rf_regularization) on relay_train/relay_validation",
+   "relay_validation GPU batch under the committed development candidate",
+   "replay policy selection (iov_diagnosis.select_policy); copy the selected policy to configs/decision_policy.json; commit",
+   "prepare protocols (scripts/prepare_protocol.py prepare)",
+   "relay_validation_cpu from the prepared command",
+   "readiness and freeze",
+   "relay_test_cpu",
+   "relay_test_gpu",
+   "case_heldout_test_gpu",
+   "hard_stress_test_gpu",
+   "easy_test_gpu",
+   "challenge cpu jobs"
+  ],
+  "paired_tests": {
+   "outcome": "per-case correctness: correct iff the prediction equals the three-class truth (benign, malicious, insufficient_evidence); an insufficient_evidence prediction is correct only for insufficient_evidence truth; execution failures are incorrect",
+   "test": "exact McNemar (binomial on discordant pairs) on identical case IDs, alpha 0.05",
+   "family": "per partition and repetition: collaborative vs threshold, random_forest, single_agent and verifier_off (4 comparisons); Holm adjustment within that family; repetition r of an LLM method is paired with repetition r of collaborative, CPU methods with every repetition",
+   "secondary": "the same test on false accusations among true benign cases and on malicious detection among true malicious cases, reported without adjustment and labelled exploratory",
+   "limitation": "windows of one relay are not independent; a relay-clustered bootstrap of the paired difference in accuracy is reported alongside McNemar"
+  },
+  "coverage_analysis": "For collaborative vs verifier_off on every test partition: cases decided by verifier_off but not by collaborative (and the reverse), their correctness, the false accusations and correct malicious detections among them, and the verifier outcome that suppressed each decision (failed citation, correction, unassessed role, gate). Same for collaborative vs single_agent."
+ },
+ "required_decisions": [
+  "comparator_parity",
+  "policy_and_witness_validation",
+  "baseline_features_and_rf",
+  "limits_and_repetitions"
+ ],
+ "extensions": "E2/E3/E5/E6/E7 need their own implemented, versioned definitions before execution; E8 is evaluation-side subgroup analysis. This core plan neither implements nor silently defers them.",
+ "split_version": "relay-split-v1",
+ "case_scope": "Full partitions for every method: all 1,322 relay_validation cases and all cases of each test partition. T12 forecast (artifacts/dev/pilot_v2/forecast.json, measured pilot throughput at concurrency 4, triage share 0.20, 25% allowance): 38.4 GPU hours in total, so no case sampling is declared.",
+ "protocol_amendments": [
+  {
+   "id": "amendment_1",
+   "date": "2026-11-19",
+   "document": "SPLIT_PROTOCOL.md, section Amendment 1 (19 November 2026)",
+   "summary": "relay_validation failure analysis may inform development; fitting and screening stay on relay_train; final selection on a new validation pass of the final candidate with a procedure declared before that pass (macro-F1, FAR cap 0.05 unchanged); validation scores are development estimates; test partitions unchanged until freeze.",
+   "validation_policy_selection_17_nov": "retained as a record (artifacts/validation/policy_selection); not adopted; configs/decision_policy.json unchanged"
+  }
+ ],
+ "validation_passes": [
+  {
+   "pass": 1,
+   "date": "2026-11-17",
+   "run_id": "T10-20261117T102505625054Z",
+   "candidate_commit": "93fcb21",
+   "purpose": "declared selection (validation.selection above)",
+   "status": "complete, 3966/3966 predictions, 0 failures; selection recorded, not adopted (amendment_1)"
+  },
+  {
+   "pass": 2,
+   "date": "2026-11-25",
+   "task": "T41",
+   "candidate_commit": "533f8b6",
+   "training_scripts_commit": "4e1c999",
+   "stage2_rf_added_commit": "040797c",
+   "status": "complete_3_seeds_41_42_43_all_hashes_verified_zero_failures",
+   "validation_pass_2_run_ids": {
+    "seed_41": "slurm-1022",
+    "seed_42": "slurm-1023",
+    "seed_43": "slurm-1024"
+   },
+   "candidate_fixed_in_advance": "T41_MA_R1 (4 strictly role-isolated Qwen/Qwen3.5-9B bf16 LoRA specialists trained on 142 Train_R relays + StandardScaler + LogisticRegression(C=0.5) cross-role arbiter fitted on 35 untouched Cal_R relays using the exact final 4-epoch specialists' outputs; no Round-2 adjudicator; role-scoped rationale templates and max_new_tokens=300, making T41 a new candidate relative to T40).",
+   "candidate_scripts": [
+    "scripts/t41_make_manifest.py",
+    "scripts/t41_views.py",
+    "scripts/t41_train_cal.py",
+    "scripts/t41_fit_arbiters.py",
+    "scripts/t41_eval_split.py",
+    "scripts/strong_rf_control.py",
+    "scripts/slurm_t41_train_ma.sh",
+    "scripts/slurm_t41_train_b3.sh",
+    "scripts/slurm_t41_val_pass2.sh"
+   ],
+   "split_manifest": {
+    "path": "artifacts/dev/t41_final_142_35/split_manifest.json",
+    "manifest_id": "t41_relay_train_142_35_v1",
+    "source_partition": "relay_train",
+    "seed": 630,
+    "train_relay_count": 142,
+    "train_window_count": 5055,
+    "cal_relay_count": 35,
+    "cal_window_count": 1253,
+    "train_relays_sha256": "6706550925e111d99df8d7ad3681b5ddf6d13cba12a6ddfe86884d19fa563bca",
+    "cal_relays_sha256": "6f057494e71f72a389423686fd9efc55f552dbd71933c6434201ad6ea27cc57a",
+    "train_case_ids_archive_sha256": "609e3b0e3976f20c4bfbf0decc5d0ed6439cd57997a338e5f4de823f43",
+    "cal_case_ids_archive_sha256": "3a29d22f1e62cea098011b7211b8d8cbcab383acd4b1632b8d07916d24871b0f"
+   },
+   "separated_execution_stages": [
+    "Stage 1 (relay_train ONLY): slurm_t41_train_ma.sh (4 isolated specialists) and slurm_t41_train_b3.sh (matched single_agent) train strictly on the 142 Train_R relays in split_manifest.json, save LoRA adapters + SHA-256 hashes, and score the 35 Cal_R relays. Neither script opens relay_validation or any test split.",
+    "Stage 2 (relay_train ONLY, CPU): scripts/t41_fit_arbiters.py verifies every adapter SHA-256 on disk, fits the T41_MA_R1 arbiter, the symmetric T41_B3 recalibrator, E3 role-removal arbiters on Cal_R, and archive-order RF comparators on Train_R/relay_train, writes frozen_candidate_manifest.json with every adapter and fitted-model SHA-256 hash, and logs those hashes in PROJECT_LOG.md before any validation inference.",
+    "Stage 3 (separate Validation Pass 2 job): scripts/slurm_t41_val_pass2.sh runs scripts/t41_eval_split.py (--phase infer strictly label-free, then --phase score), asserting every adapter and fitted-model SHA-256 hash matches frozen_candidate_manifest.json before scoring all 1,322 relay_validation windows."
+   ],
+   "data_boundary": "Fit all base models strictly on the exact 142 Train_R relays (5,055 windows) and fit recalibration/arbiter layers strictly on the exact 35 disjoint Cal_R relays (1,253 windows) committed in artifacts/dev/t41_final_142_35/split_manifest.json, using the exact final 4-epoch models' Cal_R outputs. No relay_validation data enters any model weight or logistic arbiter fit. Because all 177 relay_train relays are used for fitting or calibration, no held-out relay_train estimate remains; relay_validation (1,322 windows) serves as both threshold selection and an optimistic development estimate per Amendment 1. All 4 test partitions (relay_test, easy_test, hard_stress_test, case_heldout_test) stay untouched until T13 freeze.",
+   "matched_comparators_142_35": [
+    "B1_threshold (cutoff searched on relay_validation under FAR <= 0.05)",
+    "B2_RF_142 (43 base features, archive order, fitted on 142 Train_R; plus B2_RF_177 fitted on all 177 relay_train relays for proposal continuity)",
+    "B2_RF_summary_matched_142 (104 features: 43 base + 61 within-window summary stats strictly from the 18 allowlisted paths, archive order, fitted on 142 Train_R; plus 177-relay version)",
+    "B2_RF_strong_142 (PRIMARY TABULAR COMPARATOR: 220 full-parity features strictly from the 18 allowlisted paths including raw chronological vals[0..15] and up to 6 per-neighbor report rows, regularization-tuned strictly on 142 Train_R -> 35 Cal_R by its own Cal_R score, 20-seed probability averaged; plus 177-relay B2_RF_strong_177)",
+    "T41_B3_recalibrated (1 Qwen/Qwen3.5-9B bf16 LoRA union-view model trained on the exact same 142 Train_R relays, given the IDENTICAL StandardScaler + LogisticRegression(C=0.5) 6-prob + 6-logprob recalibration layer fitted on the exact same 35 Cal_R relays; raw uncalibrated T41_B3_raw also reported)"
+   ],
+   "strong_rf_recipe_declared_before_cal_eval": {
+    "module": "scripts/strong_rf_control.py",
+    "feature_count": 220,
+    "feature_breakdown": "43 base B2 features (iov_diagnosis.random_forest.extract_features) + 61 within-window summary stats (scripts/rich_rf_control.py) + 80 raw chronological sample values vals[0..15] (right-padded NaN) for the 5 series rendered to LLMs (3 link RSSI series, queue occupancy, speed) + 36 individual neighbor report columns (up to 6 sorted monitor slots x [fresh_01, age_s, rssi_dbm, recv, fwd, shortfall], right-padded NaN). Strictly from the exact 18 allowlisted paths in configs/evidence_contract.json.",
+    "imputation": "Training-fitted median imputation + missingness indicator (iov_diagnosis.feature_study.make_model).",
+    "tuning_grid_12_candidates": [
+     "rf_default (depth=None, leaf=1, mf=sqrt, cw=None)",
+     "rf_d8 (depth=8, leaf=1, mf=sqrt, cw=None)",
+     "rf_d16 (depth=16, leaf=1, mf=sqrt, cw=None)",
+     "rf_leaf5 (depth=None, leaf=5, mf=sqrt, cw=None)",
+     "rf_leaf20 (depth=None, leaf=20, mf=sqrt, cw=None)",
+     "rf_bal (depth=None, leaf=1, mf=sqrt, cw=balanced)",
+     "rf_mf02 (depth=None, leaf=1, mf=0.2, cw=None)",
+     "rf_mf03 (depth=None, leaf=1, mf=0.3, cw=None)",
+     "rf_mf03_leaf3 (depth=None, leaf=3, mf=0.3, cw=None)",
+     "rf_mf03_d16 (depth=16, leaf=2, mf=0.3, cw=None)",
+     "rf_mf05_leaf3 (depth=None, leaf=3, mf=0.5, cw=None)",
+     "rf_mf03_bal (depth=None, leaf=2, mf=0.3, cw=balanced)"
+    ],
+    "screening_and_selection_criterion": "Screen all 12 candidates on exact 142 Train_R (archive order) -> 35 Cal_R using a 3-seed probability average (random_state 42, 43, 44). Select the single winning configuration strictly by the forest's OWN Cal_R 3-class macro-F1 under benign FAR <= 0.05 (tie-breaks: lower Cal_R FAR, higher Cal_R malicious recall, smaller Train_R - Cal_R argmax accuracy gap, earlier candidate; never inspecting or comparing against any LLM score).",
+    "final_ensemble": "Refit the winning hyperparameters as a 20-seed probability-averaged Random Forest (random_state 600..619, 20 x 200 = 4,000 trees) in exact archive order on 142 Train_R (B2_RF_strong_142) and on all 177 relay_train relays (B2_RF_strong_177), then freeze and hash both .joblib artifacts before Validation Pass 2."
+   },
+   "primary_decision_rule": {
+    "single_primary_comparison": "T41_MA_R1 (primary seed 41, plus 3-seed consistency across seeds 41, 42, 43) vs B2_RF_strong_142 (220-feature, Cal_R-tuned, 20-seed averaged Random Forest on the exact same 142 Train_R relays).",
+    "single_primary_metric": "3-class macro-F1 at each system's declared FAR <= 0.05 operating point (validation-selected scalar t_mal frozen unchanged for all 4 test partitions).",
+    "primary_bootstrap_interval": "Relay-clustered percentile bootstrap 95% CI (2,000 resamples, seed 630) of macro_F1(T41_MA_R1 seed 41) - macro_F1(B2_RF_strong_142), reported on every individual split AND computed on the pooled non-saturated held-out test splits (relay_test + hard_stress_test + case_heldout_test, clustered by unique (split, relay) unit; all-4-test pooled CI also reported as supplemental).",
+    "tie_band": "|delta_F1| <= 0.002 is a tie (neither win nor loss); a win requires delta_F1 > +0.002; a loss is delta_F1 < -0.002.",
+    "consistency_splits": [
+     "relay_validation",
+     "relay_test",
+     "hard_stress_test",
+     "case_heldout_test"
+    ],
+    "easy_test_handling_declared_in_advance": "easy_test is excluded from the consistency rule and primary pooled interval upfront due to likely ceiling saturation; it is still reported in full on its own.",
+    "consistency_rule": "Met iff (1) primary seed 41 achieves a win (delta_F1 > +0.002) over B2_RF_strong_142 on at least 3 of the 4 consistency splits, AND (2) on both relay_validation and relay_test, all 3 seeds (41, 42, 43) individually achieve a win (delta_F1 > +0.002) over B2_RF_strong_142.",
+    "combined_verdict_tiers": {
+     "Established": "The consistency rule is met AND the 95% relay-clustered bootstrap CI for seed 41 minus B2_RF_strong_142 on the pooled non-saturated held-out test splits (relay_test + hard_stress_test + case_heldout_test) lies strictly above zero (CI_low > 0).",
+     "Consistent_but_not_established": "The consistency rule is met, BUT the 95% relay-clustered bootstrap CI on the pooled non-saturated held-out test splits crosses zero (CI_low <= 0). Reported honestly as consistent with a small advantage, not statistically established.",
+     "Not_supported": "The consistency rule fails."
+    },
+    "if_strong_forest_wins_on_validation": "Even if B2_RF_strong_142 (or any other comparator) beats T41_MA_R1 on relay_validation, T41_MA_R1 (seeds 41, 42, 43, primary seed 41) is STILL frozen as-is and evaluated unchanged on all 4 test partitions alongside every comparator. No weights, prompts, arbiters, features, RF tuning, or thresholds may be adjusted after seeing relay_validation."
+   },
+   "secondary_declared_rule_MA_vs_B3": {
+    "comparison": "T41_MA_R1 vs T41_B3_recalibrated, seed-matched pairs (41-41, 42-42, 43-43)",
+    "parity": "Same 142 Train_R relays, same 35 Cal_R relays, identical logistic calibration layer, identical t_mal grid selected on relay_validation; test thresholds fixed from validation for both",
+    "metric": "3-class macro-F1",
+    "tie_band": "|dF1| <= 0.002 counts as a tie, not a win",
+    "interval": "Relay-clustered paired bootstrap, 2,000 resamples, seed 630, on the pooled non-saturated held-out test splits (relay_test + hard_stress_test + case_heldout_test, clustered by unique (split, relay) unit), seed 41 pair",
+    "consistency": [
+     "Seed 41 pair: MA wins (dF1 > +0.002) on >= 3 of 4 splits (relay_validation, relay_test, hard_stress_test, case_heldout_test)",
+     "All 3 seed pairs (41-41, 42-42, 43-43): MA wins (dF1 > +0.002) on relay_validation and relay_test"
+    ],
+    "verdict": {
+     "Established": "Both consistency conditions met AND pooled interval lower bound > 0",
+     "Consistent_but_not_established": "Both consistency conditions met, pooled interval includes 0",
+     "Not_supported": "Either consistency condition fails"
+    },
+    "easy_test": "Reported in full, excluded from the rule (expected saturation)",
+    "reported_without_decision": [
+     "Benign false-accusation rate at matched malicious recall (88/90/91/92%)",
+     "Cost per window: model calls, prompt tokens, inference GPU-seconds",
+     "Citation verification at 1e-6"
+    ],
+    "no_switching": "T41_MA_R1 seed 41 remains the frozen candidate whatever this rule shows"
+   },
+   "selection_rule_on_relay_validation": {
+    "tuned_parameter_only": "scalar t_mal in [0.25, 0.85] step 0.01 applied to recalibrated P3(benign, insufficient_evidence, malicious)",
+    "headline_operating_point": "Validation-selected t_mal is the declared headline figure on Validation Pass 2 (explicitly labelled an optimistic development estimate per Amendment 1); Cal_R-selected t_mal (for shift transparency) and argmax are reported alongside.",
+    "objective": "maximize 3-class macro-F1 on all 1,322 relay_validation windows subject to benign FAR <= 0.05 (tie-breaks: lower benign FAR, higher malicious recall, higher t_mal; fallback if infeasible: lowest FAR then higher macro-F1, higher malicious recall, higher t_mal, marked cap_unmet)",
+    "comparator_parity": "Apply the identical t_mal selection grid on relay_validation to T41_MA_R1, T41_B3_recalibrated, T41_B3_raw, B2_RF_142, B2_RF_summary_matched_142, and 177-relay RF baselines.",
+    "no_candidate_switching": "T41_MA_R1 is fixed as the declared collaborative candidate to freeze for T13 and evaluate on the 4 test partitions regardless of whether a comparator scores higher on relay_validation; all matched comparators are carried into the frozen test suite unchanged. No post-hoc switching on validation.",
+    "provenance_framing": "Live greedy 1e-6 own-view citations (max_new_tokens=300, >= 57/60 per model, counting truncated/unparsed outputs as failures) measure exact provenance copying fidelity from CITABLE_EXACT, separating observed facts from inferred token-0 class explanations (not proof of causal reasoning)."
+   },
+   "reported_metrics": [
+    "3-class macro-F1 (and per-class benign / insufficient_evidence / malicious F1) with relay-clustered 2,000-resample bootstrap 95% CIs",
+    "benign false-accusation rate (numerator/denominator, Wilson 95% CI, relay-clustered bootstrap 95% CI)",
+    "attack recall / malicious detection rate (numerator/denominator, Wilson 95% CI, relay-clustered bootstrap 95% CI)",
+    "uncertain-window accusations (numerator/denominator)",
+    "insufficient-evidence outputs and decision coverage (numerator/denominator, relay-clustered bootstrap 95% CI)",
+    "execution failures (numerator/denominator)",
+    "exact 1e-6 provenance citation verification per model (truncated/unparsed outputs counted as failures, plus parsed-citation context and token-0 agreement)",
+    "wrongful ledger reputation loss (benign-only and benign+uncertain at 0.1/window)",
+    "paired relay-clustered macro-F1/accuracy bootstraps, exact Holm-McNemar tests, and matched-recall FA curves + relay-clustered FA-diff bootstraps",
+    "cost per window (calls/window, median/max prompt tokens, forward GPU-seconds/window, and pure/total training GPU-hours)"
+   ],
+   "multi_seed_protocol": {
+    "decision_recorded_before_validation_pass_2": "Three independent training seeds (41, 42, 43) committed before any relay_validation inference is run.",
+    "seeds": [
+     41,
+     42,
+     43
+    ],
+    "primary_seed_fixed_in_advance": 41,
+    "no_seed_picking_rule": "All three seeds (41, 42, 43) are trained identically on the exact committed 142 Train_R / 35 Cal_R manifest (commit 4e1c999), hashed in separate frozen_candidate_manifest.json files before Validation Pass 2, scored through Validation Pass 2 (each seed receiving its own validation-selected scalar t_mal under FAR <= 0.05), and carried into T13 freeze and relay_test. Results are reported as both 3-seed mean +/- std and per-seed values. Seed 41 is fixed in advance as the primary checkpoint for single-run outputs (worked traces, demo, and any 1-repetition challenge/masking suite) regardless of validation ordering among seeds 41, 42, and 43."
+   },
+   "separate_extensions": "Cross-family model comparison (E7, T42) is kept strictly outside Validation Pass 2 candidate selection."
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 """Input-boundary and missing-evidence regressions using synthetic windows."""
+import _test_env  # noqa: F401  (must precede iov_diagnosis imports)
 
 from copy import deepcopy
 import json
@@ -62,7 +63,7 @@ def record(telemetry):
 
 
 def views(row):
-    case = parse_case(row, "medium_train", 1, CONTRACT)
+    case = parse_case(row, "relay_train", 1, CONTRACT)
     return {role: tool(case) for role, tool in EVIDENCE_TOOLS.items()}
 
 
@@ -86,7 +87,7 @@ class EvidenceTests(unittest.TestCase):
         self.assertNotIn("SECRET", json.dumps(baseline))
 
     def test_role_scopes_and_return_values_are_isolated(self):
-        case = parse_case(record(payload()), "medium_train", 1, CONTRACT)
+        case = parse_case(record(payload()), "relay_train", 1, CONTRACT)
         congestion = EVIDENCE_TOOLS["congestion"](case)
         self.assertFalse(any("rssi" in item["reference"] for item in congestion["observations"]))
         congestion["observations"][1]["value"] = "mutated"
@@ -121,7 +122,7 @@ class EvidenceTests(unittest.TestCase):
         for rule in contract["fields"]:
             if rule["path"] != "window.duration_s":
                 rule["roles"] = [role for role in rule["roles"] if role != "link"]
-        case = parse_case(record(payload()), "medium_train", 1, contract)
+        case = parse_case(record(payload()), "relay_train", 1, contract)
         self.assertEqual(inspect_role(case, "link")["coverage"]["fraction"], 0)
         self.assertEqual(inspect_role(case, "link")["status"], "unavailable")
 
@@ -223,9 +224,9 @@ class EvidenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             archive_path = Path(folder) / "synthetic.zip"
             with zipfile.ZipFile(archive_path, "w") as archive:
-                archive.writestr("Monitoring-Dataset/medium_train_sft.jsonl",
+                archive.writestr("Monitoring-Dataset/relay_train_sft.jsonl",
                                  json.dumps(row) + "\n{malformed\n" + json.dumps(row) + "\n")
-            cases = list(iter_cases(archive_path, "medium_train"))
+            cases = list(iter_cases(archive_path, "relay_train"))
         self.assertEqual(len(cases), 3)
         self.assertEqual([case.line_number for case in cases], [1, 2, 3])
         self.assertEqual(cases[1].status, "invalid_input")

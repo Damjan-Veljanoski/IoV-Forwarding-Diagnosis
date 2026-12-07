@@ -1,0 +1,46 @@
+{
+ "policy": "artifacts/dev/ft1/policy.json",
+ "fit_half_windows_triaged_by_threshold": {
+  "0.04": {
+   "honest_normal": 185
+  },
+  "0.06": {
+   "honest_normal": 319,
+   "uncertain_needs_more_evidence": 3
+  },
+  "0.08": {
+   "honest_normal": 431,
+   "uncertain_needs_more_evidence": 14
+  },
+  "0.1": {
+   "honest_normal": 504,
+   "uncertain_needs_more_evidence": 24,
+   "honest_link_degradation": 3
+  },
+  "0.12": {
+   "honest_normal": 536,
+   "uncertain_needs_more_evidence": 36,
+   "honest_link_degradation": 17
+  },
+  "0.14": {
+   "honest_normal": 552,
+   "uncertain_needs_more_evidence": 49,
+   "honest_link_degradation": 37
+  }
+ },
+ "exact_ceiling_by_threshold_fit_half": {
+  "0.14": {
+   "A0": 0.8832,
+   "A1": 0.9259
+  },
+  "0.1": {
+   "A0": 0.8771,
+   "A1": 0.9189
+  },
+  "0.08": {
+   "A0": 0.8568,
+   "A1": 0.8971
+  }
+ },
+ "note": "Fit half, current rule verifier. Lower thresholds send more honest_normal windows to the agents, where no benign rule is verifiable for them."
+}

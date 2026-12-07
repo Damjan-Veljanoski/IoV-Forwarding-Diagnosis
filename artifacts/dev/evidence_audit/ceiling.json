@@ -1,0 +1,42 @@
+{
+ "split": "relay_validation",
+ "windows": 1322,
+ "note": "Rule-imposed ceiling on relay_validation (validation-informed, Amendment 1; no model outputs are read).",
+ "policies": {
+  "development": {
+   "policy_file": "configs/decision_policy.json",
+   "reachable_correct": {
+    "benign": "600/680",
+    "malicious": "227/422",
+    "insufficient_evidence": "194/220"
+   },
+   "proven_upper_bound": {
+    "per_class_f1_max": {
+     "benign": 0.9375,
+     "malicious": 0.6995,
+     "insufficient_evidence": 0.9372
+    },
+    "macro_f1_max": 0.8581
+   },
+   "constructed_assignment_macro_f1": 0.7272
+  },
+  "selected_17_nov": {
+   "policy_file": "artifacts/validation/policy_selection/selected_policy.json",
+   "reachable_correct": {
+    "benign": "600/680",
+    "malicious": "235/422",
+    "insufficient_evidence": "194/220"
+   },
+   "proven_upper_bound": {
+    "per_class_f1_max": {
+     "benign": 0.9375,
+     "malicious": 0.7154,
+     "insufficient_evidence": 0.9372
+    },
+    "macro_f1_max": 0.8634
+   },
+   "constructed_assignment_macro_f1": 0.7347
+  }
+ },
+ "b2_validation_macro_f1": 0.9235
+}

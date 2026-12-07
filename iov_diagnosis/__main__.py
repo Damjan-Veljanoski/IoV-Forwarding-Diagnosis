@@ -1,4 +1,4 @@
-"""Export a role's evidence for one supplied case without invoking a model."""
+"""Export a role's evidence for one case without invoking a model."""
 
 import argparse
 import hashlib
@@ -7,15 +7,15 @@ from pathlib import Path
 import sys
 import zipfile
 
-from .data import ROOT, SPLITS, load_case
+from .data import SPLITS, DEFAULT_ARCHIVE, DEFAULT_TRAIN_SPLIT, ROOT, load_case
 from .evidence import EVIDENCE_TOOLS
 from .artifacts import write_text
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ROOT / "Monitoring-Dataset 2.zip")
-    parser.add_argument("--split", choices=SPLITS, default="medium_train")
+    parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
+    parser.add_argument("--split", choices=SPLITS, default=DEFAULT_TRAIN_SPLIT)
     parser.add_argument("--case-id", required=True)
     parser.add_argument("--role", choices=[*EVIDENCE_TOOLS, "all"], default="all")
     parser.add_argument("--output", type=Path)

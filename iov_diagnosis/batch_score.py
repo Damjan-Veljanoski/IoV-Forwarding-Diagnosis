@@ -8,7 +8,7 @@ import zipfile
 
 from .artifacts import write_json, write_jsonl
 from .batch import expected_keys, read, validate_record, writer_lock, hashed
-from .data import ROOT
+from .data import DEFAULT_ARCHIVE, DEVELOPMENT_SPLITS, ROOT
 from .diagnose import digest
 from .ledger import wrongful_loss
 from .scoring import load_truth, score_predictions
@@ -46,7 +46,7 @@ def score_batch(folder, archive):
             truth_events = {r["simulated_ledger_event"]["event_id"]: truth[r["case_id"]]["diagnosis"] for r in rows if r.get("simulated_ledger_event")}
             metrics.update(run_id=manifest["run_id"], method=method, repetition=repetition,
                            protocol_sha256=manifest["protocol_sha256"], batch_status=manifest["status"],
-                           purpose="mock integration; not model performance" if protocol["origin"] == "mock" else "development" if protocol["split"] in ("medium_train", "medium_validation") else "frozen evaluation",
+                           purpose="mock integration; not model performance" if protocol["origin"] == "mock" else "development" if protocol["split"] in DEVELOPMENT_SPLITS else "frozen evaluation",
                            wrongful_ledger_loss=wrongful_loss(events, truth_events),
                            unmeasured_ledger_cases=len(selected_truth)-len(events))
             output = destination / method / f"rep_{repetition:03d}"
@@ -69,7 +69,7 @@ def score_batch(folder, archive):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
-    parser.add_argument("--archive", type=Path, default=ROOT / "Monitoring-Dataset 2.zip")
+    parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     args = parser.parse_args()
     try:
         print(f"Scored batch: {score_batch(args.run_dir, args.archive)}")

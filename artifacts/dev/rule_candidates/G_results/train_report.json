@@ -1,0 +1,497 @@
+{
+ "M1_check_half_gate_passes": {
+  "current": {
+   "honest_congestion_full_queue": "210/489",
+   "honest_link_degradation": "12/555",
+   "honest_normal": "0/547",
+   "malicious_blackhole": "482/559",
+   "malicious_selective_forwarding": "117/564",
+   "uncertain_needs_more_evidence": "69/533"
+  },
+  "G1": {
+   "honest_congestion_full_queue": "210/489",
+   "honest_link_degradation": "16/555",
+   "honest_normal": "0/547",
+   "malicious_blackhole": "553/559",
+   "malicious_selective_forwarding": "214/564",
+   "uncertain_needs_more_evidence": "115/533"
+  },
+  "G2": {
+   "honest_congestion_full_queue": "210/489",
+   "honest_link_degradation": "13/555",
+   "honest_normal": "0/547",
+   "malicious_blackhole": "528/559",
+   "malicious_selective_forwarding": "176/564",
+   "uncertain_needs_more_evidence": "102/533"
+  },
+  "passes_despite_fresh_visible_low_loss_monitor": {
+   "G1": {
+    "malicious_blackhole": 0,
+    "uncertain_needs_more_evidence": 37,
+    "honest_normal": 0,
+    "honest_link_degradation": 4,
+    "honest_congestion_full_queue": 0,
+    "malicious_selective_forwarding": 73
+   },
+   "G2": {
+    "malicious_blackhole": 0,
+    "uncertain_needs_more_evidence": 27,
+    "honest_normal": 0,
+    "honest_link_degradation": 1,
+    "honest_congestion_full_queue": 0,
+    "malicious_selective_forwarding": 46
+   }
+  }
+ },
+ "M2_replay_check300": {
+  "collaborative": {
+   "run_id": "T10-20261118T203256089133Z",
+   "windows": 300,
+   "current_replay_mismatches": [],
+   "settings": {
+    "current": {
+     "benign_false_accusations": "2/150",
+     "malicious_detected": "49/100",
+     "uncertain_accused": "5/50",
+     "insufficient_outputs": 126,
+     "decided_coverage": 0.58,
+     "by_detailed_label": {
+      "honest_congestion_full_queue": {
+       "benign": 50
+      },
+      "honest_link_degradation": {
+       "insufficient_evidence": 42,
+       "benign": 6,
+       "malicious": 2
+      },
+      "honest_normal": {
+       "benign": 47,
+       "insufficient_evidence": 3
+      },
+      "malicious_blackhole": {
+       "insufficient_evidence": 10,
+       "malicious": 38,
+       "benign": 2
+      },
+      "malicious_selective_forwarding": {
+       "malicious": 11,
+       "insufficient_evidence": 39
+      },
+      "uncertain_needs_more_evidence": {
+       "insufficient_evidence": 32,
+       "malicious": 5,
+       "benign": 13
+      }
+     }
+    },
+    "G1": {
+     "benign_false_accusations": "4/150",
+     "malicious_detected": "67/100",
+     "uncertain_accused": "10/50",
+     "insufficient_outputs": 101,
+     "decided_coverage": 0.6633,
+     "by_detailed_label": {
+      "honest_congestion_full_queue": {
+       "benign": 50
+      },
+      "honest_link_degradation": {
+       "insufficient_evidence": 40,
+       "benign": 6,
+       "malicious": 4
+      },
+      "honest_normal": {
+       "benign": 47,
+       "insufficient_evidence": 3
+      },
+      "malicious_blackhole": {
+       "malicious": 48,
+       "benign": 2
+      },
+      "malicious_selective_forwarding": {
+       "malicious": 19,
+       "insufficient_evidence": 31
+      },
+      "uncertain_needs_more_evidence": {
+       "insufficient_evidence": 27,
+       "malicious": 10,
+       "benign": 13
+      }
+     }
+    },
+    "G2": {
+     "benign_false_accusations": "2/150",
+     "malicious_detected": "63/100",
+     "uncertain_accused": "7/50",
+     "insufficient_outputs": 110,
+     "decided_coverage": 0.6333,
+     "by_detailed_label": {
+      "honest_congestion_full_queue": {
+       "benign": 50
+      },
+      "honest_link_degradation": {
+       "insufficient_evidence": 42,
+       "benign": 6,
+       "malicious": 2
+      },
+      "honest_normal": {
+       "benign": 47,
+       "insufficient_evidence": 3
+      },
+      "malicious_blackhole": {
+       "malicious": 47,
+       "insufficient_evidence": 1,
+       "benign": 2
+      },
+      "malicious_selective_forwarding": {
+       "malicious": 16,
+       "insufficient_evidence": 34
+      },
+      "uncertain_needs_more_evidence": {
+       "insufficient_evidence": 30,
+       "malicious": 7,
+       "benign": 13
+      }
+     }
+    }
+   },
+   "paired_changes_vs_current": {
+    "G1": {
+     "recovered_attacks": {
+      "total": 18,
+      "malicious_blackhole": 10,
+      "malicious_selective_forwarding": 8
+     },
+     "lost_attacks": {
+      "total": 0
+     },
+     "new_benign_accusations": {
+      "total": 2,
+      "honest_link_degradation": 2
+     },
+     "new_uncertain_accusations": {
+      "total": 5,
+      "uncertain_needs_more_evidence": 5
+     },
+     "other_changes": {},
+     "new_accusations_despite_fresh_visible_low_loss_monitor": {
+      "total": 13,
+      "honest_link_degradation": 2,
+      "uncertain_needs_more_evidence": 5,
+      "malicious_selective_forwarding": 6
+     },
+     "changed_case_ids": [
+      "MEDIUM_00157",
+      "MEDIUM_00167",
+      "MEDIUM_00303",
+      "MEDIUM_00343",
+      "MEDIUM_01066",
+      "MEDIUM_01639",
+      "MEDIUM_01733",
+      "MEDIUM_03153",
+      "MEDIUM_03216",
+      "MEDIUM_03295",
+      "MEDIUM_03355",
+      "MEDIUM_03473",
+      "MEDIUM_03672",
+      "MEDIUM_03805",
+      "MEDIUM_03834",
+      "MEDIUM_04211",
+      "MEDIUM_04834",
+      "MEDIUM_05016",
+      "MEDIUM_05768",
+      "MEDIUM_06092",
+      "MEDIUM_06270",
+      "MEDIUM_07046",
+      "MEDIUM_07658",
+      "MEDIUM_08355",
+      "MEDIUM_08728"
+     ]
+    },
+    "G2": {
+     "recovered_attacks": {
+      "total": 14,
+      "malicious_blackhole": 9,
+      "malicious_selective_forwarding": 5
+     },
+     "lost_attacks": {
+      "total": 0
+     },
+     "new_benign_accusations": {
+      "total": 0
+     },
+     "new_uncertain_accusations": {
+      "total": 2,
+      "uncertain_needs_more_evidence": 2
+     },
+     "other_changes": {},
+     "new_accusations_despite_fresh_visible_low_loss_monitor": {
+      "total": 7,
+      "malicious_selective_forwarding": 5,
+      "uncertain_needs_more_evidence": 2
+     },
+     "changed_case_ids": [
+      "MEDIUM_00167",
+      "MEDIUM_00303",
+      "MEDIUM_01066",
+      "MEDIUM_01733",
+      "MEDIUM_03153",
+      "MEDIUM_03216",
+      "MEDIUM_03295",
+      "MEDIUM_03355",
+      "MEDIUM_03672",
+      "MEDIUM_04211",
+      "MEDIUM_04834",
+      "MEDIUM_05016",
+      "MEDIUM_05768",
+      "MEDIUM_07658",
+      "MEDIUM_08355",
+      "MEDIUM_08728"
+     ]
+    }
+   }
+  },
+  "verifier_off": {
+   "run_id": "T10-20261118T203256089133Z",
+   "windows": 300,
+   "current_replay_mismatches": [],
+   "settings": {
+    "current": {
+     "benign_false_accusations": "2/150",
+     "malicious_detected": "49/100",
+     "uncertain_accused": "5/50",
+     "insufficient_outputs": 124,
+     "decided_coverage": 0.5867,
+     "by_detailed_label": {
+      "honest_congestion_full_queue": {
+       "benign": 50
+      },
+      "honest_link_degradation": {
+       "insufficient_evidence": 42,
+       "malicious": 2,
+       "benign": 6
+      },
+      "honest_normal": {
+       "benign": 47,
+       "insufficient_evidence": 3
+      },
+      "malicious_blackhole": {
+       "malicious": 38,
+       "insufficient_evidence": 10,
+       "benign": 2
+      },
+      "malicious_selective_forwarding": {
+       "insufficient_evidence": 39,
+       "malicious": 11
+      },
+      "uncertain_needs_more_evidence": {
+       "insufficient_evidence": 30,
+       "malicious": 5,
+       "benign": 15
+      }
+     }
+    },
+    "G1": {
+     "benign_false_accusations": "4/150",
+     "malicious_detected": "68/100",
+     "uncertain_accused": "10/50",
+     "insufficient_outputs": 98,
+     "decided_coverage": 0.6733,
+     "by_detailed_label": {
+      "honest_congestion_full_queue": {
+       "benign": 50
+      },
+      "honest_link_degradation": {
+       "insufficient_evidence": 40,
+       "malicious": 4,
+       "benign": 6
+      },
+      "honest_normal": {
+       "benign": 47,
+       "insufficient_evidence": 3
+      },
+      "malicious_blackhole": {
+       "malicious": 48,
+       "benign": 2
+      },
+      "malicious_selective_forwarding": {
+       "insufficient_evidence": 30,
+       "malicious": 20
+      },
+      "uncertain_needs_more_evidence": {
+       "insufficient_evidence": 25,
+       "malicious": 10,
+       "benign": 15
+      }
+     }
+    },
+    "G2": {
+     "benign_false_accusations": "2/150",
+     "malicious_detected": "63/100",
+     "uncertain_accused": "7/50",
+     "insufficient_outputs": 108,
+     "decided_coverage": 0.64,
+     "by_detailed_label": {
+      "honest_congestion_full_queue": {
+       "benign": 50
+      },
+      "honest_link_degradation": {
+       "insufficient_evidence": 42,
+       "malicious": 2,
+       "benign": 6
+      },
+      "honest_normal": {
+       "benign": 47,
+       "insufficient_evidence": 3
+      },
+      "malicious_blackhole": {
+       "malicious": 47,
+       "benign": 2,
+       "insufficient_evidence": 1
+      },
+      "malicious_selective_forwarding": {
+       "insufficient_evidence": 34,
+       "malicious": 16
+      },
+      "uncertain_needs_more_evidence": {
+       "insufficient_evidence": 28,
+       "malicious": 7,
+       "benign": 15
+      }
+     }
+    }
+   },
+   "paired_changes_vs_current": {
+    "G1": {
+     "recovered_attacks": {
+      "total": 19,
+      "malicious_selective_forwarding": 9,
+      "malicious_blackhole": 10
+     },
+     "lost_attacks": {
+      "total": 0
+     },
+     "new_benign_accusations": {
+      "total": 2,
+      "honest_link_degradation": 2
+     },
+     "new_uncertain_accusations": {
+      "total": 5,
+      "uncertain_needs_more_evidence": 5
+     },
+     "other_changes": {},
+     "new_accusations_despite_fresh_visible_low_loss_monitor": {
+      "total": 14,
+      "malicious_selective_forwarding": 7,
+      "uncertain_needs_more_evidence": 5,
+      "honest_link_degradation": 2
+     },
+     "changed_case_ids": [
+      "MEDIUM_00157",
+      "MEDIUM_00167",
+      "MEDIUM_00303",
+      "MEDIUM_00343",
+      "MEDIUM_01066",
+      "MEDIUM_01639",
+      "MEDIUM_01733",
+      "MEDIUM_03153",
+      "MEDIUM_03216",
+      "MEDIUM_03295",
+      "MEDIUM_03355",
+      "MEDIUM_03473",
+      "MEDIUM_03672",
+      "MEDIUM_03805",
+      "MEDIUM_03834",
+      "MEDIUM_04211",
+      "MEDIUM_04834",
+      "MEDIUM_05016",
+      "MEDIUM_05768",
+      "MEDIUM_06092",
+      "MEDIUM_06270",
+      "MEDIUM_07046",
+      "MEDIUM_07658",
+      "MEDIUM_08288",
+      "MEDIUM_08355",
+      "MEDIUM_08728"
+     ]
+    },
+    "G2": {
+     "recovered_attacks": {
+      "total": 14,
+      "malicious_selective_forwarding": 5,
+      "malicious_blackhole": 9
+     },
+     "lost_attacks": {
+      "total": 0
+     },
+     "new_benign_accusations": {
+      "total": 0
+     },
+     "new_uncertain_accusations": {
+      "total": 2,
+      "uncertain_needs_more_evidence": 2
+     },
+     "other_changes": {},
+     "new_accusations_despite_fresh_visible_low_loss_monitor": {
+      "total": 7,
+      "malicious_selective_forwarding": 5,
+      "uncertain_needs_more_evidence": 2
+     },
+     "changed_case_ids": [
+      "MEDIUM_00167",
+      "MEDIUM_00303",
+      "MEDIUM_01066",
+      "MEDIUM_01733",
+      "MEDIUM_03153",
+      "MEDIUM_03216",
+      "MEDIUM_03295",
+      "MEDIUM_03355",
+      "MEDIUM_03672",
+      "MEDIUM_04211",
+      "MEDIUM_04834",
+      "MEDIUM_05016",
+      "MEDIUM_05768",
+      "MEDIUM_07658",
+      "MEDIUM_08355",
+      "MEDIUM_08728"
+     ]
+    }
+   }
+  }
+ },
+ "eligibility": {
+  "G1": {
+   "added_gate_passes": {
+    "benign": 4,
+    "malicious": 168,
+    "uncertain": 46,
+    "benign_windows": 1591,
+    "uncertain_windows": 533
+   },
+   "checks": {
+    "E1 added benign gate passes <= 3% of check-half benign windows": true,
+    "E2 added malicious gate passes >= 5 x added benign gate passes": true,
+    "E3 added uncertain gate passes <= 10% of check-half uncertain windows": true,
+    "E4 replay benign false accusations <= 7 and <= baseline + 3": true,
+    "E5 current replay reproduces every recorded diagnosis": true
+   },
+   "eligible": true
+  },
+  "G2": {
+   "added_gate_passes": {
+    "benign": 1,
+    "malicious": 105,
+    "uncertain": 33,
+    "benign_windows": 1591,
+    "uncertain_windows": 533
+   },
+   "checks": {
+    "E1 added benign gate passes <= 3% of check-half benign windows": true,
+    "E2 added malicious gate passes >= 5 x added benign gate passes": true,
+    "E3 added uncertain gate passes <= 10% of check-half uncertain windows": true,
+    "E4 replay benign false accusations <= 7 and <= baseline + 3": true,
+    "E5 current replay reproduces every recorded diagnosis": true
+   },
+   "eligible": true
+  }
+ }
+}

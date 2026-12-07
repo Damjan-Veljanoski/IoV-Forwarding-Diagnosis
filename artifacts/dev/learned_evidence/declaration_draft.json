@@ -1,0 +1,62 @@
+{
+ "task": "T38",
+ "status": "DRAFT, NOT ADOPTED after the fit-half pre-check (artifacts/dev/learned_evidence/precheck.json: exact maximum under these rules 0.8945 / 0.8763 vs B2 out of fold 0.8976); not committed; nothing built or run",
+ "date": "2026-11-19",
+ "question": "When the agents receive a competent learned signal alongside the raw observations, do they make better decisions than (a) B2 and (b) the same learned signal used directly by a declared non-agent rule? Development screen on the 300 relay_train check-half windows; a positive result can justify one declared relay_validation pass, nothing more.",
+ "scope_and_limits": [
+  "Learned evidence is the next chosen attempt, not the only possible route to beating B2.",
+  "The 300 check windows (relay_train check half, 87 monitored-node relays) are development data already used in T30, T32 and T35; this is a screen, not an independent evaluation. relay_validation and the untouched tests keep their declared roles.",
+  "Information: the agents see the same 18 observation paths as B2 (T37), differently represented (per-report watchdog values, sample and valid counts). Any gain attributed to reasoning must be reported with that distinction.",
+  "Neither the current rule verifier nor a learned-score verifier establishes causation. A verified learned-score citation shows the specialist quoted the model's prediction correctly; the report must say so.",
+  "Instructor approval for label-trained signals in the agent path is verbal (19 Nov); written confirmation pending."
+ ],
+ "pre_checks_on_record": {
+  "ceiling_if_learned_evidence_could_support_any_verdict": "check 300: 0.9817 without the witness gate, 0.9153 with it (ft1 candidate gate) vs C0 0.9275; fit half 0.9781 / 0.9211 vs B2 out of fold 0.8976. With the gate the candidate cannot beat B2 on the check windows, so the candidate runs without it; the gated system is scored by replaying the same agent outputs through the gate (no extra LLM calls).",
+  "triage": "unchanged (shortfall <= 0.14, 54 of the 300 check windows); any triage change is out of scope and would be a separate experiment (T37)."
+ },
+ "learned_evidence": {
+  "model": "random forest with B2's definition (make_model(configs/rf_regularization.json base_parameters)) on B2's features (extract_features), trained on detailed labels (6 classes) of relay_train only",
+  "fitting": "for the 300 check windows: fitted on all relay_train fit-half windows (disjoint relays); for development of the non-agent rule: out of fold on the fit half by relay-grouped GroupKFold(5) (T33 folds). No check, validation or test label is used to fit it.",
+  "exposed_scores": "p_link = P(honest_link_degradation), p_congestion = P(honest_congestion_full_queue), p_malicious = P(malicious_blackhole) + P(malicious_selective_forwarding), p_normal = P(honest_normal), p_unresolved = P(uncertain_needs_more_evidence). The data has no mobility-degradation label, so there is no p_mobility.",
+  "tool": "learned_cause_scores, a new evidence tool returning these values labelled 'model prediction (inferred), not an observation', with model identifier, training partition and feature-contract hash as provenance. Link, congestion and witness specialists receive their own cause's score plus p_normal and p_unresolved; mobility receives p_normal and p_unresolved only; the single agent receives all five.",
+  "raw_observations": "unchanged role views, citation values, rule_checks and provenance; observed facts and learned predictions stay in separate sections of every request"
+ },
+ "verification": {
+  "raw_observation_citations": "unchanged: existence in the role's own view, value within citation_tolerance, direction under the rule table",
+  "learned_score_citations": "reference learned.p_<cause>; value must equal the tool output within citation_tolerance; stance supports verifies only if the value >= 0.5, opposes only if < 0.5; a learned citation can only refer to the citing role's own cause (witness: malicious)",
+  "arbiter": "unchanged formula, K_min, theta_high, theta_benign, kappa_min (ft1 candidate policy values); witness gate disabled in the candidate"
+ },
+ "systems_compared": {
+  "B2": "C0 as T30/T35 (fit half, argmax): 0.9275",
+  "N_learned_rule": "non-agent comparator on the same learned scores with the same triage: windows not triaged take argmax over {benign: p_link + p_congestion + p_normal, malicious: p_malicious, insufficient: p_unresolved}, except malicious requires p_malicious >= t_mal; t_mal chosen on fit-half out-of-fold scores from the grid 0.30, 0.35, ..., 0.80 to maximise macro-F1 subject to benign FA <= 5% (ties: higher threshold). Also reported without triage.",
+  "LE_collaborative": "four specialists plus arbiter with learned evidence, no gate; current workflow limits (one round, at most four specialist calls, existing correction and debate limits unchanged)",
+  "LE_collaborative_gated": "replay of LE_collaborative outputs through the witness gate (ablation, no new calls)",
+  "LE_single": "single agent (matched B3: same model, all five scores plus all raw evidence, same budget rules as the current single agent)",
+  "ablation_required_by_brief": "LE_collaborative_gated, plus the per-role contribution read from replay with one role's report removed (no new calls)"
+ },
+ "execution": {
+  "cases": "artifacts/dev/rule_candidates/baseline_check300/cases.json (300)",
+  "model": "Qwen3.5 9B served by Ollama (zero-shot, the T10 environment record), temperature 0; one repetition for this screen (stochasticity reported from failures and any reruns; the brief's three repetitions apply to the final comparisons)",
+  "prompts": "prompts/specialist.txt and the single-agent prompt extended only with the learned-evidence section and its citation rule; committed and hashed before the run",
+  "budget": "expected about 4-5 h for the collaborative run and under 1 h for the single agent on the local GPU; failed executions retained and reported"
+ },
+ "metrics": "macro-F1 (sample and prior-reweighted), confusion matrix and per-class precision/recall/F1, benign false accusations /150, attacks detected /100, uncertain accused /50, insufficient outputs and coverage, quality on decided cases, by detailed label; paired repaired/spoiled counts vs B2 and vs N; paired relay-clustered bootstrap (2,000 relay resamples, seed 630) for LE_collaborative - B2, LE_collaborative - N, LE_single - N, LE_collaborative - LE_single; agent calls, tokens and runtime per case",
+ "advancement_to_one_validation_pass": {
+  "all_of": [
+   "LE_collaborative macro-F1 >= B2 + 0.01 (sample and prior-reweighted)",
+   "LE_collaborative macro-F1 >= N_learned_rule + 0.01 (the agents add something beyond using the scores directly)",
+   "LE_collaborative benign FA <= 7/150",
+   "LE_collaborative uncertain accused <= B2 uncertain accused"
+  ],
+  "intervals": "reported, not required (300 windows, about 20 B2 errors); a pass with an interval including zero is reported as positive but uncertain",
+  "otherwise": "reject this candidate; no prompt, threshold or rule change to rescue it on these 300 windows",
+  "validation_pass": "if eligible, a separate declaration in configs/experiment_plan_relay.json before any validation run"
+ },
+ "build_before_run": [
+  "learned score model artifact and the learned_cause_scores tool, with provenance and the 'prediction, not observation' label",
+  "citation index, eligible citations, verifier and prompt rule text for learned references, keeping raw-observation verification unchanged",
+  "single-agent evidence assembly with all five scores",
+  "N_learned_rule script with its fit-half threshold selection",
+  "unit tests for the new tool and verifier paths; a 5-window live smoke run before the batch"
+ ]
+}

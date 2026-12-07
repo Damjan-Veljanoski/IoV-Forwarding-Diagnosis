@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "method": "threshold_watchdog",
+  "threshold": 0.5,
+  "selection_split": "relay_validation",
+  "synthetic_test_fixture": true,
+  "note": "Synthetic stand-in for tests only; not a fitted or selected baseline."
+}

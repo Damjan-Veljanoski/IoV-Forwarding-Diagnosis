@@ -1,0 +1,7 @@
+{
+ "t_mal": 0.39,
+ "macro_f1": 0.8715,
+ "far": 0.01324,
+ "mal_rec": 0.83886,
+ "cap_unmet": false
+}

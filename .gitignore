@@ -3,13 +3,19 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .env
-Monitoring-Dataset 2.zip
-Monitoring-Dataset/
-artifacts/local/
+artifacts/local/*
+!artifacts/local/demo_bundle/
+artifacts/local/demo_bundle/*
+!artifacts/local/demo_bundle/seed_41/
 
-# Course-provided source material and raw observation exports stay local.
+# Course-provided material stays local.
 Final_Project_Specifications.pdf
-artifacts/evidence/MEDIUM_*.json
-artifacts/source_revision/prior_evidence/MEDIUM_*.json
-artifacts/baseline/**/predictions.jsonl
-artifacts/baseline/**/training_example.json
+Monitoring-Dataset/
+*.zip
+
+# Per-case values derived from the dataset stay local; aggregate summaries are versioned.
+artifacts/dev/**/features.jsonl
+artifacts/dev/**/relay_halves.json
+
+# Node dependencies for the slide generator
+presentation/node_modules/

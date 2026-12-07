@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "task": "T25",
+  "purpose": "declared validation selection by deterministic replay",
+  "created_at_utc": "2026-11-17T14:47:29.872510+00:00",
+  "split": "relay_validation",
+  "method": "collaborative",
+  "run_id": "T10-20261117T102505625054Z",
+  "run_manifest_sha256": "0948b34eea597498b7faf0084403d5c5ab00079cc8648c58f11169f126fab0d5",
+  "run_protocol_sha256": "1c4aab9e4f6eccd52263132f61810e26185c8e4abdc637d6a6c352893ffbe853",
+  "plan_sha256": "5637260b74fb99e1e6202e744bea46ee80ad14ae1d6f0e80777f589a11d5f049",
+  "declaration": {
+    "method": "collaborative",
+    "tuned_keys": [
+      "theta_high",
+      "theta_benign",
+      "kappa_min",
+      "K_min",
+      "monitor_min_rssi_dbm"
+    ],
+    "grid": {
+      "theta_high": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "theta_benign": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "kappa_min": [
+        0.5,
+        0.75,
+        1.0
+      ],
+      "K_min": [
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "monitor_min_rssi_dbm": [
+        -90,
+        -85,
+        -80,
+        -75,
+        -70
+      ]
+    },
+    "objective": "three-class macro-F1 over every relay_validation case; failures count as misses for their true class",
+    "max_far": 0.05,
+    "max_far_basis": "Assignment 2 section 5.5 example target, fixed before tuning",
+    "tie_break": "lower false-accusation rate, then higher malicious recall, then tie_break_preference in order",
+    "tie_break_preference": [
+      {
+        "key": "theta_high",
+        "direction": "higher"
+      },
+      {
+        "key": "K_min",
+        "direction": "higher"
+      },
+      {
+        "key": "kappa_min",
+        "direction": "higher"
+      },
+      {
+        "key": "monitor_min_rssi_dbm",
+        "direction": "higher"
+      },
+      {
+        "key": "theta_benign",
+        "direction": "higher"
+      }
+    ],
+    "no_feasible_candidate": "select the lowest false-accusation rate, then the same order, and report cap_unmet",
+    "fixed_from_relay_train": [
+      "weak_rssi_dbm",
+      "queue_percent",
+      "queue_drop_percent",
+      "delay_ms",
+      "route_changes",
+      "speed_mps",
+      "heading_change_deg",
+      "witness_shortfall",
+      "witness_fraction_spread",
+      "gate_witness_shortfall",
+      "gate_contradiction_shortfall",
+      "allow_local_monitor",
+      "negligible_loss_fraction",
+      "verification_min",
+      "citation_tolerance",
+      "debate_margin",
+      "ledger_reputation_penalty"
+    ]
+  },
+  "base_policy_file_sha256": "3fb34c417248bd89800ca5cc6512599f0c9e9c0a87a1d0929d45ef4415b99717",
+  "base_policy_sha256": "b975b080387f13cc2320796fb088695402549ba41cf122aca209ea271871aa59",
+  "selected_policy_sha256": "74d2e749d3da907c5c3058e0c0a3d6031af435389f0b07286b7158524a294cd3",
+  "selected_policy_file_sha256": "6b598d66b2899d3646c853776ce7653c7fd5ccd3bef2db22debaefc44ed55710",
+  "changed_keys": [
+    "K_min",
+    "kappa_min",
+    "monitor_min_rssi_dbm",
+    "theta_benign",
+    "theta_high"
+  ],
+  "replay_consistency": {
+    "cases": 1322,
+    "mismatches": 0
+  },
+  "candidates": 2700,
+  "feasible": 2700,
+  "outcome": "cap_met",
+  "selected": {
+    "settings": {
+      "theta_high": 0.6,
+      "theta_benign": 0.7,
+      "kappa_min": 1.0,
+      "K_min": 0.7,
+      "monitor_min_rssi_dbm": -85
+    },
+    "metrics": {
+      "macro_f1": 0.6178048090894112,
+      "per_class": {
+        "benign": {
+          "precision": 0.9411764705882353,
+          "recall": 0.6588235294117647,
+          "f1": 0.7750865051903114,
+          "support": 680
+        },
+        "malicious": {
+          "precision": 0.8333333333333334,
+          "recall": 0.556872037914692,
+          "f1": 0.6676136363636364,
+          "support": 422
+        },
+        "insufficient_evidence": {
+          "precision": 0.2854609929078014,
+          "recall": 0.7318181818181818,
+          "f1": 0.4107142857142857,
+          "support": 220
+        }
+      },
+      "accuracy": {
+        "numerator": 844,
+        "denominator": 1322,
+        "value": 0.6384266263237519
+      },
+      "false_accusation_rate": {
+        "numerator": 16,
+        "denominator": 680,
+        "value": 0.023529411764705882
+      },
+      "missed_detection_rate": {
+        "numerator": 187,
+        "denominator": 422,
+        "value": 0.4431279620853081
+      },
+      "coverage": {
+        "numerator": 758,
+        "denominator": 1322,
+        "value": 0.573373676248109
+      },
+      "insufficient_evidence_rate": {
+        "numerator": 564,
+        "denominator": 1322,
+        "value": 0.4266263237518911
+      },
+      "failure_rate": {
+        "numerator": 0,
+        "denominator": 1322,
+        "value": 0.0
+      },
+      "quality_on_decided_cases": {
+        "numerator": 683,
+        "denominator": 758,
+        "value": 0.9010554089709762
+      },
+      "confusion_matrix": {
+        "rows": [
+          "benign",
+          "malicious",
+          "insufficient_evidence"
+        ],
+        "columns": [
+          "benign",
+          "malicious",
+          "insufficient_evidence",
+          "failure"
+        ],
+        "counts": [
+          [
+            448,
+            16,
+            216,
+            0
+          ],
+          [
+            0,
+            235,
+            187,
+            0
+          ],
+          [
+            28,
+            31,
+            161,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "grid_sha256": "5b9e2bf383184f0c40b60ce8f2a26ec5c46edf30a005bf269bc55269dbbeadf6",
+  "tool_sha256": "e8d233fbc1818eb020f87ae1e43d9bdf6c9e1fe47afa412824579fe0a6bad013"
+}

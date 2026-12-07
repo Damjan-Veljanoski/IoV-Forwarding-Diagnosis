@@ -1,4 +1,5 @@
 """T09 graph branches, single debate, rollback, budgets and failure accounting."""
+import _test_env  # noqa: F401  (must precede iov_diagnosis imports)
 
 from copy import deepcopy
 import hashlib
@@ -21,6 +22,10 @@ from test_evidence import CONTRACT, payload, record
 from test_specialists import supported_reports
 
 
+def read_plan():
+    return json.loads((ROOT / "configs/experiment_plan_relay.json").read_text(encoding="utf-8"))
+
+
 def script_for(reports=None):
     return {"origin": "synthetic", "first": {role: {"report": report} for role, report in (reports or supported_reports()).items()}}
 
@@ -30,7 +35,7 @@ class WorkflowTests(unittest.TestCase):
         self.model = json.loads((ROOT / "configs/diagnosis.json").read_text())
         self.config = json.loads((ROOT / "configs/orchestration.json").read_text())
         self.policy = load_policy()
-        self.case = parse_case(record(payload()), "medium_train", 1, CONTRACT)
+        self.case = parse_case(record(payload()), "relay_train", 1, CONTRACT)
 
     def run_script(self, script=None, config=None, **kwargs):
         return run_workflow(self.case, self.model, self.policy, config or self.config,
@@ -71,7 +76,7 @@ class WorkflowTests(unittest.TestCase):
         relay["queue_drop_percent"] = 0.
         for monitor in telemetry["raw_sources"]["other_watchdog_query"]["watchdog_reports"]:
             monitor["report_age_s"] = 1
-        case = parse_case(record(telemetry), "medium_train", 1, CONTRACT)
+        case = parse_case(record(telemetry), "relay_train", 1, CONTRACT)
         reports = supported_reports()
         reports["congestion"].update(score=.1, evidence_cited=[{
             "field": "raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples#mean",
@@ -81,7 +86,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result["diagnosis"], "malicious")
         self.assertTrue(result["decision"]["benign_causes_assessed"])
         self.assertTrue(result["decision"]["witness_gate"]["passed"])
-        self.assertEqual(result["simulated_ledger_event"]["reputation_loss"], "0.1")
+        self.assertEqual(result["simulated_ledger_event"]["reputation_loss"], "0.2")
         reports["mobility"]["abstain"] = True
         blocked = run_workflow(case, self.model, self.policy, self.config,
                                scripted_transport(script_for(reports), self.model), "mock")
@@ -215,7 +220,7 @@ class WorkflowTests(unittest.TestCase):
         base = scripted_transport(script_for(), self.model)
         def transport(config, request):
             response = base(config, request)
-            response.update(prompt_eval_count=9000, eval_count=20)
+            response.update(prompt_eval_count=self.model["options"]["num_ctx"] + 1, eval_count=20)
             return response
         result = run_workflow(self.case, self.model, self.policy, self.config, transport, "mock")
         self.assertEqual(result["execution_status"], "token_limit")
@@ -232,7 +237,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIsNone(failed["diagnosis"])
 
     def test_invalid_input_and_configuration(self):
-        result = run_workflow(EvidenceCase("bad", "medium_train", 1, "invalid_input"), self.model, self.policy,
+        result = run_workflow(EvidenceCase("bad", "relay_train", 1, "invalid_input"), self.model, self.policy,
                               self.config, lambda c,p: self.fail("No model on invalid input"), "mock")
         self.assertEqual(result["execution_status"], "invalid_input")
         self.assertEqual(result["agent_calls"], 0)
@@ -244,7 +249,7 @@ class WorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp); archive = folder / "data.zip"; fixture = folder / "script.json"
             with zipfile.ZipFile(archive, "w") as z:
-                z.writestr("Monitoring-Dataset/medium_train_sft.jsonl", json.dumps(record(payload())) + "\n")
+                z.writestr("Monitoring-Dataset/relay_train_sft.jsonl", json.dumps(record(payload())) + "\n")
             fixture.write_text(json.dumps(script_for()))
             command = [sys.executable, "-m", "iov_diagnosis.collaborate", "--archive", str(archive), "--case-id", "CASE_SECRET",
                        "--mock-script", str(fixture), "--output-dir", str(folder / "success")]
@@ -260,6 +265,72 @@ class WorkflowTests(unittest.TestCase):
             prediction = json.loads((folder / "failure/prediction.json").read_text())
             self.assertIsNone(prediction["diagnosis"])
             self.assertEqual(prediction["execution_status"], "failed")
+
+    def test_triage_closes_negligible_loss_without_calls(self):
+        telemetry = payload()
+        telemetry["raw_sources"]["watchdog_direct_observation"]["packets_overheard_forwarded"] = 10
+        case = parse_case(record(telemetry), "relay_train", 1, CONTRACT)
+        policy = {**self.policy, "negligible_loss_fraction": 0.1}
+
+        def no_calls(config, request):
+            raise AssertionError("triaged windows must not call the model")
+        result = run_workflow(case, self.model, policy, self.config, no_calls, "mock")
+        self.assertEqual((result["execution_status"], result["diagnosis"], result["agent_calls"]), ("completed", "benign", 0))
+        self.assertTrue(result["decision"]["triaged"])
+        self.assertEqual(result["triage"]["observed_shortfall_fraction"], 0.0)
+        self.assertEqual(result["simulated_ledger_event"]["reputation_loss"], "0")
+
+    def test_triage_threshold_boundary_and_unavailable_loss_run_fully(self):
+        # 10 received, 3 forwarded: shortfall 0.7. At the boundary the window is triaged; just below it is not.
+        closed = run_workflow(self.case, self.model, {**self.policy, "negligible_loss_fraction": 0.7}, self.config,
+                              scripted_transport(script_for(), self.model), "mock")
+        self.assertTrue(closed["triage"]["closed"])
+        full = self.run_script()
+        self.assertFalse(full["triage"]["closed"])
+        self.assertGreaterEqual(full["agent_calls"], 4)
+        telemetry = payload()
+        del telemetry["raw_sources"]["watchdog_direct_observation"]["packets_overheard_forwarded"]
+        case = parse_case(record(telemetry), "relay_train", 1, CONTRACT)
+        result = run_workflow(case, self.model, {**self.policy, "negligible_loss_fraction": 1.0}, self.config,
+                              scripted_transport(script_for(), self.model), "mock")
+        self.assertFalse(result["triage"]["closed"])
+        self.assertEqual(result["triage"]["shortfall_status"], "unavailable")
+
+    def test_replay_tuned_settings_never_change_requests_corrections_or_debate(self):
+        """Validation selection replays arbitration only; the declared tuned keys must not reach any model input."""
+        from iov_diagnosis.decision import citation_rules, domain_rules, repair_guidance, verify_report
+        from iov_diagnosis.diagnose import build_request
+        from iov_diagnosis.evidence import EVIDENCE_TOOLS
+        tuned = read_plan()["validation"]["policy_selection"]
+        low = {**self.policy, **{k: min(v) for k, v in tuned["grid"].items()}}
+        high = {**self.policy, **{k: max(v) for k, v in tuned["grid"].items()}}
+        # Gate-only thresholds are replay-tunable whether or not the current grid lists them.
+        low.update(gate_witness_shortfall=0.3, gate_contradiction_shortfall=0.0)
+        high.update(gate_witness_shortfall=1.0, gate_contradiction_shortfall=1.0, gate_single_monitor_shortfall=0.6,
+                    gate_single_monitor_max_queue_drop_claim=100, gate_single_monitor_max_heading_change=360)
+        self.assertEqual(domain_rules(low), domain_rules(high))
+        reports = supported_reports()
+        reports["link"]["evidence_cited"][0]["stance"] = "opposes"  # forces a failed citation and correction guidance
+        for role in ROLES:
+            view = EVIDENCE_TOOLS[role](self.case)
+            self.assertEqual(citation_rules(role, low), citation_rules(role, high))
+            self.assertEqual(build_request(view, role, self.model, low), build_request(view, role, self.model, high))
+            checked = [verify_report(self.case, role, reports[role], p) for p in (low, high)]
+            self.assertEqual(checked[0], checked[1])
+            self.assertEqual(repair_guidance(self.case, role, reports[role], checked[0], low),
+                             repair_guidance(self.case, role, reports[role], checked[1], high))
+        sent = {}
+        for name, policy in (("low", low), ("high", high)):
+            requests = []
+            transport = scripted_transport(script_for(), self.model)
+
+            def recording(config, request, transport=transport, requests=requests):
+                requests.append(json.dumps(request, sort_keys=True))
+                return transport(config, request)
+            result = run_workflow(self.case, self.model, policy, self.config, recording, "mock")
+            sent[name] = (requests, result["debate_rounds"], [c["role"] for c in result["corrections"]])
+        self.assertEqual(sent["low"], sent["high"])
+        self.assertGreater(len(sent["low"][0]), 4)  # the debate round ran under both policies
 
 
 if __name__ == "__main__":

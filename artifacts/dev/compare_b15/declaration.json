@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "task": "T24 (reopened before validation)",
+ "declared": "2026-11-17, before either variant was run on these cases",
+ "question": "Do deterministic threshold comparisons with observer and availability labels (rule_checks, refinement B15) improve the collaborative system on relay_train without raising false accusations?",
+ "split": "relay_train",
+ "cases": "artifacts/dev/compare_b15/cases.json: the 30 pilot windows (fit-half relays) plus 60 new windows, 4 per generation scenario from check-half relays (random.Random(18), sorted IDs); 90 windows",
+ "variants": {
+  "A_current": "commit bff8d1f: prompts and inputs without rule_checks; num_ctx 8192, max_total_tokens 110592",
+  "B_rule_checks": "the B15 commit: rule_checks in every specialist request and, for all four roles, in the single-agent request; prompt sentences pointing to rule_checks; num_ctx 12288 and max_total_tokens 159744 so the single-agent prompt (worst case about 8,800 tokens) is not truncated"
+ },
+ "matched_settings": "same 90 case IDs, methods single_agent collaborative verifier_off, repeats 1, concurrency 4, the same Ollama server (OLLAMA_NUM_PARALLEL=4), model qwen3.5:9b, temperature 0, seed 42, same decision policy; A runs first, then B",
+ "acceptance": {
+  "method": "collaborative",
+  "adopt_B_if_all": [
+   "false accusations (true benign predicted malicious) for B <= A",
+   "correct malicious detections for B >= A - 1",
+   "execution failures for B <= A",
+   "share of first-round citations failing the direction check is lower for B than A",
+   "mean agent calls per non-triaged window for B <= 1.10 x A"
+  ],
+  "reported_but_not_deciding": "macro-F1, insufficient-evidence count, coverage, citation verification by role, corrections, debates, runtime and tokens for all three methods; single_agent and verifier_off outcomes are reported for parity and are not used to decide",
+  "limitation": "90 windows include about 24 malicious and 36 benign; differences of one or two windows are within noise"
+ }
+}

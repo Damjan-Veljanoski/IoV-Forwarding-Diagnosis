@@ -7,18 +7,18 @@ import sys
 import zipfile
 
 from .artifacts import write_json
-from .data import ROOT, SPLITS, load_case
+from .data import SPLITS, DEFAULT_ARCHIVE, DEFAULT_TRAIN_SPLIT, DEFAULT_POLICY, ROOT, load_case
 from .decision import diagnose_reports, load_policy
 from .ledger import MockLedger
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ROOT / "Monitoring-Dataset 2.zip")
-    parser.add_argument("--split", choices=SPLITS, default="medium_train")
+    parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
+    parser.add_argument("--split", choices=SPLITS, default=DEFAULT_TRAIN_SPLIT)
     parser.add_argument("--case-id", required=True)
     parser.add_argument("--reports", type=Path, required=True)
-    parser.add_argument("--policy", type=Path, default=ROOT / "configs/decision_policy.json")
+    parser.add_argument("--policy", type=Path, default=DEFAULT_POLICY)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--reward", type=float, default=1.0, help="Simulated reward units for this window.")
     args = parser.parse_args()

@@ -1,0 +1,94 @@
+{
+ "baseline_T33": {
+  "train": {
+   "score_digit_correct": "34/54",
+   "by_kind": {
+    "abstain": "18/18",
+    "opposes": "0/18",
+    "supports": "16/18"
+   },
+   "by_role": {
+    "congestion": "12/18",
+    "link": "12/18",
+    "witness": "10/18"
+   },
+   "predicted_digit": {
+    "5": 38,
+    "8": 16
+   },
+   "mean_completion_loss": 0.0036,
+   "mean_digit_loss": 0.6574,
+   "abstain_correct": "54/54",
+   "stance_correct": "36/54"
+  },
+  "held_out": {
+   "score_digit_correct": "27/54",
+   "by_kind": {
+    "abstain": "15/18",
+    "opposes": "0/18",
+    "supports": "12/18"
+   },
+   "by_role": {
+    "congestion": "11/18",
+    "link": "7/18",
+    "witness": "9/18"
+   },
+   "predicted_digit": {
+    "5": 38,
+    "8": 16
+   },
+   "mean_completion_loss": 0.0075,
+   "mean_digit_loss": 0.9429,
+   "abstain_correct": "54/54",
+   "stance_correct": "36/54"
+  },
+  "acceptance_ge_50_of_54": false
+ },
+ "weighted_T34": {
+  "train": {
+   "score_digit_correct": "45/54",
+   "by_kind": {
+    "abstain": "9/18",
+    "opposes": "18/18",
+    "supports": "18/18"
+   },
+   "by_role": {
+    "congestion": "15/18",
+    "link": "14/18",
+    "witness": "16/18"
+   },
+   "predicted_digit": {
+    "1": 26,
+    "5": 9,
+    "8": 19
+   },
+   "mean_completion_loss": 0.024,
+   "mean_digit_loss": 0.3749,
+   "abstain_correct": "54/54",
+   "stance_correct": "36/54"
+  },
+  "held_out": {
+   "score_digit_correct": "34/54",
+   "by_kind": {
+    "abstain": "7/18",
+    "opposes": "12/18",
+    "supports": "15/18"
+   },
+   "by_role": {
+    "congestion": "15/18",
+    "link": "8/18",
+    "witness": "11/18"
+   },
+   "predicted_digit": {
+    "1": 20,
+    "5": 14,
+    "8": 20
+   },
+   "mean_completion_loss": 0.0334,
+   "mean_digit_loss": 1.0083,
+   "abstain_correct": "54/54",
+   "stance_correct": "36/54"
+  },
+  "acceptance_ge_50_of_54": false
+ }
+}

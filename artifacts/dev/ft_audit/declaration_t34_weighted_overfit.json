@@ -1,0 +1,40 @@
+{
+ "task": "T34",
+ "declared": "2026-11-19, before any T34 training",
+ "question": "Can the training pipeline memorise consistent decisions on a tiny set when the decision digit is weighted? A diagnostic of the pipeline only: no ft2 run, no generalization claim, no change to the target design.",
+ "baseline_run": {
+  "script": "scripts/wsl_ft_overfit.sh",
+  "result": "artifacts/dev/ft_audit/probe_overfit54.json (score digit correct 34/54 on the examples trained on; opposes 0/18, abstain 18/18, supports 16/18)"
+ },
+ "held_fixed": {
+  "data": "artifacts/local/ft_audit/overfit_train.jsonl (the 54 train-subset probe examples, 6 per role x target kind)",
+  "base_model": "~/iov-ft/models/Qwen3.5-9B, 4-bit NF4 (bf16 compute, double quantisation)",
+  "adapter_init": "fresh LoRA, rank 16, alpha 32, dropout 0.05, all attention and MLP projections; same seed so the same initial adapter state",
+  "seed": 33,
+  "optimiser": "AdamW lr 2e-4, weight decay 0, linear schedule, warmup 20 steps, clip 1.0",
+  "batching": "micro-batch 1, effective batch 4, 6 epochs, 81 optimiser steps, same length-grouped shuffled order",
+  "attention": "--no-math-sdp --repeat-kv-sdpa",
+  "probe": "scripts/ft_decision_probe.py, unchanged, Hugging Face NF4 base + adapter (the training precision); no export, no Ollama"
+ },
+ "only_change": {
+  "objective": "per-example loss = mean completion-token cross-entropy + lambda x cross-entropy of the decision digit (the first completion token after '\"score\": 0.', located with the probe's own rule)",
+  "lambda": 1.0,
+  "meaning": "the decision digit carries half of each example's loss; lambda = 0 reproduces the baseline objective exactly",
+  "implementation": "scripts/train_lora_weighted.py wraps scripts/train_lora.py (unchanged) by replacing its batch_loss; requires micro-batch 1 and fails if the digit position is not found"
+ },
+ "acceptance": {
+  "criterion": "teacher-forced score digit correct on >= 50/54 of the examples trained on (unchanged from the baseline check)",
+  "reported": [
+   "score digit correct by target kind (opposes, abstain, supports) and by role, on the 54 trained examples",
+   "held-out probe examples (54) by kind: informative only, not a criterion",
+   "mean completion loss and decision-digit loss (training log and probe)"
+  ],
+  "if_pass": "decision weighting lets this setup memorise the decisions; this does not show generalization and does not repair the target design",
+  "if_fail": "investigate the training configuration and the decision-token measurement before any further training"
+ },
+ "not_in_scope": [
+  "ft2 or any full training run",
+  "export or Ollama serving (a staged adapter -> merged bf16 -> GGUF comparison is a separate check)",
+  "relay_validation and test partitions"
+ ]
+}

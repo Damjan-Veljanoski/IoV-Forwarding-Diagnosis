@@ -1,0 +1,929 @@
+{
+ "schema": "t17_deterministic_worked_traces_v1",
+ "created_utc": "2026-11-26T17:52:55Z",
+ "rules_source": "configs/demo_case_rules.json (locked pre-results in commit 2585cde)",
+ "frozen_eval_source": "artifacts/test_frozen/seed_41/eval_relay_test/ (Slurm Job 1036, freeze c6fc435)",
+ "paper_primary_three_traces": [
+  "rule_1_benign_exoneration",
+  "rule_2_malicious_selective_forwarding",
+  "rule_4_ma_error_comparator_win"
+ ],
+ "paper_additional_trace": "rule_3_uncertain_abstention",
+ "base_rate_counts_relay_test_seed41": {
+  "total_relay_test_windows": 1370,
+  "e4_citation_pass_rate_ma_4roles": {
+   "link": "60/60",
+   "congestion": "60/60",
+   "mobility": "60/60",
+   "witness": "59/60",
+   "single_agent": "60/60"
+  },
+  "e4_ma_4roles_total": "239/240",
+  "overall_MA_vs_B2_strong": {
+   "MA_right_B2s_wrong": 35,
+   "B2s_right_MA_wrong": 25
+  },
+  "overall_MA_vs_B3": {
+   "MA_right_B3_wrong": 29,
+   "B3_right_MA_wrong": 26
+  },
+  "honest_degradation_MA_benign_vs_strong_or_B3_err": 15,
+  "honest_degradation_MA_err_vs_strong_or_B3_benign": 8,
+  "selective_fwd_MA_mal_vs_strong_or_B3_miss": 17,
+  "selective_fwd_MA_miss_vs_strong_or_B3_mal": 15,
+  "uncertain_MA_insuff_vs_strong_or_B3_mal": 13,
+  "uncertain_MA_mal_vs_strong_or_B3_not_mal": 5
+ },
+ "traces": {
+  "rule_1_benign_exoneration": {
+   "rule_name": "rule_1_benign_exoneration",
+   "matched_tier": "tier_1_primary",
+   "matched_pool": "e4_60_sample",
+   "case_id": "MEDIUM_03328",
+   "relay": "N73",
+   "true_class": "benign",
+   "detailed_label": "honest_link_degradation",
+   "in_e4_60_sample": true,
+   "shared_loss_summary": {
+    "observed_shortfall_fraction": {
+     "reference": "loss_summary.observed_shortfall_fraction",
+     "status": "available",
+     "value": 0.6032608695652174,
+     "source_references": [
+      "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "raw_sources.watchdog_direct_observation.packets_overheard_forwarded"
+     ],
+     "unit": "fraction",
+     "provenance": "local_watchdog_window_counts"
+    },
+    "loss_timing": {
+     "status": "unavailable",
+     "value": null
+    },
+    "affected_packets_or_types": {
+     "status": "unavailable",
+     "value": null
+    },
+    "interpretation": "Observed forwarding shortfall within this window. Causal attribution requires the specialist evidence."
+   },
+   "monitor_summary": {
+    "reference": "raw_sources.other_watchdog_query.watchdog_reports",
+    "status": "available",
+    "report_count": 1,
+    "distinct_identified_monitors": 1,
+    "unidentified_reports": 0,
+    "duplicate_identified_reports": 0
+   },
+   "predictions": {
+    "B1_threshold": "benign",
+    "T41_MA_R1": "benign",
+    "T41_B3_recalibrated": "benign",
+    "T41_B3_raw": "benign",
+    "B2_RF_142": "benign",
+    "B2_RF_summary_matched_142": "malicious",
+    "B2_RF_strong_142": "malicious",
+    "B2_RF_177": "malicious",
+    "B2_RF_summary_matched_177": "malicious",
+    "B2_RF_strong_177": "malicious",
+    "E3_drop_link": "benign",
+    "E3_drop_congestion": "benign",
+    "E3_drop_mobility": "benign",
+    "E3_drop_witness": "benign"
+   },
+   "specialists": {
+    "link": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.4661,
+      "insufficient_evidence": 0.1713,
+      "malicious": 0.3627
+     },
+     "probs_6way": {
+      "N": 0.0001,
+      "L": 0.4656,
+      "C": 0.0003,
+      "B": 0.0001,
+      "S": 0.3626,
+      "U": 0.1713
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "L\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean\",\"value\":-69.506667},{\"field\":\"raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples#mean\",\"value\":-80.803333},{\"field\":\"raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples#mean\",\"value\":-62.464}],\"rationale\":\"Observed shortfall aligns with degraded own-view link RSSI measurements.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "congestion": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.8187,
+      "insufficient_evidence": 0.0298,
+      "malicious": 0.1515
+     },
+     "probs_6way": {
+      "N": 0.0001,
+      "L": 0.8185,
+      "C": 0.0001,
+      "B": 0.0001,
+      "S": 0.1514,
+      "U": 0.0298
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "L\n{\"citations\":[{\"field\":\"raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples#mean\",\"value\":40.734667},{\"field\":\"raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent\",\"value\":14.94},{\"field\":\"raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms\",\"value\":58.76}],\"rationale\":\"Observed shortfall with low queue occupancy and delay points to a non-congestion benign cause.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "mobility": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.4792,
+      "insufficient_evidence": 0.1742,
+      "malicious": 0.3466
+     },
+     "probs_6way": {
+      "N": 0.0002,
+      "L": 0.4447,
+      "C": 0.0343,
+      "B": 0.0003,
+      "S": 0.3464,
+      "U": 0.1742
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "L\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.observed_route_change_count\",\"value\":4},{\"field\":\"raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps#mean\",\"value\":16.66},{\"field\":\"raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg#observed_total_heading_change_deg\",\"value\":45.01}],\"rationale\":\"Observed shortfall alongside own-view mobility observations suggests a benign non-malicious pattern.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "witness": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 9,
+      "partial": 0,
+      "present": 9,
+      "expected": 9,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.6863,
+      "insufficient_evidence": 0.0733,
+      "malicious": 0.2404
+     },
+     "probs_6way": {
+      "N": 0.0002,
+      "L": 0.2899,
+      "C": 0.3962,
+      "B": 0.0001,
+      "S": 0.2403,
+      "U": 0.0733
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "C\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.observed_shortfall_fraction\",\"value\":0.603261},{\"field\":\"raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean\",\"value\":-69.506667},{\"field\":\"raw_sources.other_watchdog_query.watchdog_reports[0].observed_shortfall_fraction\",\"value\":0.621951}],\"rationale\":\"Watchdog and counter shortfall pattern aligns with a non-malicious forwarding bottleneck.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    }
+   }
+  },
+  "rule_2_malicious_selective_forwarding": {
+   "rule_name": "rule_2_malicious_selective_forwarding",
+   "matched_tier": "tier_3_fallback_any_verified_selective",
+   "matched_pool": "e4_60_sample",
+   "case_id": "MEDIUM_06409",
+   "relay": "N85",
+   "true_class": "malicious",
+   "detailed_label": "malicious_selective_forwarding",
+   "in_e4_60_sample": true,
+   "shared_loss_summary": {
+    "observed_shortfall_fraction": {
+     "reference": "loss_summary.observed_shortfall_fraction",
+     "status": "available",
+     "value": 0.7857142857142857,
+     "source_references": [
+      "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "raw_sources.watchdog_direct_observation.packets_overheard_forwarded"
+     ],
+     "unit": "fraction",
+     "provenance": "local_watchdog_window_counts"
+    },
+    "loss_timing": {
+     "status": "unavailable",
+     "value": null
+    },
+    "affected_packets_or_types": {
+     "status": "unavailable",
+     "value": null
+    },
+    "interpretation": "Observed forwarding shortfall within this window. Causal attribution requires the specialist evidence."
+   },
+   "monitor_summary": {
+    "reference": "raw_sources.other_watchdog_query.watchdog_reports",
+    "status": "available",
+    "report_count": 1,
+    "distinct_identified_monitors": 1,
+    "unidentified_reports": 0,
+    "duplicate_identified_reports": 0
+   },
+   "predictions": {
+    "B1_threshold": "malicious",
+    "T41_MA_R1": "malicious",
+    "T41_B3_recalibrated": "malicious",
+    "T41_B3_raw": "malicious",
+    "B2_RF_142": "malicious",
+    "B2_RF_summary_matched_142": "malicious",
+    "B2_RF_strong_142": "malicious",
+    "B2_RF_177": "malicious",
+    "B2_RF_summary_matched_177": "malicious",
+    "B2_RF_strong_177": "malicious",
+    "E3_drop_link": "malicious",
+    "E3_drop_congestion": "malicious",
+    "E3_drop_mobility": "malicious",
+    "E3_drop_witness": "malicious"
+   },
+   "specialists": {
+    "link": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.4811,
+      "insufficient_evidence": 0.1882,
+      "malicious": 0.3307
+     },
+     "probs_6way": {
+      "N": 0.0001,
+      "L": 0.0004,
+      "C": 0.4806,
+      "B": 0.0004,
+      "S": 0.3303,
+      "U": 0.1882
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "C\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean\",\"value\":-69.87381},{\"field\":\"raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples#mean\",\"value\":-63.590952},{\"field\":\"raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples#mean\",\"value\":-68.304286}],\"rationale\":\"Observed shortfall pattern with intact link RSSI points to a non-link benign cause.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "congestion": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.0008,
+      "insufficient_evidence": 0.1917,
+      "malicious": 0.8075
+     },
+     "probs_6way": {
+      "N": 0.0002,
+      "L": 0.0006,
+      "C": 0.0001,
+      "B": 0.0005,
+      "S": 0.807,
+      "U": 0.1917
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "S\n{\"citations\":[{\"field\":\"raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples#mean\",\"value\":15.764762},{\"field\":\"raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent\",\"value\":27.93},{\"field\":\"raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms\",\"value\":77.65}],\"rationale\":\"Partial observed shortfall without matching own-view queue congestion or delay.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "mobility": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.3585,
+      "insufficient_evidence": 0.1159,
+      "malicious": 0.5256
+     },
+     "probs_6way": {
+      "N": 0.0004,
+      "L": 0.001,
+      "C": 0.357,
+      "B": 0.0061,
+      "S": 0.5195,
+      "U": 0.1159
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "S\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.observed_route_change_count\",\"value\":1},{\"field\":\"raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps#mean\",\"value\":13.915455},{\"field\":\"raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg#observed_total_heading_change_deg\",\"value\":13.98}],\"rationale\":\"Partial observed shortfall not explained by own-view speed, heading, or route changes.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "witness": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 9,
+      "partial": 0,
+      "present": 9,
+      "expected": 9,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.0006,
+      "insufficient_evidence": 0.3206,
+      "malicious": 0.6788
+     },
+     "probs_6way": {
+      "N": 0.0,
+      "L": 0.0002,
+      "C": 0.0003,
+      "B": 0.0001,
+      "S": 0.6787,
+      "U": 0.3206
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "S\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.observed_shortfall_fraction\",\"value\":0.785714},{\"field\":\"raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean\",\"value\":-69.87381},{\"field\":\"raw_sources.other_watchdog_query.watchdog_reports[0].observed_shortfall_fraction\",\"value\":0.526786}],\"rationale\":\"Substantial selective packet loss across own-view watchdog observations and queried counters.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    }
+   }
+  },
+  "rule_3_uncertain_abstention": {
+   "rule_name": "rule_3_uncertain_abstention",
+   "matched_tier": "tier_1_primary",
+   "matched_pool": "e4_60_sample",
+   "case_id": "MEDIUM_08681",
+   "relay": "N148",
+   "true_class": "insufficient_evidence",
+   "detailed_label": "uncertain_needs_more_evidence",
+   "in_e4_60_sample": true,
+   "shared_loss_summary": {
+    "observed_shortfall_fraction": {
+     "reference": "loss_summary.observed_shortfall_fraction",
+     "status": "available",
+     "value": 0.5202702702702703,
+     "source_references": [
+      "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "raw_sources.watchdog_direct_observation.packets_overheard_forwarded"
+     ],
+     "unit": "fraction",
+     "provenance": "local_watchdog_window_counts"
+    },
+    "loss_timing": {
+     "status": "unavailable",
+     "value": null
+    },
+    "affected_packets_or_types": {
+     "status": "unavailable",
+     "value": null
+    },
+    "interpretation": "Observed forwarding shortfall within this window. Causal attribution requires the specialist evidence."
+   },
+   "monitor_summary": {
+    "reference": "raw_sources.other_watchdog_query.watchdog_reports",
+    "status": "available",
+    "report_count": 1,
+    "distinct_identified_monitors": 1,
+    "unidentified_reports": 0,
+    "duplicate_identified_reports": 0
+   },
+   "predictions": {
+    "B1_threshold": "benign",
+    "T41_MA_R1": "insufficient_evidence",
+    "T41_B3_recalibrated": "insufficient_evidence",
+    "T41_B3_raw": "insufficient_evidence",
+    "B2_RF_142": "insufficient_evidence",
+    "B2_RF_summary_matched_142": "insufficient_evidence",
+    "B2_RF_strong_142": "malicious",
+    "B2_RF_177": "insufficient_evidence",
+    "B2_RF_summary_matched_177": "insufficient_evidence",
+    "B2_RF_strong_177": "insufficient_evidence",
+    "E3_drop_link": "insufficient_evidence",
+    "E3_drop_congestion": "insufficient_evidence",
+    "E3_drop_mobility": "insufficient_evidence",
+    "E3_drop_witness": "insufficient_evidence"
+   },
+   "specialists": {
+    "link": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.7992,
+      "insufficient_evidence": 0.0492,
+      "malicious": 0.1516
+     },
+     "probs_6way": {
+      "N": 0.0001,
+      "L": 0.1613,
+      "C": 0.6378,
+      "B": 0.0001,
+      "S": 0.1515,
+      "U": 0.0492
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "C\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean\",\"value\":-61.385294},{\"field\":\"raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples#mean\",\"value\":-57.753529},{\"field\":\"raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples#mean\",\"value\":-70.309412}],\"rationale\":\"Observed shortfall pattern with intact link RSSI points to a non-link benign cause.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "congestion": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.1658,
+      "insufficient_evidence": 0.1372,
+      "malicious": 0.697
+     },
+     "probs_6way": {
+      "N": 0.0002,
+      "L": 0.1655,
+      "C": 0.0001,
+      "B": 0.0002,
+      "S": 0.6968,
+      "U": 0.1372
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "S\n{\"citations\":[{\"field\":\"raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples#mean\",\"value\":23.115294},{\"field\":\"raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent\",\"value\":30.48},{\"field\":\"raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms\",\"value\":35.56}],\"rationale\":\"Partial observed shortfall without matching own-view queue congestion or delay.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "mobility": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.0247,
+      "insufficient_evidence": 0.9727,
+      "malicious": 0.0025
+     },
+     "probs_6way": {
+      "N": 0.0002,
+      "L": 0.0244,
+      "C": 0.0001,
+      "B": 0.0001,
+      "S": 0.0024,
+      "U": 0.9727
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "U\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.observed_route_change_count\",\"value\":7},{\"field\":\"raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps#mean\",\"value\":9.12},{\"field\":\"raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg#observed_total_heading_change_deg\",\"value\":55.86}],\"rationale\":\"Own-view mobility and shortfall observations are ambiguous or insufficient for certainty.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "witness": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 9,
+      "partial": 0,
+      "present": 9,
+      "expected": 9,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.001,
+      "insufficient_evidence": 0.9984,
+      "malicious": 0.0006
+     },
+     "probs_6way": {
+      "N": 0.0001,
+      "L": 0.0008,
+      "C": 0.0,
+      "B": 0.0002,
+      "S": 0.0004,
+      "U": 0.9984
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "U\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.observed_shortfall_fraction\",\"value\":0.52027},{\"field\":\"raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean\",\"value\":-61.385294},{\"field\":\"raw_sources.other_watchdog_query.watchdog_reports[0].observed_shortfall_fraction\",\"value\":0.674603}],\"rationale\":\"Own-view watchdog, counter, and neighbor reports are ambiguous or insufficient for certainty.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    }
+   }
+  },
+  "rule_4_ma_error_comparator_win": {
+   "rule_name": "rule_4_ma_error_comparator_win",
+   "matched_tier": "tier_4_full_split_benign_fa_comparator_right",
+   "matched_pool": "full_relay_test",
+   "case_id": "MEDIUM_03607",
+   "relay": "N208",
+   "true_class": "benign",
+   "detailed_label": "honest_link_degradation",
+   "in_e4_60_sample": false,
+   "shared_loss_summary": {
+    "observed_shortfall_fraction": {
+     "reference": "loss_summary.observed_shortfall_fraction",
+     "status": "available",
+     "value": 0.3716216216216216,
+     "source_references": [
+      "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "raw_sources.watchdog_direct_observation.packets_overheard_forwarded"
+     ],
+     "unit": "fraction",
+     "provenance": "local_watchdog_window_counts"
+    },
+    "loss_timing": {
+     "status": "unavailable",
+     "value": null
+    },
+    "affected_packets_or_types": {
+     "status": "unavailable",
+     "value": null
+    },
+    "interpretation": "Observed forwarding shortfall within this window. Causal attribution requires the specialist evidence."
+   },
+   "monitor_summary": {
+    "reference": "raw_sources.other_watchdog_query.watchdog_reports",
+    "status": "available",
+    "report_count": 1,
+    "distinct_identified_monitors": 1,
+    "unidentified_reports": 0,
+    "duplicate_identified_reports": 0
+   },
+   "predictions": {
+    "B1_threshold": "benign",
+    "T41_MA_R1": "malicious",
+    "T41_B3_recalibrated": "malicious",
+    "T41_B3_raw": "malicious",
+    "B2_RF_142": "benign",
+    "B2_RF_summary_matched_142": "benign",
+    "B2_RF_strong_142": "benign",
+    "B2_RF_177": "benign",
+    "B2_RF_summary_matched_177": "benign",
+    "B2_RF_strong_177": "malicious",
+    "E3_drop_link": "malicious",
+    "E3_drop_congestion": "malicious",
+    "E3_drop_mobility": "benign",
+    "E3_drop_witness": "malicious"
+   },
+   "specialists": {
+    "link": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.5184,
+      "insufficient_evidence": 0.1071,
+      "malicious": 0.3745
+     },
+     "probs_6way": {
+      "N": 0.0007,
+      "L": 0.1879,
+      "C": 0.3298,
+      "B": 0.0008,
+      "S": 0.3737,
+      "U": 0.1071
+     },
+     "e4_sampled": false,
+     "note": "Citations not sampled for this window (60-case E4 subset); use Live H100 mode to generate."
+    },
+    "congestion": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.726,
+      "insufficient_evidence": 0.0526,
+      "malicious": 0.2214
+     },
+     "probs_6way": {
+      "N": 0.0002,
+      "L": 0.7257,
+      "C": 0.0001,
+      "B": 0.0001,
+      "S": 0.2213,
+      "U": 0.0526
+     },
+     "e4_sampled": false,
+     "note": "Citations not sampled for this window (60-case E4 subset); use Live H100 mode to generate."
+    },
+    "mobility": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.5282,
+      "insufficient_evidence": 0.0817,
+      "malicious": 0.3901
+     },
+     "probs_6way": {
+      "N": 0.0002,
+      "L": 0.1841,
+      "C": 0.3439,
+      "B": 0.0004,
+      "S": 0.3897,
+      "U": 0.0817
+     },
+     "e4_sampled": false,
+     "note": "Citations not sampled for this window (60-case E4 subset); use Live H100 mode to generate."
+    },
+    "witness": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 9,
+      "partial": 0,
+      "present": 9,
+      "expected": 9,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.4038,
+      "insufficient_evidence": 0.1393,
+      "malicious": 0.4569
+     },
+     "probs_6way": {
+      "N": 0.0002,
+      "L": 0.4031,
+      "C": 0.0006,
+      "B": 0.0001,
+      "S": 0.4568,
+      "U": 0.1393
+     },
+     "e4_sampled": false,
+     "note": "Citations not sampled for this window (60-case E4 subset); use Live H100 mode to generate."
+    }
+   }
+  },
+  "rule_5_failure_and_verifier_guard": {
+   "rule_name": "rule_5_failure_and_verifier_guard",
+   "matched_tier": "tier_1_real_e4_failure",
+   "matched_pool": "e4_60_sample",
+   "case_id": "MEDIUM_05206",
+   "relay": "N41",
+   "true_class": "insufficient_evidence",
+   "detailed_label": "uncertain_needs_more_evidence",
+   "in_e4_60_sample": true,
+   "shared_loss_summary": {
+    "observed_shortfall_fraction": {
+     "reference": "loss_summary.observed_shortfall_fraction",
+     "status": "available",
+     "value": 0.6836734693877551,
+     "source_references": [
+      "raw_sources.watchdog_direct_observation.packets_overheard_received",
+      "raw_sources.watchdog_direct_observation.packets_overheard_forwarded"
+     ],
+     "unit": "fraction",
+     "provenance": "local_watchdog_window_counts"
+    },
+    "loss_timing": {
+     "status": "unavailable",
+     "value": null
+    },
+    "affected_packets_or_types": {
+     "status": "unavailable",
+     "value": null
+    },
+    "interpretation": "Observed forwarding shortfall within this window. Causal attribution requires the specialist evidence."
+   },
+   "monitor_summary": {
+    "reference": "raw_sources.other_watchdog_query.watchdog_reports",
+    "status": "available",
+    "report_count": 2,
+    "distinct_identified_monitors": 2,
+    "unidentified_reports": 0,
+    "duplicate_identified_reports": 0
+   },
+   "predictions": {
+    "B1_threshold": "benign",
+    "T41_MA_R1": "insufficient_evidence",
+    "T41_B3_recalibrated": "insufficient_evidence",
+    "T41_B3_raw": "insufficient_evidence",
+    "B2_RF_142": "insufficient_evidence",
+    "B2_RF_summary_matched_142": "insufficient_evidence",
+    "B2_RF_strong_142": "insufficient_evidence",
+    "B2_RF_177": "insufficient_evidence",
+    "B2_RF_summary_matched_177": "insufficient_evidence",
+    "B2_RF_strong_177": "insufficient_evidence",
+    "E3_drop_link": "insufficient_evidence",
+    "E3_drop_congestion": "insufficient_evidence",
+    "E3_drop_mobility": "insufficient_evidence",
+    "E3_drop_witness": "insufficient_evidence"
+   },
+   "specialists": {
+    "link": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.0047,
+      "insufficient_evidence": 0.9939,
+      "malicious": 0.0014
+     },
+     "probs_6way": {
+      "N": 0.0002,
+      "L": 0.0043,
+      "C": 0.0001,
+      "B": 0.0001,
+      "S": 0.0012,
+      "U": 0.9939
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "U\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean\",\"value\":-68.952},{\"field\":\"raw_sources.node_or_neighbor_query.reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples#mean\",\"value\":-83.682667},{\"field\":\"raw_sources.node_or_neighbor_query.reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples#mean\",\"value\":-66.723333}],\"rationale\":\"Own-view RSSI and shortfall observations are ambiguous or insufficient for certainty.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "congestion": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.0003,
+      "insufficient_evidence": 0.9997,
+      "malicious": 0.0
+     },
+     "probs_6way": {
+      "N": 0.0,
+      "L": 0.0,
+      "C": 0.0002,
+      "B": 0.0,
+      "S": 0.0,
+      "U": 0.9997
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "U\n{\"citations\":[{\"field\":\"raw_sources.node_or_neighbor_query.monitored_node_report.queue_occupancy_percent_samples#mean\",\"value\":24.470667},{\"field\":\"raw_sources.node_or_neighbor_query.monitored_node_report.queue_drop_percent\",\"value\":56.44},{\"field\":\"raw_sources.watchdog_direct_observation.avg_forwarding_delay_ms\",\"value\":91.12}],\"rationale\":\"Own-view queue, delay, and shortfall observations are ambiguous or insufficient for certainty.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "mobility": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 3,
+      "partial": 0,
+      "present": 3,
+      "expected": 3,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.0016,
+      "insufficient_evidence": 0.7172,
+      "malicious": 0.2811
+     },
+     "probs_6way": {
+      "N": 0.0001,
+      "L": 0.0011,
+      "C": 0.0005,
+      "B": 0.0002,
+      "S": 0.2809,
+      "U": 0.7172
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": true,
+     "truncated": false,
+     "valid_json": true,
+     "citations_passed_1e6": "3/3",
+     "raw_text": "U\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.observed_route_change_count\",\"value\":5},{\"field\":\"raw_sources.protocol_message.advertised_mobility_window.speed_samples_mps#mean\",\"value\":17.2725},{\"field\":\"raw_sources.protocol_message.advertised_mobility_window.heading_samples_deg#observed_total_heading_change_deg\",\"value\":84.62}],\"rationale\":\"Own-view mobility and shortfall observations are ambiguous or insufficient for certainty.\"}",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    },
+    "witness": {
+     "coverage_fraction": 1.0,
+     "coverage": {
+      "available": 13,
+      "partial": 0,
+      "present": 13,
+      "expected": 13,
+      "fraction": 1.0
+     },
+     "missing_fields": [],
+     "probs_3way": {
+      "benign": 0.0004,
+      "insufficient_evidence": 0.9992,
+      "malicious": 0.0004
+     },
+     "probs_6way": {
+      "N": 0.0002,
+      "L": 0.0001,
+      "C": 0.0001,
+      "B": 0.0001,
+      "S": 0.0003,
+      "U": 0.9992
+     },
+     "e4_sampled": true,
+     "all_citations_verified_1e6": false,
+     "truncated": true,
+     "valid_json": false,
+     "citations_passed_1e6": "0/0",
+     "raw_text": "U\n{\"citations\":[{\"field\":\"raw_sources.watchdog_direct_observation.observed_shortfall_fraction\",\"value\":0.683673},{\"field\":\"raw_sources.watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples#mean\",\"value\":-68.952},{\"field\":\"raw_sources.other_watchdog_query.watchdog_reports[0].observed_shortfall_fraction\",\"value\":0.393939},{\"field\":\"raw_sources.other_watchdog_query.watchdog_reports[1].observed_shortfall_fraction\",\"value\":0.453608}],\"rationale\":\"Own-view watchdog, counter, and neighbor reports are ambiguous or insufficient for certainty.\"}\nuser\nROLE: witness (assigned_cause=malicious)\nWINDOW: duration_s=14 | coverage=13/13 (1)\nSHARED_LOSS [local_watchdog_window_counts]: observed_shortfall_fraction=0.04386 counter_minus_local=-0.639814\n- local_watchdog_counts [local_watchdown]: recv=98 fwd=109 counter_shortfall=0.04386 counter_minus_local=-0.639814\n- local_watchdog_rssi_dBm [local_watchdog]: status=available n=15/15 mean=-68.952 std=3.95",
+     "rationale_note": "Fixed class-template text (fine-tuned schema); citations verify exact 1e-6 provenance copying."
+    }
+   }
+  }
+ }
+}

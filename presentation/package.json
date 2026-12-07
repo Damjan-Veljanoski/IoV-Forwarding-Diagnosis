@@ -1,0 +1,16 @@
+{
+  "name": "iov-final-deck",
+  "private": true,
+  "description": "Generator for the final-project slides (IoV_Forwarding_Diagnosis_Final.pptx)",
+  "scripts": {
+    "build": "node build_deck.js"
+  },
+  "dependencies": {
+    "jszip": "3.10.2",
+    "pptxgenjs": "4.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "5.7.0",
+    "sharp": "0.35.6"
+  }
+}

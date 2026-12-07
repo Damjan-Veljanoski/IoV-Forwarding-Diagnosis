@@ -1,0 +1,166 @@
+{
+  "schema": "demo_and_t17_case_selection_rules_v1",
+  "status": "locked_before_viewing_test_results",
+  "locked_utc": "2026-11-26T15:42:00Z",
+  "frozen_model_commit": "c6fc435",
+  "target_split": "relay_test",
+  "target_seed": 41,
+  "ordering_convention": "archive_order_first_match",
+  "disclosure_requirements": {
+    "record_matched_rule_and_tier": true,
+    "show_full_relay_test_base_rate_counts_next_to_every_preset": true,
+    "show_full_relay_test_e4_citation_pass_rate_alongside_clean_stories": true,
+    "if_case_outside_e4_60_sample": "Display 'Citations not sampled for this window (60-case E4 subset); use Live H100 mode to generate' and never fabricate text.",
+    "rationale_display_policy": "Label fine-tuned ROLE_RATIONALE explicitly as 'Fixed class-template text' or omit; emphasize verified 1e-6 citations (provenance copying fidelity, not proof of causal reasoning) and class probabilities.",
+    "balanced_explorer_filters_required": [
+      "MA beat B2_RF_strong_142 or T41_B3_recalibrated",
+      "B2_RF_strong_142 or T41_B3_recalibrated beat MA (MA errors)",
+      "All agree",
+      "All wrong",
+      "Scenarios S1-S6",
+      "60-case E4 citation sample",
+      "Random test case"
+    ],
+    "ledger_replay_policy": "Display unfiltered side-by-side totals for T41_MA_R1, T41_B3_recalibrated, B2_RF_strong_142, B2_RF_142, and B1_threshold across all trade-offs (false accusations, wrongful reputation/payment loss, attack recall, abstention rate)."
+  },
+  "paper_t17_worked_traces_mapping": {
+    "plan_requirement": "PLAN.md line 74: trace a correct malicious case, a benign case and an incorrect or uncertain case.",
+    "primary_three_traces": [
+      "rule_1_benign_exoneration",
+      "rule_2_malicious_selective_forwarding",
+      "rule_4_ma_error_comparator_win"
+    ],
+    "additional_trace_alongside": "rule_3_uncertain_abstention"
+  },
+  "rules": {
+    "rule_1_benign_exoneration": {
+      "purpose": "Benign honest-degradation case correctly exonerated by T41_MA_R1.",
+      "base_rate_counts_to_display": [
+        "honest_degradation windows where T41_MA_R1=benign and (B2_RF_strong_142!=benign or T41_B3_recalibrated!=benign)",
+        "honest_degradation windows where T41_MA_R1!=benign and (B2_RF_strong_142=benign or T41_B3_recalibrated=benign)"
+      ],
+      "ordered_tiers": [
+        {
+          "tier": "tier_1_primary",
+          "pool": "e4_60_sample",
+          "conditions": "detailed_label in {honest_link_degradation, honest_congestion_full_queue} AND T41_MA_R1 == benign AND all_4_specialists_citations_verified_1e6 AND (B2_RF_strong_142 != benign OR T41_B3_recalibrated != benign)"
+        },
+        {
+          "tier": "tier_2_fallback_plain_b2",
+          "pool": "e4_60_sample",
+          "conditions": "detailed_label in {honest_link_degradation, honest_congestion_full_queue} AND T41_MA_R1 == benign AND all_4_specialists_citations_verified_1e6 AND B2_RF_142 != benign"
+        },
+        {
+          "tier": "tier_3_fallback_any_verified_benign",
+          "pool": "e4_60_sample",
+          "conditions": "detailed_label in {honest_link_degradation, honest_congestion_full_queue} AND T41_MA_R1 == benign AND all_4_specialists_citations_verified_1e6"
+        }
+      ]
+    },
+    "rule_2_malicious_selective_forwarding": {
+      "purpose": "Malicious selective-forwarding case correctly detected by T41_MA_R1.",
+      "base_rate_counts_to_display": [
+        "malicious_selective_forwarding windows where T41_MA_R1=malicious and (B2_RF_strong_142!=malicious or T41_B3_recalibrated!=malicious)",
+        "malicious_selective_forwarding windows where T41_MA_R1!=malicious and (B2_RF_strong_142=malicious or T41_B3_recalibrated=malicious)"
+      ],
+      "ordered_tiers": [
+        {
+          "tier": "tier_1_primary",
+          "pool": "e4_60_sample",
+          "conditions": "detailed_label == malicious_selective_forwarding AND T41_MA_R1 == malicious AND all_4_specialists_citations_verified_1e6 AND (B2_RF_strong_142 != malicious OR T41_B3_recalibrated != malicious)"
+        },
+        {
+          "tier": "tier_2_fallback_plain_b2",
+          "pool": "e4_60_sample",
+          "conditions": "detailed_label == malicious_selective_forwarding AND T41_MA_R1 == malicious AND all_4_specialists_citations_verified_1e6 AND B2_RF_142 != malicious"
+        },
+        {
+          "tier": "tier_3_fallback_any_verified_selective",
+          "pool": "e4_60_sample",
+          "conditions": "detailed_label == malicious_selective_forwarding AND T41_MA_R1 == malicious AND all_4_specialists_citations_verified_1e6"
+        }
+      ]
+    },
+    "rule_3_uncertain_abstention": {
+      "purpose": "Uncertain window where T41_MA_R1 safely outputs insufficient_evidence.",
+      "base_rate_counts_to_display": [
+        "uncertain windows where T41_MA_R1=insufficient_evidence and (B2_RF_strong_142=malicious or T41_B3_recalibrated=malicious)",
+        "uncertain windows where T41_MA_R1=malicious and (B2_RF_strong_142!=malicious or T41_B3_recalibrated!=malicious)"
+      ],
+      "ordered_tiers": [
+        {
+          "tier": "tier_1_primary",
+          "pool": "e4_60_sample",
+          "conditions": "detailed_label == uncertain_needs_more_evidence AND T41_MA_R1 == insufficient_evidence AND all_4_specialists_citations_verified_1e6 AND (B2_RF_strong_142 == malicious OR T41_B3_recalibrated == malicious)"
+        },
+        {
+          "tier": "tier_2_fallback_any_verified_abstention",
+          "pool": "e4_60_sample",
+          "conditions": "detailed_label == uncertain_needs_more_evidence AND T41_MA_R1 == insufficient_evidence AND all_4_specialists_citations_verified_1e6"
+        }
+      ]
+    },
+    "rule_4_ma_error_comparator_win": {
+      "purpose": "Honest failure trace where T41_MA_R1 erred while a strong comparator (B2_RF_strong_142 or T41_B3_recalibrated) succeeded.",
+      "base_rate_counts_to_display": [
+        "all relay_test windows where T41_MA_R1 right and B2_RF_strong_142 wrong vs B2_RF_strong_142 right and T41_MA_R1 wrong",
+        "all relay_test windows where T41_MA_R1 right and T41_B3_recalibrated wrong vs T41_B3_recalibrated right and T41_MA_R1 wrong"
+      ],
+      "ordered_tiers": [
+        {
+          "tier": "tier_1_e4_benign_fa_comparator_right",
+          "pool": "e4_60_sample",
+          "conditions": "true_class == benign AND T41_MA_R1 == malicious AND (B2_RF_strong_142 == benign OR T41_B3_recalibrated == benign)"
+        },
+        {
+          "tier": "tier_2_e4_missed_malicious_comparator_right",
+          "pool": "e4_60_sample",
+          "conditions": "true_class == malicious AND T41_MA_R1 != malicious AND (B2_RF_strong_142 == malicious OR T41_B3_recalibrated == malicious)"
+        },
+        {
+          "tier": "tier_3_e4_any_ma_error_comparator_right",
+          "pool": "e4_60_sample",
+          "conditions": "T41_MA_R1 != true_class AND (B2_RF_strong_142 == true_class OR T41_B3_recalibrated == true_class)"
+        },
+        {
+          "tier": "tier_4_full_split_benign_fa_comparator_right",
+          "pool": "full_relay_test",
+          "note": "Leaves 60-case E4 sample; UI must show 'Citations not sampled for this window (60-case E4 subset)' unless Live H100 mode generates them.",
+          "conditions": "true_class == benign AND T41_MA_R1 == malicious AND (B2_RF_strong_142 == benign OR T41_B3_recalibrated == benign)"
+        },
+        {
+          "tier": "tier_5_full_split_any_ma_error_comparator_right",
+          "pool": "full_relay_test",
+          "note": "Leaves 60-case E4 sample; UI must show 'Citations not sampled for this window (60-case E4 subset)' unless Live H100 mode generates them.",
+          "conditions": "T41_MA_R1 != true_class AND (B2_RF_strong_142 == true_class OR T41_B3_recalibrated == true_class)"
+        },
+        {
+          "tier": "tier_6_fallback_any_ma_error",
+          "pool": "full_relay_test",
+          "note": "Leaves 60-case E4 sample if outside E4 subset.",
+          "conditions": "T41_MA_R1 != true_class"
+        }
+      ]
+    },
+    "rule_5_failure_and_verifier_guard": {
+      "purpose": "Demonstrate safe handling of real citation/parse/truncation failure or live deterministic verifier guard.",
+      "ordered_tiers": [
+        {
+          "tier": "tier_1_real_e4_failure",
+          "pool": "e4_60_sample",
+          "conditions": "First case in relay_test E4 60-case sample where any of the 4 specialists failed strict JSON parse or 1e-6 citation verification."
+        },
+        {
+          "tier": "tier_2_fallback_explicit_tamper_test",
+          "pool": "synthetic_verifier_test",
+          "conditions": "If 0 real E4 failures occur on relay_test, demonstrate the deterministic 1e-6 verifier on rule_1_benign_exoneration via the explicitly badged 'Synthetic Tamper / Truncation Test' control."
+        }
+      ]
+    }
+  },
+  "build_order": [
+    "1. Offline local laptop web app (labelled schematic, role isolation, live 1e-6 verifier + tamper test, E2/E3/E5, balanced explorer, unfiltered fleet ledger replay) + backup demo recording.",
+    "2. Optional 1-GPU Slurm Live H100 backend via SSH port-forward with automatic offline fallback and explicit 'Live output matches frozen run (max |delta_p|)' reproduction verification badge + live citation generation on any test window.",
+    "3. Optional synthetic counterfactual sliders (strictly badged 'SYNTHETIC INPUT — exploration only, not test evidence') only if time permits."
+  ]
+}

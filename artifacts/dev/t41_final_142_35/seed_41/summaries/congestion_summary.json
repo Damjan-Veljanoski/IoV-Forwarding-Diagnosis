@@ -1,0 +1,85 @@
+{
+ "stage": "t41_train_cal_relay_train_only",
+ "source_partition": "relay_train",
+ "manifest_id": "t41_relay_train_142_35_v1",
+ "manifest_sha256": "e62d4937f9bf49ffc368ab85442182241dbbdd74397e2b82a9abf7ac68d6bcad",
+ "task": "congestion",
+ "model_id": "Qwen/Qwen3.5-9B",
+ "seed": 41,
+ "epochs": 4,
+ "lr": 0.0002,
+ "lora": {
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05
+ },
+ "aux_weight": 0.2,
+ "micro_batch": 16,
+ "effective_batch": 16,
+ "max_new_tokens": 300,
+ "train_n": 5055,
+ "cal_n": 1253,
+ "train_med_prompt_tokens": 555,
+ "train_max_prompt_tokens": 601,
+ "cal_med_prompt_tokens": 554,
+ "adapter_sha256": "fba588d180aa7d9c96f84238241f7e428aab5d13774ab8873b598e328fb796e4",
+ "adapter_files_sha256": {
+  "README.md": "c31e85742f78264e185a068cc6d006c1221d2fbc35f724e7c4ca2d8352e0c9c4",
+  "adapter_config.json": "43c57e6fd38bd5505d18694ab9471111b9f4a554fbf7bff8b3ffbc3f7c2d83c5",
+  "adapter_model.safetensors": "e80e2b47cde5ff819f24f96bc96712f879c71f14beefaabe224bddfa5d921cff"
+ },
+ "cal_probs_sha256": "f74b883d3d1cbeaf2a39c8582d86e2ca9999e9ffb241042ddbf7d96eb7e807c3",
+ "cal_metrics_standalone": {
+  "n": 1253,
+  "log_loss_6": 0.27453,
+  "acc_6": 0.8899,
+  "macro_f1_3": 0.8751,
+  "fa": "18/619 (2.91%)",
+  "mal_rec": "365/422 (86.5%)"
+ },
+ "cal_generation_fidelity_1e6": {
+  "sampled": 60,
+  "max_new_tokens": 300,
+  "tolerance": 1e-06,
+  "truncated": 0,
+  "token0_greedy_matches_forward_argmax": "60/60",
+  "valid_json": "60/60",
+  "all_citations_verified_1e6": "60/60",
+  "all_citations_verified_count": 60,
+  "per_citation_verified_1e6_parsed_context": "180/180"
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "train_cls_loss": 0.81701,
+   "train_lm_loss": 0.13922,
+   "elapsed_s": 785.0,
+   "peak_gib": 25.83
+  },
+  {
+   "epoch": 2,
+   "train_cls_loss": 0.37204,
+   "train_lm_loss": 0.0009,
+   "elapsed_s": 1570.6,
+   "peak_gib": 25.83
+  },
+  {
+   "epoch": 3,
+   "train_cls_loss": 0.27516,
+   "train_lm_loss": 0.00021,
+   "elapsed_s": 2356.8,
+   "peak_gib": 25.83
+  },
+  {
+   "epoch": 4,
+   "train_cls_loss": 0.23343,
+   "train_lm_loss": 0.00012,
+   "elapsed_s": 3143.2,
+   "peak_gib": 25.83
+  }
+ ],
+ "pure_train_seconds": 3143.2,
+ "cal_forward_eval_seconds": 45.8,
+ "cal_gen_check_seconds": 242.0,
+ "total_seconds": 3448.2
+}

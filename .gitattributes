@@ -1,4 +1,5 @@
-# Preserve exact bytes across Windows/Linux: experiment manifests hash source and artifacts.
-* -text whitespace=cr-at-eol
-# Generated artifacts retain the bytes used in their recorded hashes.
-artifacts/** -whitespace
+# Preserve exact byte-for-byte SHA-256 hashes on frozen manifests, sealed results, and demo bundles
+artifacts/freeze/** -text
+artifacts/dev/t41_final_142_35/** -text
+artifacts/test_frozen/** -text
+artifacts/local/demo_bundle/seed_41/** -text

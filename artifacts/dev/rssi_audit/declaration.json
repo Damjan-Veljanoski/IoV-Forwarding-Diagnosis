@@ -1,0 +1,19 @@
+{
+ "task": "T29",
+ "date": "2026-11-19",
+ "purpose": "Descriptive relay_train audit of what each RSSI measurement says, before any new link or visibility rule is designed. Nothing is changed or adopted.",
+ "split": "relay_train only (all 6,308 windows; invalid-input windows excluded and counted)",
+ "measurements": {
+  "W": "watchdog_direct_observation.watchdog_measured_rssi_from_node_dbm_samples: local watchdog's reception of the relay (visibility of the relay's transmissions to the monitor)",
+  "U": "reported_link_quality_window.upstream_to_monitored_rssi_dbm_samples: queried report of the upstream-to-relay link (reporter unspecified; a claim, not a watchdog observation)",
+  "D": "reported_link_quality_window.monitored_to_downstream_rssi_dbm_samples: queried report of the relay-to-downstream forwarding link (reporter unspecified; a claim)",
+  "N": "other_watchdog_query.watchdog_reports[].avg_rssi_from_monitored_node_dbm: each neighbor monitor's reception of the relay"
+ },
+ "questions": {
+  "Q1_weak_patterns": "per detailed label: counts of the eight weak/not-weak patterns of W, U and D mean RSSI at weak_rssi_dbm -80 (also reported at -75 and -85)",
+  "Q2_separation": "per measurement, mean and min statistics: AUC for honest link degradation against each other label separately (all relay_train windows, no fitting)",
+  "Q3_visibility": "per label, the median gap local_shortfall - counter_shortfall by W bucket (<= -80, -80 to -70, > -70), and the median gap neighbor shortfall - counter_shortfall by neighbor RSSI bucket, to test whether weak monitor visibility inflates observed shortfall relative to the end-to-end counters",
+  "Q4_forwarding_link": "per label, median counter_shortfall and local_shortfall by D bucket, to test whether a weak forwarding link raises end-to-end loss without raising the watchdog's observed shortfall"
+ },
+ "use": "Findings inform which candidate rules are declared next; the candidate declarations cite this report."
+}

@@ -1,0 +1,138 @@
+{
+  "total_cases": 1322,
+  "received_predictions": 1322,
+  "confusion_matrix": {
+    "rows": [
+      "benign",
+      "malicious",
+      "insufficient_evidence"
+    ],
+    "columns": [
+      "benign",
+      "malicious",
+      "insufficient_evidence",
+      "failure"
+    ],
+    "counts": [
+      [
+        655,
+        25,
+        0,
+        0
+      ],
+      [
+        167,
+        255,
+        0,
+        0
+      ],
+      [
+        175,
+        45,
+        0,
+        0
+      ]
+    ]
+  },
+  "per_class": {
+    "benign": {
+      "precision": 0.6569709127382146,
+      "recall": 0.9632352941176471,
+      "f1": 0.7811568276684556,
+      "support": 680
+    },
+    "malicious": {
+      "precision": 0.7846153846153846,
+      "recall": 0.6042654028436019,
+      "f1": 0.6827309236947792,
+      "support": 422
+    },
+    "insufficient_evidence": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 220
+    }
+  },
+  "macro_f1": 0.487962583787745,
+  "accuracy": {
+    "numerator": 910,
+    "denominator": 1322,
+    "value": 0.6883509833585476
+  },
+  "false_accusation_rate": {
+    "numerator": 25,
+    "denominator": 680,
+    "value": 0.03676470588235294
+  },
+  "missed_detection_rate": {
+    "numerator": 167,
+    "denominator": 422,
+    "value": 0.3957345971563981
+  },
+  "coverage": {
+    "numerator": 1322,
+    "denominator": 1322,
+    "value": 1.0
+  },
+  "insufficient_evidence_rate": {
+    "numerator": 0,
+    "denominator": 1322,
+    "value": 0.0
+  },
+  "failure_rate": {
+    "numerator": 0,
+    "denominator": 1322,
+    "value": 0.0
+  },
+  "quality_on_decided_cases": {
+    "numerator": 910,
+    "denominator": 1322,
+    "value": 0.6883509833585476
+  },
+  "malicious_outcomes": {
+    "benign": 167,
+    "malicious": 255,
+    "insufficient_evidence": 0,
+    "failure": 0
+  },
+  "failure_reasons": {},
+  "zero_denominator_convention": "Per-class precision/recall/F1 use 0; undefined rates use null.",
+  "cost": {
+    "runtime_s": {
+      "total_observed": 0.08427860001393128,
+      "mean_observed": 6.375083208315528e-05,
+      "measured_cases": 1322,
+      "unmeasured_cases": 0
+    },
+    "agent_calls": {
+      "total_observed": 0,
+      "mean_observed": 0.0,
+      "measured_cases": 1322,
+      "unmeasured_cases": 0
+    },
+    "tool_calls": {
+      "total_observed": 1322,
+      "mean_observed": 1.0,
+      "measured_cases": 1322,
+      "unmeasured_cases": 0
+    },
+    "prompt_tokens": {
+      "total_observed": 0,
+      "mean_observed": 0.0,
+      "measured_cases": 1322,
+      "unmeasured_cases": 0
+    },
+    "completion_tokens": {
+      "total_observed": 0,
+      "mean_observed": 0.0,
+      "measured_cases": 1322,
+      "unmeasured_cases": 0
+    }
+  },
+  "run_id": "T06-relay_validation-20261117T102415637345Z",
+  "split": "relay_validation",
+  "method": "threshold_watchdog",
+  "config_sha256": "6a161d0317f2871acf60ddb0475c4730199e0cd8c87c5c2dc13f8117ebafc312",
+  "elapsed_batch_s": 0.6737081000028411
+}

@@ -1,0 +1,77 @@
+{
+ "purpose": "relay_train-only B2 feature check; validation not read",
+ "criterion": "adopt the derived features for B2 only if check-half\nmacro-F1 improves by at least 0.01 without a higher false-accusation rate.",
+ "results": {
+  "current": {
+   "features": 37,
+   "check_macro_f1": 0.8974773827177414,
+   "check_far": 0.04211187932118165,
+   "check_accuracy": 0.9072990452725593
+  },
+  "augmented": {
+   "features": 43,
+   "check_macro_f1": 0.9103799158727882,
+   "check_far": 0.03205531112507857,
+   "check_accuracy": 0.9190021558361564,
+   "grouped_permutation_importance": {
+    "queue_and_drop": {
+     "mean_macro_f1_drop": 0.292916824334141,
+     "sd": 0.006146529960989117,
+     "columns": 4
+    },
+    "forwarding_delay": {
+     "mean_macro_f1_drop": 0.08378211539947031,
+     "sd": 0.004304971356454548,
+     "columns": 1
+    },
+    "derived_local_shortfall": {
+     "mean_macro_f1_drop": 0.04494656754261702,
+     "sd": 0.0026441901480330544,
+     "columns": 1
+    },
+    "mobility": {
+     "mean_macro_f1_drop": 0.04232681290517828,
+     "sd": 0.0030392708455413693,
+     "columns": 6
+    },
+    "rssi_series": {
+     "mean_macro_f1_drop": 0.022876013648867412,
+     "sd": 0.0030909961514625725,
+     "columns": 9
+    },
+    "derived_counter_shortfall": {
+     "mean_macro_f1_drop": 0.02221121461198492,
+     "sd": 0.0030940793019394426,
+     "columns": 1
+    },
+    "derived_neighbor_shortfall": {
+     "mean_macro_f1_drop": 0.01636152820063138,
+     "sd": 0.002400433806788867,
+     "columns": 4
+    },
+    "local_counts": {
+     "mean_macro_f1_drop": 0.002150677071850182,
+     "sd": 0.002154908198422629,
+     "columns": 2
+    },
+    "upstream_downstream_counters": {
+     "mean_macro_f1_drop": 0.0007992302973575227,
+     "sd": 0.0011612861698646765,
+     "columns": 2
+    },
+    "window_duration": {
+     "mean_macro_f1_drop": -0.00019167600966227827,
+     "sd": 0.000594065468741404,
+     "columns": 1
+    },
+    "neighbor_reports": {
+     "mean_macro_f1_drop": -0.0017380457767753987,
+     "sd": 0.0013368183798360329,
+     "columns": 12
+    }
+   }
+  }
+ },
+ "macro_f1_gain": 0.012902533155046858,
+ "decision": "adopt_derived"
+}

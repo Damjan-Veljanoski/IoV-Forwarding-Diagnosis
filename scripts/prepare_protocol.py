@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import random
 from pathlib import Path
 import subprocess
 import sys
@@ -14,19 +15,26 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from iov_diagnosis.artifacts import write_json
+from iov_diagnosis.artifacts import write_json  # noqa: E402
+from iov_diagnosis.data import DEFAULT_POLICY, DEFAULT_RF_DIR, DEFAULT_THRESHOLD  # noqa: E402
 from iov_diagnosis.batch import CPU, METHODS, expected_keys, hashed, protocol_for, read, validate_record
-from iov_diagnosis.data import SPLITS
-from iov_diagnosis.diagnose import digest
+from iov_diagnosis.data import SPLITS, check_study_archive
+from iov_diagnosis.diagnose import _git_revision, digest
 
 
 DEFAULTS = {
     "model": ROOT / "configs/diagnosis.json", "workflow": ROOT / "configs/orchestration.json",
-    "policy": ROOT / "configs/decision_policy.json",
-    "threshold": ROOT / "artifacts/baseline/validation/threshold_config.json",
-    "rf": ROOT / "artifacts/random_forest/regularization",
-    "environment": ROOT / "artifacts/setup/gpu-pc-inference.json",
+    "policy": DEFAULT_POLICY,
+    "threshold": DEFAULT_THRESHOLD,
+    "rf": DEFAULT_RF_DIR,
+    "environment": ROOT / "artifacts/setup/environment.json",
 }
+RELAY_ARCHIVE = ROOT / "artifacts/local/relay-data-v1/relay-split-v1.zip"
+RELAY_AUDIT = ROOT / "artifacts/split_study/relay_split_v1/materialization_audit.json"
+RELAY_PLAN = ROOT / "configs/experiment_plan_relay.json"
+# Settings that act only in arbitration or the witness gate: they never change a prompt or model request.
+REPLAY_TUNABLE = {"theta_high", "theta_benign", "kappa_min", "K_min", "monitor_min_rssi_dbm",
+                  "gate_witness_shortfall", "gate_contradiction_shortfall"}
 
 
 def display(path):
@@ -49,44 +57,41 @@ def fresh(folder):
 
 
 def validate_plan(plan):
-    if plan.get("version") != 2 or plan.get("status") != "development_candidate_not_frozen":
+    if plan.get("version") != 1 or plan.get("status") != "development_candidate_not_frozen":
         raise ValueError("Unknown candidate plan")
     if plan["core_experiments"] != ["E1", "E4"] or plan["methods"] != {"cpu": list(CPU), "gpu": list(METHODS[2:])}:
         raise ValueError("Core methods must match the registered E1/E4 comparison")
-    if plan["validation"]["split"] != "medium_validation" or plan["validation"]["repetitions"] != 1:
-        raise ValueError("Validation must use the complete medium_validation partition once")
-    if plan["evaluation"]["splits"] != [s for s in SPLITS if s.endswith("test") or s == "hard_stress_test"]:
-        raise ValueError("Keep all four supplied test partitions separate")
-    evaluation = plan["evaluation"]
-    if evaluation["main_split"] != "medium_test" or evaluation["minimum_main_repetitions"] != 3:
-        raise ValueError("Main stochastic comparisons require at least three repetitions")
-    if set(evaluation["repetitions_by_split"]) != set(evaluation["splits"]) or set(evaluation["gpu_methods_by_split"]) != set(evaluation["splits"]):
-        raise ValueError("Every supplied test split needs explicit methods/repetitions")
-    for split in evaluation["splits"]:
-        repeats = evaluation["repetitions_by_split"][split]
-        methods = evaluation["gpu_methods_by_split"][split]
-        if type(repeats) is not int or not (3 if split == "medium_test" else 1) <= repeats <= 100:
-            raise ValueError("Invalid main/secondary repetition count")
-        if methods != list(METHODS[2:] if split == "medium_test" else METHODS[2:4]):
-            raise ValueError("Keep main E1/E4 and separate secondary E1 comparisons")
-    execution = plan["execution"]
-    if (execution["validation_concurrency"] != 1 or execution["evaluation_gpu_concurrency"] != 2
-            or execution["evaluation_gpu_shards"] != 2 or execution["ollama_num_parallel"] != 2
-            or execution["shard_rule"] != "contiguous_source_order_halves"
-            or execution["server_state_policy"] != "fresh_server_per_group_fixed_warmup"
-            or execution["warmup"] != {"prompt": "Reply OK.", "num_predict": 4, "think": False, "temperature": 0, "seed": 42}):
-        raise ValueError("Unsupported or incomplete concurrency/server-state contract")
-    if any(type(plan["budget"][key]) not in (int, float) or not math.isfinite(plan["budget"][key]) or plan["budget"][key] < 0
-           for key in ("allowance_fraction", "fixed_overhead_hours")):
-        raise ValueError("Invalid forecast allowance")
-    if plan["required_decisions"] != ["b3_guidance_fairness", "policy_and_witness_validation", "retained_features_and_rf", "limits_and_repetitions"]:
+    if plan["validation"]["split"] != "relay_validation" or plan["validation"]["repetitions"] != 1:
+        raise ValueError("Validation must use one complete validation partition once")
+    if plan.get("split_version") != "relay-split-v1":
+        raise ValueError("Relay plan must declare split_version relay-split-v1")
+    if plan["evaluation"]["splits"] != [s for s in SPLITS if s.endswith("test")]:
+        raise ValueError("Keep the main and three challenge test partitions separate")
+    repeats = plan["evaluation"]["llm_repetitions"]
+    if type(repeats) is not int or not 3 <= repeats <= 100 or plan["evaluation"]["minimum_stochastic_repetitions"] != 3:
+        raise ValueError("Evaluation requires at least three stochastic repetitions")
+    per_split = plan["evaluation"].get("repetitions_by_split", {})
+    if per_split:
+        if set(per_split) != set(plan["evaluation"]["splits"]) or per_split["relay_test"] != repeats:
+            raise ValueError("Per-split repetitions must cover all tests and match the main count")
+        if any(type(n) is not int or not 1 <= n <= 100 for n in per_split.values()):
+            raise ValueError("Invalid secondary repetitions")
+    if plan["required_decisions"] != ["comparator_parity", "policy_and_witness_validation", "baseline_features_and_rf", "limits_and_repetitions"]:
         raise ValueError("Missing required configuration decisions")
+    selection = plan["validation"].get("policy_selection")
+    if selection is not None:
+        tuned = selection.get("tuned_keys")
+        if (not isinstance(tuned, list) or not tuned or not set(tuned) <= REPLAY_TUNABLE
+                or set(selection.get("grid", {})) != set(tuned) or type(selection.get("max_far")) not in (int, float)
+                or selection.get("method") != "collaborative"):
+            raise ValueError("Validation policy selection must declare replay-tunable keys, their grid, a FAR cap and the method")
 
 
 def partition_ids(archive, audit):
     """Read only top-level identity; never parse messages, telemetry or truth."""
-    if audit.get("status") != "passed" or audit.get("partitions_preserved") is not True or digest(archive) != audit["archive_sha256"]:
-        raise ValueError("Archive does not match the passed supplied-partition audit")
+    if (audit.get("status") != "passed" or audit.get("split_version") != "relay-split-v1"
+            or audit.get("source_partitions_preserved") is not True or digest(archive) != audit["archive_sha256"]):
+        raise ValueError("Archive does not match the passed relay-split-v1 materialization audit")
     result = {}
     with zipfile.ZipFile(archive) as source:
         for split, count in SPLITS.items():
@@ -97,7 +102,7 @@ def partition_ids(archive, audit):
                     raw_hash.update(line)
                     case_id = json.loads(line).get("sample_id")
                     if not isinstance(case_id, str) or not case_id or "\n" in case_id or "\r" in case_id:
-                        raise ValueError("Invalid sample_id in supplied partition")
+                        raise ValueError("Invalid sample_id in partition")
                     ids.append(case_id)
             if (len(ids) != count or spec["expected_rows"] != count or len(set(ids)) != count
                     or raw_hash.hexdigest() != spec["sha256"]
@@ -109,96 +114,54 @@ def partition_ids(archive, audit):
     return result
 
 
+def sample_cases(ids, plan):
+    """Declared seeded subsets of partition IDs (plan case_sampling). Uses identity order only, never labels or telemetry.
+
+    A partition absent from case_sampling keeps every case. Sampled IDs keep their partition order."""
+    sampling = plan.get("case_sampling")
+    if sampling is None:
+        return ids, {}
+    seed, sizes = sampling.get("seed"), sampling.get("sizes", {})
+    if type(seed) is not int or not isinstance(sizes, dict) or not sizes or set(sizes) - set(ids) or "relay_train" in sizes:
+        raise ValueError("case_sampling needs an integer seed and sizes for known evaluation partitions")
+    result, record = dict(ids), {}
+    for split, size in sizes.items():
+        if type(size) is not int or not 1 <= size <= len(ids[split]):
+            raise ValueError("Invalid sample size for " + split)
+        chosen = sorted(random.Random(f"{seed}:{split}").sample(range(len(ids[split])), size))
+        result[split] = [ids[split][i] for i in chosen]
+        record[split] = {"partition_cases": len(ids[split]), "sampled_cases": size, "seed": seed,
+                         "rule": "random.Random(f'{seed}:{split}').sample(range(partition size), size), partition order kept"}
+    return result, record
+
+
 def protocol(archive, split, ids, methods, repeats, inputs):
     return protocol_for(archive, split, ids, methods, repeats, inputs["model"], inputs["workflow"],
                         inputs["policy"], inputs["threshold"], inputs["rf"], None,
                         inputs["environment"] if any(m not in CPU for m in methods) else None)
 
 
-def job_specs(plan, ids):
-    jobs, groups = [], []
-    for stage, splits in (("validation", ["medium_validation"]), ("evaluation", plan["evaluation"]["splits"])):
-        for split in splits:
-            for group, registered in plan["methods"].items():
-                parallel = stage == "evaluation" and group == "gpu"
-                group_id = split + "_" + group
-                methods = plan["evaluation"]["gpu_methods_by_split"][split] if parallel else registered
-                repeats = plan["evaluation"]["repetitions_by_split"][split] if parallel else 1
-                shards = 2 if parallel else 1
-                group_jobs = []
-                for shard in range(shards):
-                    name = group_id + (f"_shard_{shard:03d}" if shards > 1 else "")
-                    start, end = (len(ids[split])*shard//shards, len(ids[split])*(shard+1)//shards)
-                    selected = ids[split][start:end]
-                    if not selected:
-                        raise ValueError("Cannot produce an empty shard")
-                    jobs.append({"id": name, "stage": stage, "split": split, "group": group,
-                                 "group_id": group_id, "shard_index": shard, "shards": shards,
-                                 "concurrency": shards, "methods": methods, "repeats": repeats,
-                                 "cases": f"cases/shards/{name}.json" if shards > 1 else f"cases/{split}.json",
-                                 "protocol_file": f"protocols/{name}.json",
-                                 "expected_predictions": len(expected_keys(split, selected, methods, repeats)),
-                                 "case_ids": selected})
-                    group_jobs.append(name)
-                groups.append({"id": group_id, "stage": stage, "split": split, "group": group,
-                               "concurrency": shards, "jobs": group_jobs, "methods": methods, "repeats": repeats,
-                               "full_case_ids_sha256": hashed(ids[split]), "full_case_count": len(ids[split]),
-                               "server_state_policy": plan["execution"]["server_state_policy"] if group == "gpu" else "not_applicable"})
-    return jobs, groups
-
-
-def forecast(plan, jobs):
-    path = Path(plan["budget"]["timing_artifact"])
-    if not path.is_absolute():
-        path = ROOT / path
-    data = read(path)["t12"]
-    if data["status"].split(";", 1)[0].strip() != "accepted":
-        raise ValueError("Forecast requires accepted timing evidence")
-    speedup = data["concurrency_measurement"]["speedup_used"]
-    if type(speedup) not in (int, float) or not math.isfinite(speedup) or not 1 <= speedup <= 2:
-        raise ValueError("Invalid measured two-worker speedup")
-    mean, proxy, by_group = 0., 0., {}
-    for job in jobs:
-        if job["stage"] != "evaluation" or job["group"] != "gpu":
-            continue
-        timing = [data["timing_s"][m] for m in job["methods"]]
-        if any(t["n"] < 10 or not all(type(t[k]) in (int, float) and math.isfinite(t[k]) and t[k] > 0 for k in ("mean_s", "p90_s")) for t in timing):
-            raise ValueError("Need measured timings from at least ten cases per LLM method")
-        units = len(job["case_ids"]) * job["repeats"]
-        seconds = units * sum(t["mean_s"] for t in timing) / speedup
-        p90 = units * sum(t["p90_s"] for t in timing) / speedup
-        mean += seconds; proxy += p90
-        by_group[job["group_id"]] = by_group.get(job["group_id"], 0.) + seconds / 3600
-    allowance, overhead = plan["budget"]["allowance_fraction"], plan["budget"]["fixed_overhead_hours"]
-    return {"version": 1, "purpose": "Pilot-based forecast, not measured final runtime or a feasibility guarantee",
-            "timing_artifact": display(path), "timing_sha256": digest(path), "speedup_used": speedup,
-            "group_mean_hours": by_group, "evaluation_mean_hours": mean/3600,
-            "evaluation_p90_sum_proxy_hours": proxy/3600,
-            "allowance_fraction": allowance, "fixed_overhead_hours": overhead,
-            "planned_gpu_hours": mean/3600*(1+allowance)+overhead,
-            "p90_sum_proxy_with_allowance_hours": proxy/3600*(1+allowance)+overhead,
-            "limits": "Small training pilot; method p90 sums are a planning proxy, not a confidence bound. Completed validation excluded; actual available hours must be refreshed at freeze."}
-
-
-def execution_identity(plan, groups):
-    return hashed({"plan": plan, "groups": groups,
-                   "merge_tool_sha256": digest(ROOT / "scripts/merge_protocol_runs.py")})
-
-
-def prepare(folder, archive, audit_path=ROOT / "artifacts/data/dataset_manifest.json",
-            plan_path=ROOT / "configs/experiment_plan.json", inputs=None):
+def prepare(folder, archive, audit_path=RELAY_AUDIT, plan_path=RELAY_PLAN, inputs=None):
     folder = fresh(folder)
     inputs = {k: Path(v).resolve() for k, v in (inputs or DEFAULTS).items()}
     archive = Path(archive).resolve()
     plan, audit = read(plan_path), read(audit_path)
     validate_plan(plan)
-    ids = partition_ids(archive, audit)
+    check_study_archive(archive)
+    ids, sampling = sample_cases(partition_ids(archive, audit), plan)
     # Fingerprinting protocols loads configuration, not inference models or cases.
-    jobs, groups = job_specs(plan, ids)
-    budget = forecast(plan, jobs)
-    for job in jobs:
-        job["protocol"] = protocol(archive, job["split"], job["case_ids"], job["methods"], job["repeats"], inputs)
-        job["protocol_sha256"] = hashed(job["protocol"])
+    jobs = []
+    for stage, splits in (("validation", [plan["validation"]["split"]]), ("evaluation", plan["evaluation"]["splits"])):
+        for split in splits:
+            for group, methods in plan["methods"].items():
+                repeats = plan["validation"]["repetitions"] if stage == "validation" else plan["evaluation"].get("repetitions_by_split", {}).get(split, plan["evaluation"]["llm_repetitions"]) if group == "gpu" else 1
+                p = protocol(archive, split, ids[split], methods, repeats, inputs)
+                name = split + "_" + group
+                jobs.append({"id": name, "stage": stage, "split": split, "group": group,
+                             "methods": methods, "repeats": repeats, "cases": f"cases/{split}.json",
+                             "protocol_file": f"protocols/{name}.json", "protocol_sha256": hashed(p),
+                             "expected_predictions": len(expected_keys(split, ids[split], methods, repeats)),
+                             "protocol": p})
     configuration = deepcopy({k: v for k, v in jobs[1]["protocol"].items() if k not in ("split", "case_ids", "methods", "repeats", "origin")})
     configuration["inputs_sha256"].update({k: v for k, v in jobs[0]["protocol"]["inputs_sha256"].items() if k in ("threshold", "rf_config", "rf_model")})
     evaluation = {"configs/label_mapping.json": digest(ROOT / "configs/label_mapping.json")}
@@ -209,37 +172,27 @@ def prepare(folder, archive, audit_path=ROOT / "artifacts/data/dataset_manifest.
     for split, values in ids.items():
         write_json(folder / f"cases/{split}.json", values)
     for job in jobs:
-        write_json(folder / job["cases"], job.pop("case_ids"))
         write_json(folder / job["protocol_file"], job.pop("protocol"))
-    write_json(folder / "groups.json", groups)
-    write_json(folder / "forecast.json", budget)
-    write_json(folder / "execution_schedule.json", {
-        "version": 1, "max_gpu_processes": 2,
-        "gpu_group_order": [g["id"] for g in groups if g["stage"] == "evaluation" and g["group"] == "gpu"],
-        "instructions": plan["execution"]["instructions"], "execution": plan["execution"],
-        "note": "Run both shard commands in each GPU group together. CPU groups can run independently. This file does not start or configure the server."})
-    execution_id = execution_identity(plan, groups)
-    manifest = {"version": 2, "status": "prepared_not_frozen", "purpose": "T13 laptop preparation; ID metadata only, no predictions",
+    manifest = {"version": 1, "status": "prepared_not_frozen", "purpose": "T13 laptop preparation; ID metadata only, no predictions",
                 "created_at_utc": datetime.now(timezone.utc).isoformat(),
-                "git_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-                "configuration_sha256": config_id, "execution_sha256": execution_id, "archive": display(archive),
+                "git_revision": _git_revision(),
+                "configuration_sha256": config_id, "archive": display(archive),
                 "inputs": {k: display(v) for k, v in inputs.items()},
                 "audit_sha256": digest(audit_path), "original_plan_sha256": digest(plan_path),
                 "evaluation_sha256": evaluation,
-                "tool_sha256": digest(Path(__file__)), "merge_tool_sha256": digest(ROOT / "scripts/merge_protocol_runs.py"),
-                "jobs": jobs, "groups": groups,
-                "case_counts": {k: len(v) for k, v in ids.items()},
+                "tool_sha256": digest(Path(__file__)), "jobs": jobs,
+                "case_counts": {k: len(v) for k, v in ids.items()}, "case_sampling": sampling,
                 "files_sha256": {p.relative_to(folder).as_posix(): digest(p) for p in sorted(folder.rglob("*.json"))}}
     write_json(folder / "preparation.json", manifest)
-    readiness = {"version": 2, "operator": None, "preparation_sha256": digest(folder / "preparation.json"),
-                 "configuration_sha256": config_id, "execution_sha256": execution_id,
+    readiness = {"version": 1, "operator": None, "preparation_sha256": digest(folder / "preparation.json"),
+                 "configuration_sha256": config_id,
                  "T10": {"status": "pending", "artifact": None, "sha256": None, "conclusion": None},
                  "T12": {"status": "pending", "artifact": None, "sha256": None, "conclusion": None,
-                         "repetitions_by_split": plan["evaluation"]["repetitions_by_split"], "estimated_gpu_hours": budget["planned_gpu_hours"],
-                         "available_gpu_hours": None, "concurrency": plan["execution"]["evaluation_gpu_concurrency"],
-                         "server_state_policy": plan["execution"]["server_state_policy"],
+                         "llm_repetitions": plan["evaluation"]["llm_repetitions"], "estimated_gpu_hours": None,
+                         "available_gpu_hours": None, "concurrency": 1,
                          "pilot_cases_per_method": {m: 0 for m in plan["methods"]["gpu"]}},
                  "validation_runs": [],
+                 "policy_selection_dir": None,
                  "decisions": {k: {"status": "pending", "rationale": None} for k in plan["required_decisions"]}}
     write_json(folder / "readiness.template.json", readiness)
     commands = {}
@@ -254,32 +207,20 @@ def prepare(folder, archive, audit_path=ROOT / "artifacts/data/dataset_manifest.
         if job["stage"] == "evaluation":
             args += ["--freeze", "<PUBLISHED_FREEZE_DIR>/" + job["id"] + ".json"]
         args += ["--output-dir", "artifacts/local/T13-runs/" + job["id"]]
-        commands[job["id"]] = {"group_id": job["group_id"], "concurrency": job["concurrency"],
-                               "requires": ["T10 acceptance", "T12 timing/forecast"] if job["stage"] == "validation" else ["published T13 freeze", "group server-state contract"], "argv": args}
+        commands[job["id"]] = {"requires": ["T10 acceptance", "T12 timing/forecast"] if job["stage"] == "validation" else ["published T13 freeze"], "argv": args}
     write_json(folder / "commands.json", commands)
-    for group in groups:
-        if group["stage"] != "evaluation":
-            continue
-        write_json(folder / ("receipts/" + group["id"] + ".template.json"), {
-            "version": 1, "operator": None, "group_id": group["id"], "execution_sha256": execution_id,
-            "runs": [{"job_id": name, "run_dir": "artifacts/local/T13-runs/" + name} for name in group["jobs"]],
-            "execution": {"status": "pending", "concurrency": group["concurrency"],
-                          "server_state_policy": group["server_state_policy"], "ollama_num_parallel": 2,
-                          "restart_at_utc": None, "warmup": plan["execution"]["warmup"], "warmup_requests": 1,
-                          "server_log": {"path": None, "sha256": None}} if group["group"] == "gpu" else None})
     return manifest
 
 
 def verify_preparation(folder):
     folder = Path(folder).resolve()
     manifest = read(folder / "preparation.json")
-    if manifest["version"] != 2 or manifest["status"] != "prepared_not_frozen":
+    if manifest["version"] != 1 or manifest["status"] != "prepared_not_frozen":
         raise ValueError("Not a preparation bundle")
     for path, expected in manifest["files_sha256"].items():
         if digest(inside(folder, path)) != expected:
             raise ValueError("Prepared file changed: " + path)
-    plan = read(folder / "plan.json")
-    validate_plan(plan)
+    validate_plan(read(folder / "plan.json"))
     for path, expected in manifest["evaluation_sha256"].items():
         if digest(ROOT / path) != expected:
             raise ValueError("Evaluation configuration changed: " + path)
@@ -287,25 +228,17 @@ def verify_preparation(folder):
     archive = Path(manifest["archive"])
     if not archive.is_absolute():
         archive = ROOT / archive
-    ids = {split: read(folder / f"cases/{split}.json") for split in SPLITS}
-    expected_jobs, groups = job_specs(plan, ids)
-    if len(manifest["jobs"]) != len(expected_jobs) or manifest["groups"] != groups or read(folder / "groups.json") != groups:
-        raise ValueError("Prepared job/group matrix is incomplete")
-    if (manifest["execution_sha256"] != execution_identity(plan, groups)
-            or manifest["merge_tool_sha256"] != digest(ROOT / "scripts/merge_protocol_runs.py")):
-        raise ValueError("Execution contract changed")
-    for job, expected in zip(manifest["jobs"], expected_jobs):
-        case_ids = expected.pop("case_ids")
-        if job != {**expected, "protocol_sha256": job["protocol_sha256"]} or read(inside(folder, job["cases"])) != case_ids:
-            raise ValueError("Shard union/order or prepared job differs from plan")
+    for job in manifest["jobs"]:
         candidate = read(inside(folder, job["protocol_file"]))
         current = protocol(archive, job["split"], read(inside(folder, job["cases"])), job["methods"], job["repeats"], inputs)
         if candidate != current or hashed(current) != job["protocol_sha256"]:
             raise ValueError("Current source/config/runtime differs from prepared protocol: " + job["id"])
-    if read(folder / "forecast.json") != forecast(plan, job_specs(plan, ids)[0]):
-        raise ValueError("Pilot timing evidence or forecast changed")
-    cpu = read(folder / "protocols/medium_validation_cpu.json")
-    gpu = read(folder / "protocols/medium_validation_gpu.json")
+    expected_ids = {s + "_" + group for s in [read(folder / "plan.json")["validation"]["split"], *read(folder / "plan.json")["evaluation"]["splits"]] for group in ("cpu", "gpu")}
+    if len(manifest["jobs"]) != 10 or {j["id"] for j in manifest["jobs"]} != expected_ids:
+        raise ValueError("Prepared job matrix is incomplete")
+    validation_split = read(folder / "plan.json")["validation"]["split"]
+    cpu = read(folder / f"protocols/{validation_split}_cpu.json")
+    gpu = read(folder / f"protocols/{validation_split}_gpu.json")
     configuration = deepcopy({k: v for k, v in gpu.items() if k not in ("split", "case_ids", "methods", "repeats", "origin")})
     configuration["inputs_sha256"].update({k: v for k, v in cpu["inputs_sha256"].items() if k in ("threshold", "rf_config", "rf_model")})
     configuration["evaluation_sha256"] = manifest["evaluation_sha256"]
@@ -332,7 +265,39 @@ def evidence_ref(entry):
         raise ValueError("Evidence must be a saved JSON object")
 
 
-def validation_evidence(folder, manifest, runs):
+def policy_selection_binding(folder, job, run, planned, selection_dir):
+    """Accept a GPU validation run made under the pre-selection policy only through a declared, hash-bound selection.
+
+    The run protocol must equal the prepared protocol except for the policy file hash. The selection must name this
+    exact run, start from the exact policy file the run used, end at the exact policy file the prepared configuration
+    uses, follow the plan's declaration, and change only the declared tuned keys (which never alter model requests)."""
+    if selection_dir is None:
+        raise ValueError("Validation batch is incomplete, mock, or a different candidate")
+    selection_dir = Path(selection_dir).resolve()
+    selection = read(selection_dir / "selection.json")
+    plan = read(folder / "plan.json")
+    declaration = plan["validation"]["policy_selection"]
+    other = deepcopy(run["protocol"]); other["inputs_sha256"].pop("policy")
+    expected = deepcopy(planned); expected["inputs_sha256"].pop("policy")
+    base_file, selected_file = selection_dir / "base_policy.json", selection_dir / "selected_policy.json"
+    base, selected = read(base_file), read(selected_file)
+    tuned = set(declaration["tuned_keys"])
+    if (job["group"] != "gpu" or other != expected
+            or selection.get("run_manifest_sha256") != digest(Path(run["_dir"]) / "run_manifest.json")
+            or selection.get("run_protocol_sha256") != run["protocol_sha256"] or selection.get("run_id") != run["run_id"]
+            or selection.get("declaration") != declaration or selection.get("split") != planned["split"]
+            or digest(base_file) != run["protocol"]["inputs_sha256"]["policy"]
+            or digest(base_file) != selection.get("base_policy_file_sha256")
+            or digest(selected_file) != selection.get("selected_policy_file_sha256")
+            or digest(selected_file) != planned["inputs_sha256"]["policy"]
+            or digest(selection_dir / "grid.json") != selection.get("grid_sha256")
+            or selection.get("replay_consistency", {}).get("mismatches") != 0
+            or {k for k in set(base) | set(selected) if base.get(k) != selected.get(k)} - tuned):
+        raise ValueError("Validation run and policy selection do not bind to this prepared configuration")
+    return {"selection_sha256": digest(selection_dir / "selection.json"), "selected_policy_sha256": digest(selected_file)}
+
+
+def validation_evidence(folder, manifest, runs, selection_dir=None):
     expected_jobs = {j["id"]: j for j in manifest["jobs"] if j["stage"] == "validation"}
     if not isinstance(runs, list) or len(runs) != 2 or {r["job_id"] for r in runs} != set(expected_jobs):
         raise ValueError("Both complete CPU and GPU validation batches are required")
@@ -342,8 +307,11 @@ def validation_evidence(folder, manifest, runs):
         run_dir = Path(ref["run_dir"]).resolve()
         run = read(run_dir / "run_manifest.json")
         planned = read(inside(folder, job["protocol_file"]))
-        if run["protocol"] != planned or run["protocol_sha256"] != job["protocol_sha256"] or run["status"] != "complete":
+        selection = None
+        if run["status"] != "complete":
             raise ValueError("Validation batch is incomplete, mock, or a different candidate")
+        if run["protocol"] != planned or run["protocol_sha256"] != job["protocol_sha256"]:
+            selection = policy_selection_binding(folder, job, {**run, "_dir": str(run_dir)}, planned, selection_dir)
         keys = expected_keys(planned["split"], planned["case_ids"], planned["methods"], planned["repeats"])
         hashes = {}
         for key in keys:
@@ -354,7 +322,7 @@ def validation_evidence(folder, manifest, runs):
             raise ValueError("Validation terminal accounting mismatch")
         scores = inside(run_dir, ref["score_directory"])
         scored = read(scores / "score_manifest.json")
-        if (scored["protocol_sha256"] != job["protocol_sha256"] or scored["run_id"] != run["run_id"]
+        if (scored["protocol_sha256"] != run["protocol_sha256"] or scored["run_id"] != run["run_id"]
                 or scored["terminal_sha256"] != hashes or scored["source_record_set_sha256"] != hashed(hashes)
                 or scored["batch_status"] != "complete" or scored["expected_predictions"] != len(keys)
                 or scored["available_predictions"] != len(keys)
@@ -371,10 +339,12 @@ def validation_evidence(folder, manifest, runs):
                 raise ValueError("Validation metrics are not bound to the score manifest")
             metrics = read(scores / name)
             if (metrics["purpose"] != "development" or metrics["total_cases"] != len(planned["case_ids"])
-                    or metrics["protocol_sha256"] != job["protocol_sha256"] or metrics["run_id"] != run["run_id"]
+                    or metrics["protocol_sha256"] != run["protocol_sha256"] or metrics["run_id"] != run["run_id"]
                     or metrics["method"] != method or metrics["repetition"] != 0):
                 raise ValueError("Validation metrics omit cases or use a mock/test run")
         references[job["id"]] = {"run_manifest_sha256": digest(run_dir / "run_manifest.json"), "score_manifest_sha256": digest(scores / "score_manifest.json")}
+        if selection:
+            references[job["id"]]["policy_selection"] = selection
     return references
 
 
@@ -383,8 +353,7 @@ def readiness(folder, receipt_path):
     manifest = verify_preparation(folder)
     receipt = read(receipt_path)
     problems, evidence = [], {}
-    if (receipt.get("version") != 2 or receipt.get("preparation_sha256") != digest(folder / "preparation.json")
-            or receipt.get("configuration_sha256") != manifest["configuration_sha256"] or receipt.get("execution_sha256") != manifest["execution_sha256"]):
+    if receipt.get("version") != 1 or receipt.get("preparation_sha256") != digest(folder / "preparation.json") or receipt.get("configuration_sha256") != manifest["configuration_sha256"]:
         raise ValueError("Readiness receipt belongs to a different preparation/configuration")
     if not text_present(receipt.get("operator")):
         problems.append("Readiness operator is required")
@@ -398,10 +367,8 @@ def readiness(folder, receipt_path):
     try:
         numbers = [budget[k] for k in ("estimated_gpu_hours", "available_gpu_hours")]
         if (any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in numbers)
-                or numbers[0] > numbers[1] or numbers[0] < read(folder / "forecast.json")["planned_gpu_hours"]
-                or budget["repetitions_by_split"] != plan["evaluation"]["repetitions_by_split"]
-                or type(budget["concurrency"]) is not int or budget["concurrency"] != plan["execution"]["evaluation_gpu_concurrency"]
-                or budget["server_state_policy"] != plan["execution"]["server_state_policy"]
+                or numbers[0] > numbers[1] or budget["llm_repetitions"] != plan["evaluation"]["llm_repetitions"]
+                or type(budget["concurrency"]) is not int or budget["concurrency"] < 1
                 or any(type(budget["pilot_cases_per_method"][m]) is not int or budget["pilot_cases_per_method"][m] < 10 for m in METHODS[2:])):
             raise ValueError("Need a feasible forecast for these repetitions and at least ten pilot cases per LLM method")
     except (ValueError, KeyError, TypeError) as error:
@@ -411,12 +378,12 @@ def readiness(folder, receipt_path):
         if entry.get("status") != "resolved" or not text_present(entry.get("rationale")):
             problems.append("Configuration decision pending: " + key)
     try:
-        evidence["validation"] = validation_evidence(folder, manifest, receipt.get("validation_runs"))
+        evidence["validation"] = validation_evidence(folder, manifest, receipt.get("validation_runs"), receipt.get("policy_selection_dir"))
     except (OSError, ValueError, KeyError, TypeError) as error:
         problems.append("Validation: " + str(error))
     return {"version": 1, "status": "ready" if not problems else "pending", "problems": problems,
             "preparation_sha256": digest(folder / "preparation.json"), "readiness_sha256": digest(receipt_path),
-            "configuration_sha256": manifest["configuration_sha256"], "execution_sha256": manifest["execution_sha256"], "evidence": evidence}
+            "configuration_sha256": manifest["configuration_sha256"], "evidence": evidence}
 
 
 def freeze(folder, receipt_path, output):
@@ -431,15 +398,12 @@ def freeze(folder, receipt_path, output):
         if job["stage"] != "evaluation":
             continue
         marker = {"version": 1, "status": "frozen", "protocol_sha256": job["protocol_sha256"],
-                  "job_id": job["id"], "group_id": job["group_id"], "execution_sha256": manifest["execution_sha256"],
                   "configuration_sha256": manifest["configuration_sha256"], "preparation_sha256": report["preparation_sha256"],
                   "readiness_sha256": report["readiness_sha256"]}
         write_json(output / (job["id"] + ".json"), marker)
         jobs.append(job)
-    write_json(output / "freeze_manifest.json", {"version": 2, "status": "frozen",
+    write_json(output / "freeze_manifest.json", {"version": 1, "status": "frozen",
         "frozen_at_utc": datetime.now(timezone.utc).isoformat(), "readiness": report, "jobs": jobs,
-        "groups": [g for g in manifest["groups"] if g["stage"] == "evaluation"],
-        "execution": read(Path(folder) / "plan.json")["execution"],
         "marker_sha256": {p.name: digest(p) for p in output.glob("*.json")}})
     return report
 
@@ -448,12 +412,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     prep = sub.add_parser("prepare")
-    prep.add_argument("--archive", type=Path, default=ROOT / "Monitoring-Dataset 2.zip")
-    prep.add_argument("--audit", type=Path, default=ROOT / "artifacts/data/dataset_manifest.json")
-    prep.add_argument("--plan", type=Path, default=ROOT / "configs/experiment_plan.json")
+    prep.add_argument("--archive", type=Path, default=RELAY_ARCHIVE)
+    prep.add_argument("--audit", type=Path, default=RELAY_AUDIT)
+    prep.add_argument("--plan", type=Path, default=RELAY_PLAN)
     prep.add_argument("--output-dir", type=Path, required=True)
-    for name, default in DEFAULTS.items():
-        prep.add_argument("--" + name, type=Path, default=default)
+    for name in DEFAULTS:
+        prep.add_argument("--" + name, type=Path, help="Defaults are the relay-split-v1 study inputs")
     for action in ("check", "freeze"):
         p = sub.add_parser(action)
         p.add_argument("--prepared", type=Path, required=True)
@@ -463,7 +427,8 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "prepare":
-            result = prepare(args.output_dir, args.archive, args.audit, args.plan, {k: getattr(args, k) for k in DEFAULTS})
+            inputs = {k: getattr(args, k) or DEFAULTS[k] for k in DEFAULTS}
+            result = prepare(args.output_dir, args.archive, args.audit, args.plan, inputs)
             print(f"Prepared {len(result['jobs'])} candidate jobs; NOT FROZEN. Configuration {result['configuration_sha256']}")
         elif args.action == "check":
             result = readiness(args.prepared, args.readiness)
@@ -471,7 +436,7 @@ def main():
             return 0 if result["status"] == "ready" else 2
         else:
             freeze(args.prepared, args.readiness, args.output_dir)
-            print("Frozen evaluation shard protocols; no inference executed")
+            print("Frozen eight evaluation protocols; no inference executed")
         return 0
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
         print("Protocol preparation failed: " + str(error), file=sys.stderr)

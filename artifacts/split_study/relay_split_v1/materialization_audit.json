@@ -1,0 +1,45 @@
+{
+ "status": "passed",
+ "split_version": "relay-split-v1",
+ "source_partitions_preserved": true,
+ "archive_sha256": "e44dfff99c4421ae5f32245c9c3d6c302bfba2f6cb5b3624445a8e1c0bf69d87",
+ "splits": {
+  "relay_train": {
+   "member": "Monitoring-Dataset/relay_train_sft.jsonl",
+   "expected_rows": 6308,
+   "sha256": "c1b05982230860d9ab65afe74f378e8e0a8eb27dcd385dfe2e214edbc4a20d10",
+   "ordered_sample_ids_sha256": "5050f3cbfb7fd11eb092ed3c58d3bfc4b506609be3df96aebe9933143251da8e"
+  },
+  "relay_test": {
+   "member": "Monitoring-Dataset/relay_test_sft.jsonl",
+   "expected_rows": 1370,
+   "sha256": "e43f749a3b1fd1204a0c0fc15286a330b2b91780d4623cc54850bade10049308",
+   "ordered_sample_ids_sha256": "51faa06808356dcbea8cff926908e3306a651d16424c4c1fad088ac76e881884"
+  },
+  "relay_validation": {
+   "member": "Monitoring-Dataset/relay_validation_sft.jsonl",
+   "expected_rows": 1322,
+   "sha256": "3bec296f0f2e98bf8efc726a21c48a7767e4c0211311691ad94fce1d492d410c",
+   "ordered_sample_ids_sha256": "3c5a302b553f2cb9850889dadce04bb2c909f6d87940be02344d3c3bb65a2558"
+  },
+  "easy_test": {
+   "member": "Monitoring-Dataset/easy_test_sft.jsonl",
+   "expected_rows": 500,
+   "sha256": "9134e0fc20ae46c21dc45de4e1e371ccc863a1e1e9e980ebd3c9da699dd321f8",
+   "ordered_sample_ids_sha256": "591634c69d91f059ddc003b8791e6a744296cef7c101f5b4adbc602c95376c75"
+  },
+  "hard_stress_test": {
+   "member": "Monitoring-Dataset/hard_stress_test_sft.jsonl",
+   "expected_rows": 1000,
+   "sha256": "ef28d2da8bbd230a3d4414d493c9a3bbaa4f38787b7e4b6b7b60a4cf5e565317",
+   "ordered_sample_ids_sha256": "86858d9962ab3384f8a872042542f0b95baaacd224b5f9c78885cdad28559353"
+  },
+  "case_heldout_test": {
+   "member": "Monitoring-Dataset/case_heldout_test_sft.jsonl",
+   "expected_rows": 500,
+   "sha256": "76c55beaec8e4a65b6d274c9a29f1428d127908febb9fda74f3420ceb0f3d719",
+   "ordered_sample_ids_sha256": "017ae994020118a7339a68af10425efeb772bef82238702c136e0ac84516046c"
+  }
+ },
+ "note": "Identity hashes of the complete study archive (all six partitions). The development archive shipped here holds relay_train only."
+}

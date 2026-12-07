@@ -1,0 +1,21 @@
+{
+  "run_id": "T06-relay_validation-20261117T102415637345Z",
+  "method": "threshold_watchdog",
+  "split": "relay_validation",
+  "config_sha256": "6a161d0317f2871acf60ddb0475c4730199e0cd8c87c5c2dc13f8117ebafc312",
+  "archive_sha256": "e44dfff99c4421ae5f32245c9c3d6c302bfba2f6cb5b3624445a8e1c0bf69d87",
+  "contract_sha256": "5cd8541024d11a189cdddc8a4afd411a43cda65897499655667c99a97a7f9fc9",
+  "label_mapping_sha256": "3a144a593c1acd174d568d5a70481425baea1c723b8662b19e03874b06414532",
+  "total_cases": 1322,
+  "seed": null,
+  "deterministic": true,
+  "purpose": "development",
+  "runtime_definition": "Per-case runtime covers witness tool and rule; batch runtime includes loading and scoring.",
+  "artifacts_sha256": {
+    "predictions.jsonl": "539178ac2ee6db771c0d6ddb16318345a4e01f484ee3b0db4fe31bd075092c38",
+    "threshold_config.json": "31979c796455cc5ea1e18e447c41c601d1a9f6659825680b9aa6805d59a21213",
+    "metrics.json": "5ef26bcdcb16ead15e7f796b37b3c56c9e63d8caf42c55b317d7f816321c573d",
+    "scored_cases.jsonl": "0e72d0bd071b572473af46392b3724dae7daff382104015fd324e4a8966a4523",
+    "threshold_search.json": "3008735d1e77d57b54d1e59a14bc2f9a0cf678be39700a014b31d4fbcd814ec3"
+  }
+}

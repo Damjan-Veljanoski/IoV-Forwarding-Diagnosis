@@ -1,0 +1,2424 @@
+{
+ "relay_train": {
+  "malicious_selective_forwarding": {
+   "MEDIUM_02905": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05720": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00831": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02143": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_03236": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05116": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07801": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08139": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04037": {
+    "step": "aggregation_below_threshold",
+    "detail": "support 0.283 vs 0.3, K 0.889",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03311": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07817": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08053": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   }
+  },
+  "honest_link_degradation": {
+   "MEDIUM_02428": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_02066": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08687": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08440": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02234": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08490": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01998": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08804": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04884": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_07270": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02181": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07685": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05516": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02307": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03819": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07124": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04120": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03192": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   }
+  }
+ },
+ "relay_validation": {
+  "malicious_selective_forwarding": {
+   "MEDIUM_04362": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03156": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01040": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02145": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07795": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06563": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08526": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00334": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_05938": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03280": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_03774": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08460": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03724": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06661": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05178": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06280": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05470": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01772": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02613": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08310": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04770": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04196": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_00652": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02494": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06273": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01655": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03742": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05945": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07485": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03708": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02035": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_04353": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_00729": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03926": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05336": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07537": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08752": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_05714": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01209": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06012": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_04998": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03791": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01473": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03965": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_03385": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02690": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04363": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07610": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_07684": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01221": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06991": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01206": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_05629": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_06235": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05166": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04230": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07612": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08418": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_05020": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02121": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06607": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01265": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07100": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08916": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07753": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06838": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05519": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05638": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00175": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04208": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05782": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01708": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03349": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05935": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01635": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07545": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03123": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03653": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06175": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_05118": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07701": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04709": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04505": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02095": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05581": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_05998": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02643": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03076": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02616": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_02217": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02250": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01591": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_04003": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04540": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02280": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05087": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05716": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03307": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_04128": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07163": {
+    "step": "gate",
+    "detail": "contradiction",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05450": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08658": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00174": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06924": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08896": {
+    "step": "competing_cause",
+    "detail": "leading benign 0.552",
+    "diagnosis": "benign"
+   },
+   "MEDIUM_00987": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06992": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05503": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00264": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02863": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_03372": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08888": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03650": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01075": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06977": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03257": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04028": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08670": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04479": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06635": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_06475": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08145": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02381": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01936": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_07713": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00388": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00362": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02720": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00335": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04523": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_03150": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08240": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01219": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00015": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00928": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06932": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01685": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00727": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_03811": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01291": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06785": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06138": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07091": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00262": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03820": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07374": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07729": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_05738": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06916": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04075": {
+    "step": "aggregation_below_threshold",
+    "detail": "support 0.289 vs 0.3, K 0.889",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05487": {
+    "step": "gate",
+    "detail": "contradiction",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02204": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_01570": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05186": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_01504": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05595": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06653": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00914": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00356": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_05381": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03550": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01977": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07841": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_04859": {
+    "step": "gate",
+    "detail": "contradiction",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00428": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02800": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_01703": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05288": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_03617": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_01599": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_06630": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05931": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03624": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00390": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_00035": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00332": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06715": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_07160": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02261": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07850": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01651": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03763": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07129": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03452": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00651": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00549": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01758": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_06252": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08623": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07200": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02661": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02904": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_07247": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_00825": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05729": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_08160": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01110": {
+    "step": "gate",
+    "detail": "contradiction",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02105": {
+    "step": "competing_cause",
+    "detail": "leading benign 0.510",
+    "diagnosis": "benign"
+   },
+   "MEDIUM_06360": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_04009": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01605": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07299": {
+    "step": "gate",
+    "detail": "contradiction",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07654": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_08914": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_06505": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_03399": {
+    "step": "gate",
+    "detail": "contradiction",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04746": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08895": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06695": {
+    "step": "gate",
+    "detail": "contradiction_and_fewer_than_two",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01077": {
+    "step": "unreachable_deterministic",
+    "detail": "witness_supporting_rule",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05475": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_06907": {
+    "step": "gate",
+    "detail": "1_qualifying_monitor",
+    "diagnosis": "insufficient_evidence"
+   }
+  },
+  "honest_link_degradation": {
+   "MEDIUM_03055": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_05061": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07365": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_01542": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02179": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05351": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_01042": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_06249": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_01189": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_05431": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_06876": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06634": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03335": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01912": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03134": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_00270": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03992": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06065": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08297": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04462": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07958": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04334": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03164": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01050": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05821": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_08206": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04883": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04637": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03462": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05262": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07824": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02495": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02603": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06356": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07676": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08627": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03510": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08487": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07350": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05129": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_06199": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06170": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02579": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08226": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05002": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05008": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00180": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05613": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_07749": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01011": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01583": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03248": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_00136": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04676": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_07540": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_08262": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02464": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04289": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06451": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05277": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_02354": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04126": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08765": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_05171": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06390": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_00250": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04494": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02701": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03596": {
+    "step": "aggregation_below_threshold",
+    "detail": "support 0.425 vs 0.5, K 1.000",
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_02930": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07444": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_00001": {
+    "step": "aggregation_below_threshold",
+    "detail": "support 0.425 vs 0.5, K 1.000",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05249": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_04308": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08093": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01887": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08361": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08885": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04257": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01462": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_06491": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01308": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04474": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02330": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08129": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08559": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03256": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04298": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_04718": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_07529": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_02390": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02872": {
+    "step": "aggregation_below_threshold",
+    "detail": "support 0.425 vs 0.5, K 1.000",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00771": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_02887": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_08588": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04942": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01045": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01499": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_06112": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03713": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04901": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03345": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04164": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01038": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_04807": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07243": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07229": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01910": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_02789": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06959": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_05359": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01695": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00891": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07556": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01908": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02725": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06934": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01161": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05465": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01369": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01826": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02065": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04779": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_01505": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03370": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00826": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_07193": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01399": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04345": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07141": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_04917": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01516": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06891": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_03465": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07244": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02639": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02976": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05306": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04445": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02624": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08560": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05372": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00274": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05600": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_01165": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06497": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03312": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07273": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02854": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04421": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05422": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06387": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03290": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08861": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01004": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07956": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00546": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_01818": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08754": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_04114": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02473": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05005": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_04660": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05212": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05137": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00873": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_06240": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01259": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07051": {
+    "step": "aggregation_below_threshold",
+    "detail": "support 0.425 vs 0.5, K 1.000",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02827": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05841": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_00613": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08006": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06772": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_01603": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08523": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_05802": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07288": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01471": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_01413": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05706": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02638": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_05612": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07321": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04897": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05951": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02413": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02694": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06742": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "malicious"
+   },
+   "MEDIUM_07377": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_08388": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02343": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00328": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02988": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01512": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01744": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04597": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00016": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03804": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00454": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06460": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00507": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04147": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03111": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_02630": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_04791": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07279": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_02551": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00084": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_02678": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01585": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08446": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_01411": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04921": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08020": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03420": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02149": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06744": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_01785": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_03828": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05110": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_03047": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_08054": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05401": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_05001": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04039": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07665": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02666": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02649": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04427": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_07274": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02685": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06740": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 1 / against 2",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_06881": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_04954": {
+    "step": "correct",
+    "detail": null,
+    "diagnosis": "benign"
+   },
+   "MEDIUM_02914": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_00885": {
+    "step": "target_role_reading_consistent_with_rules",
+    "detail": "holds 0 / against 3",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_05934": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02871": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   },
+   "MEDIUM_02100": {
+    "step": "unreachable_deterministic",
+    "detail": "no benign role has a supporting rule with coverage >= theta_benign",
+    "diagnosis": "insufficient_evidence"
+   }
+  }
+ }
+}

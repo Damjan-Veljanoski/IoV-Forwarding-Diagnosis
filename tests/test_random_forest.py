@@ -1,4 +1,5 @@
 """B2 boundary, missingness, train-only imputation and model integrity checks."""
+import _test_env  # noqa: F401  (must precede iov_diagnosis imports)
 
 from copy import deepcopy
 import json
@@ -13,13 +14,12 @@ from sklearn.pipeline import Pipeline
 
 from iov_diagnosis.data import EvidenceCase, parse_case
 from iov_diagnosis.random_forest import FEATURES, extract_features, load_model, predict_forest
-from iov_diagnosis.rf_baseline import select_candidate
 from test_evidence import CONTRACT, payload, record
 
 
 class RandomForestTests(unittest.TestCase):
     def case(self, telemetry=None):
-        return parse_case(record(payload() if telemetry is None else telemetry), "medium_train", 1, CONTRACT)
+        return parse_case(record(payload() if telemetry is None else telemetry), "relay_train", 1, CONTRACT)
 
     def test_hidden_fields_identifiers_and_report_order_do_not_change_features(self):
         row = record(payload())
@@ -34,7 +34,7 @@ class RandomForestTests(unittest.TestCase):
         for i, report in enumerate(reports):
             report["watchdog_id"] = f"different_{i}"
         row["messages"][0]["content"] = json.dumps(telemetry)
-        np.testing.assert_equal(original, extract_features(parse_case(row, "medium_train", 1, CONTRACT)))
+        np.testing.assert_equal(original, extract_features(parse_case(row, "relay_train", 1, CONTRACT)))
 
     def test_zero_missing_and_circular_heading(self):
         telemetry = payload()
@@ -51,8 +51,25 @@ class RandomForestTests(unittest.TestCase):
         reports[1]["watchdog_id"] = reports[0]["watchdog_id"]
         vector = extract_features(self.case(telemetry))
         for spec, value in zip(FEATURES, vector):
-            if "[]" in spec["source_path"]:
+            if "[]" in spec["source_path"] and spec["statistic"] != "derived":
                 self.assertTrue(np.isnan(value))
+        derived = dict(zip((s["name"] for s in FEATURES), vector))
+        self.assertEqual(derived["derived::fresh_neighbor_reports"], 0)
+        self.assertTrue(np.isnan(derived["derived::neighbor_shortfall_mean"]))
+
+    def test_derived_shortfalls_use_fresh_unique_monitors_and_keep_missingness(self):
+        telemetry = payload()
+        reports = telemetry["raw_sources"]["other_watchdog_query"]["watchdog_reports"]
+        for item in reports: item["report_age_s"] = 1
+        names = [s["name"] for s in FEATURES]
+        vector = dict(zip(names, extract_features(self.case(telemetry))))
+        self.assertEqual(vector["derived::fresh_neighbor_reports"], len(reports))
+        self.assertLessEqual(vector["derived::neighbor_shortfall_min"], vector["derived::neighbor_shortfall_max"])
+        reports[0]["report_age_s"] = 10 ** 6  # stale reports are excluded
+        stale = dict(zip(names, extract_features(self.case(telemetry))))
+        self.assertEqual(stale["derived::fresh_neighbor_reports"], len(reports) - 1)
+        telemetry["raw_sources"]["other_watchdog_query"]["upstream_sent_counter"] = 0  # undefined ratio stays missing
+        self.assertTrue(np.isnan(dict(zip(names, extract_features(self.case(telemetry))))["derived::counter_shortfall"]))
 
     def test_training_imputation_not_refit_and_invalid_case_failure(self):
         x = np.vstack([extract_features(self.case())] * 4)
@@ -64,16 +81,9 @@ class RandomForestTests(unittest.TestCase):
         self.assertEqual(before[0], 3)
         self.assertEqual(predict_forest(self.case(), model)["execution_status"], "completed")
         np.testing.assert_equal(before, model["imputer"].statistics_)
-        failed = predict_forest(EvidenceCase("bad", "medium_train", 1, "invalid_input"), model)
+        failed = predict_forest(EvidenceCase("bad", "relay_train", 1, "invalid_input"), model)
         self.assertEqual(failed["execution_status"], "invalid_input")
         self.assertIsNone(failed["diagnosis"])
-
-    def test_selection_cap_ties_and_no_feasible_candidate(self):
-        candidates = [{"index": i, "macro_f1": f, "false_accusation_rate": {"value": far}}
-                      for i, f, far in ((0, .9, .1), (1, .8, .02), (2, .8, .01), (3, .8, .01))]
-        self.assertEqual(select_candidate(candidates, .05)["index"], 2)
-        with self.assertRaises(ValueError):
-            select_candidate(candidates, 0)
 
     def test_contract_mismatch_rejected_before_deserialization(self):
         with tempfile.TemporaryDirectory() as directory:
