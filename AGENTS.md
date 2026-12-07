@@ -83,8 +83,9 @@ Expand-Archive IoV_data.zip -DestinationPath . -Force; Remove-Item IoV_data.zip
 Success: `artifacts/local/relay-data-v1/relay-split-v1.zip` and `Monitoring-Dataset/medium_train_sft.jsonl`
 exist. If the download is an HTML page or the hash differs, ask the user to download `IoV_data.zip` from
 the folder link in a browser and place it in the repository root, then extract it as above. If the
-dataset cannot be obtained, continue anyway: checks 1–5 below do not need it; only the optional
-worked-trace run does.
+dataset cannot be obtained, continue anyway: checks 1–4 below still run (check 2 then reports
+`skipped=2`), but check 5 (the demo) and the optional worked-trace run need the dataset; report them
+as not run.
 
 The second archive in that folder, `IoV_local_artifacts.zip` (153 MB, raw outputs of old development
 runs), is not needed for any check. Do not download it unless the user asks.
@@ -97,10 +98,10 @@ Run from the project root.
 | # | Command | Pass condition |
 |---|---|---|
 | 1 | `PY scripts/check_environment.py --output artifacts/local/environment.json` | Prints `Dependencies ready: True` (`Ollama: unavailable` is expected and fine) |
-| 2 | `PY -m unittest discover -s tests` | `Ran 180 tests` and `OK` |
+| 2 | `PY -m unittest discover -s tests` | `Ran 180 tests` and `OK` (`OK (skipped=2)` if the dataset is missing) |
 | 3 | `PY scripts/t17_generate_results.py --tables-only --output-dir artifacts/local/repro_tables` | Prints `T17_TABLES_ONLY_GENERATION_COMPLETE_OK`; every `artifacts/local/repro_tables/tables/*.md` is identical to the same file in `artifacts/results_t17/tables/`; the `.csv` files match after ignoring CR line endings |
 | 4 | `PY scripts/run_sample_diagnosis.py --output artifacts/local/sample.json` | Six `SYNTH_*` lines with `1e-6_roles=4/4 tamper_guard=True` |
-| 5 | `PY scripts/run_demo.py --no-live --no-browser --port 8000` (start in the background, wait until it prints `Demo ready`, request `http://127.0.0.1:8000/`, then stop it) | Four lines `repro=OK ... mismatches=0`, and HTTP 200 |
+| 5 (needs dataset) | `PY scripts/run_demo.py --no-live --no-browser --port 8000` (start in the background, wait until it prints `Demo ready`, request `http://127.0.0.1:8000/`, then stop it) | Four lines `repro=OK ... mismatches=0`, and HTTP 200 |
 
 Comparing tables (check 3):
 - macOS/Linux: `for f in artifacts/local/repro_tables/tables/*.md; do cmp "$f" "artifacts/results_t17/tables/$(basename "$f")"; done` (no output means identical).

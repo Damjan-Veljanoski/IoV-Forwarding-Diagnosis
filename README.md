@@ -96,7 +96,7 @@ The course dataset is not stored in git. It is in this Google Drive folder:
 
 | Archive | Size | Contents | Needed for |
 |---|---|---|---|
-| `IoV_data.zip` | 20 MB | `Monitoring-Dataset/` (course data), `artifacts/local/relay-data-v1/relay-split-v1.zip` (relay-grouped partitions the code reads) | Worked traces, per-case inspection, demo label reveal, retraining |
+| `IoV_data.zip` | 20 MB | `Monitoring-Dataset/` (course data), `artifacts/local/relay-data-v1/relay-split-v1.zip` (relay-grouped partitions the code reads) | The demo, worked traces, 2 data-backed tests, per-case inspection, retraining |
 | `IoV_local_artifacts.zip` | 153 MB (1.1 GB unzipped) | Raw outputs of earlier development runs (T27–T30) under `artifacts/local/` | Only for inspecting old development runs |
 
 `IoV_data.zip` SHA-256: `a2654431361e3365d22c0f4e6edb8336ea97accc5e42c5f4f3453f6cb419eb1e`.
@@ -120,18 +120,19 @@ Get-FileHash IoV_data.zip -Algorithm SHA256
 Expand-Archive IoV_data.zip -DestinationPath . -Force; Remove-Item IoV_data.zip
 ```
 
-Or download it from the folder in a browser and extract it into the repository root. The unit tests,
-the result tables, the sample diagnosis and the demo all run **without** the dataset.
+Or download it from the folder in a browser and extract it into the repository root. The extracted
+files are git-ignored. The unit tests, the result tables and the sample diagnosis run **without** the
+dataset; the demo and the worked traces need it.
 
 ## 3. Run
 
 | What | Command | Expected result | Needs dataset |
 |---|---|---|---|
-| Unit tests | `python -m unittest discover -s tests` | `Ran 180 tests ... OK` (~30 s) | no |
+| Unit tests | `python -m unittest discover -s tests` | `Ran 180 tests ... OK` (~30 s; `skipped=2` without the dataset) | no |
 | Reproduce the 12 result tables | `python scripts/t17_generate_results.py --tables-only --output-dir artifacts/local/repro_tables` | `T17_TABLES_ONLY_GENERATION_COMPLETE_OK`; tables match `artifacts/results_t17/tables/` | no |
 | Tables + figures 1–4 + worked traces | `python scripts/t17_generate_results.py --output-dir artifacts/local/repro_full` | Figures in `artifacts/local/repro_full/figures/`; worked traces only with the dataset | for traces |
 | Sample diagnosis on synthetic windows | `python scripts/run_sample_diagnosis.py --output artifacts/local/sample.json` | Six `SYNTH_*` cases diagnosed, citations verified | no |
-| Interactive demo | `python scripts/run_demo.py --no-live` | Opens `http://127.0.0.1:8000/` (~30 s to load) | no |
+| Interactive demo | `python scripts/run_demo.py --no-live` | Opens `http://127.0.0.1:8000/` (~30 s to load) | **yes** |
 | Environment check | `python scripts/check_environment.py --output artifacts/local/environment.json` | `Dependencies ready: True` | no |
 
 Notes:
