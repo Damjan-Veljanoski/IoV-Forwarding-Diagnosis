@@ -269,22 +269,86 @@ async function build() {
   text(s, "Scoring: “insufficient” on an honest relay is not a false accusation; on an attacker it counts as a missed attack.", { x: lx + 0.25, y: 5.45, w: lw - 0.5, h: 1.0, fontSize: 12, italic: true, color: P.muted });
   s.addNotes("The arbiter is learned, not hand-weighted. The accusation threshold was chosen on validation under a false-accusation cap fixed in advance at 5%. Abstaining is cheap for honest relays and expensive for us, because an abstention on an attacker counts as a miss.");
 
-  // ===== 7. Changes from proposal =====
+  // ===== 7. The model in equations =====
+  // Replaced the "changes from the proposal" table on 7 Dec at the operator's request; that content
+  // is now in this slide's notes and in refinements.md. Formulas checked against
+  // scripts/t41_train_cal.py (LoRA, loss), scripts/t41_fit_arbiters.py (48 features, arbiter,
+  // decision rule, t_mal selection) and scripts/t41_views.py (1e-6 verifier).
   s = pres.addSlide({ masterName: "Content", sectionTitle: "System" });
-  s.addText("What changed from the proposal, and the evidence behind it", { placeholder: "title" });
+  s.addText("The model in equations: from evidence to verdict", { placeholder: "title" });
   const cell = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 12, color: P.ink, valign: "middle" }, o) });
-  const rows = [
-    tableHeader(["Component", "Assignment 2 proposal", "Final system", "Why (measured in development)"]),
-    [cell("Specialists", { bold: true }), cell("Zero-shot qwen3.5:9b through Ollama"), cell("One fine-tuned bf16 LoRA adapter per role on Qwen3.5-9B"), cell("Zero-shot collaboration scored macro-F1 0.56 vs 0.93 for the random forest (300 windows)")],
-    [cell("Arbiter", { bold: true }), cell("Hand-set weights c·v·κ, asymmetric rule, two-monitor witness gate"), cell("Logistic arbiter + accusation threshold locked at FAR ≤ 5%"), cell("Best reachable macro-F1 under the fixed rule: 0.883, below the forest; only 23–25% of windows have two fresh monitor reports")],
-    [cell("Debate, re-query", { bold: true }), cell("One re-query and one debate round on close calls"), cell("Built and tested, then removed"), cell("Debate: +0.0001 F1 [−0.005, +0.005]; 26 cases fixed, 26 broken")],
-    [cell("Runs, hardware", { bold: true }), cell("5 inference repeats on an RTX 5070"), cell("3 training seeds (41, 42, 43) on 2× H100 NVL"), cell("Greedy decoding is deterministic; training seeds carry the real variation")],
-    [cell("Data use", { bold: true }), cell("70/15/15 split by relay; validation used once"), cell("Course partitions; relay_train split into 142 training + 35 calibration relays"), cell("Amendment 1: validation failure analysis informed development; test splits stayed sealed")],
+  const MATH = "Cambria Math";
+  // An equation is a list of runs: "text" (normal), ["text", "sub"] or ["text", "sup"].
+  const eqRuns = (parts, fs, color = P.ink) => parts.map((p) => {
+    const [t, mode] = Array.isArray(p) ? p : [p, ""];
+    return { text: t, options: { fontFace: MATH, fontSize: fs, color, subscript: mode === "sub", superscript: mode === "sup" } };
+  });
+  // Left: the six behaviour codes and how they group into verdicts.
+  const cw = 3.55;
+  card(s, M, 1.45, cw, 5.3);
+  text(s, "Behaviour codes", { x: M + 0.25, y: 1.6, w: cw - 0.5, h: 0.4, fontSize: 16, bold: true });
+  const codes = [["N", "Normal forwarding", "benign", P.benign], ["L", "Link degradation", "benign", P.benign], ["C", "Congestion", "benign", P.benign],
+    ["U", "Uncertain", "insufficient", P.insuff], ["B", "Blackhole", "malicious", P.mal], ["S", "Selective forwarding", "malicious", P.mal]];
+  codes.forEach(([c, name, verdict, col], i) => {
+    const y = 2.15 + i * 0.47;
+    s.addShape("roundRect", { x: M + 0.25, y, w: 0.42, h: 0.36, rectRadius: 0.06, fill: { color: col }, line: { color: col }, objectName: "code " + c });
+    text(s, c, { x: M + 0.25, y, w: 0.42, h: 0.36, fontSize: 14, bold: true, color: P.white, align: "center", valign: "middle" });
+    text(s, [{ text: name, options: { breakLine: true, fontSize: 12.5 } }, { text: verdict, options: { fontSize: 10.5, color: col, bold: true } }],
+      { x: M + 0.8, y: y - 0.05, w: cw - 1.0, h: 0.46, valign: "middle" });
+  });
+  s.addShape("line", { x: M + 0.25, y: 5.05, w: cw - 0.5, h: 0, line: { color: P.line, width: 0.75 } });
+  const groups = [
+    [["P(benign) = P(N) + P(L) + P(C)"], P.benign], [["P(insufficient) = P(U)"], P.insuff], [["P(malicious) = P(B) + P(S)"], P.mal]];
+  text(s, groups.flatMap(([parts, col], i) => eqRuns(parts, 12.5, col).map((r, j, a) => (j === a.length - 1 && i < groups.length - 1 ? { text: r.text, options: Object.assign({}, r.options, { breakLine: true }) } : r))),
+    { x: M + 0.25, y: 5.15, w: cw - 0.4, h: 1.0, paraSpaceAfter: 4 });
+  text(s, "Used to read one specialist on its own; the arbiter (right) takes all six.", { x: M + 0.25, y: 6.12, w: cw - 0.45, h: 0.5, fontSize: 10.5, italic: true, color: P.muted });
+  // Right: one row per stage.
+  const ex = M + cw + 0.3, labW = 1.85, eqX = ex + 0.55 + labW, eqW = W - M - eqX;
+  const stages = [
+    ["Specialist adapter", "LoRA",
+      ["W′ = W + (α / r) · B A"],
+      "W frozen; only B (d×r) and A (r×d) are trained · r = 16, α = 32 · on the q, k, v, o, gate, up and down projections"],
+    ["Specialist output", "per role i",
+      ["P", ["i", "sub"], "(c) = exp(z", ["c", "sub"], ") / Σ", ["c′∈𝒞", "sub"], " exp(z", ["c′", "sub"], ")     𝒞 = {N, L, C, B, S, U}"],
+      "z = first-token logits of the six codes · trained with ℒ = CE(code) + 0.2 · CE(citation tokens)"],
+    ["Arbiter", "learned",
+      ["s", ["k", "sub"], " = b", ["k", "sub"], " + Σ", ["j=1..48", "sub"], " w", ["kj", "sub"], " x", ["j", "sub"], "     P(k) = exp(s", ["k", "sub"], ") / Σ", ["m", "sub"], " exp(s", ["m", "sub"], ")"],
+      "x = [P(c), ln P(c)] for 4 roles × 6 codes = 48 inputs · k ∈ {benign, insufficient, malicious} · 144 weights + 3 biases, L2, fit on 35 calibration relays"],
+    ["Decision", "accusation gate",
+      ["malicious  ⇔  P(mal) ≥ t", ["mal", "sub"], "  ∧  P(mal) = max", ["k", "sub"], " P(k)"],
+      "otherwise the larger of P(benign), P(insufficient) · the threshold maximises macro-F1 with ≤ 5% of honest windows accused (relay_validation) → 0.40 / 0.41 / 0.50"],
   ];
-  s.addTable(rows, { x: M, y: 1.45, w: W - 2 * M, colW: [1.75, 3.2, 3.3, 3.883], rowH: [0.42, 0.8, 0.92, 0.72, 0.72, 0.8],
-    fontFace: BODY, border: { type: "solid", color: P.line, pt: 0.75 }, fill: { color: P.white }, margin: [0.05, 0.1, 0.05, 0.1] });
-  text(s, "Not run: the optional Gemma 4 12B cross-model check (E7), outside the compute budget.", { x: M, y: 6.45, w: W - 2 * M, h: 0.35, fontSize: 12, italic: true, color: P.muted });
-  s.addNotes("Every change was logged with its evidence before the test freeze. The biggest change is that the specialists are fine-tuned rather than zero-shot, because zero-shot prompting was far below the random forest. The unlearned rule was retained as an ablation (E5) and scores 0.648 on the sealed test.");
+  const rowH = 1.06;
+  for (let i = 0; i < stages.length; i++) {
+    const [lab, sub, eq, def] = stages[i];
+    const y = 1.45 + i * rowH;
+    s.addShape("ellipse", { x: ex, y: y + 0.05, w: 0.4, h: 0.4, fill: { color: P.ma }, line: { color: P.ma }, objectName: "step " + (i + 1) });
+    text(s, String(i + 1), { x: ex, y: y + 0.05, w: 0.4, h: 0.4, fontSize: 14, bold: true, color: P.white, align: "center", valign: "middle" });
+    text(s, [{ text: lab, options: { bold: true, breakLine: true, fontSize: 14.5 } }, { text: sub, options: { fontSize: 11.5, color: P.muted } }],
+      { x: ex + 0.55, y: y + 0.02, w: labW, h: 0.6 });
+    text(s, eqRuns(eq, 17, P.navy), { x: eqX, y, w: eqW, h: 0.46, valign: "middle" });
+    text(s, def, { x: eqX, y: y + 0.48, w: eqW, h: 0.5, fontSize: 11.5, color: P.muted });
+    s.addShape("line", { x: ex, y: y + rowH - 0.04, w: W - M - ex, h: 0, line: { color: P.line, width: 0.75 } });
+  }
+  // Bottom: the two checks used everywhere in evaluation.
+  const by = 1.45 + stages.length * rowH + 0.05, half = (W - M - ex - 0.2) * 0.38;
+  s.addShape("roundRect", { x: ex, y: by, w: W - M - ex, h: 6.75 - by, rectRadius: 0.08, fill: { color: P.light }, line: { color: P.light }, objectName: "checks" });
+  text(s, [{ text: "Citation check", options: { bold: true, fontSize: 13, breakLine: true } },
+    ...eqRuns(["|v", ["cited", "sub"], " − v", ["data", "sub"], "| ≤ 10", ["−6", "sup"]], 16, P.navy)],
+    { x: ex + 0.2, y: by + 0.12, w: half - 0.1, h: 0.8 });
+  text(s, [{ text: "Score", options: { bold: true, fontSize: 13, breakLine: true } },
+    ...eqRuns(["Macro-F1 = (1/3) Σ", ["k", "sub"], " 2TP", ["k", "sub"], " / (2TP", ["k", "sub"], " + FP", ["k", "sub"], " + FN", ["k", "sub"], ")"], 16, P.navy)],
+    { x: ex + 0.2 + half + 0.1, y: by + 0.12, w: W - M - ex - half - 0.5, h: 0.8 });
+  s.addNotes(
+    "Codes: N, L and C are benign behaviours, U is insufficient evidence, B and S are attacks. " +
+    "1) Each specialist is the frozen Qwen3.5-9B plus a rank-16 LoRA update with alpha 32, so the update is scaled by 2. " +
+    "2) It is trained so that its first output token is one of the six codes, plus 0.2 times the loss on its citation tokens; P is the softmax over just those six token scores. " +
+    "3) The arbiter standardises 48 inputs, the six probabilities and their logs for each specialist, and fits a three-class L2 logistic regression on the 35 calibration relays (1,253 windows). " +
+    "4) It accuses only when P(malicious) clears t_mal and is the top class. t_mal was searched from 0.25 to 0.85 in steps of 0.01 on relay_validation, keeping false accusations at or below 5%. " +
+    "5) Every cited number must match the specialist's own evidence to 1e-6. " +
+    "Changes from the Assignment 2 proposal (previously their own slide): fine-tuned specialists instead of zero-shot (zero-shot collaboration 0.56 vs 0.93 for the forest on 300 windows); " +
+    "learned arbiter instead of hand-set weights (best fixed-rule macro-F1 0.883); debate and re-query removed (+0.0001 F1, 26 fixed and 26 broken); " +
+    "3 training seeds on 2x H100 NVL instead of 5 inference repeats; course partitions with relay_train split into 142 training and 35 calibration relays. The optional Gemma cross-model check (E7) was not run.");
 
   // ===== 8. Evaluation protocol =====
   pres.addSection({ title: "Evaluation" });

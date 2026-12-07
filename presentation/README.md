@@ -17,7 +17,7 @@ All results are seed 41 on the sealed test splits unless a slide says "3-seed me
 | 2 | Six behaviours mapped to three verdicts; B1 catches 17.9% of selective forwarders | `configs/label_mapping.json`; table3b |
 | 3 | 0.941 relay_test Macro-F1 (3-seed); 13.2% benign FA on case_heldout_test; 8.4% benign FA at 50% masking | table1, table2a, table4 |
 | 4–6 | Architecture, specialist views, arbiter rule, t_mal 0.40/0.41/0.50, ledger | final report §3; `artifacts/dev/t41_final_142_35/seed_*/val_pass2/selected_thresholds_relay_validation.json`; `scripts/t41_train_cal.py` (rank 16, alpha 32) |
-| 7 | Changes from the proposal (0.5621 zero-shot vs 0.927; 0.8832 ceiling; 23–25% two-monitor coverage; debate +0.0001, 26/26) | PROJECT_LOG 19 Nov (T32) and 25 Nov (T40); refinements.md |
+| 7 | Model in equations (replaced the "changes from the proposal" table on 7 Dec; that table's content is in the slide notes): six codes and their verdict groups, LoRA r 16 / alpha 32, first-token softmax and 0.2 citation-loss weight, 48-input L2 logistic arbiter (144 weights + 3 biases), accusation gate and t_mal 0.40/0.41/0.50, 1e-6 citation check, macro-F1 | `scripts/t41_train_cal.py`, `scripts/slurm_t41_train_ma.sh`, `scripts/t41_fit_arbiters.py`, `scripts/t41_views.py`; `configs/label_mapping.json`; proposal changes: PROJECT_LOG 19 Nov (T32) and 25 Nov (T40), refinements.md |
 | 8 | Partitions, baselines, B1 cutoff 0.73, sealed run (6,110 inferences, 0 failures, 02:08:36) | table2a; final report Table 3; table7a |
 | 9 | relay_test comparison, 3-seed mean, FA and uncertain-accused counts | table1; table7b (matched-recall CIs) |
 | 10 | Macro-F1 and benign FA across the four test splits | table2a |
