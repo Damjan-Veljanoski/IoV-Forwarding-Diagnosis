@@ -3,7 +3,10 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .env
-artifacts/local/
+artifacts/local/*
+!artifacts/local/demo_bundle/
+artifacts/local/demo_bundle/*
+!artifacts/local/demo_bundle/seed_41/
 
 # Course-provided material stays local.
 Final_Project_Specifications.pdf

@@ -1,0 +1,5 @@
+# Preserve exact byte-for-byte SHA-256 hashes on frozen manifests, sealed results, and demo bundles
+artifacts/freeze/** -text
+artifacts/dev/t41_final_142_35/** -text
+artifacts/test_frozen/** -text
+artifacts/local/demo_bundle/seed_41/** -text
